@@ -140,3 +140,9 @@ details summary { cursor: pointer; color: var(--link); }
 .alt { background: var(--ana); color: #c8d1e0; font-size: .85rem; padding: 20px 0; }
 .alt a { color: #fff; }
 .matris td:first-child, .matris th:first-child { min-width: 170px; }
+.ust-sag { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ust-sag .dugme[disabled] { opacity: .6; cursor: progress; }
+#tarama-durumu:empty { display: none; }
+#tarama-durumu .uyari { margin: 16px 0 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+#tarama-durumu .uyari.tamam { background: var(--eklendi-zemin); border-color: #9fd5b6; border-left-color: var(--eklendi); }
+#tarama-durumu .uyari.hata { background: var(--kaldirildi-zemin); border-color: #f1aca5; border-left-color: var(--kaldirildi); }

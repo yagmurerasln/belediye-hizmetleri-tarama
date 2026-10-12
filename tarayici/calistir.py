@@ -173,6 +173,14 @@ def _ozet_yazdir(ozet: dict):
             f.write(metin + "\n")
 
 
+def _son_taramadan_beri(veri_dizini: Path) -> int | None:
+    taramalar = _oku(veri_dizini / "taramalar.json", [])
+    if not taramalar:
+        return None
+    bitis = datetime.fromisoformat(taramalar[0]["bitis"])
+    return int((datetime.now(timezone.utc) - bitis).total_seconds() // 60)
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m tarayici",
                                 description="e-Devlet belediye hizmetlerini tarar ve değişiklikleri kaydeder.")
@@ -185,11 +193,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--html-kaydet", type=Path, help="İndirilen sayfaları bu dizine kaydet (hata ayıklama)")
     p.add_argument("--olay-dosyasi", type=Path,
                    help="Bu taramada bulunan değişiklikleri bu dosyaya yaz (bildirim adımı için)")
+    p.add_argument("--en-az-aralik", type=int, default=0, metavar="DAKIKA",
+                   help="Son tarama bu kadar dakika içinde bittiyse yeniden tarama (siteden tetiklemede kullanılır)")
     p.add_argument("--taban-url", default=VARSAYILAN_TABAN, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
 
     if a.html_kaydet:
         a.html_kaydet.mkdir(parents=True, exist_ok=True)
+    if a.en_az_aralik and (gecen := _son_taramadan_beri(a.veri_dizini)) is not None and gecen < a.en_az_aralik:
+        print(f"Son tarama {gecen} dakika önce yapıldı (en az {a.en_az_aralik} dk beklenmeli); tarama atlandı.")
+        return 0
     baslangic = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     il_filtresi = {i.strip().lower() for i in a.il} if a.il else None
     try:

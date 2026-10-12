@@ -9,9 +9,14 @@ on:
         description: "Sadece bu il(ler)i tara (boşluk ile ayırın, örn: bursa ankara). Boş = tümü"
         required: false
         default: ""
+      kaynak:
+        description: "Tetikleyen (site butonu 'site' gönderir; 30 dk içinde tekrar tarama yapılmaz)"
+        required: false
+        default: "elle"
 
 permissions:
   contents: write
+  pages: write   # tarama sonrası sitenin yeniden yayınlanmasını istemek için
 
 concurrency:
   group: tarama
@@ -34,9 +39,12 @@ jobs:
       - name: Tara
         env:
           IL: ${{ github.event.inputs.il }}
+          KAYNAK: ${{ github.event.inputs.kaynak }}
         run: |
           ARG=""
           for i in $IL; do ARG="$ARG --il $i"; done
+          # Siteden gelen isteklerde art arda taramayı engelle.
+          if [ "$KAYNAK" = "site" ]; then ARG="$ARG --en-az-aralik 30"; fi
           python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG
 
       - name: Sonuçları kaydet
@@ -50,7 +58,12 @@ jobs:
             git commit -m "Tarama: $(date -u +'%Y-%m-%d %H:%M') UTC"
             git pull --rebase
             git push
+            # GITHUB_TOKEN ile yapılan push her zaman Pages derlemesini tetiklemeyebilir; açıkça iste.
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null \
+              || echo "Pages derlemesi istenemedi (Pages ayarlı değilse normaldir)."
           fi
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       # Veri kaydedildikten sonra gönderilir; böylece aynı değişiklik iki kez bildirilmez.
       - name: E-posta bildirimi

@@ -269,3 +269,14 @@ def test_bildirim_ayarlanmamissa_sessizce_gecer(monkeypatch, tmp_path):
     for d in ("BILDIRIM_EPOSTA", "SMTP_KULLANICI", "SMTP_SIFRE", "WEBHOOK_URL", "BILDIRIM_FILTRE"):
         monkeypatch.delenv(d, raising=False)
     assert bildirim.bildir(OLAYLAR) == 0
+
+
+def test_en_az_aralik_dolmadan_tarama_atlanir(tmp_path):
+    veri = tmp_path / "veri"
+    veri.mkdir()
+    from datetime import datetime, timezone
+    simdi = datetime.now(timezone.utc).isoformat()
+    (veri / "taramalar.json").write_text(json.dumps([{"bitis": simdi}]), "utf-8")
+    # Erişilemeyen adres: tarama başlasaydı 1 dönerdi.
+    assert main(["--veri-dizini", str(veri), "--taban-url", "http://127.0.0.1:9", "--en-az-aralik", "30"]) == 0
+    assert not (veri / "durum.json").exists()

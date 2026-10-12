@@ -32,6 +32,7 @@ belediyeleri birbiriyle **karşılaştırabilmek**.
 - [x] Belediye detayında "burada olmayan yaygın hizmetler" önerisi
 - [x] E-posta bildirimi (Gmail/SMTP), il veya belediye filtresi
 - [x] İsteğe bağlı webhook (n8n vb.) bildirimi
+- [x] Sitede "Şimdi tara" butonu (n8n veya Cloudflare Worker üzerinden, 30 dk koruma)
 
 ## Sonraki adımlar
 

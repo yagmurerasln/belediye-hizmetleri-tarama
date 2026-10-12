@@ -15,7 +15,10 @@
       <span class="marka-isaret" aria-hidden="true"></span>
       <span>Belediye Hizmetleri <b>Tarama</b></span>
     </a>
-    <span class="son-tarama" id="son-tarama"></span>
+    <div class="ust-sag">
+      <span class="son-tarama" id="son-tarama"></span>
+      <button class="dugme kirmizi" id="simdi-tara" type="button" hidden>Şimdi tara</button>
+    </div>
   </div>
   <nav class="menu">
     <div class="kap" id="menu">
@@ -28,6 +31,7 @@
   </nav>
 </header>
 
+<div class="kap" id="tarama-durumu" role="status" aria-live="polite"></div>
 <main class="kap" id="icerik" tabindex="-1">
   <p class="bilgi">Yükleniyor…</p>
 </main>

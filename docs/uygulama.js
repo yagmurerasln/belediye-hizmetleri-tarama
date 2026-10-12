@@ -476,6 +476,87 @@ function sayfaBos() {
     <p class="soluk">Tarama bittikten birkaç dakika sonra bu sayfa otomatik olarak dolacaktır.</p></div>`;
 }
 
+/* ---------- Siteden tarama başlatma ---------- */
+const BEKLEYEN_ANAHTARI = "bekleyen-tarama";
+const EN_AZ_ARALIK_DK = 30;     // tarama.yml'deki --en-az-aralik ile aynı
+const BEKLEME_SINIRI_DK = 75;   // bu süreden sonra beklemeyi bırak
+
+function durumGoster(sinif, html) {
+  $("#tarama-durumu").innerHTML = html ? `<div class="uyari ${sinif}">${html}</div>` : "";
+}
+function bekleyenOku() {
+  try { return JSON.parse(localStorage.getItem(BEKLEYEN_ANAHTARI)); } catch { return null; }
+}
+function bekleyenYaz(deger) {
+  try { deger ? localStorage.setItem(BEKLEYEN_ANAHTARI, JSON.stringify(deger)) : localStorage.removeItem(BEKLEYEN_ANAHTARI); } catch { /* yok say */ }
+}
+function sonTaramaDk() {
+  const t = D.taramalar[0]?.bitis;
+  return t ? (Date.now() - new Date(t)) / 60000 : Infinity;
+}
+
+async function taramayiBekle(onceki) {
+  const dugme = $("#simdi-tara");
+  dugme.disabled = true;
+  dugme.textContent = "Taranıyor…";
+  const bekleyen = bekleyenOku();
+  const basla = bekleyen?.zaman ?? Date.now();
+  durumGoster("", `<span>Tarama başlatıldı (${new Date(basla).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}).
+    Tüm belediyelerin taranması yaklaşık 15–25 dakika sürer; bu sayfayı açık bırakabilir veya daha sonra dönebilirsiniz.</span>`);
+  while (Date.now() - basla < BEKLEME_SINIRI_DK * 60000) {
+    await new Promise((r) => setTimeout(r, 60000));
+    const durum = await getir("durum.json", null);
+    if (durum?.son_tarama && durum.son_tarama !== onceki) {
+      bekleyenYaz(null);
+      durumGoster("tamam", `<span>Tarama tamamlandı, yeni veriler hazır.</span>
+        <button class="dugme" type="button" onclick="location.reload()">Sayfayı yenile</button>`);
+      dugme.textContent = "Şimdi tara";
+      return;
+    }
+  }
+  bekleyenYaz(null);
+  dugme.disabled = false;
+  dugme.textContent = "Şimdi tara";
+  durumGoster("hata", `<span>Tarama ${BEKLEME_SINIRI_DK} dakikada tamamlanmadı veya veri değişmedi.
+    Ayrıntılar için Taramalar sayfasına ya da GitHub Actions kayıtlarına bakın.</span>`);
+}
+
+function taramaButonunuKur(url) {
+  const dugme = $("#simdi-tara");
+  if (!url) return;
+  dugme.hidden = false;
+  const onceki = D.durum?.son_tarama ?? null;
+  const bekleyen = bekleyenOku();
+  if (bekleyen && Date.now() - bekleyen.zaman < BEKLEME_SINIRI_DK * 60000 && bekleyen.onceki === onceki) {
+    taramayiBekle(onceki);
+  } else {
+    bekleyenYaz(null);
+  }
+
+  dugme.addEventListener("click", async () => {
+    const gecen = sonTaramaDk();
+    if (gecen < EN_AZ_ARALIK_DK) {
+      durumGoster("", `<span>Son tarama ${Math.round(gecen)} dakika önce yapıldı. Yeni bir tarama için
+        ${Math.ceil(EN_AZ_ARALIK_DK - gecen)} dakika daha bekleyin.</span>`);
+      return;
+    }
+    if (!confirm("Tüm belediyeler e-Devlet'ten yeniden taranacak. Bu işlem yaklaşık 15–25 dakika sürer. Başlatılsın mı?")) return;
+    dugme.disabled = true;
+    try {
+      // İçerik türü belirtilmez: tarayıcı ön kontrol (preflight) isteği göndermez.
+      const yanit = await fetch(url, { method: "POST", body: JSON.stringify({ kaynak: "site" }) });
+      if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+    } catch (e) {
+      dugme.disabled = false;
+      durumGoster("hata", `<span>Tarama başlatılamadı (${kacis(e.message)}). Tetikleme adresi (docs/ayarlar.json) ve
+        n8n / Worker ayarlarını kontrol edin.</span>`);
+      return;
+    }
+    bekleyenYaz({ zaman: Date.now(), onceki });
+    taramayiBekle(onceki);
+  });
+}
+
 /* ---------- Yönlendirme ---------- */
 function yonlendir() {
   const [yol, sorgu = ""] = location.hash.replace(/^#\/?/, "").split("?");
@@ -498,8 +579,10 @@ function yonlendir() {
 }
 
 (async function baslat() {
-  [D.durum, D.olaylar, D.taramalar] = await Promise.all([
+  let ayarlar;
+  [D.durum, D.olaylar, D.taramalar, ayarlar] = await Promise.all([
     getir("durum.json", null), getir("olaylar.json", []), getir("taramalar.json", []),
+    fetch("ayarlar.json", { cache: "no-store" }).then((y) => (y.ok ? y.json() : {})).catch(() => ({})),
   ]);
   if (D.durum?.belediyeler) {
     katalogOlustur();
@@ -510,4 +593,5 @@ function yonlendir() {
   }
   window.addEventListener("hashchange", yonlendir);
   yonlendir();
+  taramaButonunuKur(ayarlar?.tetikleme_url);
 })();
