@@ -36,21 +36,27 @@ def test_belediye_linkleri_sayilari_temizler():
     }
 
 
-def test_hizmetler_onekle_eslesir_ve_tekillestirir():
+def test_hizmetler_ada_gore_anahtarlanir():
     h = ayristir.hizmetler(oku("yildirim-belediyesi.html"), "yildirim-belediyesi")
-    assert [x.anahtar for x in h] == ["arsa-rayic-degeri-sorgulama", "borc-islemleri", "e-belediye",
-                                      "imar-durumu-sorgulama", "tuzel-tahsilat-sorgulama"]
-    assert h[3].baslik == "İmar Durumu Sorgulama"
-    # Göreli link tam adrese çevrilir, sürüm eki URL'de kalır ama anahtardan atılır.
+    assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "borc-islemleri",
+                                      "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar", "imar-durumu-sorgulama"]
+    assert h[5].baslik == "İmar Durumu Sorgulama"
+    # Göreli linkler tam adrese çevrilir; belediye önekiyle başlamayan hizmet linkleri de alınır.
     assert h[1].url == "https://www.turkiye.gov.tr/yildirim-belediyesi-borc-islemleri-v3"
+    assert h[4].url == "https://www.turkiye.gov.tr/e-imar-6403"
 
 
-@pytest.mark.parametrize("son_ek, anahtar", [
-    ("borc-islemleri-v3", "borc-islemleri"), ("e-belediye-8748", "e-belediye"),
-    ("arsa-rayic-degeri-sorgulama-v2", "arsa-rayic-degeri-sorgulama"), ("nikah-basvurusu", "nikah-basvurusu"),
+@pytest.mark.parametrize("baslik, anahtar", [
+    ("Borç İşlemleri", "borc-islemleri"),
+    ("Borç İşlemleri (Tüzel Kişi)", "borc-islemleri-tuzel-kisi"),
+    ("Emlak Vergisi Bildirim Sureti(Rayiç Bedel) Belgesi Sorgulama",
+     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama"),
+    ("Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
+     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama"),
+    ("e-İmar", "e-imar"),
 ])
-def test_hizmet_anahtari(son_ek, anahtar):
-    assert ayristir.hizmet_anahtari(son_ek) == anahtar
+def test_hizmet_anahtari(baslik, anahtar):
+    assert ayristir.hizmet_anahtari(baslik) == anahtar
 
 
 def test_belediye_adi_basliktan():
@@ -108,6 +114,16 @@ def test_eklenen_kaldirilan_ve_degisen_hizmetler():
     assert all(o["onceki"] == "t1" for o in olaylar if o["belediye"] == "a")
     assert d2["belediyeler"]["a"]["hizmetler"]["borc"]["ilk_goruldu"] == "t1"
     assert d2["belediyeler"]["a"]["hizmetler"]["nikah"]["ilk_goruldu"] == "t2"
+
+
+def test_adi_degisen_hizmet_adresinden_taninir():
+    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc-islemleri", "Borç İşlemleri")]}))
+    d1["belediyeler"]["a"]["hizmetler"]["borc-islemleri"]["url"] = "u/ortak"
+    s2 = fark.TaramaSonucu("t2", {"Bursa"}, [fark.BelediyeSonucu(
+        "a", "A", "Bursa", "ilce", "u/a", [Hizmet("borc-odeme", "Borç Ödeme", "u/ortak")])])
+    d2, olaylar, _ = fark.uygula(d1, s2)
+    assert [(o["tur"], o["eski"], o["yeni"]) for o in olaylar] == [("HIZMET_ADI_DEGISTI", "Borç İşlemleri", "Borç Ödeme")]
+    assert d2["belediyeler"]["a"]["hizmetler"] == {"borc-odeme": {"baslik": "Borç Ödeme", "url": "u/ortak", "ilk_goruldu": "t1"}}
 
 
 def test_okunamayan_veya_bosalan_sayfa_durumu_bozmaz():
@@ -170,7 +186,7 @@ def test_uctan_uca(sunucu, tmp_path):
     assert set(durum["belediyeler"]) == {"bursa-buyuksehir-belediyesi", "bursa-yenisehir-belediyesi",
                                          "yildirim-belediyesi", "nilufer-belediyesi", "kirikkale-belediyesi"}
     assert durum["belediyeler"]["bursa-yenisehir-belediyesi"]["tur"] == "ilce"
-    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 5
+    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 6
     assert durum["belediyeler"]["kirikkale-belediyesi"]["tur"] == "il"
     assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []
     haric = json.loads((veri / "haric_tutulanlar.json").read_text("utf-8"))

@@ -82,20 +82,32 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
             continue
 
         onceki_zaman = onceki_kayit.get("son_basarili_tarama")
+        yeni_anahtarlar = {h.anahtar for h in b.hizmetler}
+        # Anahtar hizmet adından üretilir. Adı değişen hizmeti, adresi aynı kaldığı için tanırız.
+        adresle = {e["url"]: a for a, e in eski_hizmetler.items() if a not in yeni_anahtarlar}
         yeni_hizmetler: dict[str, dict] = {}
+        tasinan: set[str] = set()
         for h in b.hizmetler:
             e = eski_hizmetler.get(h.anahtar)
-            if e is None:
+            if e is not None:
+                yeni_hizmetler[h.anahtar] = {**e, "baslik": h.baslik, "url": h.url}
+                if e["baslik"] != h.baslik:  # sadece yazım farkı (büyük/küçük harf, boşluk)
+                    olaylar.append(_olay(HIZMET_ADI_DEGISTI, z, onceki_zaman, meta, anahtar=h.anahtar,
+                                         eski=e["baslik"], yeni=h.baslik, baslik=h.baslik, url=h.url))
+            elif h.url in adresle:
+                eski_anahtar = adresle.pop(h.url)
+                tasinan.add(eski_anahtar)
+                e = eski_hizmetler[eski_anahtar]
+                yeni_hizmetler[h.anahtar] = {**e, "baslik": h.baslik, "url": h.url}
+                olaylar.append(_olay(HIZMET_ADI_DEGISTI, z, onceki_zaman, meta, anahtar=h.anahtar,
+                                     eski_anahtar=eski_anahtar, eski=e["baslik"], yeni=h.baslik,
+                                     baslik=h.baslik, url=h.url))
+            else:
                 yeni_hizmetler[h.anahtar] = {"baslik": h.baslik, "url": h.url, "ilk_goruldu": z}
                 olaylar.append(_olay(HIZMET_EKLENDI, z, onceki_zaman, meta,
                                      anahtar=h.anahtar, baslik=h.baslik, url=h.url))
-            else:
-                yeni_hizmetler[h.anahtar] = {**e, "baslik": h.baslik, "url": h.url}
-                if e["baslik"] != h.baslik:
-                    olaylar.append(_olay(HIZMET_ADI_DEGISTI, z, onceki_zaman, meta, anahtar=h.anahtar,
-                                         eski=e["baslik"], yeni=h.baslik, baslik=h.baslik, url=h.url))
         for anahtar, e in eski_hizmetler.items():
-            if anahtar not in yeni_hizmetler:
+            if anahtar not in yeni_hizmetler and anahtar not in tasinan:
                 olaylar.append(_olay(HIZMET_KALDIRILDI, z, onceki_zaman, meta,
                                      anahtar=anahtar, baslik=e["baslik"], url=e["url"],
                                      ilk_goruldu=e.get("ilk_goruldu")))

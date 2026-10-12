@@ -22,7 +22,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - env:
+      - if: github.event_name == 'workflow_dispatch'
+        env:
           YOLLAR: ${{ github.event.inputs.yollar }}
         run: python -m tarayici.teshis $YOLLAR
       - name: Deneme taraması (Bursa, kaydedilmez)
@@ -33,6 +34,4 @@ jobs:
           d = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "deneme", "durum.json")))
           for slug, b in d["belediyeler"].items():
               print(f"{b['ad']} [{b['tur']}] {len(b['hizmetler'])} hizmet")
-              for a, h in b["hizmetler"].items():
-                  print(f"    {a:<45} {h['baslik']}")
           PY

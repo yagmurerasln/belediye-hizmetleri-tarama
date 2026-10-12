@@ -4,7 +4,7 @@ CSS sınıflarına değil, e-Devlet'in kararlı URL yapısına dayanır:
   /belediyeler                          -> il seçim menüsü (<option value="/bursa-belediyeleri">)
   /bursa-belediyeleri                   -> belediye linkleri (/yildirim-belediyesi)
   /yildirim-belediyesi?belediye=TumHizmetler
-                                        -> hizmet linkleri (yildirim-belediyesi-borc-islemleri-v3)
+                                        -> hizmet linkleri (a.integratedService)
 Böylece sayfa tasarımı değişse bile linkler aynı kaldığı sürece tarama çalışır.
 """
 
@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 from selectolax.parser import HTMLParser
 
-from .metin import bosluk_temizle
+from .metin import bosluk_temizle, sadelestir
 
 ALAN_ADLARI = {"www.turkiye.gov.tr", "turkiye.gov.tr", ""}
 IL_YOLU = re.compile(r"^/([a-z0-9-]+)-belediyeleri$")
@@ -96,34 +96,38 @@ def belediye_adi(html: str) -> str | None:
     return None
 
 
-def hizmet_anahtari(son_ek: str) -> str:
-    """'borc-islemleri-v3' -> 'borc-islemleri', 'e-belediye-8748' -> 'e-belediye'.
+def hizmet_anahtari(baslik: str) -> str:
+    """'Borç İşlemleri (Tüzel Kişi)' -> 'borc-islemleri-tuzel-kisi'.
 
-    Sürüm ve kurum numarası ekleri atılır; böylece aynı hizmet tüm belediyelerde aynı anahtarı
-    alır ve e-Devlet hizmetin sürümünü yükselttiğinde 'kaldırıldı + eklendi' görünmez.
+    Hizmetler belediyeler arasında URL'ye göre değil, e-Devlet'teki standart adına göre eşleştirilir:
+    aynı 'Borç İşlemleri' hizmeti bir belediyede '...-borc-islemleri-v3', diğerinde
+    '...-tahsilat-sorgulama-v2' adresinde olabiliyor.
     """
-    return re.sub(r"(-v\d+|-\d+)+$", "", son_ek) or son_ek
+    return sadelestir(baslik).replace(" ", "-")
 
 
 def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
     """Belediyenin 'Tüm Hizmetler' sayfasındaki hizmetler.
 
-    Anahtar, URL'den belediye öneki atılarak bulunur: 'yildirim-belediyesi-borc-islemleri-v3'
-    -> 'borc-islemleri'. Bu anahtar tüm belediyelerde aynı olduğundan karşılaştırma bunun
-    üzerinden yapılır.
+    e-Devlet hizmet linkleri 'integratedService' sınıfını taşır. Linkler genellikle belediye adıyla
+    başlar ('yildirim-belediyesi-borc-islemleri-v3') ama başlamayanlar da vardır ('e-imar-6403');
+    sınıf bulunmayan eski sayfalar için belediye önekiyle başlayan linkler de kabul edilir.
     """
     onek = f"/{belediye_slug}-"
+    agac = HTMLParser(html)
     bulunan: dict[str, Hizmet] = {}
-    for link in _linkler(html):
-        if not link.yol.startswith(onek):
+    for a in agac.css("a[href]"):
+        siniflar = (a.attributes.get("class") or "").split()
+        parca = urlsplit((a.attributes.get("href") or "").strip())
+        if parca.netloc not in ALAN_ADLARI or parca.query or not parca.path.strip("/"):
             continue
-        son_ek = link.yol[len(onek):].split("/")[0]
-        if not son_ek:
+        yol = "/" + parca.path.strip("/")
+        if "integratedService" not in siniflar and not yol.startswith(onek):
             continue
-        anahtar = hizmet_anahtari(son_ek)
-        baslik = link.metin or anahtar.replace("-", " ").capitalize()
-        onceki = bulunan.get(anahtar)
-        # Aynı hizmete birden fazla link varsa en açıklayıcı (en uzun) başlığı al.
-        if onceki is None or len(baslik) > len(onceki.baslik):
-            bulunan[anahtar] = Hizmet(anahtar, baslik, f"https://www.turkiye.gov.tr{onek}{son_ek}")
+        baslik = bosluk_temizle(a.text(separator=" ")) or bosluk_temizle(a.attributes.get("title") or "")
+        if not baslik:
+            continue
+        anahtar = hizmet_anahtari(baslik)
+        if anahtar not in bulunan:
+            bulunan[anahtar] = Hizmet(anahtar, baslik, f"https://www.turkiye.gov.tr{yol}")
     return sorted(bulunan.values(), key=lambda h: h.anahtar)
