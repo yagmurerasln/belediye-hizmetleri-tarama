@@ -19,7 +19,9 @@ const icerik = $("#icerik");
 const kacis = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const trSirala = new Intl.Collator("tr", { sensitivity: "base", numeric: true });
-const kucuk = (s) => String(s ?? "").toLocaleLowerCase("tr");
+// Arama için sadeleştirme: büyük/küçük harf ve Türkçe karakter farkı gözetilmez ("inegol" = "İnegöl").
+const TR_SADE = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" };
+const kucuk = (s) => String(s ?? "").toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g, (h) => TR_SADE[h]);
 const sayi = (n) => Number(n).toLocaleString("tr-TR");
 const yuzde = (n) => `%${Math.round(n * 100)}`;
 
@@ -373,7 +375,8 @@ function sayfaKarsilastir(parametreler) {
     if (!deger) return;
     const bul = tumBel.find(([, b]) => kucuk(`${b.ad} (${b.il})`) === deger)
       ?? tumBel.find(([, b]) => kucuk(b.ad) === deger || kucuk(b.ad).replace(/ belediyesi$/, "") === deger)
-      ?? tumBel.find(([, b]) => kucuk(b.ad).startsWith(deger));
+      ?? tumBel.find(([, b]) => kucuk(b.ad).startsWith(deger))
+      ?? tumBel.find(([, b]) => kucuk(`${b.ad} ${b.il}`).includes(deger));
     if (!bul) { $("#ekle-hata").textContent = "Belediye bulunamadı. Listeden seçmeyi deneyin."; return; }
     git([...secilen.filter((s) => s !== bul[0]), bul[0]]);
   });
