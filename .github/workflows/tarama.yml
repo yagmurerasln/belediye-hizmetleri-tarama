@@ -33,12 +33,11 @@ jobs:
 
       - name: Tara
         env:
-          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}   # İsteğe bağlı: n8n webhook adresi
           IL: ${{ github.event.inputs.il }}
         run: |
           ARG=""
           for i in $IL; do ARG="$ARG --il $i"; done
-          python -m tarayici $ARG
+          python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG
 
       - name: Sonuçları kaydet
         run: |
@@ -52,3 +51,16 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      # Veri kaydedildikten sonra gönderilir; böylece aynı değişiklik iki kez bildirilmez.
+      - name: E-posta bildirimi
+        env:
+          BILDIRIM_EPOSTA: ${{ secrets.BILDIRIM_EPOSTA }}
+          SMTP_KULLANICI: ${{ secrets.SMTP_KULLANICI }}
+          SMTP_SIFRE: ${{ secrets.SMTP_SIFRE }}
+          SMTP_SUNUCU: ${{ vars.SMTP_SUNUCU }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          BILDIRIM_FILTRE: ${{ vars.BILDIRIM_FILTRE }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python -m tarayici.bildirim "$RUNNER_TEMP/yeni_olaylar.json"

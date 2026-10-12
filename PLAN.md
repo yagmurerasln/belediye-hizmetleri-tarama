@@ -13,7 +13,8 @@ belediyeleri birbiriyle **karşılaştırabilmek**.
 | Veri saklama | Repo içinde `docs/veri/*.json` (git geçmişi = ek yedek) |
 | Tarayıcı | Python 3.12 + httpx + selectolax |
 | Arayüz | Saf HTML/CSS/JS, derleme adımı yok |
-| n8n | Gerekli değil. İsteğe bağlı olarak `WEBHOOK_URL` ile bildirim için kullanılabilir |
+| Bildirim | E-posta (Gmail SMTP). İsteğe bağlı n8n webhook |
+| n8n | Gerekli değil |
 | Kapsam | İl + ilçe belediyeleri (beldeler hariç) |
 | Başlangıç | İlk tarama başlangıç durumu, farklar sonraki taramalardan itibaren |
 | Tasarım | turkiye.gov.tr renk ve düzeni (lacivert, kırmızı vurgu, beyaz kartlar). Resmî logo ve marka kullanılmaz |
@@ -29,6 +30,7 @@ belediyeleri birbiriyle **karşılaştırabilmek**.
 - [x] **Karşılaştır**: ana belediye ve istenen kadar belediye, ✓/– matrisi, "bizde olmayanlar",
       "sadece bizde olanlar", Türkiye geneli yaygınlık oranı (özgün hizmetler), CSV (Excel) dışa aktarma
 - [x] Belediye detayında "burada olmayan yaygın hizmetler" önerisi
+- [x] E-posta bildirimi (Gmail/SMTP), il veya belediye filtresi
 - [x] İsteğe bağlı webhook (n8n vb.) bildirimi
 
 ## Sonraki adımlar

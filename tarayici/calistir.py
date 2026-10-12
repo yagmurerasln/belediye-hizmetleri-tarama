@@ -173,16 +173,6 @@ def _ozet_yazdir(ozet: dict):
             f.write(metin + "\n")
 
 
-def _webhook(url: str, ozet: dict):
-    """Olayları bir webhook'a (ör. n8n) gönderir; bildirim dağıtımı orada yapılabilir."""
-    if not ozet["olaylar"]:
-        return
-    try:
-        httpx.post(url, json=ozet, timeout=30).raise_for_status()
-    except httpx.HTTPError as e:
-        print(f"Webhook gönderilemedi: {e}", file=sys.stderr)
-
-
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m tarayici",
                                 description="e-Devlet belediye hizmetlerini tarar ve değişiklikleri kaydeder.")
@@ -193,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--bekleme", type=float, default=0.5, help="İstekler arası bekleme (sn)")
     p.add_argument("--belde-dahil", action="store_true", help="Belde belediyelerini de tara")
     p.add_argument("--html-kaydet", type=Path, help="İndirilen sayfaları bu dizine kaydet (hata ayıklama)")
+    p.add_argument("--olay-dosyasi", type=Path,
+                   help="Bu taramada bulunan değişiklikleri bu dosyaya yaz (bildirim adımı için)")
     p.add_argument("--taban-url", default=VARSAYILAN_TABAN, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
 
@@ -215,6 +207,6 @@ def main(argv: list[str] | None = None) -> int:
 
     ozet = kaydet(a.veri_dizini, sonuc, haric, baslangic)
     _ozet_yazdir(ozet)
-    if os.environ.get("WEBHOOK_URL"):
-        _webhook(os.environ["WEBHOOK_URL"], ozet)
+    if a.olay_dosyasi:
+        _yaz(a.olay_dosyasi, ozet["olaylar"])
     return 0
