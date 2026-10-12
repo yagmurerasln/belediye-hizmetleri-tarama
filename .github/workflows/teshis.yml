@@ -6,7 +6,7 @@ on:
       yollar:
         description: "İncelenecek yollar (boşlukla ayırın)"
         required: false
-        default: "/belediyeler /bursa-belediyeleri /yildirim-belediyesi"
+        default: ""
   push:
     branches: ["claude/**"]
     paths: ["tarayici/teshis.py", ".github/workflows/teshis.yml"]

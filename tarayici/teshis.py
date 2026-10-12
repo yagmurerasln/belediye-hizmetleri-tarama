@@ -12,7 +12,12 @@ from selectolax.parser import HTMLParser
 
 from .calistir import KULLANICI_AJANI, VARSAYILAN_TABAN
 
-VARSAYILAN_YOLLAR = ["/belediyeler", "/bursa-belediyeleri", "/yildirim-belediyesi"]
+VARSAYILAN_YOLLAR = ["/belediyeler", "/yildirim-belediyesi?belediye=TumHizmetler",
+                     "/yildirim-belediyesi?belediye=TuzelHizmetler", "/yildirim-belediyesi?kimlikDogrulama=Hizmetleri"]
+# Her sayfada tekrar eden üst/alt menü linkleri (çıktıyı kısaltmak için gizlenir)
+GURULTU = re.compile(r"^(#|/$|javascript:|/bilgilendirme|/iletisim|/cok-kullanilan|/yeni-eklenen|/hizmetler$|/non-citizens"
+                     r"|/site-haritasi|/e-devlette-engel-yok|/cumhurbaskanligi-iletisim|https?://(giris\.turkiye|detsis|www\.facebook"
+                     r"|twitter|www\.youtube|www\.instagram|siberguvenlik|www\.turksat))")
 
 
 def incele(http: httpx.Client, yol: str):
@@ -33,6 +38,8 @@ def incele(http: httpx.Client, yol: str):
     linkler = agac.css("a[href]")
     print(f"  link sayısı: {len(linkler)}")
     for a in linkler[:400]:
+        if GURULTU.match(a.attributes.get("href") or ""):
+            continue
         metin = re.sub(r"\s+", " ", a.text(separator=" ")).strip()[:70]
         sinif = a.attributes.get("class") or ""
         print(f"    A  {a.attributes.get('href')!s:<75} | {metin} | class={sinif}")
@@ -53,10 +60,10 @@ def incele(http: httpx.Client, yol: str):
         if src:
             print(f"  SCRIPT src={src}")
         elif re.search(r"belediye|\.json|ajax|fetch\(|url", icerik, re.I):
-            print(f"  SCRIPT (satır içi, {len(icerik)} karakter): {re.sub(r'\\s+', ' ', icerik)[:600]}")
+            print(f"  SCRIPT (satır içi, {len(icerik)} karakter): {' '.join(icerik.split())[:300]}")
 
     # Ham HTML'den ipucu: 'belediye' geçen ilk kısımlar
-    for m in list(re.finditer(r"belediye", y.text, re.I))[:5]:
+    for m in list(re.finditer(r"belediye", y.text, re.I))[:2]:
         parca = re.sub(r"\s+", " ", y.text[max(0, m.start() - 200): m.end() + 200])
         print(f"  HAM …{parca}…")
 
