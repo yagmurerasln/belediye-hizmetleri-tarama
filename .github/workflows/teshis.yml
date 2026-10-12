@@ -1,0 +1,37 @@
+name: Teşhis (e-Devlet sayfa yapısı)
+
+on:
+  workflow_dispatch:
+    inputs:
+      yollar:
+        description: "İncelenecek yollar (boşlukla ayırın)"
+        required: false
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: ["tarayici/**", ".github/workflows/teshis.yml"]
+
+jobs:
+  teshis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - if: github.event_name == 'workflow_dispatch'
+        env:
+          YOLLAR: ${{ github.event.inputs.yollar }}
+        run: python -m tarayici.teshis $YOLLAR
+      - name: Deneme taraması (Bursa, kaydedilmez)
+        run: |
+          python -m tarayici --il bursa --veri-dizini "$RUNNER_TEMP/deneme" --olay-dosyasi "$RUNNER_TEMP/olay.json"
+          python - <<'PY'
+          import json, os
+          d = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "deneme", "durum.json")))
+          for slug, b in d["belediyeler"].items():
+              print(f"{b['ad']} [{b['tur']}] {len(b['hizmetler'])} hizmet")
+          PY

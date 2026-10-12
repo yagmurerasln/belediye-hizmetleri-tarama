@@ -1,9 +1,10 @@
 """turkiye.gov.tr sayfalarından il, belediye ve hizmet listelerini çıkarır.
 
 CSS sınıflarına değil, e-Devlet'in kararlı URL yapısına dayanır:
-  /belediyeler                         -> il sayfalarına linkler (/bursa-belediyeleri)
-  /bursa-belediyeleri                  -> belediye sayfalarına linkler (/yildirim-belediyesi)
-  /yildirim-belediyesi                 -> hizmet linkleri (/yildirim-belediyesi-borc-sorgulama)
+  /belediyeler                          -> il seçim menüsü (<option value="/bursa-belediyeleri">)
+  /bursa-belediyeleri                   -> belediye linkleri (/yildirim-belediyesi)
+  /yildirim-belediyesi?belediye=TumHizmetler
+                                        -> hizmet linkleri (a.integratedService)
 Böylece sayfa tasarımı değişse bile linkler aynı kaldığı sürece tarama çalışır.
 """
 
@@ -13,7 +14,7 @@ from urllib.parse import urlsplit
 
 from selectolax.parser import HTMLParser
 
-from .metin import bosluk_temizle
+from .metin import bosluk_temizle, sadelestir
 
 ALAN_ADLARI = {"www.turkiye.gov.tr", "turkiye.gov.tr", ""}
 IL_YOLU = re.compile(r"^/([a-z0-9-]+)-belediyeleri$")
@@ -44,6 +45,8 @@ def _linkler(html: str) -> list[Link]:
         if parca.scheme not in ("", "http", "https") or parca.netloc not in ALAN_ADLARI:
             continue
         yol = parca.path.rstrip("/") or "/"
+        if not yol.startswith("/"):
+            yol = "/" + yol  # e-Devlet hizmet linkleri göreli yazılıyor: 'yildirim-belediyesi-borc-islemleri-v3'
         metin = bosluk_temizle(a.text(separator=" ")) or bosluk_temizle(a.attributes.get("title") or "")
         sonuc.append(Link(yol, metin))
     return sonuc
@@ -56,12 +59,14 @@ def _sayilari_at(metin: str) -> str:
 
 
 def il_sayfalari(html: str) -> dict[str, str]:
-    """/belediyeler sayfasından {il_slug: link_metni}."""
+    """/belediyeler sayfasından {il_slug: il_adi}. İller bir seçim menüsünde (ve olası linklerde) bulunur."""
+    adaylar = [Link(o.attributes.get("value") or "", bosluk_temizle(o.text()))
+               for o in HTMLParser(html).css("option[value]")] + _linkler(html)
     iller: dict[str, str] = {}
-    for link in _linkler(html):
-        m = IL_YOLU.match(link.yol)
-        if m and (m.group(1) not in iller or not iller[m.group(1)]):
-            iller[m.group(1)] = _sayilari_at(link.metin)
+    for aday in adaylar:
+        m = IL_YOLU.match(urlsplit(aday.yol).path.rstrip("/"))
+        if m and not iller.get(m.group(1)):
+            iller[m.group(1)] = _sayilari_at(aday.metin)
     return iller
 
 
@@ -91,24 +96,38 @@ def belediye_adi(html: str) -> str | None:
     return None
 
 
-def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
-    """Belediye sayfasındaki hizmetler.
+def hizmet_anahtari(baslik: str) -> str:
+    """'Borç İşlemleri (Tüzel Kişi)' -> 'borc-islemleri-tuzel-kisi'.
 
-    Anahtar, URL'den belediye öneki atılarak bulunur: '/yildirim-belediyesi-borc-sorgulama'
-    -> 'borc-sorgulama'. Bu anahtar tüm belediyelerde aynı olduğundan karşılaştırma bunun
-    üzerinden yapılır.
+    Hizmetler belediyeler arasında URL'ye göre değil, e-Devlet'teki standart adına göre eşleştirilir:
+    aynı 'Borç İşlemleri' hizmeti bir belediyede '...-borc-islemleri-v3', diğerinde
+    '...-tahsilat-sorgulama-v2' adresinde olabiliyor.
+    """
+    return sadelestir(baslik).replace(" ", "-")
+
+
+def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
+    """Belediyenin 'Tüm Hizmetler' sayfasındaki hizmetler.
+
+    e-Devlet hizmet linkleri 'integratedService' sınıfını taşır. Linkler genellikle belediye adıyla
+    başlar ('yildirim-belediyesi-borc-islemleri-v3') ama başlamayanlar da vardır ('e-imar-6403');
+    sınıf bulunmayan eski sayfalar için belediye önekiyle başlayan linkler de kabul edilir.
     """
     onek = f"/{belediye_slug}-"
+    agac = HTMLParser(html)
     bulunan: dict[str, Hizmet] = {}
-    for link in _linkler(html):
-        if not link.yol.startswith(onek):
+    for a in agac.css("a[href]"):
+        siniflar = (a.attributes.get("class") or "").split()
+        parca = urlsplit((a.attributes.get("href") or "").strip())
+        if parca.netloc not in ALAN_ADLARI or parca.query or not parca.path.strip("/"):
             continue
-        anahtar = link.yol[len(onek):].split("/")[0]
-        if not anahtar:
+        yol = "/" + parca.path.strip("/")
+        if "integratedService" not in siniflar and not yol.startswith(onek):
             continue
-        baslik = link.metin or anahtar.replace("-", " ").capitalize()
-        onceki = bulunan.get(anahtar)
-        # Aynı hizmete birden fazla link varsa en açıklayıcı (en uzun) başlığı al.
-        if onceki is None or len(baslik) > len(onceki.baslik):
-            bulunan[anahtar] = Hizmet(anahtar, baslik, f"https://www.turkiye.gov.tr{onek}{anahtar}")
+        baslik = bosluk_temizle(a.text(separator=" ")) or bosluk_temizle(a.attributes.get("title") or "")
+        if not baslik:
+            continue
+        anahtar = hizmet_anahtari(baslik)
+        if anahtar not in bulunan:
+            bulunan[anahtar] = Hizmet(anahtar, baslik, f"https://www.turkiye.gov.tr{yol}")
     return sorted(bulunan.values(), key=lambda h: h.anahtar)
