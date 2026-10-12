@@ -141,4 +141,5 @@ düğümüyle) `python -m tarayici` çalıştırılıp `docs/veri` klasörü com
 | `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler |
 
 Hizmetler belediyeler arasında URL'deki ortak kısım ile eşleştirilir. Örneğin
-`/yildirim-belediyesi-borc-sorgulama` ve `/nilufer-belediyesi-borc-sorgulama` aynı hizmet sayılır (`borc-sorgulama`).
+`yildirim-belediyesi-borc-islemleri-v3` ve `nilufer-belediyesi-borc-islemleri-v2` aynı hizmet sayılır (`borc-islemleri`).
+Sürüm ekleri (`-v2`, `-v3`) atıldığı için e-Devlet bir hizmetin sürümünü yükselttiğinde değişiklik bildirilmez.

@@ -1,9 +1,10 @@
 """turkiye.gov.tr sayfalarından il, belediye ve hizmet listelerini çıkarır.
 
 CSS sınıflarına değil, e-Devlet'in kararlı URL yapısına dayanır:
-  /belediyeler                         -> il sayfalarına linkler (/bursa-belediyeleri)
-  /bursa-belediyeleri                  -> belediye sayfalarına linkler (/yildirim-belediyesi)
-  /yildirim-belediyesi                 -> hizmet linkleri (/yildirim-belediyesi-borc-sorgulama)
+  /belediyeler                          -> il seçim menüsü (<option value="/bursa-belediyeleri">)
+  /bursa-belediyeleri                   -> belediye linkleri (/yildirim-belediyesi)
+  /yildirim-belediyesi?belediye=TumHizmetler
+                                        -> hizmet linkleri (yildirim-belediyesi-borc-islemleri-v3)
 Böylece sayfa tasarımı değişse bile linkler aynı kaldığı sürece tarama çalışır.
 """
 
@@ -44,6 +45,8 @@ def _linkler(html: str) -> list[Link]:
         if parca.scheme not in ("", "http", "https") or parca.netloc not in ALAN_ADLARI:
             continue
         yol = parca.path.rstrip("/") or "/"
+        if not yol.startswith("/"):
+            yol = "/" + yol  # e-Devlet hizmet linkleri göreli yazılıyor: 'yildirim-belediyesi-borc-islemleri-v3'
         metin = bosluk_temizle(a.text(separator=" ")) or bosluk_temizle(a.attributes.get("title") or "")
         sonuc.append(Link(yol, metin))
     return sonuc
@@ -56,12 +59,14 @@ def _sayilari_at(metin: str) -> str:
 
 
 def il_sayfalari(html: str) -> dict[str, str]:
-    """/belediyeler sayfasından {il_slug: link_metni}."""
+    """/belediyeler sayfasından {il_slug: il_adi}. İller bir seçim menüsünde (ve olası linklerde) bulunur."""
+    adaylar = [Link(o.attributes.get("value") or "", bosluk_temizle(o.text()))
+               for o in HTMLParser(html).css("option[value]")] + _linkler(html)
     iller: dict[str, str] = {}
-    for link in _linkler(html):
-        m = IL_YOLU.match(link.yol)
-        if m and (m.group(1) not in iller or not iller[m.group(1)]):
-            iller[m.group(1)] = _sayilari_at(link.metin)
+    for aday in adaylar:
+        m = IL_YOLU.match(urlsplit(aday.yol).path.rstrip("/"))
+        if m and not iller.get(m.group(1)):
+            iller[m.group(1)] = _sayilari_at(aday.metin)
     return iller
 
 
@@ -91,11 +96,20 @@ def belediye_adi(html: str) -> str | None:
     return None
 
 
-def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
-    """Belediye sayfasındaki hizmetler.
+def hizmet_anahtari(son_ek: str) -> str:
+    """'borc-islemleri-v3' -> 'borc-islemleri', 'e-belediye-8748' -> 'e-belediye'.
 
-    Anahtar, URL'den belediye öneki atılarak bulunur: '/yildirim-belediyesi-borc-sorgulama'
-    -> 'borc-sorgulama'. Bu anahtar tüm belediyelerde aynı olduğundan karşılaştırma bunun
+    Sürüm ve kurum numarası ekleri atılır; böylece aynı hizmet tüm belediyelerde aynı anahtarı
+    alır ve e-Devlet hizmetin sürümünü yükselttiğinde 'kaldırıldı + eklendi' görünmez.
+    """
+    return re.sub(r"(-v\d+|-\d+)+$", "", son_ek) or son_ek
+
+
+def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
+    """Belediyenin 'Tüm Hizmetler' sayfasındaki hizmetler.
+
+    Anahtar, URL'den belediye öneki atılarak bulunur: 'yildirim-belediyesi-borc-islemleri-v3'
+    -> 'borc-islemleri'. Bu anahtar tüm belediyelerde aynı olduğundan karşılaştırma bunun
     üzerinden yapılır.
     """
     onek = f"/{belediye_slug}-"
@@ -103,12 +117,13 @@ def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
     for link in _linkler(html):
         if not link.yol.startswith(onek):
             continue
-        anahtar = link.yol[len(onek):].split("/")[0]
-        if not anahtar:
+        son_ek = link.yol[len(onek):].split("/")[0]
+        if not son_ek:
             continue
+        anahtar = hizmet_anahtari(son_ek)
         baslik = link.metin or anahtar.replace("-", " ").capitalize()
         onceki = bulunan.get(anahtar)
         # Aynı hizmete birden fazla link varsa en açıklayıcı (en uzun) başlığı al.
         if onceki is None or len(baslik) > len(onceki.baslik):
-            bulunan[anahtar] = Hizmet(anahtar, baslik, f"https://www.turkiye.gov.tr{onek}{anahtar}")
+            bulunan[anahtar] = Hizmet(anahtar, baslik, f"https://www.turkiye.gov.tr{onek}{son_ek}")
     return sorted(bulunan.values(), key=lambda h: h.anahtar)

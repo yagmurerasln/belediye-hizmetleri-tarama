@@ -5,6 +5,7 @@ import asyncio
 import json
 import os
 import random
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,7 +44,7 @@ class Istemci:
                                                     response=yanit)
                     yanit.raise_for_status()
                     if self.html_dizini:
-                        dosya = self.html_dizini / (yol.strip("/").replace("/", "_") or "index")
+                        dosya = self.html_dizini / (re.sub(r"[^\w.-]+", "_", yol.strip("/")) or "index")
                         dosya.with_suffix(".html").write_text(yanit.text, "utf-8")
                     return yanit.text
                 except (httpx.TransportError, httpx.HTTPStatusError) as e:
@@ -68,7 +69,7 @@ async def _il_tara(ist: Istemci, il_slug: str, il_adi: str):
 async def _belediye_tara(ist: Istemci, slug: str, ad: str, il: str) -> fark.BelediyeSonucu:
     url = f"{VARSAYILAN_TABAN}/{slug}"
     try:
-        html = await ist.getir(f"/{slug}")
+        html = await ist.getir(f"/{slug}?belediye=TumHizmetler")
     except Exception as e:  # noqa: BLE001 - her türlü hata kaydedilip tarama sürmeli
         return fark.BelediyeSonucu(slug, ad or slug, il, turler.tur_belirle(il, ad or slug), url, None, str(e))
     ad = ad or ayristir.belediye_adi(html) or slug.replace("-", " ").title()

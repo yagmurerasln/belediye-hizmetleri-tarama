@@ -9,7 +9,7 @@ on:
         default: ""
   push:
     branches: ["claude/**"]
-    paths: ["tarayici/teshis.py", ".github/workflows/teshis.yml"]
+    paths: ["tarayici/**", ".github/workflows/teshis.yml"]
 
 jobs:
   teshis:
@@ -25,3 +25,14 @@ jobs:
       - env:
           YOLLAR: ${{ github.event.inputs.yollar }}
         run: python -m tarayici.teshis $YOLLAR
+      - name: Deneme taraması (Bursa, kaydedilmez)
+        run: |
+          python -m tarayici --il bursa --veri-dizini "$RUNNER_TEMP/deneme" --olay-dosyasi "$RUNNER_TEMP/olay.json"
+          python - <<'PY'
+          import json, os
+          d = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "deneme", "durum.json")))
+          for slug, b in d["belediyeler"].items():
+              print(f"{b['ad']} [{b['tur']}] {len(b['hizmetler'])} hizmet")
+              for a, h in b["hizmetler"].items():
+                  print(f"    {a:<45} {h['baslik']}")
+          PY

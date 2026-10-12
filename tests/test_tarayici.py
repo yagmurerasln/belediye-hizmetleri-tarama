@@ -19,15 +19,17 @@ def oku(ad):
 
 # --- Ayrıştırma -------------------------------------------------------------
 
-def test_il_sayfalari_sadece_turkiye_gov_tr_linklerini_alir():
+def test_il_sayfalari_secim_menusunden_okunur():
     iller = ayristir.il_sayfalari(oku("belediyeler.html"))
-    assert iller == {"bursa": "Bursa", "kirikkale": "Kırıkkale", "olmayan": "Olmayan"}
+    assert iller == {"bursa": "BURSA", "kirikkale": "KIRIKKALE", "olmayan": "OLMAYAN"}
 
 
 def test_belediye_linkleri_sayilari_temizler():
     b = ayristir.belediye_linkleri(oku("bursa-belediyeleri.html"))
+    # Su idaresi, doğal gaz şirketi gibi belediye olmayan kurumlar alınmaz.
     assert b == {
         "bursa-buyuksehir-belediyesi": "Bursa Büyükşehir Belediyesi",
+        "bursa-yenisehir-belediyesi": "Bursa Yenişehir Belediyesi",
         "yildirim-belediyesi": "Yıldırım Belediyesi",
         "nilufer-belediyesi": "Nilüfer Belediyesi",
         "ornek-belde-belediyesi": "Örnekköy Belediyesi",
@@ -36,9 +38,19 @@ def test_belediye_linkleri_sayilari_temizler():
 
 def test_hizmetler_onekle_eslesir_ve_tekillestirir():
     h = ayristir.hizmetler(oku("yildirim-belediyesi.html"), "yildirim-belediyesi")
-    assert [x.anahtar for x in h] == ["borc-sorgulama", "emlak-beyan-bilgileri", "imar-durumu-sorgulama"]
-    assert h[2].baslik == "İmar Durumu Sorgulama"
-    assert h[0].url == "https://www.turkiye.gov.tr/yildirim-belediyesi-borc-sorgulama"
+    assert [x.anahtar for x in h] == ["arsa-rayic-degeri-sorgulama", "borc-islemleri", "e-belediye",
+                                      "imar-durumu-sorgulama", "tuzel-tahsilat-sorgulama"]
+    assert h[3].baslik == "İmar Durumu Sorgulama"
+    # Göreli link tam adrese çevrilir, sürüm eki URL'de kalır ama anahtardan atılır.
+    assert h[1].url == "https://www.turkiye.gov.tr/yildirim-belediyesi-borc-islemleri-v3"
+
+
+@pytest.mark.parametrize("son_ek, anahtar", [
+    ("borc-islemleri-v3", "borc-islemleri"), ("e-belediye-8748", "e-belediye"),
+    ("arsa-rayic-degeri-sorgulama-v2", "arsa-rayic-degeri-sorgulama"), ("nikah-basvurusu", "nikah-basvurusu"),
+])
+def test_hizmet_anahtari(son_ek, anahtar):
+    assert ayristir.hizmet_anahtari(son_ek) == anahtar
 
 
 def test_belediye_adi_basliktan():
@@ -155,8 +167,10 @@ def test_uctan_uca(sunucu, tmp_path):
 
     assert main(arg) == 0
     durum = json.loads((veri / "durum.json").read_text("utf-8"))
-    assert set(durum["belediyeler"]) == {"bursa-buyuksehir-belediyesi", "yildirim-belediyesi",
-                                         "nilufer-belediyesi", "kirikkale-belediyesi"}
+    assert set(durum["belediyeler"]) == {"bursa-buyuksehir-belediyesi", "bursa-yenisehir-belediyesi",
+                                         "yildirim-belediyesi", "nilufer-belediyesi", "kirikkale-belediyesi"}
+    assert durum["belediyeler"]["bursa-yenisehir-belediyesi"]["tur"] == "ilce"
+    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 5
     assert durum["belediyeler"]["kirikkale-belediyesi"]["tur"] == "il"
     assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []
     haric = json.loads((veri / "haric_tutulanlar.json").read_text("utf-8"))
@@ -168,8 +182,9 @@ def test_uctan_uca(sunucu, tmp_path):
 
     # Yıldırım bir hizmet ekliyor, bir hizmeti kaldırıyor.
     s = (kok / "yildirim-belediyesi.html").read_text("utf-8")
-    s = s.replace('<li><a href="/yildirim-belediyesi-imar-durumu-sorgulama">',
-                  '<li><a href="/yildirim-belediyesi-nikah-basvurusu">Nikah Başvurusu</a></li><li><a href="/x">')
+    s = s.replace('href="yildirim-belediyesi-imar-durumu-sorgulama">',
+                  'href="yildirim-belediyesi-nikah-basvurusu">Nikah Başvurusu</a></li><li><a href="/x">')
+    s = s.replace("borc-islemleri-v3", "borc-islemleri-v4")  # sürüm yükseltmesi değişiklik sayılmaz
     (kok / "yildirim-belediyesi.html").write_text(s, "utf-8")
 
     assert main(arg + ["--olay-dosyasi", str(tmp_path / "yeni.json")]) == 0
