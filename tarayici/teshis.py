@@ -12,8 +12,8 @@ from selectolax.parser import HTMLParser
 
 from .calistir import KULLANICI_AJANI, VARSAYILAN_TABAN
 
-VARSAYILAN_YOLLAR = ["/belediyeler", "/yildirim-belediyesi?belediye=TumHizmetler",
-                     "/yildirim-belediyesi?belediye=TuzelHizmetler", "/yildirim-belediyesi?kimlikDogrulama=Hizmetleri"]
+VARSAYILAN_YOLLAR = ["/nilufer-belediyesi", "/nilufer-belediyesi?belediye=TumHizmetler",
+                     "/nilufer-belediyesi?kimlikDogrulama=Hizmetleri"]
 # Her sayfada tekrar eden üst/alt menü linkleri (çıktıyı kısaltmak için gizlenir)
 GURULTU = re.compile(r"^(#|/$|javascript:|/bilgilendirme|/iletisim|/cok-kullanilan|/yeni-eklenen|/hizmetler$|/non-citizens"
                      r"|/site-haritasi|/e-devlette-engel-yok|/cumhurbaskanligi-iletisim|https?://(giris\.turkiye|detsis|www\.facebook"
@@ -63,7 +63,7 @@ def incele(http: httpx.Client, yol: str):
             print(f"  SCRIPT (satır içi, {len(icerik)} karakter): {' '.join(icerik.split())[:300]}")
 
     # Ham HTML'den ipucu: 'belediye' geçen ilk kısımlar
-    for m in list(re.finditer(r"belediye", y.text, re.I))[:2]:
+    for m in list(re.finditer(r"belediye", y.text, re.I))[:0]:
         parca = re.sub(r"\s+", " ", y.text[max(0, m.start() - 200): m.end() + 200])
         print(f"  HAM …{parca}…")
 
