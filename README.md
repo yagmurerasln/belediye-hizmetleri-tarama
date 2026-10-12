@@ -40,10 +40,41 @@ GitHub Actions (her gün 06:17)        GitHub Pages
 1. Bu dalı `main` dalına birleştirin. Zamanlanmış görevler sadece varsayılan dalda çalışır.
 2. **Settings → Pages → Build and deployment:** *Deploy from a branch*, dal `main`, klasör `/docs`.
 3. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*.
-4. **Actions → Belediye taraması → Run workflow** ile ilk taramayı başlatın.
+4. **Actions → (soldan) Belediye taraması → Run workflow** ile ilk taramayı başlatın.
    Denemek için *il* kutusuna `bursa` yazabilirsiniz.
 
 Site adresi: `https://yagmurerasln.github.io/belediye-hizmetleri-tarama/`
+
+## Siteden tarama başlatma ("Şimdi tara" butonu)
+
+Günlük tarama otomatik çalışır. Ara bir zamanda tarama yapmak için iki yol var:
+
+**A) GitHub'dan (repo'ya erişimi olanlar için):**
+[Actions → Belediye taraması](../../actions/workflows/tarama.yml) sayfasında sağdaki **Run workflow** düğmesi.
+Düğme, sol menüden "Belediye taraması" seçilince görünür.
+
+**B) Sitedeki "Şimdi tara" butonuyla (herkes için, GitHub hesabı gerekmez):**
+Repo private olduğu ve GitHub token'ı sitede açıkça duramayacağı için araya token'ı saklayan küçük bir aracı
+konur. Site butonu aracıya istek atar, aracı da GitHub API'si ile taramayı başlatır. Son 30 dakika içinde tarama
+yapıldıysa yeni tarama başlatılmaz; bu yüzden adres başkasının eline geçse bile kötüye kullanılamaz.
+
+1. **Token oluşturun:** GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token
+   - Repository access: *Only select repositories* → `belediye-hizmetleri-tarama`
+   - Permissions → Repository → **Actions: Read and write** (başka yetki gerekmez)
+2. **Aracıyı kurun (ikisinden biri):**
+   - **n8n** (internetten erişilebilir olmalı, örn. n8n Cloud veya sunucudaki n8n):
+     1. *Webhook* düğümü: HTTP Method `POST`, Path `belediye-tarama`, Respond `Immediately`,
+        Options → **Allowed Origins (CORS)** = `https://yagmurerasln.github.io`
+     2. *HTTP Request* düğümü: Method `POST`, URL
+        `https://api.github.com/repos/yagmurerasln/belediye-hizmetleri-tarama/actions/workflows/tarama.yml/dispatches`
+        - Authentication: *Generic → Header Auth*, Name `Authorization`, Value `Bearer <token>`
+        - Header: `Accept` = `application/vnd.github+json`
+        - Body (JSON): `{"ref": "main", "inputs": {"kaynak": "site"}}`
+     3. Workflow'u **Active** yapın ve Webhook düğümündeki **Production URL**'yi kopyalayın.
+   - **Cloudflare Worker** (ücretsiz, n8n internete açık değilse): `tetikleyici/cloudflare-worker.js` dosyasının
+     içeriğini yeni bir Worker'a yapıştırın ve dosyanın başında yazan üç değişkeni ekleyin. Worker adresini kopyalayın.
+3. **Adresi siteye yazın:** `docs/ayarlar.json` dosyasında `"tetikleme_url": "<kopyaladığınız adres>"`.
+   Kaydedince başlıkta **Şimdi tara** butonu görünür. Tarama bitince sayfada "Sayfayı yenile" uyarısı çıkar.
 
 ## Kendi bilgisayarınızda çalıştırma
 
