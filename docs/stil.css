@@ -146,3 +146,39 @@ details summary { cursor: pointer; color: var(--link); }
 #tarama-durumu .uyari { margin: 16px 0 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 #tarama-durumu .uyari.tamam { background: var(--eklendi-zemin); border-color: #9fd5b6; border-left-color: var(--eklendi); }
 #tarama-durumu .uyari.hata { background: var(--kaldirildi-zemin); border-color: #f1aca5; border-left-color: var(--kaldirildi); }
+
+/* Karşılaştır: seçim alanı */
+.secim-karti { display: grid; gap: 14px; }
+.secim-satiri { display: grid; grid-template-columns: 200px 1fr; gap: 8px 16px; align-items: start; }
+.secim-satiri + .secim-satiri { border-top: 1px solid var(--cizgi); padding-top: 14px; }
+.secim-etiket { display: flex; flex-direction: column; padding-top: 6px; }
+.secim-alani { display: grid; gap: 10px; min-width: 0; }
+.secim-alani .cipler { margin: 0; }
+.secim-alani .cipler:empty { display: none; }
+@media (max-width: 640px) { .secim-satiri { grid-template-columns: 1fr; } }
+.cip-il { opacity: .7; font-size: .8rem; }
+.cip .cip-ana { background: transparent; color: var(--soluk); }
+.cip .cip-ana:hover { color: #b8860b; background: rgba(0,0,0,.06); }
+.cip.ana { padding: 6px 6px 6px 12px; font-size: .95rem; }
+.hizli { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kucuk-secim { padding: 3px 8px; font-size: .85rem; }
+
+/* Öneri listeli belediye seçici */
+.secici { position: relative; max-width: 520px; }
+.secici input { width: 100%; }
+.oneriler { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 2px); margin: 0; padding: 4px 0; list-style: none;
+  background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yari); box-shadow: 0 6px 16px rgba(16,24,40,.12);
+  max-height: 320px; overflow-y: auto; }
+.oneriler li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; cursor: pointer; }
+.oneriler li[aria-selected="true"] { background: #e8eef7; }
+.oneriler .bos-oneri { cursor: default; }
+
+/* Karşılaştırma tablosu */
+.matris-kap { max-height: 70vh; }
+.matris th.sabit, .matris td.sabit { position: sticky; left: 0; background: var(--kart); z-index: 1; }
+.matris thead th.sabit { z-index: 3; background: #f6f8fa; }
+.matris thead th { z-index: 2; }
+.matris .ana-sutun { background: #f3f6fb; }
+.matris thead th.ana-sutun { background: #e8eef7; }
+tr.ana-satir td { background: #f3f6fb; font-weight: 500; }
+.secim-alani > .cip { justify-self: start; }

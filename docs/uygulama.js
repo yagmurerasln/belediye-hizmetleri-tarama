@@ -10,6 +10,7 @@ const OLAYLAR = {
   BELEDIYE_CIKARILDI: "Belediye çıkarıldı",
 };
 const SECIM_ANAHTARI = "karsilastirma-secimi";
+const ANA_ANAHTARI = "ana-belediye";
 
 const D = { durum: null, olaylar: [], taramalar: [], katalog: new Map(), belediyeSayisi: 0, ilkTarama: null };
 const $ = (s, k = document) => k.querySelector(s);
@@ -44,6 +45,57 @@ function secim() {
 }
 function secimKaydet(liste) {
   try { localStorage.setItem(SECIM_ANAHTARI, JSON.stringify(liste)); } catch { /* özel pencere */ }
+}
+function anaOku() {
+  try { return localStorage.getItem(ANA_ANAHTARI) || ""; } catch { return ""; }
+}
+function anaKaydet(slug) {
+  try { slug ? localStorage.setItem(ANA_ANAHTARI, slug) : localStorage.removeItem(ANA_ANAHTARI); } catch { /* yok say */ }
+}
+
+/* Yazdıkça öneri gösteren belediye seçici (Türkçe karaktere duyarsız, klavye ile kullanılabilir). */
+function belediyeSecici(kap, { yerTutucu, haric = new Set(), secince }) {
+  const tum = Object.entries(D.durum.belediyeler).map(([slug, b]) => ({
+    slug, ad: b.ad, il: b.il, tur: TURLER[b.tur] ?? b.tur, sayi: Object.keys(b.hizmetler).length,
+    ara: kucuk(`${b.ad} ${b.il}`), adSade: kucuk(b.ad),
+  }));
+  const id = `oneri-${Math.random().toString(36).slice(2, 8)}`;
+  kap.innerHTML = `<div class="secici">
+      <input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}"
+        autocomplete="off" placeholder="${kacis(yerTutucu)}">
+      <ul class="oneriler" id="${id}" role="listbox" hidden></ul></div>`;
+  const girdi = kap.querySelector("input"), liste = kap.querySelector("ul");
+  let sonuclar = [], aktif = 0;
+  const kapat = () => { liste.hidden = true; girdi.setAttribute("aria-expanded", "false"); };
+  const ciz = () => {
+    const q = kucuk(girdi.value.trim());
+    if (!q) { kapat(); return; }
+    sonuclar = tum.filter((b) => !haric.has(b.slug) && b.ara.includes(q))
+      .sort((a, b) => (b.adSade.startsWith(q) - a.adSade.startsWith(q)) || trSirala.compare(a.ad, b.ad)).slice(0, 8);
+    aktif = 0;
+    liste.innerHTML = sonuclar.length ? sonuclar.map((b, i) => `<li role="option" data-i="${i}" id="${id}-${i}"
+        aria-selected="${i === aktif}"><span>${kacis(b.ad)}</span><span class="soluk kucuk-yazi">${kacis(b.il)} · ${kacis(b.tur)} · ${b.sayi} hizmet</span></li>`).join("")
+      : `<li class="soluk bos-oneri">Eşleşen belediye yok</li>`;
+    liste.hidden = false;
+    girdi.setAttribute("aria-expanded", "true");
+    girdi.setAttribute("aria-activedescendant", sonuclar.length ? `${id}-0` : "");
+  };
+  const isaretle = () => liste.querySelectorAll("li[data-i]").forEach((li, i) => {
+    li.setAttribute("aria-selected", String(i === aktif));
+    if (i === aktif) { li.scrollIntoView({ block: "nearest" }); girdi.setAttribute("aria-activedescendant", li.id); }
+  });
+  const sec = (i) => { const b = sonuclar[i]; if (!b) return; girdi.value = ""; kapat(); secince(b.slug); };
+  girdi.addEventListener("input", ciz);
+  girdi.addEventListener("focus", ciz);
+  girdi.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" && sonuclar.length) { e.preventDefault(); aktif = (aktif + 1) % sonuclar.length; isaretle(); }
+    else if (e.key === "ArrowUp" && sonuclar.length) { e.preventDefault(); aktif = (aktif - 1 + sonuclar.length) % sonuclar.length; isaretle(); }
+    else if (e.key === "Enter") { e.preventDefault(); sec(aktif); }
+    else if (e.key === "Escape") kapat();
+  });
+  liste.addEventListener("mousedown", (e) => { const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); sec(+li.dataset.i); } });
+  girdi.addEventListener("blur", () => setTimeout(kapat, 150));
+  return girdi;
 }
 
 function belediye(slug) { return D.durum.belediyeler[slug]; }
@@ -265,7 +317,7 @@ function sayfaBelediye(slug) {
   icerik.innerHTML = `<div class="ekmek"><a href="#/belediyeler">Belediyeler</a> › ${kacis(b.il)}</div>` +
     sayfaBaslik(kacis(b.ad), `${kacis(b.il)} · ${TURLER[b.tur] ?? b.tur} · ${hizmetler.length} hizmet · ilk görülme ${tarih(b.ilk_goruldu)}`,
       `<div class="suzgec"><a class="dugme ikincil" href="${kacis(b.url)}" target="_blank" rel="noopener">e-Devlet sayfası ↗</a>
-       <a class="dugme kirmizi" href="#/karsilastir?b=${encodeURIComponent(slug)}">Karşılaştır</a></div>`) +
+       <a class="dugme kirmizi" href="#/karsilastir?ana=${encodeURIComponent(slug)}">Karşılaştır</a></div>`) +
     (b.son_hata ? `<div class="uyari">Son taramada (${tarih(b.son_hata, true)}) bu belediyenin sayfası okunamadı; gösterilen liste bir önceki başarılı taramaya aittir.</div>` : "") + `
     <div class="izgara">
       <div class="kart"><h2>Hizmetler</h2>
@@ -344,96 +396,151 @@ function sayfaHizmet(anahtar) {
 
 let karFiltre = "tumu";
 
-function sayfaKarsilastir(parametreler) {
-  let secilen = (parametreler.get("b") || "").split(",").map(decodeURIComponent).filter((s) => belediye(s));
-  // Adreste seçim yoksa (menüden gelindiyse) son seçimi geri yükle; "Temizle" ise boş 'b=' bırakır, o zaman boş kalır.
-  if (!parametreler.has("b")) {
-    secilen = secim().filter((s) => belediye(s));
-    if (!secilen.length && belediye("yildirim-belediyesi")) secilen = ["yildirim-belediyesi"];
+function karsilastirmaDurumu(parametreler) {
+  const liste = (anahtar) => (parametreler.get(anahtar) || "").split(",").map(decodeURIComponent).filter((s) => belediye(s));
+  let ana = liste("ana")[0] ?? "";
+  let digerleri = liste("b");
+  if (!parametreler.has("ana") && !parametreler.has("b")) {
+    // Menüden gelindi: son seçimleri geri yükle.
+    ana = belediye(anaOku()) ? anaOku() : "";
+    digerleri = secim().filter((s) => belediye(s));
+  } else if (!parametreler.has("ana")) {
+    // Eski bağlantılar ve Belediyeler sayfası: kayıtlı ana yoksa listenin ilki ana olur.
+    ana = belediye(anaOku()) && !digerleri.includes(anaOku()) ? anaOku() : (digerleri.shift() ?? "");
   }
-  secilen = [...new Set(secilen)];
-  secimKaydet(secilen);
-  const git = (liste) => { location.hash = `#/karsilastir?b=${liste.map(encodeURIComponent).join(",")}`; };
+  digerleri = [...new Set(digerleri)].filter((s) => s !== ana);
+  return { ana, digerleri };
+}
 
-  const tumBel = Object.entries(D.durum.belediyeler).sort((a, b) => trSirala.compare(a[1].ad, b[1].ad));
-  icerik.innerHTML = sayfaBaslik("Karşılaştır", "Bir ana belediye seçin, karşılaştırmak istediğiniz belediyeleri ekleyin") + `
-    <div class="kart">
-      <form class="suzgec" id="ekle-form">
-        <input type="text" id="ekle" list="bel-listesi" placeholder="Belediye adı yazın… (örn. Nilüfer)" aria-label="Belediye ekle" autocomplete="off">
-        <datalist id="bel-listesi">${tumBel.map(([, b]) => `<option value="${kacis(`${b.ad} (${b.il})`)}"></option>`).join("")}</datalist>
-        <button class="dugme" type="submit">+ Belediye ekle</button>
-        <select id="il-ekle" aria-label="İldeki tüm belediyeleri ekle">${secenekler(iller().map((i) => [i, i]), "", "İldeki tümünü ekle…")}</select>
-      </form>
-      <div class="cipler">${secilen.map((s, i) => `<span class="cip${i === 0 ? " ana" : ""}">
-          ${i === 0 ? "<b>Ana:</b> " : `<a href="#" data-ana="${kacis(s)}" title="Ana belediye yap" style="color:inherit">`}${kacis(belediye(s).ad)}${i === 0 ? "" : "</a>"}
-          <button type="button" data-cikar="${kacis(s)}" aria-label="${kacis(belediye(s).ad)} çıkar">×</button></span>`).join("")}
-        ${secilen.length ? `<button class="dugme ikincil kucuk" type="button" id="temizle">Temizle</button>` : ""}</div>
-      <p class="hata kucuk-yazi" id="ekle-hata" style="color:var(--kaldirildi)"></p>
+function sayfaKarsilastir(parametreler) {
+  const { ana, digerleri } = karsilastirmaDurumu(parametreler);
+  anaKaydet(ana);
+  secimKaydet(digerleri);
+  const git = (a, liste) => {
+    const p = new URLSearchParams();
+    if (a) p.set("ana", a);
+    p.set("b", liste.join(","));
+    location.hash = `#/karsilastir?${p.toString().replace(/%2C/g, ",")}`;
+  };
+  const anaB = belediye(ana);
+  const secili = new Set([ana, ...digerleri]);
+  const ayniIl = anaB ? Object.entries(D.durum.belediyeler).filter(([s, b]) => b.il === anaB.il && !secili.has(s)).map(([s]) => s) : [];
+  const liderler = anaB ? Object.entries(D.durum.belediyeler).filter(([s, b]) => b.tur === anaB.tur && !secili.has(s))
+    .sort((x, y) => Object.keys(y[1].hizmetler).length - Object.keys(x[1].hizmetler).length).slice(0, 5).map(([s]) => s) : [];
+
+  icerik.innerHTML = sayfaBaslik("Karşılaştır", "Ana belediyenizi seçin, ardından karşılaştırmak istediğiniz belediyeleri ekleyin") + `
+    <div class="kart secim-karti">
+      <div class="secim-satiri">
+        <div class="secim-etiket"><b>Ana belediye</b><span class="soluk kucuk-yazi">Eksikler bu belediyeye göre hesaplanır</span></div>
+        <div class="secim-alani">${anaB ? `<span class="cip ana"><b>★</b> ${kacis(anaB.ad)} <span class="cip-il">${kacis(anaB.il)}</span>
+            <button type="button" id="ana-kaldir" aria-label="Ana belediyeyi kaldır">×</button></span>` : `<div id="ana-secici"></div>`}</div>
+      </div>
+      <div class="secim-satiri">
+        <div class="secim-etiket"><b>Karşılaştırılacaklar</b><span class="soluk kucuk-yazi">${digerleri.length} belediye</span></div>
+        <div class="secim-alani">
+          <div id="diger-secici"></div>
+          <div class="cipler">${digerleri.map((s) => `<span class="cip">${kacis(belediye(s).ad)} <span class="cip-il">${kacis(belediye(s).il)}</span>
+              <button type="button" class="cip-ana" data-ana="${kacis(s)}" title="Ana belediye yap" aria-label="${kacis(belediye(s).ad)} ana belediye yap">★</button>
+              <button type="button" data-cikar="${kacis(s)}" aria-label="${kacis(belediye(s).ad)} çıkar">×</button></span>`).join("")}</div>
+          <div class="hizli">
+            ${anaB && ayniIl.length ? `<button type="button" class="dugme ikincil kucuk" id="ayni-il">+ ${kacis(anaB.il)}'daki diğer belediyeler (${ayniIl.length})</button>` : ""}
+            ${anaB && liderler.length ? `<button type="button" class="dugme ikincil kucuk" id="liderler" title="${kacis(liderler.map((x) => belediye(x).ad).join(", "))}">+ En çok hizmet sunan 5 ${kacis((TURLER[anaB.tur] ?? "").toLocaleLowerCase("tr"))} belediyesi</button>` : ""}
+            <select id="il-ekle" class="kucuk-secim" aria-label="Bir ildeki tüm belediyeleri ekle">${secenekler(iller().map((i) => [i, i]), "", "+ Bir ilin tümünü ekle…")}</select>
+            ${digerleri.length ? `<button type="button" class="dugme ikincil kucuk" id="temizle">Karşılaştırılanları temizle</button>` : ""}
+            ${anaB && digerleri.length ? `<button type="button" class="dugme ikincil kucuk" id="kopyala">Bağlantıyı kopyala</button>` : ""}
+          </div>
+        </div>
+      </div>
     </div>
     <div id="sonuc"></div>`;
 
-  $("#ekle-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const deger = kucuk($("#ekle").value.trim());
-    if (!deger) return;
-    const bul = tumBel.find(([, b]) => kucuk(`${b.ad} (${b.il})`) === deger)
-      ?? tumBel.find(([, b]) => kucuk(b.ad) === deger || kucuk(b.ad).replace(/ belediyesi$/, "") === deger)
-      ?? tumBel.find(([, b]) => kucuk(b.ad).startsWith(deger))
-      ?? tumBel.find(([, b]) => kucuk(`${b.ad} ${b.il}`).includes(deger));
-    if (!bul) { $("#ekle-hata").textContent = "Belediye bulunamadı. Listeden seçmeyi deneyin."; return; }
-    git([...secilen.filter((s) => s !== bul[0]), bul[0]]);
+  if (!anaB) belediyeSecici($("#ana-secici"), { yerTutucu: "Ana belediye ara… (örn. Yıldırım)", haric: new Set(digerleri),
+    secince: (s) => git(s, digerleri) });
+  belediyeSecici($("#diger-secici"), { yerTutucu: "Belediye ekle… (örn. nilufer, inegol)", haric: secili,
+    secince: (s) => git(ana, [...digerleri, s]) });
+  $("#ana-kaldir")?.addEventListener("click", () => git("", digerleri));
+  icerik.querySelectorAll("[data-cikar]").forEach((d) => d.addEventListener("click", () => git(ana, digerleri.filter((s) => s !== d.dataset.cikar))));
+  icerik.querySelectorAll("[data-ana]").forEach((d) => d.addEventListener("click", () =>
+    git(d.dataset.ana, [...(ana ? [ana] : []), ...digerleri.filter((s) => s !== d.dataset.ana)])));
+  $("#ayni-il")?.addEventListener("click", () => git(ana, [...digerleri, ...ayniIl]));
+  $("#liderler")?.addEventListener("click", () => git(ana, [...digerleri, ...liderler]));
+  $("#il-ekle").addEventListener("change", (e) => git(ana, [...digerleri,
+    ...Object.entries(D.durum.belediyeler).filter(([s, b]) => b.il === e.target.value && !secili.has(s)).map(([s]) => s)]));
+  $("#temizle")?.addEventListener("click", () => git(ana, []));
+  $("#kopyala")?.addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Kopyalandı ✓"; }
+    catch { prompt("Bağlantıyı kopyalayın:", location.href); }
   });
-  $("#il-ekle").addEventListener("change", (e) => {
-    const yeni = tumBel.filter(([, b]) => b.il === e.target.value).map(([s]) => s);
-    git([...new Set([...secilen, ...yeni])]);
-  });
-  icerik.querySelectorAll("[data-cikar]").forEach((d) => d.addEventListener("click", () => git(secilen.filter((s) => s !== d.dataset.cikar))));
-  icerik.querySelectorAll("[data-ana]").forEach((d) => d.addEventListener("click", (e) => {
-    e.preventDefault(); git([d.dataset.ana, ...secilen.filter((s) => s !== d.dataset.ana)]);
-  }));
-  $("#temizle")?.addEventListener("click", () => git([]));
 
-  if (secilen.length < 2) {
-    $("#sonuc").innerHTML = `<div class="kart bos">Karşılaştırma için en az iki belediye seçin.
-      ${secilen.length ? "" : `<br><a href="#/belediyeler">Belediyeler listesinden seçebilirsiniz.</a>`}</div>`;
+  if (!anaB || !digerleri.length) {
+    $("#sonuc").innerHTML = `<div class="kart bos">${!anaB
+      ? "Önce <b>ana belediyeyi</b> seçin (örneğin kendi belediyeniz)."
+      : `${kacis(anaB.ad)} ile karşılaştırmak için yukarıdan belediye ekleyin ya da hızlı ekleme düğmelerini kullanın.`}</div>`;
     return;
   }
 
-  const ana = secilen[0];
-  const bels = secilen.map((s) => belediye(s));
+  const sirali = [ana, ...digerleri];
+  const bels = sirali.map((s) => belediye(s));
+  const anaH = anaB.hizmetler;
+  const ozetler = bels.map((b, i) => {
+    const h = Object.keys(b.hizmetler);
+    const ortak = h.filter((k) => k in anaH).length;
+    const birlesim = new Set([...h, ...Object.keys(anaH)]).size;
+    return { slug: sirali[i], b, sayi: h.length, ortak, anadaYok: h.length - ortak, benzerlik: birlesim ? ortak / birlesim : 0 };
+  });
   const anahtarlar = new Set(bels.flatMap((b) => Object.keys(b.hizmetler)));
+  const n = bels.length;
   const satirlar = [...anahtarlar].map((anahtar) => {
     const varlik = bels.map((b) => anahtar in b.hizmetler);
     const k = D.katalog.get(anahtar);
     return { anahtar, baslik: k?.baslik ?? anahtar, varlik, adet: varlik.filter(Boolean).length, oran: (k?.sayi ?? 0) / D.belediyeSayisi };
   });
-  const anadaYok = satirlar.filter((s) => !s.varlik[0]);
-  const sadeceAnada = satirlar.filter((s) => s.varlik[0] && s.adet === 1);
+  const sayac = {
+    tumu: satirlar.length,
+    eksik: satirlar.filter((s) => !s.varlik[0]).length,
+    ozel: satirlar.filter((s) => s.varlik[0] && s.adet === 1).length,
+    farkli: satirlar.filter((s) => s.adet !== n).length,
+    ortak: satirlar.filter((s) => s.adet === n).length,
+  };
 
   $("#sonuc").innerHTML = `
     <div class="ozet">
-      ${bels.map((b, i) => `<div class="kart${i === 0 ? "" : ""}"><div class="sayi">${Object.keys(b.hizmetler).length}</div>
-        <div class="etiket">${i === 0 ? "<b>Ana · </b>" : ""}${kacis(b.ad)}</div></div>`).join("")}
-      <div class="kart kirmizi"><div class="sayi">${anadaYok.length}</div><div class="etiket">${kacis(bels[0].ad)}'nde olmayan</div></div>
-      <div class="kart yesil"><div class="sayi">${sadeceAnada.length}</div><div class="etiket">Sadece ${kacis(bels[0].ad)}'nde olan</div></div>
+      <div class="kart"><div class="sayi">${ozetler[0].sayi}</div><div class="etiket"><b>★ ${kacis(anaB.ad)}</b> hizmet sayısı</div></div>
+      <div class="kart kirmizi"><div class="sayi">${sayac.eksik}</div><div class="etiket">Karşılaştırılanlarda olup ${kacis(anaB.ad)}'nde olmayan</div></div>
+      <div class="kart yesil"><div class="sayi">${sayac.ozel}</div><div class="etiket">Sadece ${kacis(anaB.ad)}'nde olan</div></div>
+      <div class="kart"><div class="sayi">${sayac.ortak}</div><div class="etiket">Hepsinde olan</div></div>
     </div>
+    <div class="kart"><h2>Özet</h2><div class="tablo-kap"><table id="ozet-tablo"><thead><tr>
+      <th data-sirala="ad">Belediye</th><th data-sirala="il">İl</th><th data-sirala="sayi" class="sag">Hizmet</th>
+      <th data-sirala="ortak" class="sag" title="Ana belediyede de bulunan hizmetler">Ana ile ortak</th>
+      <th data-sirala="anadaYok" class="sag" title="Bu belediyede olup ana belediyede olmayan hizmetler">Anada olmayan</th>
+      <th data-sirala="benzerlik" class="sag" title="Ortak hizmetlerin, iki belediyenin toplam hizmet çeşidine oranı">Benzerlik</th><th></th>
+    </tr></thead><tbody></tbody></table></div></div>
     <div class="kart">
       <div class="suzgec">
         <div class="secenekler" role="radiogroup" aria-label="Filtre">
-          ${[["tumu", `Tümü (${satirlar.length})`], ["eksik", `Ana belediyede olmayanlar (${anadaYok.length})`],
-             ["ozel", `Sadece ana belediyede (${sadeceAnada.length})`], ["farkli", "Farklı olanlar"], ["ortak", "Hepsinde olanlar"]]
-            .map(([d, e]) => `<label><input type="radio" name="kf" value="${d}"${karFiltre === d ? " checked" : ""}>${e}</label>`).join("")}
+          ${[["tumu", "Tümü"], ["eksik", `${kacis(anaB.ad)}'nde olmayanlar`], ["ozel", `Sadece ${kacis(anaB.ad)}'nde`],
+             ["farkli", "Farklı olanlar"], ["ortak", "Hepsinde olanlar"]]
+            .map(([d, e]) => `<label><input type="radio" name="kf" value="${d}"${karFiltre === d ? " checked" : ""}>${e} (${sayac[d]})</label>`).join("")}
         </div>
         <input type="search" id="k-arama" placeholder="Hizmet ara…" aria-label="Hizmet ara">
         <button class="dugme ikincil" id="csv">Excel'e aktar (CSV)</button>
       </div>
-      <div class="tablo-kap"><table class="matris" id="tablo"><thead><tr>
-        <th data-sirala="baslik">Hizmet</th>
+      <div class="tablo-kap matris-kap"><table class="matris" id="tablo"><thead><tr>
+        <th data-sirala="baslik" class="sabit">Hizmet</th>
+        <th data-sirala="adet" class="sag" title="Seçilen ${n} belediyeden kaçında var">Seçilenlerde</th>
         <th data-sirala="oran" class="sag" title="Tüm belediyeler içinde bu hizmetin bulunma oranı. Düşük oran = özgün hizmet">Türkiye geneli</th>
-        ${bels.map((b, i) => `<th class="bel orta">${i === 0 ? "★ " : ""}${belLink(secilen[i], b.ad)}</th>`).join("")}
+        ${bels.map((b, i) => `<th class="bel orta${i === 0 ? " ana-sutun" : ""}">${i === 0 ? "★ " : ""}${belLink(sirali[i], b.ad)}<div class="soluk kucuk-yazi">${kacis(b.il)}</div></th>`).join("")}
       </tr></thead><tbody></tbody></table></div>
-      <p class="soluk kucuk-yazi">Türkiye geneli oranı düşük olan hizmetler az sayıda belediyede bulunan, özgün hizmetlerdir.</p>
+      <p class="soluk kucuk-yazi">"Seçilenlerde" sütunu hizmetin seçtiğiniz belediyelerin kaçında bulunduğunu, "Türkiye geneli" tüm belediyeler
+        içindeki yaygınlığını gösterir. Türkiye geneli oranı düşük olanlar az belediyede bulunan, özgün hizmetlerdir.</p>
     </div>`;
+
+  siralanabilir($("#ozet-tablo"), ozetler.map((o) => ({ ...o, ad: o.b.ad, il: o.b.il })), (o) => `<tr class="${o.slug === ana ? "ana-satir" : ""}">
+      <td>${o.slug === ana ? "★ " : ""}${belLink(o.slug, o.b.ad)}</td><td>${kacis(o.b.il)}</td><td class="sag">${o.sayi}</td>
+      <td class="sag">${o.slug === ana ? "—" : o.ortak}</td><td class="sag">${o.slug === ana ? "—" : o.anadaYok}</td>
+      <td class="sag">${o.slug === ana ? "—" : yuzde(o.benzerlik)}</td>
+      <td style="width:110px">${o.slug === ana ? "" : cubuk(o.benzerlik)}</td></tr>`, ["sayi", -1]);
 
   const suz = () => {
     const q = kucuk(($("#k-arama")?.value ?? "").trim());
@@ -442,20 +549,21 @@ function sayfaKarsilastir(parametreler) {
       switch (karFiltre) {
         case "eksik": return !s.varlik[0];
         case "ozel": return s.varlik[0] && s.adet === 1;
-        case "farkli": return s.adet !== bels.length;
-        case "ortak": return s.adet === bels.length;
+        case "farkli": return s.adet !== n;
+        case "ortak": return s.adet === n;
         default: return true;
       }
     });
   };
   const guncelle = siralanabilir($("#tablo"), suz(), (s) => `<tr class="${s.varlik[0] ? "" : "eksik"}">
-      <td>${hizLink(s.anahtar, s.baslik)}</td><td class="sag soluk">${yuzde(s.oran)}</td>
-      ${s.varlik.map((v) => v ? `<td class="var" aria-label="var">✓</td>` : `<td class="yok" aria-label="yok">–</td>`).join("")}</tr>`, ["oran", -1]);
+      <td class="sabit">${hizLink(s.anahtar, s.baslik)}</td><td class="sag">${s.adet}/${n}</td><td class="sag soluk">${yuzde(s.oran)}</td>
+      ${s.varlik.map((v, i) => `<td class="${v ? "var" : "yok"}${i === 0 ? " ana-sutun" : ""}" aria-label="${v ? "var" : "yok"}">${v ? "✓" : "–"}</td>`).join("")}</tr>`,
+    ["adet", -1]);
   icerik.querySelectorAll("input[name=kf]").forEach((r) => r.addEventListener("change", () => { karFiltre = r.value; guncelle(suz()); }));
   $("#k-arama").addEventListener("input", () => guncelle(suz()));
   $("#csv").addEventListener("click", () => csvIndir(`karsilastirma-${ana}.csv`, [
-    ["Hizmet", "Türkiye geneli (%)", ...bels.map((b) => b.ad)],
-    ...suz().map((s) => [s.baslik, Math.round(s.oran * 100), ...s.varlik.map((v) => (v ? "Var" : "Yok"))]),
+    ["Hizmet", `Seçilenlerde (/${n})`, "Türkiye geneli (%)", ...bels.map((b, i) => (i === 0 ? `${b.ad} (ana)` : b.ad))],
+    ...suz().map((s) => [s.baslik, s.adet, Math.round(s.oran * 100), ...s.varlik.map((v) => (v ? "Var" : "Yok"))]),
   ]));
 }
 
