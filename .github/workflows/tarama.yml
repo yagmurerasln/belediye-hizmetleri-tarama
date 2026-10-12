@@ -1,0 +1,66 @@
+name: Belediye taraması
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # Her gün 06:17 (Türkiye saati)
+  workflow_dispatch:
+    inputs:
+      il:
+        description: "Sadece bu il(ler)i tara (boşluk ile ayırın, örn: bursa ankara). Boş = tümü"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tarama
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Tara
+        env:
+          IL: ${{ github.event.inputs.il }}
+        run: |
+          ARG=""
+          for i in $IL; do ARG="$ARG --il $i"; done
+          python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG
+
+      - name: Sonuçları kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/veri
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "Tarama: $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase
+            git push
+          fi
+
+      # Veri kaydedildikten sonra gönderilir; böylece aynı değişiklik iki kez bildirilmez.
+      - name: E-posta bildirimi
+        env:
+          BILDIRIM_EPOSTA: ${{ secrets.BILDIRIM_EPOSTA }}
+          SMTP_KULLANICI: ${{ secrets.SMTP_KULLANICI }}
+          SMTP_SIFRE: ${{ secrets.SMTP_SIFRE }}
+          SMTP_SUNUCU: ${{ vars.SMTP_SUNUCU }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          BILDIRIM_FILTRE: ${{ vars.BILDIRIM_FILTRE }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python -m tarayici.bildirim "$RUNNER_TEMP/yeni_olaylar.json"
