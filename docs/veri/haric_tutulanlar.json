@@ -1,0 +1,242 @@
+[
+ {
+  "belediye": "cikrik-belediyesi",
+  "ad": "Çıkrık Belediyesi",
+  "il": "Afyonkarahisar"
+ },
+ {
+  "belediye": "haydarli-belediyesi",
+  "ad": "Haydarlı Belediyesi",
+  "il": "Afyonkarahisar"
+ },
+ {
+  "belediye": "tasoluk-belediyesi",
+  "ad": "Taşoluk Belediyesi",
+  "il": "Afyonkarahisar"
+ },
+ {
+  "belediye": "tinaztepe-belediyesi",
+  "ad": "Tınaztepe Belediyesi",
+  "il": "Afyonkarahisar"
+ },
+ {
+  "belediye": "yaylabagi-belediyesi",
+  "ad": "Yaylabağı Belediyesi",
+  "il": "Afyonkarahisar"
+ },
+ {
+  "belediye": "ziyaret-belediyesi",
+  "ad": "Ziyaret Belediyesi",
+  "il": "Amasya"
+ },
+ {
+  "belediye": "kozcagiz-belediyesi",
+  "ad": "Kozcağız Belediyesi",
+  "il": "Bartın"
+ },
+ {
+  "belediye": "kizilkaya-belediyesi",
+  "ad": "Kızılkaya Belediyesi",
+  "il": "Burdur"
+ },
+ {
+  "belediye": "canakkale-cardak-belediyesi",
+  "ad": "Çanakkale Çardak Belediyesi",
+  "il": "Çanakkale"
+ },
+ {
+  "belediye": "canakkale-kepez-belediyesi",
+  "ad": "Çanakkale Kepez Belediyesi",
+  "il": "Çanakkale"
+ },
+ {
+  "belediye": "evrese-belediyesi",
+  "ad": "Evreşe Belediyesi",
+  "il": "Çanakkale"
+ },
+ {
+  "belediye": "geyikli-belediyesi",
+  "ad": "Geyikli Belediyesi",
+  "il": "Çanakkale"
+ },
+ {
+  "belediye": "gumuscay-belediyesi",
+  "ad": "Gümüşçay Belediyesi",
+  "il": "Çanakkale"
+ },
+ {
+  "belediye": "karabiga-belediyesi",
+  "ad": "Karabiga Belediyesi",
+  "il": "Çanakkale"
+ },
+ {
+  "belediye": "kucukkuyu-belediyesi",
+  "ad": "Küçükkuyu Belediyesi",
+  "il": "Çanakkale"
+ },
+ {
+  "belediye": "beykoy-belediyesi",
+  "ad": "Beyköy Belediyesi",
+  "il": "Düzce"
+ },
+ {
+  "belediye": "tekke-belediyesi",
+  "ad": "Tekke Belediyesi",
+  "il": "Gümüşhane"
+ },
+ {
+  "belediye": "arzularkabakoy-belediyesi",
+  "ad": "Arzularkabaköy Belediyesi",
+  "il": "Gümüşhane"
+ },
+ {
+  "belediye": "cicekpinar-belediyesi",
+  "ad": "Çiçekpınar Belediyesi",
+  "il": "Isparta"
+ },
+ {
+  "belediye": "kuleonu-belediyesi",
+  "ad": "Kuleönü Belediyesi",
+  "il": "Isparta"
+ },
+ {
+  "belediye": "akcasehir-belediyesi",
+  "ad": "Akçaşehir Belediyesi",
+  "il": "Karaman"
+ },
+ {
+  "belediye": "goktepe-belediyesi",
+  "ad": "Göktepe Belediyesi",
+  "il": "Karaman"
+ },
+ {
+  "belediye": "guneyyurt-belediyesi",
+  "ad": "Güneyyurt Belediyesi",
+  "il": "Karaman"
+ },
+ {
+  "belediye": "suduragi-belediyesi",
+  "ad": "Sudurağı Belediyesi",
+  "il": "Karaman"
+ },
+ {
+  "belediye": "kirikkale-hacilar-belediyesi",
+  "ad": "Kırıkkale Hacılar Belediyesi",
+  "il": "Kırıkkale"
+ },
+ {
+  "belediye": "buyukkaristiran-belediyesi",
+  "ad": "Büyükkarıştıran Belediyesi",
+  "il": "Kırklareli"
+ },
+ {
+  "belediye": "goreme-belediyesi",
+  "ad": "Göreme Belediyesi",
+  "il": "Nevşehir"
+ },
+ {
+  "belediye": "kaymakli-belediyesi",
+  "ad": "Kaymaklı Belediyesi",
+  "il": "Nevşehir"
+ },
+ {
+  "belediye": "yazihuyuk-belediyesi",
+  "ad": "Yazıhüyük Belediyesi",
+  "il": "Nevşehir"
+ },
+ {
+  "belediye": "edikli-belediyesi",
+  "ad": "Edikli Belediyesi",
+  "il": "Niğde"
+ },
+ {
+  "belediye": "konakli-belediyesi",
+  "ad": "Konaklı Belediyesi",
+  "il": "Niğde"
+ },
+ {
+  "belediye": "orhanli-belediyesi",
+  "ad": "Orhanlı Belediyesi",
+  "il": "Niğde"
+ },
+ {
+  "belediye": "ellek-belediyesi",
+  "ad": "Ellek Belediyesi",
+  "il": "Osmaniye"
+ },
+ {
+  "belediye": "atabagi-belediyesi",
+  "ad": "Atabağı Belediyesi",
+  "il": "Siirt"
+ },
+ {
+  "belediye": "deliilyas-belediyesi",
+  "ad": "Deliilyas Belediyesi",
+  "il": "Sivas"
+ },
+ {
+  "belediye": "gurcayir-belediyesi",
+  "ad": "Gürçayır Belediyesi",
+  "il": "Sivas"
+ },
+ {
+  "belediye": "esenkoy-belediyesi",
+  "ad": "Esenköy Belediyesi",
+  "il": "Yalova"
+ },
+ {
+  "belediye": "kaytazdere-belediyesi",
+  "ad": "Kaytazdere Belediyesi",
+  "il": "Yalova"
+ },
+ {
+  "belediye": "koru-belediyesi",
+  "ad": "Koru Belediyesi",
+  "il": "Yalova"
+ },
+ {
+  "belediye": "tavsanli-belediyesi",
+  "ad": "Tavşanlı Belediyesi",
+  "il": "Yalova"
+ },
+ {
+  "belediye": "yalova-kadikoy-belediyesi",
+  "ad": "Yalova Kadıköy Belediyesi",
+  "il": "Yalova"
+ },
+ {
+  "belediye": "yalova-subasi-belediyesi",
+  "ad": "Yalova Subaşı Belediyesi",
+  "il": "Yalova"
+ },
+ {
+  "belediye": "yalova-taskopru-belediyesi",
+  "ad": "Yalova Taşköprü Belediyesi",
+  "il": "Yalova"
+ },
+ {
+  "belediye": "karadeniz-eregli-belediyesi",
+  "ad": "Karadeniz Ereğli Belediyesi",
+  "il": "Zonguldak"
+ },
+ {
+  "belediye": "caydegirmeni-belediyesi",
+  "ad": "Çaydeğirmeni Belediyesi",
+  "il": "Zonguldak"
+ },
+ {
+  "belediye": "guluc-belediyesi",
+  "ad": "Gülüç Belediyesi",
+  "il": "Zonguldak"
+ },
+ {
+  "belediye": "kandilli-belediyesi",
+  "ad": "Kandilli Belediyesi",
+  "il": "Zonguldak"
+ },
+ {
+  "belediye": "zonguldak-karapinar-belediyesi",
+  "ad": "Zonguldak Karapınar Belediyesi",
+  "il": "Zonguldak"
+ }
+]
