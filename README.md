@@ -140,6 +140,6 @@ düğümüyle) `python -m tarayici` çalıştırılıp `docs/veri` klasörü com
 | `taramalar.json` | Tarama geçmişi, sayılar ve hatalar |
 | `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler |
 
-Hizmetler belediyeler arasında URL'deki ortak kısım ile eşleştirilir. Örneğin
-`yildirim-belediyesi-borc-islemleri-v3` ve `nilufer-belediyesi-borc-islemleri-v2` aynı hizmet sayılır (`borc-islemleri`).
-Sürüm ekleri (`-v2`, `-v3`) atıldığı için e-Devlet bir hizmetin sürümünü yükselttiğinde değişiklik bildirilmez.
+Hizmetler belediyeler arasında **e-Devlet'teki standart adlarına** göre eşleştirilir. Aynı hizmet farklı
+belediyelerde farklı adreslerde olabiliyor; örneğin "Borç İşlemleri" Yıldırım'da `borc-islemleri-v3`, Nilüfer'de
+`tahsilat-sorgulama-v2` adresinde. Adı değişen bir hizmet, adresi aynı kaldığı için "adı değişti" olarak tanınır.
