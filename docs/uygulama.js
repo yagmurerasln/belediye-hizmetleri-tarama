@@ -346,8 +346,11 @@ let karFiltre = "tumu";
 
 function sayfaKarsilastir(parametreler) {
   let secilen = (parametreler.get("b") || "").split(",").map(decodeURIComponent).filter((s) => belediye(s));
-  if (!secilen.length) secilen = secim().filter((s) => belediye(s));
-  if (!secilen.length && belediye("yildirim-belediyesi")) secilen = ["yildirim-belediyesi"];
+  // Adreste seçim yoksa (menüden gelindiyse) son seçimi geri yükle; "Temizle" ise boş 'b=' bırakır, o zaman boş kalır.
+  if (!parametreler.has("b")) {
+    secilen = secim().filter((s) => belediye(s));
+    if (!secilen.length && belediye("yildirim-belediyesi")) secilen = ["yildirim-belediyesi"];
+  }
   secilen = [...new Set(secilen)];
   secimKaydet(secilen);
   const git = (liste) => { location.hash = `#/karsilastir?b=${liste.map(encodeURIComponent).join(",")}`; };
