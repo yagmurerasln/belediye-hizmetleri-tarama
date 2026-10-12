@@ -1,0 +1,27 @@
+name: Teşhis (e-Devlet sayfa yapısı)
+
+on:
+  workflow_dispatch:
+    inputs:
+      yollar:
+        description: "İncelenecek yollar (boşlukla ayırın)"
+        required: false
+        default: "/belediyeler /bursa-belediyeleri /yildirim-belediyesi"
+  push:
+    branches: ["claude/**"]
+    paths: ["tarayici/teshis.py", ".github/workflows/teshis.yml"]
+
+jobs:
+  teshis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          YOLLAR: ${{ github.event.inputs.yollar }}
+        run: python -m tarayici.teshis $YOLLAR
