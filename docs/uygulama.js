@@ -107,14 +107,75 @@ function secenekler(liste, secili, bos) {
     `<option value="${kacis(d)}"${d === secili ? " selected" : ""}>${kacis(e)}</option>`).join("");
 }
 
-function csvIndir(dosyaAdi, satirlar) {
-  // Türkçe Excel ';' ayırıcı ve UTF-8 BOM bekler.
-  const metin = "﻿" + satirlar.map((s) => s.map((h) => {
-    const d = String(h ?? "");
-    return /[";\n]/.test(d) ? `"${d.replace(/"/g, '""')}"` : d;
-  }).join(";")).join("\r\n");
+/* Excel (.xlsx) dosyası üretir. Dış kütüphane kullanmaz: xlsx, birkaç XML dosyasının sıkıştırılmamış zip'idir. */
+const CRC_TABLO = Array.from({ length: 256 }, (_, n) => {
+  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+  return n >>> 0;
+});
+function crc32(veri) {
+  let c = 0xffffffff;
+  for (const b of veri) c = CRC_TABLO[(c ^ b) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+function zip(dosyalar) {
+  const kodla = new TextEncoder(), parcalar = [], merkez = [];
+  let konum = 0;
+  for (const [ad, icerik] of Object.entries(dosyalar)) {
+    const adB = kodla.encode(ad), veri = kodla.encode(icerik), crc = crc32(veri);
+    const baslik = (imza, ek) => {
+      const t = new DataView(new ArrayBuffer(ek));
+      t.setUint32(0, imza, true);
+      return t;
+    };
+    const yerel = baslik(0x04034b50, 30);
+    yerel.setUint16(4, 20, true); yerel.setUint16(6, 0x0800, true);
+    yerel.setUint32(14, crc, true); yerel.setUint32(18, veri.length, true); yerel.setUint32(22, veri.length, true);
+    yerel.setUint16(26, adB.length, true);
+    const m = baslik(0x02014b50, 46);
+    m.setUint16(4, 20, true); m.setUint16(6, 20, true); m.setUint16(8, 0x0800, true);
+    m.setUint32(16, crc, true); m.setUint32(20, veri.length, true); m.setUint32(24, veri.length, true);
+    m.setUint16(28, adB.length, true); m.setUint32(42, konum, true);
+    parcalar.push(yerel, adB, veri);
+    merkez.push(m, adB);
+    konum += 30 + adB.length + veri.length;
+  }
+  const merkezBoy = merkez.reduce((t, p) => t + p.byteLength, 0);
+  const son = new DataView(new ArrayBuffer(22));
+  son.setUint32(0, 0x06054b50, true);
+  son.setUint16(8, merkez.length / 2, true); son.setUint16(10, merkez.length / 2, true);
+  son.setUint32(12, merkezBoy, true); son.setUint32(16, konum, true);
+  return new Blob([...parcalar, ...merkez, son], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function sutunAdi(i) {
+  let ad = "";
+  for (i++; i > 0; i = Math.floor((i - 1) / 26)) ad = String.fromCharCode(65 + ((i - 1) % 26)) + ad;
+  return ad;
+}
+function excelIndir(dosyaAdi, satirlar, sayfaAdi = "Sayfa1") {
+  const x = (d) => String(d).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]))
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  const sutunSayisi = Math.max(...satirlar.map((s) => s.length));
+  const genislik = Array.from({ length: sutunSayisi }, (_, j) =>
+    Math.min(60, Math.max(8, ...satirlar.map((s) => String(s[j] ?? "").length + 2))));
+  const veri = satirlar.map((s, i) => `<row r="${i + 1}">` + s.map((h, j) => {
+    const r = `${sutunAdi(j)}${i + 1}`, stil = i === 0 ? ' s="1"' : "";
+    if (typeof h === "number" && isFinite(h)) return `<c r="${r}"${stil}><v>${h}</v></c>`;
+    return `<c r="${r}" t="inlineStr"${stil}><is><t xml:space="preserve">${x(h ?? "")}</t></is></c>`;
+  }).join("") + `</row>`).join("");
+  const son = `${sutunAdi(sutunSayisi - 1)}${satirlar.length}`;
+  const ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const rns = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const iliski = (id, tur, hedef) => `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${tur}" Target="${hedef}"/>`;
+  const blob = zip({
+    "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${iliski("rId1", "officeDocument", "xl/workbook.xml")}</Relationships>`,
+    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${ns} ${rns}><sheets><sheet name="${x(sayfaAdi.slice(0, 31))}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${x(sayfaAdi.slice(0, 31))}'!$A$1:$${sutunAdi(sutunSayisi - 1)}$${satirlar.length}</definedName></definedNames></workbook>`,
+    "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${iliski("rId1", "worksheet", "worksheets/sheet1.xml")}${iliski("rId2", "styles", "styles.xml")}</Relationships>`,
+    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ${ns}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1B2A47"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    "xl/worksheets/sheet1.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${ns} ${rns}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${genislik.map((g, j) => `<col min="${j + 1}" max="${j + 1}" width="${g}" customWidth="1"/>`).join("")}</cols><sheetData>${veri}</sheetData><autoFilter ref="A1:${son}"/></worksheet>`,
+  });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([metin], { type: "text/csv;charset=utf-8" }));
+  a.href = URL.createObjectURL(blob);
   a.download = dosyaAdi;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -317,7 +378,7 @@ const hizDurum = { arama: "", nadir: false };
 
 function sayfaHizmetler() {
   const tum = [...D.katalog.values()].map((k) => ({ anahtar: k.anahtar, baslik: k.baslik, sayi: k.sayi }));
-  icerik.innerHTML = sayfaBaslik("Hizmetler", `<button class="dugme ikincil" id="csv">Excel'e aktar</button>`) + `
+  icerik.innerHTML = sayfaBaslik("Hizmetler", `<button class="dugme ikincil" id="excel">Excel'e aktar</button>`) + `
     <div class="kart">
       <div class="suzgec">
         <input type="search" id="f-arama" placeholder="Hizmet ara" value="${kacis(hizDurum.arama)}" aria-label="Hizmet ara">
@@ -334,7 +395,7 @@ function sayfaHizmetler() {
       <td class="sag">${h.sayi}</td></tr>`, ["sayi", -1]);
   $("#f-arama").addEventListener("input", (e) => { hizDurum.arama = e.target.value; guncelle(suz()); });
   $("#f-nadir").addEventListener("change", (e) => { hizDurum.nadir = e.target.checked; guncelle(suz()); });
-  $("#csv").addEventListener("click", () => csvIndir("hizmetler.csv",
+  $("#excel").addEventListener("click", () => excelIndir("hizmetler.xlsx",
     [["Hizmet", "Belediye sayısı"], ...suz().map((h) => [h.baslik, h.sayi])]));
 }
 
@@ -454,7 +515,7 @@ function sayfaKarsilastir(parametreler) {
           ${Object.entries(filtreler).map(([d, [e, f]]) => `<label><input type="radio" name="kf" value="${d}"${karFiltre === d ? " checked" : ""}>${e} (${satirlar.filter(f).length})</label>`).join("")}
         </div>
         <input type="search" id="k-arama" placeholder="Hizmet ara" aria-label="Hizmet ara">
-        <button class="dugme ikincil" id="csv">Excel'e aktar</button>
+        <button class="dugme ikincil" id="excel">Excel'e aktar</button>
       </div>
       <div class="tablo-kap matris-kap"><table class="matris" id="tablo"><thead><tr>
         <th data-sirala="baslik" class="sabit">Hizmet</th>
@@ -479,7 +540,7 @@ function sayfaKarsilastir(parametreler) {
       <td class="sag soluk">${s.sayi}</td></tr>`, ["sayi", -1]);
   icerik.querySelectorAll("input[name=kf]").forEach((r) => r.addEventListener("change", () => { karFiltre = r.value; guncelle(suz()); }));
   $("#k-arama").addEventListener("input", () => guncelle(suz()));
-  $("#csv").addEventListener("click", () => csvIndir(`karsilastirma-${ana}.csv`, [
+  $("#excel").addEventListener("click", () => excelIndir(`karsilastirma-${ana}.xlsx`, [
     ["Hizmet", ...bels.map((b, i) => (i === 0 ? `${b.ad} (ana)` : b.ad)), "Türkiye'de belediye sayısı"],
     ...suz().map((s) => [s.baslik, ...s.varlik.map((v) => (v ? "Var" : "Yok")), s.sayi]),
   ]));
@@ -629,11 +690,11 @@ function taramaButonunuKur(url) {
     try {
       // İçerik türü belirtilmez: tarayıcı ön kontrol (preflight) isteği göndermez.
       const yanit = await fetch(url, { method: "POST", body: JSON.stringify({ kaynak: "site" }) });
-      if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+      // 409: tarama zaten sürüyor (kendi sunucusundaki servis); onu bekleriz.
+      if (!yanit.ok && yanit.status !== 409) throw new Error(`HTTP ${yanit.status}`);
     } catch (e) {
       dugme.disabled = false;
-      durumGoster("hata", `<span>Tarama başlatılamadı (${kacis(e.message)}). Tetikleme adresi (docs/ayarlar.json) ve
-        n8n / Worker ayarlarını kontrol edin.</span>`);
+      durumGoster("hata", `<span>Tarama başlatılamadı (${kacis(e.message)}). Biraz sonra tekrar deneyin.</span>`);
       return;
     }
     bekleyenYaz({ zaman: Date.now(), onceki });

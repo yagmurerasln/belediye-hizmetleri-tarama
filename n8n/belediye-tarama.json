@@ -1,0 +1,338 @@
+{
+  "name": "Belediye Hizmetleri Tarama",
+  "nodes": [
+    {
+      "id": "b8e67903-d3fe-4fba-bdbb-82c79cea7006",
+      "name": "Şimdi tara (site butonu)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "57eb2b03-fb58-4b26-ac13-1f12bb374162",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "belediye-tara",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://yagmurerasln.github.io"
+        }
+      }
+    },
+    {
+      "id": "584a4b99-68bd-4f81-aa75-dc8e9026a0c9",
+      "name": "GitHub: taramayı başlat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.github.com/repos/yagmurerasln/belediye-hizmetleri-tarama/actions/workflows/tarama.yml/dispatches",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"ref\": \"main\", \"inputs\": {\"kaynak\": \"site\"}}",
+        "options": {}
+      }
+    },
+    {
+      "id": "6c4ac114-6e3a-410a-883e-21576e3d7afd",
+      "name": "Başlatıldı",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"durum\": \"baslatildi\"}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "e86ed9cc-bfc8-4a70-9653-6de6aaaaa019",
+      "name": "Başlatılamadı",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"durum\": \"hata\"}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "d4224943-d94f-434e-9d10-5ccb4feba330",
+      "name": "Bildirim (GitHub'dan)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "d5b45788-ef6f-4643-9314-729fca3544e1",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "belediye-bildirim",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "85000184-5739-4eb0-a672-ee335b129259",
+      "name": "Ayarlar",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        400
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "25c4b913-f810-49eb-aded-31bdb922ad8f",
+              "name": "alicilar",
+              "type": "string",
+              "value": "ornek@ornek.com, ekip@ornek.com"
+            },
+            {
+              "id": "a949b5d8-5210-4afb-a278-f6443b34741f",
+              "name": "gonderen",
+              "type": "string",
+              "value": "Belediye Hizmetleri Tarama <gonderen@gmail.com>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "96b526af-a626-4089-9256-8429513f0c70",
+      "name": "Excel eki var mı?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        400
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d08be132-b1d1-43ec-b3ff-e246d45eb8a0",
+              "leftValue": "={{ $json.body.excel?.icerik ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2cb5f637-ed9d-4380-a2fe-4d0ca69c1825",
+      "name": "Excel'i dosyaya çevir",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "body.excel.icerik",
+        "binaryPropertyName": "ek",
+        "options": {
+          "fileName": "={{ $('Ayarlar').item.json.body.excel.ad }}",
+          "mimeType": "={{ $('Ayarlar').item.json.body.excel.tur }}"
+        }
+      }
+    },
+    {
+      "id": "91f7d2f2-dc8e-49e5-8a41-5edde98a20a3",
+      "name": "E-posta (Excel ekli)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1040,
+        300
+      ],
+      "parameters": {
+        "fromEmail": "={{ $('Ayarlar').item.json.gonderen }}",
+        "toEmail": "={{ $('Ayarlar').item.json.alicilar }}",
+        "subject": "={{ $('Ayarlar').item.json.body.konu }}",
+        "emailFormat": "both",
+        "text": "={{ $('Ayarlar').item.json.body.metin }}",
+        "html": "={{ $('Ayarlar').item.json.body.html }}",
+        "options": {
+          "appendAttribution": false,
+          "attachments": "ek"
+        }
+      }
+    },
+    {
+      "id": "bb8e0c47-5a8f-4c82-83d0-6848db066bee",
+      "name": "E-posta",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        500
+      ],
+      "parameters": {
+        "fromEmail": "={{ $('Ayarlar').item.json.gonderen }}",
+        "toEmail": "={{ $('Ayarlar').item.json.alicilar }}",
+        "subject": "={{ $('Ayarlar').item.json.body.konu }}",
+        "emailFormat": "both",
+        "text": "={{ $('Ayarlar').item.json.body.metin }}",
+        "html": "={{ $('Ayarlar').item.json.body.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "e7b3d630-c6c2-4142-a756-24835f52cc73",
+      "name": "Not",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -320
+      ],
+      "parameters": {
+        "width": 820,
+        "height": 260,
+        "content": "## Belediye Hizmetleri Tarama\n**Üst akış:** sitedeki *Şimdi tara* butonu → GitHub'da taramayı başlatır.\n- *GitHub: taramayı başlat* düğümü → Header Auth kimliği: Name `Authorization`, Value `Bearer <GitHub token>`\n\n**Alt akış:** tarama değişiklik bulunca GitHub buraya e-postanın hazır hâlini gönderir, n8n e-postayı yollar.\n- *Bildirim* düğümü → Header Auth kimliği: Name `X-Bildirim-Anahtar`, Value = GitHub'daki `WEBHOOK_ANAHTAR`\n- *Ayarlar* düğümü → alıcılar ve gönderen\n- *E-posta* düğümleri → SMTP kimliği\n\nAyrıntı: repodaki `n8n/README.md`"
+      }
+    }
+  ],
+  "connections": {
+    "Şimdi tara (site butonu)": {
+      "main": [
+        [
+          {
+            "node": "GitHub: taramayı başlat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: taramayı başlat": {
+      "main": [
+        [
+          {
+            "node": "Başlatıldı",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Başlatılamadı",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bildirim (GitHub'dan)": {
+      "main": [
+        [
+          {
+            "node": "Ayarlar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ayarlar": {
+      "main": [
+        [
+          {
+            "node": "Excel eki var mı?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel eki var mı?": {
+      "main": [
+        [
+          {
+            "node": "Excel'i dosyaya çevir",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "E-posta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel'i dosyaya çevir": {
+      "main": [
+        [
+          {
+            "node": "E-posta (Excel ekli)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
