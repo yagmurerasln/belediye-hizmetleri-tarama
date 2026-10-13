@@ -2,7 +2,7 @@ name: Testler
 
 on:
   push:
-    paths: ["tarayici/**", "tests/**", "requirements*.txt", ".github/workflows/test.yml"]
+    paths: ["tarayici/**", "tests/**", "excel/**", "requirements*.txt", ".github/workflows/test.yml"]
   pull_request:
 
 jobs:

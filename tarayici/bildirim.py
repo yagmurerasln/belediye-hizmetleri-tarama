@@ -9,6 +9,9 @@ Ortam değişkenleri:
   BILDIRIM_FILTRE  İsteğe bağlı: "Bursa, Ankara, Kadıköy Belediyesi" (boş = tüm belediyeler)
   WEBHOOK_URL      İsteğe bağlı: n8n vb. adresine JSON gönderir
   SITE_URL         İsteğe bağlı: sitenin adresi (yoksa GitHub Pages adresi tahmin edilir)
+  EXCEL_RAPOR      İsteğe bağlı: tarayici.excel'in yazdığı rapor; Excel değiştiyse dosya e-postaya eklenir
+  EXCEL_DOSYA      Eklenecek Excel dosyası
+  EXCEL_AD         Ekin adı (varsayılan: e-devlet çalışması.xlsm)
 
 Kullanım: python -m tarayici.bildirim <olaylar.json>
 """
@@ -144,14 +147,43 @@ def html_metin(olaylar: list[dict], site: str | None) -> str:
 </div></body></html>"""
 
 
-def eposta_olustur(olaylar, site, gonderen: str, alicilar: list[str]) -> EmailMessage:
+def excel_eki() -> dict | None:
+    """Excel güncellendiyse {'dosya', 'ad', 'degisiklikler', 'uyarilar'} döner."""
+    rapor, dosya = os.environ.get("EXCEL_RAPOR"), os.environ.get("EXCEL_DOSYA")
+    if not rapor or not dosya or not Path(rapor).exists() or not Path(dosya).exists():
+        return None
+    r = json.loads(Path(rapor).read_text("utf-8"))
+    if not r.get("degisiklikler"):
+        return None
+    return {"dosya": Path(dosya), "ad": os.environ.get("EXCEL_AD") or "e-devlet çalışması.xlsm", **r}
+
+
+def _excel_ozeti(excel: dict) -> list[str]:
+    hucre = sum(1 for d in excel["degisiklikler"] if not d["islem"].startswith("Hizmet sayısı"))
+    sayi = len(excel["degisiklikler"]) - hucre
+    satirlar = [f"Excel çalışmanız güncellendi (ekte): {hucre} hizmet hücresi, {sayi} hizmet sayısı. "
+                "Değişen hücrelerde tarihli not, 'Otomatik Güncellemeler' sayfasında tam liste var."]
+    satirlar += [f"Uyarı: {u}" for u in excel.get("uyarilar", [])]
+    return satirlar
+
+
+def eposta_olustur(olaylar, site, gonderen: str, alicilar: list[str], excel: dict | None = None) -> EmailMessage:
     m = EmailMessage()
     m["Subject"] = konu(olaylar)
     m["From"] = formataddr(("Belediye Hizmetleri Tarama", gonderen))
     m["To"] = ", ".join(alicilar)
     m["Message-ID"] = make_msgid(domain=gonderen.split("@")[-1])
-    m.set_content(duz_metin(olaylar, site))
-    m.add_alternative(html_metin(olaylar, site), subtype="html")
+    ek = _excel_ozeti(excel) if excel else []
+    m.set_content("\n".join(ek + ([""] if ek else [])) + duz_metin(olaylar, site))
+    govde = html_metin(olaylar, site)
+    if ek:
+        kutu = ('<div style="background:#e3f4ea;border:1px solid #9fd5b6;border-radius:4px;padding:10px 12px;'
+                'margin:0 0 12px;font-size:14px">' + "<br>".join(html.escape(x) for x in ek) + "</div>")
+        govde = govde.replace('<div style="padding:16px 20px">', '<div style="padding:16px 20px">' + kutu, 1)
+    m.add_alternative(govde, subtype="html")
+    if excel:
+        m.add_attachment(excel["dosya"].read_bytes(), maintype="application",
+                         subtype="vnd.ms-excel.sheet.macroEnabled.12", filename=excel["ad"])
     return m
 
 
@@ -160,7 +192,7 @@ def eposta(olaylar, site):
     kullanici, sifre = os.environ["SMTP_KULLANICI"], os.environ["SMTP_SIFRE"]
     sunucu = os.environ.get("SMTP_SUNUCU") or "smtp.gmail.com"
     port = int(os.environ.get("SMTP_PORT") or 587)
-    mesaj = eposta_olustur(olaylar, site, kullanici, alicilar)
+    mesaj = eposta_olustur(olaylar, site, kullanici, alicilar, excel_eki())
     baglam = ssl.create_default_context()
     if port == 465:
         smtp = smtplib.SMTP_SSL(sunucu, port, context=baglam, timeout=30)

@@ -47,6 +47,35 @@ GitHub Actions (günde 1, 06:17)       GitHub Pages
 
 Site adresi: `https://yagmurerasln.github.io/belediye-hizmetleri-tarama/`
 
+## Excel çalışması (e-devlet çalışması.xlsm)
+
+Excel çalışmanız `excel/e-devlet-calismasi.xlsm` olarak repoda durur. Site sadece `docs/` klasörünü
+yayınladığı için bu dosya **sitede görünmez**. Repo gizli olduğu için başkası da göremez.
+
+Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değişiklik e-postasına ek olarak** gönderilir:
+
+| Değişiklik | Excel'de yapılan |
+|---|---|
+| Hizmet eklendi | Belediyenin sütununa **X** |
+| Dosyada olmayan yeni hizmet | e-Devlet'teki kategorisinin başlığı altına, aynı biçimde **yeni satır** (kategorisi bulunamazsa "EKLENECEK HİZMETLER"den önceki son bölüme) |
+| Hizmet kaldırıldı | **X** silinir |
+| Hizmetin adı değişti | Satırdaki ad güncellenir (kısaltılmış adlara dokunulmaz) |
+| Hizmet sayısı değişti | 4. satırdaki sayılar, "BŞ E DEVLET" başlıkları, "bölgeler" ve "il belediyeleri" tablolarındaki sayılar |
+
+- Hücrelerin biçimine (renk, kenarlık, yazı tipi, birleştirilmiş hücreler) dokunulmaz.
+- Değişen her hücreye **tarihli not** eklenir. Tüm değişikliklerin listesi dosyanın sonundaki
+  **"Otomatik Güncellemeler"** sayfasında tutulur.
+- **"EKLENECEK HİZMETLER"** bölümü ve "e-belediye" sayfaları hiç değiştirilmez. "Sorumlu Müdürlük" ve "MİS"
+  sütunları da değiştirilmez; yeni eklenen satırlarda bu sütunlar boş kalır.
+- Excel'deki kısaltılmış hizmet adları (örn. "Emlak Ver. Bild. Sureti…") `excel/eslesme.json` ile e-Devlet'teki
+  adlarla eşleştirilir.
+
+**Dosyada kendiniz değişiklik yapmak isterseniz** (not, müdürlük bilgisi, yeni sütun vb.): son e-postadaki
+ya da GitHub'daki güncel dosyayı açın, düzenleyin ve GitHub'da `excel` klasörüne **aynı adla**
+(`e-devlet-calismasi.xlsm`) yükleyin (**Add file → Upload files**). Sonraki güncellemeler sizin sürümünüzün üzerine
+yapılır. Yeni bir belediye sütunu eklerseniz 3. satıra belediye adını, 2. satıra ilini yazmanız yeterlidir; sütun
+otomatik tanınır. Dosya hiç yoksa bu adım atlanır, tarama yine çalışır.
+
 ## Siteden tarama başlatma ("Şimdi tara" butonu)
 
 Günlük tarama otomatik çalışır. Ara bir zamanda tarama yapmak için iki yol var:

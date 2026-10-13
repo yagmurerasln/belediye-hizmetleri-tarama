@@ -329,3 +329,26 @@ def test_gunde_bir_bugun_taranduysa_atlanir(tmp_path):
     assert main(arg) == 0  # bugün taranmış: erişilemeyen adrese hiç gidilmez
     (veri / "taramalar.json").write_text(json.dumps([{"bitis": (simdi - timedelta(days=2)).isoformat()}]), "utf-8")
     assert main(arg) == 1  # dün/önceki gün: tarama denenir (adres erişilemez -> 1)
+
+
+def test_excel_degistiyse_e_postaya_eklenir(monkeypatch, tmp_path):
+    dosya = tmp_path / "calisma.xlsm"
+    dosya.write_bytes(b"excel-icerigi")
+    rapor = tmp_path / "rapor.json"
+    rapor.write_text(json.dumps({"degisiklikler": [
+        {"tarih": "t", "sayfa": "s", "hucre": "J55", "belediye": "Yıldırım", "hizmet": "x", "islem": "Eklendi"},
+        {"tarih": "t", "sayfa": "s", "hucre": "J4", "belediye": "Yıldırım", "hizmet": "", "islem": "Hizmet sayısı 14 → 15"},
+    ], "uyarilar": ["deneme uyarısı"]}), "utf-8")
+    monkeypatch.setenv("EXCEL_RAPOR", str(rapor))
+    monkeypatch.setenv("EXCEL_DOSYA", str(dosya))
+    monkeypatch.delenv("EXCEL_AD", raising=False)
+    ek = bildirim.excel_eki()
+    m = bildirim.eposta_olustur(OLAYLAR, None, "g@gmail.com", ["a@b.com"], ek)
+    ekler = list(m.iter_attachments())
+    assert [e.get_filename() for e in ekler] == ["e-devlet çalışması.xlsm"]
+    assert ekler[0].get_content() == b"excel-icerigi"
+    assert "1 hizmet hücresi, 1 hizmet sayısı" in m.get_body(("plain",)).get_content()
+    assert "deneme uyarısı" in m.get_body(("html",)).get_content()
+
+    rapor.write_text(json.dumps({"degisiklikler": [], "uyarilar": []}), "utf-8")
+    assert bildirim.excel_eki() is None
