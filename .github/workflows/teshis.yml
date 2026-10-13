@@ -28,7 +28,16 @@ jobs:
         run: python -m tarayici.teshis $YOLLAR
       # Kaydetmeden tam deneme taraması; sonuç indirilebilir dosya (artifact) olarak saklanır.
       - name: Deneme taraması (kaydedilmez)
-        run: python -m tarayici --veri-dizini "$RUNNER_TEMP/deneme" --olay-dosyasi "$RUNNER_TEMP/deneme/olaylar_yeni.json"
+        run: |
+          python -m tarayici --veri-dizini "$RUNNER_TEMP/deneme" --olay-dosyasi "$RUNNER_TEMP/deneme/olaylar_yeni.json"
+          # Sonucu kayda da yaz (indirme engelli ortamlardan okunabilsin): belediye başına bir satır
+          python - <<'PY'
+          import json, os
+          d = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "deneme", "durum.json")))["belediyeler"]
+          for slug, b in d.items():
+              print("DURUM\t" + json.dumps({"slug": slug, "ad": b["ad"], "il": b["il"], "tur": b["tur"],
+                    "h": {k: v["baslik"] for k, v in b["hizmetler"].items()}}, ensure_ascii=False))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: deneme-taramasi
