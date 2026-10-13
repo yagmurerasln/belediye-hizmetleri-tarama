@@ -48,4 +48,7 @@ def tur_belirle(il: str, belediye_adi: str) -> str:
         adaylar.append(ad[len(il_s) + 1:])
     if any(a in ilceler.get(il, ()) for a in adaylar):
         return ILCE
+    # e-Devlet bazı ilçe belediyelerini ön ekle yazar: 'Karadeniz Ereğli' (Zonguldak'ın Ereğli ilçesi)
+    if any(ad.endswith(" " + ilce) for ilce in ilceler.get(il, ())):
+        return ILCE
     return BELDE

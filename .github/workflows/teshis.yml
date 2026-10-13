@@ -26,12 +26,11 @@ jobs:
         env:
           YOLLAR: ${{ github.event.inputs.yollar }}
         run: python -m tarayici.teshis $YOLLAR
-      - name: Deneme taraması (Bursa, kaydedilmez)
-        run: |
-          python -m tarayici --il bursa --veri-dizini "$RUNNER_TEMP/deneme" --olay-dosyasi "$RUNNER_TEMP/olay.json"
-          python - <<'PY'
-          import json, os
-          d = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "deneme", "durum.json")))
-          for slug, b in d["belediyeler"].items():
-              print(f"{b['ad']} [{b['tur']}] {len(b['hizmetler'])} hizmet")
-          PY
+      # Kaydetmeden tam deneme taraması; sonuç indirilebilir dosya (artifact) olarak saklanır.
+      - name: Deneme taraması (kaydedilmez)
+        run: python -m tarayici --veri-dizini "$RUNNER_TEMP/deneme" --olay-dosyasi "$RUNNER_TEMP/deneme/olaylar_yeni.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deneme-taramasi
+          path: ${{ runner.temp }}/deneme/
+          retention-days: 3

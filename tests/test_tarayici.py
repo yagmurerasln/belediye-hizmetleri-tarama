@@ -38,8 +38,12 @@ def test_belediye_linkleri_sayilari_temizler():
 
 def test_hizmetler_ada_gore_anahtarlanir():
     h = ayristir.hizmetler(oku("yildirim-belediyesi.html"), "yildirim-belediyesi")
-    assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "borc-islemleri",
-                                      "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar", "imar-durumu-sorgulama"]
+    # Dış siteye giden ama e-Devlet hizmet sınıfını taşıyan link (CİMER) sayılır; sınıfsız kurum linki sayılmaz.
+    assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "bilgi-edinme-basvurusu-ve-sorgulamasi",
+                                      "borc-islemleri", "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar",
+                                      "imar-durumu-sorgulama"]
+    assert h[1].url == "https://www.cimer.gov.tr/?bim=abc"
+    h = h[:1] + h[2:]
     assert h[5].baslik == "İmar Durumu Sorgulama"
     # Göreli linkler tam adrese çevrilir; belediye önekiyle başlamayan hizmet linkleri de alınır.
     assert h[1].url == "https://www.turkiye.gov.tr/yildirim-belediyesi-borc-islemleri-v3"
@@ -73,6 +77,8 @@ def test_belediye_adi_basliktan():
     ("Kırıkkale", "Kırıkkale Belediyesi", turler.IL),
     ("Kırıkkale", "Yahşihan Belediyesi", turler.ILCE),
     ("Mersin", "Yenişehir Belediyesi", turler.ILCE),
+    ("Zonguldak", "Karadeniz Ereğli Belediyesi", turler.ILCE),
+    ("Gümüşhane", "Tekke Belediyesi", turler.BELDE),
 ])
 def test_tur_belirle(il, ad, beklenen):
     assert turler.tur_belirle(il, ad) == beklenen
@@ -192,7 +198,7 @@ def test_uctan_uca(sunucu, tmp_path):
     assert set(durum["belediyeler"]) == {"bursa-buyuksehir-belediyesi", "bursa-yenisehir-belediyesi",
                                          "yildirim-belediyesi", "nilufer-belediyesi", "kirikkale-belediyesi"}
     assert durum["belediyeler"]["bursa-yenisehir-belediyesi"]["tur"] == "ilce"
-    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 6
+    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 7
     assert durum["belediyeler"]["kirikkale-belediyesi"]["tur"] == "il"
     assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []
     haric = json.loads((veri / "haric_tutulanlar.json").read_text("utf-8"))
@@ -352,3 +358,25 @@ def test_excel_degistiyse_e_postaya_eklenir(monkeypatch, tmp_path):
 
     rapor.write_text(json.dumps({"degisiklikler": [], "uyarilar": []}), "utf-8")
     assert bildirim.excel_eki() is None
+
+
+def test_once_haric_tutulan_belediye_yeni_eklendi_sayilmaz(tmp_path):
+    from tarayici.calistir import kaydet
+    veri = tmp_path / "veri"
+    s1 = fark.TaramaSonucu("t1", {"Bursa"}, [fark.BelediyeSonucu("a", "A", "Bursa", "ilce", "u", [])])
+    kaydet(veri, s1, [{"belediye": "b", "ad": "B", "il": "Bursa"}], "t1")
+    s2 = fark.TaramaSonucu("t2", {"Bursa"}, [fark.BelediyeSonucu("a", "A", "Bursa", "ilce", "u", []),
+                                             fark.BelediyeSonucu("b", "B", "Bursa", "ilce", "u", []),
+                                             fark.BelediyeSonucu("c", "C", "Bursa", "ilce", "u", [])])
+    ozet = kaydet(veri, s2, [], "t2")
+    assert [o["belediye"] for o in ozet["olaylar"]] == ["c"]
+
+
+def test_ayristirici_surumu_degisince_hizmet_farki_bildirilmez():
+    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç")]}))
+    d1["ayristirici_surumu"] = 1  # eski sürümle kaydedilmiş durum
+    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç"), ("cimer", "Bilgi Edinme")], "b": []}))
+    assert [o["tur"] for o in olaylar] == ["BELEDIYE_EKLENDI"]
+    assert "cimer" in d2["belediyeler"]["a"]["hizmetler"]
+    _, olaylar, _ = fark.uygula(d2, sonuc("t3", {"a": [("borc", "Borç")], "b": []}))
+    assert [o["tur"] for o in olaylar] == ["HIZMET_KALDIRILDI"]
