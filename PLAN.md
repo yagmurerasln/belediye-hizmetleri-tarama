@@ -9,7 +9,7 @@ belediyeleri birbiriyle **karşılaştırabilmek**.
 | Konu | Karar |
 |---|---|
 | Barındırma | **GitHub Pages** (statik site, sunucu yok) |
-| Zamanlama | **GitHub Actions** cron, her gün 06:17, 12:17, 18:17 |
+| Zamanlama | **GitHub Actions**, günde bir tarama (06:17; atlanırsa 12:17 veya 18:17 yedek) |
 | Veri saklama | Repo içinde `docs/veri/*.json` (git geçmişi = ek yedek) |
 | Tarayıcı | Python 3.12 + httpx + selectolax |
 | Arayüz | Saf HTML/CSS/JS, derleme adımı yok |

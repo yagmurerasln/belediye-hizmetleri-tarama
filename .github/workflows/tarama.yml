@@ -1,8 +1,8 @@
 name: Belediye taraması
 
 on:
-  # GitHub zamanlanmış görevleri yoğunlukta geciktirebilir veya atlayabilir; günde üç deneme yapılır.
-  # Bir önceki taramadan 2 saat geçmediyse tarama atlanır (gecikmeli çalıştırmalar üst üste binmesin).
+  # Tarama günde bir kez yapılır. GitHub zamanlanmış görevleri yoğunlukta atlayabildiği için günde üç kez
+  # denenir; o gün tarama zaten yapıldıysa sonraki denemeler hiçbir şey yapmadan biter (--gunde-bir).
   schedule:
     - cron: "17 3 * * *"    # 06:17 (Türkiye saati)
     - cron: "17 9 * * *"    # 12:17
@@ -49,7 +49,7 @@ jobs:
           for i in $IL; do ARG="$ARG --il $i"; done
           # Siteden gelen isteklerde art arda taramayı engelle.
           if [ "$KAYNAK" = "site" ]; then ARG="$ARG --en-az-aralik 30"; fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then ARG="$ARG --en-az-aralik 120"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARG="$ARG --gunde-bir"; fi
           python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG
 
       - name: Sonuçları kaydet

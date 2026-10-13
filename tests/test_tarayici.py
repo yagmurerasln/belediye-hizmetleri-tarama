@@ -311,3 +311,15 @@ def test_en_az_aralik_dolmadan_tarama_atlanir(tmp_path):
     # Erişilemeyen adres: tarama başlasaydı 1 dönerdi.
     assert main(["--veri-dizini", str(veri), "--taban-url", "http://127.0.0.1:9", "--en-az-aralik", "30"]) == 0
     assert not (veri / "durum.json").exists()
+
+
+def test_gunde_bir_bugun_taranduysa_atlanir(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    veri = tmp_path / "veri"
+    veri.mkdir()
+    simdi = datetime.now(timezone.utc)
+    arg = ["--veri-dizini", str(veri), "--taban-url", "http://127.0.0.1:9", "--bekleme", "0", "--gunde-bir"]
+    (veri / "taramalar.json").write_text(json.dumps([{"bitis": simdi.isoformat()}]), "utf-8")
+    assert main(arg) == 0  # bugün taranmış: erişilemeyen adrese hiç gidilmez
+    (veri / "taramalar.json").write_text(json.dumps([{"bitis": (simdi - timedelta(days=2)).isoformat()}]), "utf-8")
+    assert main(arg) == 1  # dün/önceki gün: tarama denenir (adres erişilemez -> 1)
