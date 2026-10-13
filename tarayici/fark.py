@@ -6,6 +6,7 @@ Ağ erişimi yoktur; sadece veri yapıları üzerinde çalışır, bu yüzden ko
 from dataclasses import dataclass, field
 
 from .ayristir import Hizmet
+from .metin import sadelestir
 
 BELEDIYE_EKLENDI = "BELEDIYE_EKLENDI"
 BELEDIYE_CIKARILDI = "BELEDIYE_CIKARILDI"
@@ -36,6 +37,12 @@ class TaramaSonucu:
 def _olay(tur, zaman, onceki, bel, **ek):
     return {"tur": tur, "tespit": zaman, "onceki": onceki,
             "belediye": bel["slug"], "belediye_adi": bel["ad"], "il": bel["il"], **ek}
+
+
+def yazim_farki_mi(olay: dict) -> bool:
+    """Sadece yazımı değişen hizmet adı (örn. 'Sureti(Rayiç' -> 'Sureti (Rayiç') gerçek bir değişiklik değildir."""
+    return (olay["tur"] == HIZMET_ADI_DEGISTI and "eski_anahtar" not in olay
+            and sadelestir(olay.get("eski", "")) == sadelestir(olay.get("yeni", "")))
 
 
 def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dict]]:
@@ -90,10 +97,9 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
         for h in b.hizmetler:
             e = eski_hizmetler.get(h.anahtar)
             if e is not None:
+                # Anahtar aynıysa ad en fazla yazım olarak değişmiştir (boşluk, noktalama, büyük/küçük harf);
+                # bu bir değişiklik sayılmaz, ad sessizce güncellenir.
                 yeni_hizmetler[h.anahtar] = {**e, "baslik": h.baslik, "url": h.url}
-                if e["baslik"] != h.baslik:  # sadece yazım farkı (büyük/küçük harf, boşluk)
-                    olaylar.append(_olay(HIZMET_ADI_DEGISTI, z, onceki_zaman, meta, anahtar=h.anahtar,
-                                         eski=e["baslik"], yeni=h.baslik, baslik=h.baslik, url=h.url))
             elif h.url in adresle:
                 eski_anahtar = adresle.pop(h.url)
                 tasinan.add(eski_anahtar)

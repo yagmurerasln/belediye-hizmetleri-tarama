@@ -7,7 +7,7 @@ import os
 import random
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -134,7 +134,8 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, haric: list[dict], basla
     ilk = not durum.get("belediyeler")
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc)
 
-    tum_olaylar = olaylar + _oku(veri_dizini / "olaylar.json", [])
+    # Eski sürümün kaydettiği yazım farkı kayıtlarını temizle.
+    tum_olaylar = olaylar + [o for o in _oku(veri_dizini / "olaylar.json", []) if not fark.yazim_farki_mi(o)]
     ozet = {
         "baslangic": baslangic,
         "bitis": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -174,6 +175,17 @@ def _ozet_yazdir(ozet: dict):
             f.write(metin + "\n")
 
 
+TR_SAATI = timezone(timedelta(hours=3))
+
+
+def _bugun_tarandi(veri_dizini: Path) -> bool:
+    taramalar = _oku(veri_dizini / "taramalar.json", [])
+    if not taramalar:
+        return False
+    son = datetime.fromisoformat(taramalar[0]["bitis"]).astimezone(TR_SAATI).date()
+    return son == datetime.now(TR_SAATI).date()
+
+
 def _son_taramadan_beri(veri_dizini: Path) -> int | None:
     taramalar = _oku(veri_dizini / "taramalar.json", [])
     if not taramalar:
@@ -196,11 +208,16 @@ def main(argv: list[str] | None = None) -> int:
                    help="Bu taramada bulunan değişiklikleri bu dosyaya yaz (bildirim adımı için)")
     p.add_argument("--en-az-aralik", type=int, default=0, metavar="DAKIKA",
                    help="Son tarama bu kadar dakika içinde bittiyse yeniden tarama (siteden tetiklemede kullanılır)")
+    p.add_argument("--gunde-bir", action="store_true",
+                   help="Bugün (Türkiye saatiyle) zaten tarama yapıldıysa yeniden tarama (zamanlanmış çalıştırmalar için)")
     p.add_argument("--taban-url", default=VARSAYILAN_TABAN, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
 
     if a.html_kaydet:
         a.html_kaydet.mkdir(parents=True, exist_ok=True)
+    if a.gunde_bir and _bugun_tarandi(a.veri_dizini):
+        print("Bugün zaten tarama yapıldı; tarama atlandı.")
+        return 0
     if a.en_az_aralik and (gecen := _son_taramadan_beri(a.veri_dizini)) is not None and gecen < a.en_az_aralik:
         print(f"Son tarama {gecen} dakika önce yapıldı (en az {a.en_az_aralik} dk beklenmeli); tarama atlandı.")
         return 0
