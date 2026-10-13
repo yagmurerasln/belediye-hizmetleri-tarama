@@ -38,12 +38,9 @@ def test_belediye_linkleri_sayilari_temizler():
 
 def test_hizmetler_ada_gore_anahtarlanir():
     h = ayristir.hizmetler(oku("yildirim-belediyesi.html"), "yildirim-belediyesi")
-    # Dış siteye giden ama e-Devlet hizmet sınıfını taşıyan link (CİMER) sayılır; sınıfsız kurum linki sayılmaz.
-    assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "bilgi-edinme-basvurusu-ve-sorgulamasi",
-                                      "borc-islemleri", "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar",
-                                      "imar-durumu-sorgulama"]
-    assert h[1].url == "https://www.cimer.gov.tr/?bim=abc"
-    h = h[:1] + h[2:]
+    # Dış siteye giden linkler (CİMER'e giden Bilgi Edinme, kurum sitesi) e-Devlet sayısına girmez.
+    assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "borc-islemleri",
+                                      "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar", "imar-durumu-sorgulama"]
     assert h[5].baslik == "İmar Durumu Sorgulama"
     # Göreli linkler tam adrese çevrilir; belediye önekiyle başlamayan hizmet linkleri de alınır.
     assert h[1].url == "https://www.turkiye.gov.tr/yildirim-belediyesi-borc-islemleri-v3"
@@ -198,7 +195,7 @@ def test_uctan_uca(sunucu, tmp_path):
     assert set(durum["belediyeler"]) == {"bursa-buyuksehir-belediyesi", "bursa-yenisehir-belediyesi",
                                          "yildirim-belediyesi", "nilufer-belediyesi", "kirikkale-belediyesi"}
     assert durum["belediyeler"]["bursa-yenisehir-belediyesi"]["tur"] == "ilce"
-    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 7
+    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 6
     assert durum["belediyeler"]["kirikkale-belediyesi"]["tur"] == "il"
     assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []
     haric = json.loads((veri / "haric_tutulanlar.json").read_text("utf-8"))
@@ -374,7 +371,7 @@ def test_once_haric_tutulan_belediye_yeni_eklendi_sayilmaz(tmp_path):
 
 def test_ayristirici_surumu_degisince_hizmet_farki_bildirilmez():
     d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç")]}))
-    d1["ayristirici_surumu"] = 1  # eski sürümle kaydedilmiş durum
+    d1["ayristirici_surumu"] = fark.AYRISTIRICI_SURUMU - 1  # eski sürümle kaydedilmiş durum
     d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç"), ("cimer", "Bilgi Edinme")], "b": []}))
     assert [o["tur"] for o in olaylar] == ["BELEDIYE_EKLENDI"]
     assert "cimer" in d2["belediyeler"]["a"]["hizmetler"]

@@ -52,7 +52,7 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
     """
     ilk_tarama = not durum.get("belediyeler")
     # Ayrıştırıcı değiştiyse hizmet farkları okuma farkıdır, gerçek değişiklik değildir.
-    yeniden_baz = not ilk_tarama and durum.get("ayristirici_surumu", 1) != AYRISTIRICI_SURUMU
+    yeniden_baz = not ilk_tarama and durum.get("ayristirici_surumu", AYRISTIRICI_SURUMU) != AYRISTIRICI_SURUMU
     eski = durum.get("belediyeler", {})
     yeni = {slug: dict(b) for slug, b in eski.items()}
     olaylar: list[dict] = []
