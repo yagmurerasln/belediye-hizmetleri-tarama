@@ -11,7 +11,7 @@ Kaynak: <https://www.turkiye.gov.tr/belediyeler>
 ## Nasıl çalışır?
 
 ```
-GitHub Actions (her gün 06:17)        GitHub Pages
+GitHub Actions (06:17·12:17·18:17)    GitHub Pages
 ┌──────────────────────────────┐      ┌──────────────────────────┐
 │ python -m tarayici           │      │ docs/index.html          │
 │  1. /belediyeler → iller     │      │  Son değişiklikler       │
