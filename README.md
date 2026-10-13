@@ -144,6 +144,7 @@ Testler: `pip install -r requirements-dev.txt && python -m pytest`
 | `olaylar.json` | Tüm değişiklikler (yeniden eskiye): `HIZMET_EKLENDI`, `HIZMET_KALDIRILDI`, `HIZMET_ADI_DEGISTI`, `BELEDIYE_EKLENDI`, `BELEDIYE_CIKARILDI` |
 | `taramalar.json` | Tarama geçmişi, sayılar ve hatalar |
 | `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler |
+| `adresler.json` | İl il belediye adres sözlüğü: il belediyesi ve ilçe belediyelerinin "Tüm Hizmetler" adresleri |
 
 Hizmetler belediyeler arasında **e-Devlet'teki standart adlarına** göre eşleştirilir. Aynı hizmet farklı
 belediyelerde farklı adreslerde olabiliyor; örneğin "Borç İşlemleri" Yıldırım'da `borc-islemleri-v3`, Nilüfer'de

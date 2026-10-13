@@ -435,3 +435,36 @@ def test_webhook_basarisizsa_smtp_yedek_olarak_gonderir(monkeypatch):
     # n8n'e ulaşılamazsa SMTP devreye girer.
     monkeypatch.setattr(bildirim.httpx, "post", lambda url, **k: Yanit(True))
     assert bildirim.bildir(OLAYLAR) == 0 and len(_SahteSMTP.gonderilen) == 1
+
+
+def test_il_menusu_okunamasa_da_il_adindan_uretilen_adresle_taranir(sunucu, tmp_path):
+    taban, kok = sunucu
+    (kok / "belediyeler.html").unlink()  # /belediyeler sayfası açılmıyor
+    veri = tmp_path / "veri"
+    assert main(["--veri-dizini", str(veri), "--taban-url", taban, "--bekleme", "0", "--il", "bursa"]) == 0
+    durum = json.loads((veri / "durum.json").read_text("utf-8"))
+    assert "yildirim-belediyesi" in durum["belediyeler"]
+    tarama = json.loads((veri / "taramalar.json").read_text("utf-8"))[0]
+    assert any(h["belediye"] == "belediyeler" for h in tarama["hatalar"])
+
+
+def test_81_il_adindan_sayfa_adresi_uretilir():
+    from tarayici import turler
+    adresler = turler.il_sayfalari()
+    assert len(adresler) == 81
+    assert adresler["sanliurfa"] == "Şanlıurfa" and adresler["kahramanmaras"] == "Kahramanmaraş"
+    assert adresler["igdir"] == "Iğdır" and adresler["istanbul"] == "İstanbul"
+
+
+def test_adres_sozlugu_il_ve_ilce_belediyelerini_ayirir():
+    from tarayici.calistir import adres_sozlugu
+    durum = {"belediyeler": {
+        "bursa-buyuksehir-belediyesi": {"ad": "Bursa Büyükşehir Belediyesi", "il": "Bursa", "tur": "buyuksehir"},
+        "yildirim-belediyesi": {"ad": "Yıldırım Belediyesi", "il": "Bursa", "tur": "ilce"},
+        "bilecik-belediyesi": {"ad": "Bilecik Belediyesi", "il": "Bilecik", "tur": "il"}}}
+    s = adres_sozlugu(durum)
+    assert list(s) == ["Bilecik", "Bursa"]
+    assert s["Bilecik"]["il_belediyesi"] == {
+        "Bilecik Belediyesi": "https://www.turkiye.gov.tr/bilecik-belediyesi?belediye=TumHizmetler"}
+    assert s["Bursa"]["ilce_belediyeleri"] == {
+        "Yıldırım Belediyesi": "https://www.turkiye.gov.tr/yildirim-belediyesi?belediye=TumHizmetler"}

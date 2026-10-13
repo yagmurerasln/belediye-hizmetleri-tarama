@@ -30,6 +30,12 @@ def il_adi_bul(metin: str) -> str | None:
     return iller.get(anahtar)
 
 
+def il_sayfalari() -> dict[str, str]:
+    """81 ilin adından il sayfası adresleri: {'kahramanmaras': 'Kahramanmaraş'} -> /kahramanmaras-belediyeleri."""
+    iller, _, _ = _referans()
+    return {anahtar.replace(" ", "-"): il for anahtar, il in iller.items()}
+
+
 def tur_belirle(il: str, belediye_adi: str) -> str:
     _, ilceler, buyuksehirler = _referans()
     ad = sadelestir(belediye_adi)
