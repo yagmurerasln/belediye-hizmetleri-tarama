@@ -193,7 +193,7 @@ function olayListesi(olaylar, { belediyeGoster = true } = {}) {
       ? `<div class="kim">${belLink(o.belediye, o.belediye_adi)} · ${kacis(o.il)}</div>` : `<div class="kim">${kacis(o.il)}</div>`;
     return `<li><span><span class="rozet ${o.tur}">${OLAYLAR[o.tur] ?? o.tur}</span></span>
       <div><div class="ne">${ne}</div>${kim}</div>
-      <span class="zaman" title="Tespit: ${tarih(o.tespit, true)}">${aralik(o.onceki, o.tespit)}</span></li>`;
+      <a class="zaman" href="#/tarama/${encodeURIComponent(o.tespit)}" title="Bu değişikliği bulan taramayı aç (${tarih(o.tespit, true)})">${aralik(o.onceki, o.tespit)}</a></li>`;
   }).join("") + `</ul>`;
 }
 
@@ -212,13 +212,15 @@ function sayfaAna() {
   icerik.innerHTML = sayfaBaslik("Son Değişiklikler",
       "Belediyelerin e-Devlet hizmetlerinde tespit edilen eklemeler ve çıkarmalar") + bilgi + `
     <div class="ozet">
-      <div class="kart"><div class="sayi">${sayi(D.belediyeSayisi)}</div><div class="etiket">İzlenen belediye</div></div>
-      <div class="kart"><div class="sayi">${sayi(toplamHizmet)}</div><div class="etiket">Toplam hizmet kaydı</div></div>
-      <div class="kart"><div class="sayi">${sayi(D.katalog.size)}</div><div class="etiket">Farklı hizmet çeşidi</div></div>
-      <div class="kart yesil"><div class="sayi">${sayi(say("HIZMET_EKLENDI"))}</div><div class="etiket">Son 30 günde eklenen</div></div>
-      <div class="kart kirmizi"><div class="sayi">${sayi(say("HIZMET_KALDIRILDI"))}</div><div class="etiket">Son 30 günde kaldırılan</div></div>
+      <a class="kart tik" href="#/belediyeler" title="Belediyeler listesini aç"><div class="sayi">${sayi(D.belediyeSayisi)}</div><div class="etiket">İzlenen belediye →</div></a>
+      <a class="kart tik" href="#/belediyeler" title="Belediyeleri hizmet sayısına göre gör"><div class="sayi">${sayi(toplamHizmet)}</div><div class="etiket">Toplam hizmet kaydı →</div></a>
+      <a class="kart tik" href="#/hizmetler" title="Hizmet çeşitlerini ve yaygınlıklarını gör"><div class="sayi">${sayi(D.katalog.size)}</div><div class="etiket">Farklı hizmet çeşidi →</div></a>
+      <button type="button" class="kart tik yesil" data-filtre="HIZMET_EKLENDI" title="Listeyi son 30 günde eklenen hizmetlere süz">
+        <div class="sayi">${sayi(say("HIZMET_EKLENDI"))}</div><div class="etiket">Son 30 günde eklenen</div></button>
+      <button type="button" class="kart tik kirmizi" data-filtre="HIZMET_KALDIRILDI" title="Listeyi son 30 günde kaldırılan hizmetlere süz">
+        <div class="sayi">${sayi(say("HIZMET_KALDIRILDI"))}</div><div class="etiket">Son 30 günde kaldırılan</div></button>
     </div>
-    <div class="kart">
+    <div class="kart" id="liste-karti">
       <div class="suzgec">
         <input type="search" id="f-arama" placeholder="Belediye veya hizmet ara…" value="${kacis(anaDurum.arama)}" aria-label="Ara">
         <select id="f-il" aria-label="İl">${secenekler(iller().map((i) => [i, i]), anaDurum.il, "Tüm iller")}</select>
@@ -241,10 +243,25 @@ function sayfaAna() {
     $("#liste").innerHTML = `<p class="soluk kucuk-yazi">${sayi(s.length)} değişiklik</p>` + olayListesi(s.slice(0, anaDurum.limit)) +
       (s.length > anaDurum.limit ? `<p class="orta"><button class="dugme ikincil" id="daha">Daha fazla göster</button></p>` : "");
     $("#daha")?.addEventListener("click", () => { anaDurum.limit += 200; ciz(); });
+    icerik.querySelectorAll("[data-filtre]").forEach((k) => {
+      const secili = anaDurum.tur === k.dataset.filtre && anaDurum.gun === "30";
+      k.classList.toggle("secili", secili);
+      k.setAttribute("aria-pressed", String(secili));
+    });
   };
   for (const [id, alan] of [["f-arama", "arama"], ["f-il", "il"], ["f-tur", "tur"], ["f-btur", "btur"], ["f-gun", "gun"]]) {
     $("#" + id).addEventListener("input", (e) => { anaDurum[alan] = e.target.value; anaDurum.limit = 200; ciz(); });
   }
+  icerik.querySelectorAll("[data-filtre]").forEach((k) => k.addEventListener("click", () => {
+    const kapat = anaDurum.tur === k.dataset.filtre && anaDurum.gun === "30";
+    anaDurum.tur = kapat ? "" : k.dataset.filtre;
+    anaDurum.gun = "30";
+    anaDurum.limit = 200;
+    $("#f-tur").value = anaDurum.tur;
+    $("#f-gun").value = anaDurum.gun;
+    ciz();
+    if (!kapat) $("#liste-karti").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
   ciz();
 }
 
@@ -567,20 +584,87 @@ function sayfaKarsilastir(parametreler) {
   ]));
 }
 
+function taramaOlaylari(t) {
+  return D.olaylar.filter((o) => o.tespit === t.baslangic);
+}
+function olaySayaci(olaylar) {
+  const say = (t) => olaylar.filter((o) => o.tur === t).length;
+  return { eklendi: say("HIZMET_EKLENDI") + say("BELEDIYE_EKLENDI"), kaldirildi: say("HIZMET_KALDIRILDI") + say("BELEDIYE_CIKARILDI"),
+    degisti: say("HIZMET_ADI_DEGISTI") };
+}
+const taramaLinki = (t) => `#/tarama/${encodeURIComponent(t.baslangic)}`;
+
 function sayfaTaramalar() {
-  icerik.innerHTML = sayfaBaslik("Taramalar", "Otomatik taramaların geçmişi ve karşılaşılan hatalar",
+  icerik.innerHTML = sayfaBaslik("Taramalar", "Her satıra tıklayarak o taramada bulunan değişiklikleri görebilirsiniz",
       `<a class="dugme ikincil" href="veri/haric_tutulanlar.json" target="_blank">Hariç tutulan beldeler</a>`) + `
-    <div class="kart"><div class="tablo-kap"><table><thead><tr><th>Tarih</th><th class="sag">Süre</th><th class="sag">İl</th>
-      <th class="sag">Belediye</th><th class="sag">Hizmet</th><th class="sag">Değişiklik</th><th>Hatalar</th></tr></thead><tbody>
+    <div class="kart"><div class="tablo-kap"><table id="taramalar"><thead><tr><th>Tarih</th><th class="sag">Süre</th>
+      <th class="sag">Belediye</th><th class="sag">Hizmet</th><th>Değişiklikler</th><th class="sag">Hata</th><th></th></tr></thead><tbody>
       ${D.taramalar.map((t) => {
-        const sure = Math.round((new Date(t.bitis) - new Date(t.baslangic)) / 60000);
-        return `<tr><td>${tarih(t.baslangic, true)} ${t.ilk_tarama ? `<span class="rozet gri">ilk tarama</span>` : ""}</td>
-          <td class="sag">${sure} dk</td><td class="sag">${t.il_sayisi}</td><td class="sag">${sayi(t.belediye_sayisi)}</td>
-          <td class="sag">${sayi(t.hizmet_sayisi)}</td><td class="sag">${t.olay_sayisi}</td>
-          <td>${t.hata_sayisi ? `<details><summary>${t.hata_sayisi} hata</summary><ul class="kucuk-yazi">${t.hatalar
-            .map((h) => `<li><code>${kacis(h.belediye)}</code>: ${kacis(h.hata)}</li>`).join("")}</ul></details>` : `<span class="soluk">—</span>`}</td></tr>`;
+        const sure = Math.max(1, Math.round((new Date(t.bitis) - new Date(t.baslangic)) / 60000));
+        const o = taramaOlaylari(t), c = olaySayaci(o);
+        const degisiklik = t.ilk_tarama ? `<span class="rozet gri">ilk tarama · başlangıç</span>`
+          : !o.length ? `<span class="soluk">Değişiklik yok</span>`
+          : [c.eklendi && `<span class="rozet HIZMET_EKLENDI">${c.eklendi} eklendi</span>`,
+             c.kaldirildi && `<span class="rozet HIZMET_KALDIRILDI">${c.kaldirildi} kaldırıldı</span>`,
+             c.degisti && `<span class="rozet HIZMET_ADI_DEGISTI">${c.degisti} adı değişti</span>`].filter(Boolean).join(" ");
+        return `<tr class="tik-satir" data-href="${taramaLinki(t)}" tabindex="0">
+          <td><a href="${taramaLinki(t)}">${tarih(t.baslangic, true)}</a></td><td class="sag">${sure} dk</td>
+          <td class="sag">${sayi(t.belediye_sayisi)}</td><td class="sag">${sayi(t.hizmet_sayisi)}</td><td>${degisiklik}</td>
+          <td class="sag">${t.hata_sayisi ? `<span class="rozet HIZMET_KALDIRILDI">${t.hata_sayisi}</span>` : `<span class="soluk">—</span>`}</td>
+          <td class="sag soluk">›</td></tr>`;
       }).join("")}
     </tbody></table></div></div>`;
+  icerik.querySelectorAll("tr[data-href]").forEach((tr) => {
+    tr.addEventListener("click", (e) => { if (!e.target.closest("a")) location.hash = tr.dataset.href; });
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = tr.dataset.href; });
+  });
+}
+
+const taramaDurum = { tur: "" };
+
+function sayfaTarama(baslangic) {
+  const sira = D.taramalar.findIndex((t) => t.baslangic === baslangic);
+  const t = D.taramalar[sira];
+  if (!t) { icerik.innerHTML = `<p class="bos">Tarama bulunamadı. <a href="#/taramalar">Taramalara dön</a></p>`; return; }
+  const olaylar = taramaOlaylari(t), c = olaySayaci(olaylar);
+  const yeni = D.taramalar[sira - 1], eski = D.taramalar[sira + 1];  // liste yeniden eskiye sıralı
+  const sure = Math.max(1, Math.round((new Date(t.bitis) - new Date(t.baslangic)) / 60000));
+
+  icerik.innerHTML = `<div class="ekmek"><a href="#/taramalar">Taramalar</a> › ${tarih(t.baslangic, true)}</div>` +
+    sayfaBaslik(`${tarih(t.baslangic, true)} taraması`,
+      `${sayi(t.belediye_sayisi)} belediye · ${sayi(t.hizmet_sayisi)} hizmet · ${sure} dk` +
+      (eski ? ` · bir önceki tarama: ${tarih(eski.baslangic, true)}` : ""),
+      `<div class="suzgec">${eski ? `<a class="dugme ikincil" href="${taramaLinki(eski)}">‹ Önceki tarama</a>` : ""}
+        ${yeni ? `<a class="dugme ikincil" href="${taramaLinki(yeni)}">Sonraki tarama ›</a>` : ""}</div>`) +
+    (t.ilk_tarama ? `<div class="uyari">Bu ilk taramadır; o günkü durum başlangıç olarak kaydedildi, değişiklik hesaplanmadı.</div>` : "") + `
+    <div class="ozet">
+      ${[["", "Tüm değişiklikler", olaylar.length, ""], ["eklendi", "Eklenen", c.eklendi, "yesil"],
+         ["kaldirildi", "Kaldırılan", c.kaldirildi, "kirmizi"], ["degisti", "Adı değişen", c.degisti, ""]]
+        .map(([d, e, n, r]) => `<button type="button" class="kart tik ${r}" data-tf="${d}"><div class="sayi">${n}</div><div class="etiket">${e}</div></button>`).join("")}
+      <div class="kart${t.hata_sayisi ? " kirmizi" : ""}"><div class="sayi">${t.hata_sayisi}</div><div class="etiket">Okunamayan sayfa</div></div>
+    </div>
+    <div class="kart"><h2>Değişiklikler</h2>
+      <div class="suzgec"><input type="search" id="t-arama" placeholder="Belediye veya hizmet ara…" aria-label="Ara"></div>
+      <div id="t-liste"></div></div>
+    ${t.hata_sayisi ? `<div class="kart"><h2>Okunamayan sayfalar</h2>
+      <p class="soluk kucuk-yazi">Bu belediyelerde önceki taramanın verisi korundu; bir sonraki taramada yeniden denenir.</p>
+      <ul class="kucuk-yazi">${t.hatalar.map((h) => `<li>${belediye(h.belediye) ? belLink(h.belediye) : `<code>${kacis(h.belediye)}</code>`}: ${kacis(h.hata)}</li>`).join("")}</ul></div>` : ""}`;
+
+  const grup = { eklendi: ["HIZMET_EKLENDI", "BELEDIYE_EKLENDI"], kaldirildi: ["HIZMET_KALDIRILDI", "BELEDIYE_CIKARILDI"], degisti: ["HIZMET_ADI_DEGISTI"] };
+  const ciz = () => {
+    const q = kucuk($("#t-arama").value.trim());
+    const s = olaylar.filter((o) => (!taramaDurum.tur || grup[taramaDurum.tur].includes(o.tur)) &&
+      (!q || kucuk(`${o.belediye_adi} ${o.il} ${o.baslik ?? ""} ${o.eski ?? ""}`).includes(q)));
+    $("#t-liste").innerHTML = olaylar.length ? olayListesi(s)
+      : `<p class="bos">${t.ilk_tarama ? "İlk taramada değişiklik hesaplanmaz." : "Bu taramada değişiklik bulunmadı."}</p>`;
+    icerik.querySelectorAll("[data-tf]").forEach((k) => {
+      k.classList.toggle("secili", k.dataset.tf === taramaDurum.tur);
+      k.setAttribute("aria-pressed", String(k.dataset.tf === taramaDurum.tur));
+    });
+  };
+  icerik.querySelectorAll("[data-tf]").forEach((k) => k.addEventListener("click", () => { taramaDurum.tur = k.dataset.tf; ciz(); }));
+  $("#t-arama").addEventListener("input", ciz);
+  ciz();
 }
 
 function sayfaBos() {
@@ -677,7 +761,8 @@ function yonlendir() {
   const [sayfa, ...parca] = yol.split("/");
   const deger = decodeURIComponent(parca.join("/"));
   document.querySelectorAll("#menu a").forEach((a) => {
-    const aktif = a.dataset.sayfa === sayfa || (sayfa === "belediye" && a.dataset.sayfa === "belediyeler") || (sayfa === "hizmet" && a.dataset.sayfa === "hizmetler");
+    const aktif = a.dataset.sayfa === sayfa || (sayfa === "belediye" && a.dataset.sayfa === "belediyeler") || (sayfa === "hizmet" && a.dataset.sayfa === "hizmetler")
+      || (sayfa === "tarama" && a.dataset.sayfa === "taramalar");
     a.classList.toggle("aktif", aktif);
     aktif ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
@@ -687,6 +772,7 @@ function yonlendir() {
     "": sayfaAna, belediyeler: sayfaBelediyeler, belediye: () => sayfaBelediye(deger),
     hizmetler: sayfaHizmetler, hizmet: () => sayfaHizmet(deger),
     karsilastir: () => sayfaKarsilastir(new URLSearchParams(sorgu)), taramalar: sayfaTaramalar,
+    tarama: () => sayfaTarama(deger),
   };
   (sayfalar[sayfa] ?? sayfaAna)();
   window.scrollTo(0, 0);
