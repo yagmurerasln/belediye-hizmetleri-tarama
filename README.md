@@ -17,7 +17,7 @@ GitHub Actions (günde 1, 06:17)       GitHub Pages
 │  1. /belediyeler → iller     │      │  Son değişiklikler       │
 │  2. il → belediyeler         │ ───► │  Belediyeler / Detay     │
 │  3. belediye → hizmetler     │ JSON │  Hizmetler               │
-│  4. önceki durumla karşılaştır│      │  Karşılaştır (+ CSV)     │
+│  4. önceki durumla karşılaştır│      │  Karşılaştır (+ Excel)   │
 │  5. docs/veri/*.json commit  │      │  Taramalar               │
 └──────────────────────────────┘      └──────────────────────────┘
 ```
