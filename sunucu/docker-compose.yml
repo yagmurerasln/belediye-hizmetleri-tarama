@@ -1,0 +1,53 @@
+# Kendi sunucunuzda çalıştırma: tarama servisi + n8n (+ isteğe bağlı Cloudflare Tunnel).
+# Kurulum: sunucu/README.md
+#   cp .env.ornek .env   (düzenleyin)
+#   docker compose up -d --build
+#   Cloudflare Tunnel ile:  docker compose --profile cloudflare up -d --build
+
+services:
+  tarama:
+    build:
+      context: ..
+      dockerfile: sunucu/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${TARAMA_PORT:-8080}:8080"
+    environment:
+      SITE_URL: ${SITE_URL:-}
+      WEBHOOK_URL: http://n8n:5678/webhook/belediye-bildirim
+      WEBHOOK_ANAHTAR: ${WEBHOOK_ANAHTAR:?WEBHOOK_ANAHTAR .env dosyasında tanımlanmalı}
+      BILDIRIM_FILTRE: ${BILDIRIM_FILTRE:-}
+      EN_AZ_ARALIK: ${EN_AZ_ARALIK:-30}
+      TARAMA_ARGUMANLARI: ${TARAMA_ARGUMANLARI:-}
+    volumes:
+      # Tarama verisi, Excel çalışması ve yedekler. Excel'i ağdaki ortak klasörde tutmak için
+      # bu satırı örn. "/mnt/ortak/e-devlet:/veri/excel" şeklinde ayrıca bağlayabilirsiniz.
+      - ./veri:/veri
+
+  n8n:
+    image: ${N8N_IMAJ:-docker.n8n.io/n8nio/n8n:stable}
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      GENERIC_TIMEZONE: Europe/Istanbul
+      TZ: Europe/Istanbul
+      WEBHOOK_URL: ${N8N_ADRESI:-}
+      N8N_SECURE_COOKIE: ${N8N_SECURE_COOKIE:-false}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      # IPv6 kapalı sunucularda n8n açılmıyor; IPv4 üzerinden dinle.
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+    volumes:
+      - n8n_verisi:/home/node/.n8n
+      - ./n8n-is-akisi.json:/is-akisi/belediye-sunucu.json:ro
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: ["cloudflare"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+
+volumes:
+  n8n_verisi:

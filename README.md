@@ -115,6 +115,12 @@ yapıldıysa yeni tarama başlatılmaz; bu yüzden adres başkasının eline ge�
 3. **Adresi siteye yazın:** `docs/ayarlar.json` dosyasında `"tetikleme_url": "<kopyaladığınız adres>"`.
    Kaydedince başlıkta **Şimdi tara** butonu görünür. Tarama bitince sayfada "Sayfayı yenile" uyarısı çıkar.
 
+## Kendi sunucunuza taşıma
+
+Sistem GitHub olmadan, sürekli açık bir sunucuda da çalışır (tarama servisi + n8n, Docker ile tek komut).
+Site, "Şimdi tara" butonu, Excel güncellemesi ve e-posta aynı şekilde çalışır; GitHub token'ı gerekmez.
+Adımlar: [`sunucu/README.md`](sunucu/README.md).
+
 ## Kendi bilgisayarınızda çalıştırma
 
 ```bash

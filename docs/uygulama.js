@@ -690,11 +690,11 @@ function taramaButonunuKur(url) {
     try {
       // İçerik türü belirtilmez: tarayıcı ön kontrol (preflight) isteği göndermez.
       const yanit = await fetch(url, { method: "POST", body: JSON.stringify({ kaynak: "site" }) });
-      if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
+      // 409: tarama zaten sürüyor (kendi sunucusundaki servis); onu bekleriz.
+      if (!yanit.ok && yanit.status !== 409) throw new Error(`HTTP ${yanit.status}`);
     } catch (e) {
       dugme.disabled = false;
-      durumGoster("hata", `<span>Tarama başlatılamadı (${kacis(e.message)}). Tetikleme adresi (docs/ayarlar.json) ve
-        n8n / Worker ayarlarını kontrol edin.</span>`);
+      durumGoster("hata", `<span>Tarama başlatılamadı (${kacis(e.message)}). Biraz sonra tekrar deneyin.</span>`);
       return;
     }
     bekleyenYaz({ zaman: Date.now(), onceki });

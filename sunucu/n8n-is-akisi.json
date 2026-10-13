@@ -1,0 +1,274 @@
+{
+  "name": "Belediye Hizmetleri Tarama (sunucu)",
+  "nodes": [
+    {
+      "id": "4fabd925-d979-4afc-845c-b6813fc6032d",
+      "name": "Bildirim (tarama servisinden)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "f04f4b01-72de-4036-8bac-108b9cc2a759",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "belediye-bildirim",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "cf4bd753-fb9e-408a-92ef-43bb2703266b",
+      "name": "Ayarlar",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "25c4b913-f810-49eb-aded-31bdb922ad8f",
+              "name": "alicilar",
+              "type": "string",
+              "value": "ornek@ornek.com, ekip@ornek.com"
+            },
+            {
+              "id": "a949b5d8-5210-4afb-a278-f6443b34741f",
+              "name": "gonderen",
+              "type": "string",
+              "value": "Belediye Hizmetleri Tarama <gonderen@gmail.com>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "af61a7d4-b0a5-4c4d-932e-9ca3e4c4aa23",
+      "name": "Excel eki var mı?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d08be132-b1d1-43ec-b3ff-e246d45eb8a0",
+              "leftValue": "={{ $json.body.excel?.icerik ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b25acf0c-729d-4f19-9d31-78c46c4cab70",
+      "name": "Excel'i dosyaya çevir",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        200
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "body.excel.icerik",
+        "binaryPropertyName": "ek",
+        "options": {
+          "fileName": "={{ $('Ayarlar').item.json.body.excel.ad }}",
+          "mimeType": "={{ $('Ayarlar').item.json.body.excel.tur }}"
+        }
+      }
+    },
+    {
+      "id": "19870381-1166-4b4f-bbc0-466c4e687c11",
+      "name": "E-posta (Excel ekli)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1040,
+        200
+      ],
+      "parameters": {
+        "fromEmail": "={{ $('Ayarlar').item.json.gonderen }}",
+        "toEmail": "={{ $('Ayarlar').item.json.alicilar }}",
+        "subject": "={{ $('Ayarlar').item.json.body.konu }}",
+        "emailFormat": "both",
+        "text": "={{ $('Ayarlar').item.json.body.metin }}",
+        "html": "={{ $('Ayarlar').item.json.body.html }}",
+        "options": {
+          "appendAttribution": false,
+          "attachments": "ek"
+        }
+      }
+    },
+    {
+      "id": "6e1362ef-3f04-4d51-acf7-7603ebb5ddb0",
+      "name": "E-posta",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        400
+      ],
+      "parameters": {
+        "fromEmail": "={{ $('Ayarlar').item.json.gonderen }}",
+        "toEmail": "={{ $('Ayarlar').item.json.alicilar }}",
+        "subject": "={{ $('Ayarlar').item.json.body.konu }}",
+        "emailFormat": "both",
+        "text": "={{ $('Ayarlar').item.json.body.metin }}",
+        "html": "={{ $('Ayarlar').item.json.body.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "d71805e5-f671-4d19-a09a-22690895599d",
+      "name": "Her gün 06:17 ve 12:17",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "17 6,12 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f8b8a4db-510e-4673-b750-23d0e02d7c82",
+      "name": "Taramayı başlat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://tarama:8080/api/tara?tur=gunluk",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "9c9ead49-b37e-4233-b80d-f92c8b945301",
+      "name": "Not",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ],
+      "parameters": {
+        "width": 820,
+        "height": 260,
+        "content": "## Belediye Hizmetleri Tarama (sunucu)\n**Üst akış:** her gün 06:17'de tarama servisine taramayı başlatmasını söyler. 12:17'deki ikinci çalıştırma, sabah tarama yapıldıysa hiçbir şey yapmaz; sabah başarısız olduysa yeniden dener.\n\n**Alt akış:** tarama değişiklik bulunca (veya başarısız olunca) servis e-postanın hazır hâlini buraya gönderir.\n- *Bildirim* düğümü → Header Auth: Name `X-Bildirim-Anahtar`, Value = `.env`'deki `WEBHOOK_ANAHTAR`\n- *Ayarlar* → alıcılar ve gönderen · *E-posta* düğümleri → SMTP kimliği\n\nAyrıntı: `sunucu/README.md`"
+      }
+    }
+  ],
+  "connections": {
+    "Her gün 06:17 ve 12:17": {
+      "main": [
+        [
+          {
+            "node": "Taramayı başlat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bildirim (tarama servisinden)": {
+      "main": [
+        [
+          {
+            "node": "Ayarlar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ayarlar": {
+      "main": [
+        [
+          {
+            "node": "Excel eki var mı?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel eki var mı?": {
+      "main": [
+        [
+          {
+            "node": "Excel'i dosyaya çevir",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "E-posta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel'i dosyaya çevir": {
+      "main": [
+        [
+          {
+            "node": "E-posta (Excel ekli)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
