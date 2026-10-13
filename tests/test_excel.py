@@ -72,6 +72,7 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
     birlesik_once = len(ana0.merged_cells.ranges)
     filtre_once = orijinal[IKI].auto_filter.ref
     ikinci_son = orijinal[IKI].max_row
+    kayit_once = orijinal[excel.KAYIT_SAYFASI].max_row if excel.KAYIT_SAYFASI in orijinal.sheetnames else 1
 
     # Tarama sonrası durum: Yıldırım nikah salonu ekledi, İnegöl vefat sorgulamayı kaldırdı,
     # Nilüfer dosyada olmayan yeni bir hizmet ekledi.
@@ -123,7 +124,7 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
 
     # Kayıt sayfası
     kayit = wb[excel.KAYIT_SAYFASI]
-    assert kayit.max_row - 1 == len(sonuc["degisiklikler"])
+    assert kayit.max_row - kayit_once == len(sonuc["degisiklikler"])
     assert {k["islem"] for k in sonuc["degisiklikler"]} >= {"Eklendi", "Kaldırıldı", "Yeni hizmet satırı"}
 
     # Beklenen hücreler dışında hiçbir şey değişmedi (eklenen satırlardan önceki bölge)
