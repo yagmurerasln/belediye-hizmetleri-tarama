@@ -134,7 +134,8 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, haric: list[dict], basla
     ilk = not durum.get("belediyeler")
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc)
 
-    tum_olaylar = olaylar + _oku(veri_dizini / "olaylar.json", [])
+    # Eski sürümün kaydettiği yazım farkı kayıtlarını temizle.
+    tum_olaylar = olaylar + [o for o in _oku(veri_dizini / "olaylar.json", []) if not fark.yazim_farki_mi(o)]
     ozet = {
         "baslangic": baslangic,
         "bitis": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),

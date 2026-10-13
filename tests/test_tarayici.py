@@ -100,20 +100,26 @@ def test_ilk_tarama_olay_uretmez():
     assert durum["belediyeler"]["a"]["hizmetler"]["borc"]["ilk_goruldu"] == "t1"
 
 
-def test_eklenen_kaldirilan_ve_degisen_hizmetler():
-    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç"), ("imar", "İmar")], "b": []}))
-    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç Sorgulama"), ("nikah", "Nikah")],
+def test_eklenen_kaldirilan_hizmetler_ve_yazim_farki():
+    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç(Tahsilat)"), ("imar", "İmar")], "b": []}))
+    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç (Tahsilat)"), ("nikah", "Nikah")],
                                                    "b": [], "c": [("borc", "Borç")]}))
     turler_ = sorted((o["tur"], o["belediye"], o.get("anahtar")) for o in olaylar)
+    # Aynı anahtarda sadece yazımı değişen ad olay üretmez, ad güncellenir.
     assert turler_ == [
         ("BELEDIYE_EKLENDI", "c", None),
-        ("HIZMET_ADI_DEGISTI", "a", "borc"),
         ("HIZMET_EKLENDI", "a", "nikah"),
         ("HIZMET_KALDIRILDI", "a", "imar"),
     ]
     assert all(o["onceki"] == "t1" for o in olaylar if o["belediye"] == "a")
-    assert d2["belediyeler"]["a"]["hizmetler"]["borc"]["ilk_goruldu"] == "t1"
+    assert d2["belediyeler"]["a"]["hizmetler"]["borc"] == {"baslik": "Borç (Tahsilat)", "url": "u/borc", "ilk_goruldu": "t1"}
     assert d2["belediyeler"]["a"]["hizmetler"]["nikah"]["ilk_goruldu"] == "t2"
+
+
+def test_yazim_farki_mi():
+    assert fark.yazim_farki_mi({"tur": "HIZMET_ADI_DEGISTI", "eski": "Sureti(Rayiç Bedel)", "yeni": "Sureti (Rayiç Bedel)"})
+    assert not fark.yazim_farki_mi({"tur": "HIZMET_ADI_DEGISTI", "eski": "Borç", "yeni": "Borç Ödeme", "eski_anahtar": "borc"})
+    assert not fark.yazim_farki_mi({"tur": "HIZMET_EKLENDI", "baslik": "x"})
 
 
 def test_adi_degisen_hizmet_adresinden_taninir():
