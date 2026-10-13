@@ -52,11 +52,21 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then ARG="$ARG --gunde-bir"; fi
           python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG
 
+      # Değişiklikleri Excel çalışmasına işler (excel/ klasörü sitede yayınlanmaz).
+      # Hata olursa tarama verisi yine kaydedilir; e-postada Excel eki olmaz.
+      - name: Excel çalışmasını güncelle
+        continue-on-error: true
+        run: |
+          if [ -f excel/e-devlet-calismasi.xlsm ]; then
+            python -m tarayici.excel --dosya excel/e-devlet-calismasi.xlsm \
+              --olaylar "$RUNNER_TEMP/yeni_olaylar.json" --rapor "$RUNNER_TEMP/excel_rapor.json"
+          fi
+
       - name: Sonuçları kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/veri
+          git add docs/veri excel
           if git diff --cached --quiet; then
             echo "Değişiklik yok."
           else
@@ -81,4 +91,6 @@ jobs:
           BILDIRIM_FILTRE: ${{ vars.BILDIRIM_FILTRE }}
           SITE_URL: ${{ vars.SITE_URL }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          EXCEL_RAPOR: ${{ runner.temp }}/excel_rapor.json
+          EXCEL_DOSYA: excel/e-devlet-calismasi.xlsm
         run: python -m tarayici.bildirim "$RUNNER_TEMP/yeni_olaylar.json"

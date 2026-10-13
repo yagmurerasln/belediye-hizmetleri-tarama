@@ -1,0 +1,22 @@
+{
+ "_aciklama": "Excel'deki kısaltılmış hizmet adlarının e-Devlet hizmet anahtarlarıyla eşleşmesi. Anahtar: Excel'deki ad (sadeleştirilmiş), değer: hizmet anahtarı. Excel'de adı e-Devlet'teki adla birebir aynı olan satırlar için kayıt gerekmez.",
+ "haric_bolumler": [
+  "EKLENECEK HİZMETLER"
+ ],
+ "satirlar": {
+  "askida imar plan sorgulama": "askidaki-imar-plani-sorgulama",
+  "bel kutup uyelik bilgileri sorg ve uyelik bas": "belediye-kutuphaneleri-uyelik-bilgileri-sorgulama-ve-uyelik-basvurusu",
+  "belediye kutuphanelerinde katalog sorgulama": "belediye-kutuphanelerinde-katalog-tarama",
+  "e bodro sorgulama": "e-bordro-sorgulama",
+  "ebys elektronik belge yonetim sistemi evrak dogrulama": "elektronik-belge-yonetim-sistemi-evrak-dogrulama",
+  "eml verg bild sur rayic b bel sorg tuzel k": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi",
+  "emlak ver bild sureti rayic bedel belgesi sorg": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama",
+  "emlak ver bild sureti rayic bedel belgesi sorg tuzel kisi": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi",
+  "etkinlik bilgi sorgulama": "etkinlik-bilgisi-sorgulama",
+  "ilan reklam vergisi bildirimi": "ilan-ve-reklam-vergisi-bildirimi",
+  "ilan reklam vergisi bildirimi tuzel kisi": "ilan-ve-reklam-vergisi-bildirimi-tuzel-kisi",
+  "kutup uyelik bil sorgu ve uyelik basvurusu": "belediye-kutuphaneleri-uyelik-bilgileri-sorgulama-ve-uyelik-basvurusu",
+  "sos yardim on basvurusu ve basvuru sorgulama": "sosyal-yardim-on-basvurusu-ve-basvuru-sorgulama",
+  "yeni abonelik basvurusu ve takibi": "yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi"
+ }
+}
