@@ -91,6 +91,7 @@ jobs:
           BILDIRIM_FILTRE: ${{ vars.BILDIRIM_FILTRE }}
           SITE_URL: ${{ vars.SITE_URL }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_ANAHTAR: ${{ secrets.WEBHOOK_ANAHTAR }}
           EXCEL_RAPOR: ${{ runner.temp }}/excel_rapor.json
           EXCEL_DOSYA: excel/e-devlet-calismasi.xlsm
         run: python -m tarayici.bildirim "$RUNNER_TEMP/yeni_olaylar.json"

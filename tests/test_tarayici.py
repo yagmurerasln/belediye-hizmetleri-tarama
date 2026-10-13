@@ -377,3 +377,61 @@ def test_ayristirici_surumu_degisince_hizmet_farki_bildirilmez():
     assert "cimer" in d2["belediyeler"]["a"]["hizmetler"]
     _, olaylar, _ = fark.uygula(d2, sonuc("t3", {"a": [("borc", "Borç")], "b": []}))
     assert [o["tur"] for o in olaylar] == ["HIZMET_KALDIRILDI"]
+
+
+def test_webhook_e_postanin_hazir_halini_ve_exceli_gonderir(monkeypatch, tmp_path):
+    import base64
+    dosya = tmp_path / "calisma.xlsm"
+    dosya.write_bytes(b"excel-icerigi")
+    rapor = tmp_path / "rapor.json"
+    rapor.write_text(json.dumps({"degisiklikler": [
+        {"tarih": "t", "sayfa": "s", "hucre": "J55", "belediye": "Yıldırım", "hizmet": "x", "islem": "Eklendi"}],
+        "uyarilar": []}), "utf-8")
+    for d in ("BILDIRIM_EPOSTA", "SMTP_KULLANICI", "SMTP_SIFRE", "BILDIRIM_FILTRE", "EXCEL_AD"):
+        monkeypatch.delenv(d, raising=False)
+    monkeypatch.setenv("EXCEL_RAPOR", str(rapor))
+    monkeypatch.setenv("EXCEL_DOSYA", str(dosya))
+    monkeypatch.setenv("WEBHOOK_URL", "https://n8n.ornek.com/webhook/belediye-bildirim")
+    monkeypatch.setenv("WEBHOOK_ANAHTAR", "gizli")
+    monkeypatch.setenv("SITE_URL", "https://ornek.github.io/site/")
+    giden = []
+
+    class Yanit:
+        def raise_for_status(self):
+            pass
+
+    monkeypatch.setattr(bildirim.httpx, "post", lambda url, **k: giden.append((url, k)) or Yanit())
+    assert bildirim.bildir(OLAYLAR) == 0
+    (url, k), = giden
+    assert k["headers"] == {"X-Bildirim-Anahtar": "gizli"}
+    v = k["json"]
+    assert v["konu"] == bildirim.konu(OLAYLAR)
+    assert "https://ornek.github.io/site/" in v["html"] and "1 hizmet hücresi" in v["metin"]
+    assert v["excel"]["ad"] == "e-devlet çalışması.xlsm"
+    assert base64.b64decode(v["excel"]["icerik"]) == b"excel-icerigi"
+
+
+def test_webhook_basarisizsa_smtp_yedek_olarak_gonderir(monkeypatch):
+    for d in ("BILDIRIM_FILTRE", "SMTP_SUNUCU", "SMTP_PORT", "WEBHOOK_ANAHTAR", "EXCEL_RAPOR"):
+        monkeypatch.delenv(d, raising=False)
+    monkeypatch.setenv("WEBHOOK_URL", "https://n8n.ornek.com/webhook/belediye-bildirim")
+    monkeypatch.setenv("BILDIRIM_EPOSTA", "a@b.com")
+    monkeypatch.setenv("SMTP_KULLANICI", "gonderen@gmail.com")
+    monkeypatch.setenv("SMTP_SIFRE", "sifre")
+    monkeypatch.setattr(bildirim.smtplib, "SMTP", _SahteSMTP)
+    _SahteSMTP.gonderilen.clear()
+
+    class Yanit:
+        def __init__(self, hata):
+            self.hata = hata
+
+        def raise_for_status(self):
+            if self.hata:
+                raise bildirim.httpx.HTTPError("n8n kapalı")
+
+    # n8n çalışıyorsa e-posta GitHub'dan ikinci kez gönderilmez.
+    monkeypatch.setattr(bildirim.httpx, "post", lambda url, **k: Yanit(False))
+    assert bildirim.bildir(OLAYLAR) == 0 and not _SahteSMTP.gonderilen
+    # n8n'e ulaşılamazsa SMTP devreye girer.
+    monkeypatch.setattr(bildirim.httpx, "post", lambda url, **k: Yanit(True))
+    assert bildirim.bildir(OLAYLAR) == 0 and len(_SahteSMTP.gonderilen) == 1

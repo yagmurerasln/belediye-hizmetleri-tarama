@@ -7,7 +7,8 @@ Ortam değişkenleri:
   SMTP_SUNUCU      Varsayılan: smtp.gmail.com
   SMTP_PORT        Varsayılan: 587 (STARTTLS). 465 verilirse SSL kullanılır.
   BILDIRIM_FILTRE  İsteğe bağlı: "Bursa, Ankara, Kadıköy Belediyesi" (boş = tüm belediyeler)
-  WEBHOOK_URL      İsteğe bağlı: n8n vb. adresine JSON gönderir
+  WEBHOOK_URL      İsteğe bağlı: n8n vb. adresine e-postanın hazır hâlini JSON olarak gönderir (bkz. n8n/)
+  WEBHOOK_ANAHTAR  İsteğe bağlı: webhook isteğine 'X-Bildirim-Anahtar' başlığı olarak eklenir
   SITE_URL         İsteğe bağlı: sitenin adresi (yoksa GitHub Pages adresi tahmin edilir)
   EXCEL_RAPOR      İsteğe bağlı: tarayici.excel'in yazdığı rapor; Excel değiştiyse dosya e-postaya eklenir
   EXCEL_DOSYA      Eklenecek Excel dosyası
@@ -16,6 +17,7 @@ Ortam değişkenleri:
 Kullanım: python -m tarayici.bildirim <olaylar.json>
 """
 
+import base64
 import html
 import json
 import os
@@ -147,6 +149,9 @@ def html_metin(olaylar: list[dict], site: str | None) -> str:
 </div></body></html>"""
 
 
+EXCEL_TURU = "application/vnd.ms-excel.sheet.macroEnabled.12"
+
+
 def excel_eki() -> dict | None:
     """Excel güncellendiyse {'dosya', 'ad', 'degisiklikler', 'uyarilar'} döner."""
     rapor, dosya = os.environ.get("EXCEL_RAPOR"), os.environ.get("EXCEL_DOSYA")
@@ -167,23 +172,30 @@ def _excel_ozeti(excel: dict) -> list[str]:
     return satirlar
 
 
+def govdeler(olaylar, site, excel: dict | None = None) -> tuple[str, str]:
+    """E-posta metni ve HTML'i (Excel güncellendiyse başında özet kutusu ile)."""
+    ek = _excel_ozeti(excel) if excel else []
+    metin = "\n".join(ek + ([""] if ek else [])) + duz_metin(olaylar, site)
+    govde = html_metin(olaylar, site)
+    if ek:
+        kutu = ('<div style="background:#e3f4ea;border:1px solid #9fd5b6;border-radius:4px;padding:10px 12px;'
+                'margin:0 0 12px;font-size:14px">' + "<br>".join(html.escape(x) for x in ek) + "</div>")
+        govde = govde.replace('<div style="padding:16px 20px">', '<div style="padding:16px 20px">' + kutu, 1)
+    return metin, govde
+
+
 def eposta_olustur(olaylar, site, gonderen: str, alicilar: list[str], excel: dict | None = None) -> EmailMessage:
     m = EmailMessage()
     m["Subject"] = konu(olaylar)
     m["From"] = formataddr(("Belediye Hizmetleri Tarama", gonderen))
     m["To"] = ", ".join(alicilar)
     m["Message-ID"] = make_msgid(domain=gonderen.split("@")[-1])
-    ek = _excel_ozeti(excel) if excel else []
-    m.set_content("\n".join(ek + ([""] if ek else [])) + duz_metin(olaylar, site))
-    govde = html_metin(olaylar, site)
-    if ek:
-        kutu = ('<div style="background:#e3f4ea;border:1px solid #9fd5b6;border-radius:4px;padding:10px 12px;'
-                'margin:0 0 12px;font-size:14px">' + "<br>".join(html.escape(x) for x in ek) + "</div>")
-        govde = govde.replace('<div style="padding:16px 20px">', '<div style="padding:16px 20px">' + kutu, 1)
+    metin, govde = govdeler(olaylar, site, excel)
+    m.set_content(metin)
     m.add_alternative(govde, subtype="html")
     if excel:
         m.add_attachment(excel["dosya"].read_bytes(), maintype="application",
-                         subtype="vnd.ms-excel.sheet.macroEnabled.12", filename=excel["ad"])
+                         subtype=EXCEL_TURU.split("/")[1], filename=excel["ad"])
     return m
 
 
@@ -205,41 +217,58 @@ def eposta(olaylar, site):
     print(f"E-posta gönderildi: {', '.join(alicilar)}")
 
 
+def webhook_verisi(olaylar, site, excel: dict | None = None) -> dict:
+    """n8n vb. için: e-postanın hazır konusu, metni, HTML'i ve (güncellendiyse) base64 Excel eki."""
+    metin, govde = govdeler(olaylar, site, excel)
+    veri = {"konu": konu(olaylar), "metin": metin, "html": govde, "site": site, "olaylar": olaylar, "excel": None}
+    if excel:
+        veri["excel"] = {"ad": excel["ad"], "tur": EXCEL_TURU,
+                         "icerik": base64.b64encode(excel["dosya"].read_bytes()).decode("ascii")}
+    return veri
+
+
 def webhook(olaylar, site):
-    httpx.post(os.environ["WEBHOOK_URL"], timeout=30, json={
-        "konu": konu(olaylar), "metin": duz_metin(olaylar, site), "site": site, "olaylar": olaylar,
-    }).raise_for_status()
+    basliklar = {}
+    if os.environ.get("WEBHOOK_ANAHTAR"):
+        basliklar["X-Bildirim-Anahtar"] = os.environ["WEBHOOK_ANAHTAR"]
+    httpx.post(os.environ["WEBHOOK_URL"], timeout=120, headers=basliklar,
+               json=webhook_verisi(olaylar, site, excel_eki())).raise_for_status()
     print("Webhook çağrıldı.")
 
 
 def kanallar() -> list:
+    """Önce webhook (n8n e-postayı kendisi gönderir), o olmazsa ya da başarısız olursa SMTP ile e-posta."""
     k = []
-    if all(os.environ.get(d) for d in ("BILDIRIM_EPOSTA", "SMTP_KULLANICI", "SMTP_SIFRE")):
-        k.append(eposta)
     if os.environ.get("WEBHOOK_URL"):
         k.append(webhook)
+    if all(os.environ.get(d) for d in ("BILDIRIM_EPOSTA", "SMTP_KULLANICI", "SMTP_SIFRE")):
+        k.append(eposta)
     return k
 
 
 def bildir(olaylar: list[dict]) -> int:
-    """Gönderilemeyen kanal sayısını döner."""
+    """Bildirim hiçbir kanaldan gönderilemediyse 1, aksi hâlde 0 döner.
+
+    Kanallar sırayla denenir ve ilk başarılı olanda durulur: n8n e-postayı gönderdiyse SMTP ile ikinci kez
+    gönderilmez; n8n'e ulaşılamazsa SMTP yedek olarak devreye girer.
+    """
     olaylar = filtrele(olaylar, os.environ.get("BILDIRIM_FILTRE", ""))
     if not olaylar:
         print("Bildirilecek değişiklik yok.")
         return 0
     secili = kanallar()
     if not secili:
-        print("Bildirim ayarlanmamış: BILDIRIM_EPOSTA, SMTP_KULLANICI ve SMTP_SIFRE gerekli (README → Bildirimler).")
+        print("Bildirim ayarlanmamış: SMTP bilgileri (BILDIRIM_EPOSTA, SMTP_KULLANICI, SMTP_SIFRE) "
+              "veya WEBHOOK_URL gerekli (README → Bildirimler).")
         return 0
     site = site_adresi()
-    hata = 0
     for kanal in secili:
         try:
             kanal(olaylar, site)
+            return 0
         except (OSError, smtplib.SMTPException, httpx.HTTPError) as e:
-            hata += 1
             print(f"{kanal.__name__} bildirimi gönderilemedi: {e}", file=sys.stderr)
-    return hata
+    return 1
 
 
 def main(argv: list[str] | None = None) -> int:

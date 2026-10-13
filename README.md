@@ -78,6 +78,19 @@ ya da GitHub'daki güncel dosyayı açın, düzenleyin ve GitHub'da `excel` klas
 yapılır. Yeni bir belediye sütunu eklerseniz 3. satıra belediye adını, 2. satıra ilini yazmanız yeterlidir; sütun
 otomatik tanınır. Dosya hiç yoksa bu adım atlanır, tarama yine çalışır.
 
+## E-posta bildirimi
+
+Taramada değişiklik bulunursa e-posta gönderilir (Excel güncellendiyse dosya ekte). İki yol var; ikisi birlikte
+de kurulabilir:
+
+- **GitHub'dan (SMTP):** GitHub → Settings → Secrets and variables → Actions → *Secrets*:
+  `BILDIRIM_EPOSTA` (alıcılar, virgülle), `SMTP_KULLANICI` (Gmail adresi), `SMTP_SIFRE` (Gmail uygulama şifresi).
+  İsteğe bağlı *Variables*: `BILDIRIM_FILTRE` (örn. `Bursa, Ankara`), `SMTP_SUNUCU`, `SMTP_PORT`.
+- **n8n üzerinden:** `WEBHOOK_URL` ve `WEBHOOK_ANAHTAR` secret'ları; kurulum [`n8n/README.md`](n8n/README.md).
+
+İkisi birlikte kuruluysa önce n8n denenir; n8n e-postayı gönderdiyse GitHub tekrar göndermez, n8n'e
+ulaşılamazsa e-posta GitHub'dan gider.
+
 ## Siteden tarama başlatma ("Şimdi tara" butonu)
 
 Günlük tarama otomatik çalışır. Ara bir zamanda tarama yapmak için iki yol var:
@@ -95,15 +108,8 @@ yapıldıysa yeni tarama başlatılmaz; bu yüzden adres başkasının eline ge�
    - Repository access: *Only select repositories* → `belediye-hizmetleri-tarama`
    - Permissions → Repository → **Actions: Read and write** (başka yetki gerekmez)
 2. **Aracıyı kurun (ikisinden biri):**
-   - **n8n** (internetten erişilebilir olmalı, örn. n8n Cloud veya sunucudaki n8n):
-     1. *Webhook* düğümü: HTTP Method `POST`, Path `belediye-tarama`, Respond `Immediately`,
-        Options → **Allowed Origins (CORS)** = `https://yagmurerasln.github.io`
-     2. *HTTP Request* düğümü: Method `POST`, URL
-        `https://api.github.com/repos/yagmurerasln/belediye-hizmetleri-tarama/actions/workflows/tarama.yml/dispatches`
-        - Authentication: *Generic → Header Auth*, Name `Authorization`, Value `Bearer <token>`
-        - Header: `Accept` = `application/vnd.github+json`
-        - Body (JSON): `{"ref": "main", "inputs": {"kaynak": "site"}}`
-     3. Workflow'u **Active** yapın ve Webhook düğümündeki **Production URL**'yi kopyalayın.
+   - **n8n** (Cloudflare Tunnel vb. ile internete açık olmalı): hazır iş akışı ve kurulum adımları
+     [`n8n/README.md`](n8n/README.md) dosyasında. Aynı iş akışı değişiklik e-postalarını da n8n üzerinden gönderir.
    - **Cloudflare Worker** (ücretsiz, n8n internete açık değilse): `tetikleyici/cloudflare-worker.js` dosyasının
      içeriğini yeni bir Worker'a yapıştırın ve dosyanın başında yazan üç değişkeni ekleyin. Worker adresini kopyalayın.
 3. **Adresi siteye yazın:** `docs/ayarlar.json` dosyasında `"tetikleme_url": "<kopyaladığınız adres>"`.
