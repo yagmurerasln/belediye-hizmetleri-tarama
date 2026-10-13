@@ -182,3 +182,13 @@ details summary { cursor: pointer; color: var(--link); }
 .matris thead th.ana-sutun { background: #e8eef7; }
 tr.ana-satir td { background: #f3f6fb; font-weight: 500; }
 .secim-alani > .cip { justify-self: start; }
+
+/* Tıklanabilir kartlar ve satırlar */
+.kart.tik { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  transition: box-shadow .15s, transform .15s, border-color .15s; }
+a.kart.tik:hover { text-decoration: none; }
+.kart.tik:hover { box-shadow: 0 4px 12px rgba(16,24,40,.12); transform: translateY(-1px); border-color: #b9c1cd; }
+.kart.tik.secili { outline: 2px solid var(--ana); outline-offset: -1px; background: #f3f6fb; }
+.kart.tik .etiket { color: var(--link); }
+tr.tik-satir { cursor: pointer; }
+tr.tik-satir:hover td { background: #f3f6fb; }
