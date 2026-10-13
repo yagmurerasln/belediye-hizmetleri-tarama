@@ -65,6 +65,8 @@ Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değiş
 - Hücrelerin biçimine (renk, kenarlık, yazı tipi, birleştirilmiş hücreler) dokunulmaz.
 - Değişen her hücreye **tarihli not** eklenir. Tüm değişikliklerin listesi dosyanın sonundaki
   **"Otomatik Güncellemeler"** sayfasında tutulur.
+- e-Devlet'in kendi hizmetleri sayılır. Başka siteye giden **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan
+  Hizmetler"** (örn. CİMER'e giden Bilgi Edinme) e-Devlet'in "N e-hizmet" sayısına girmediği için X verilmez.
 - **"EKLENECEK HİZMETLER"** bölümü ve "e-belediye" sayfaları hiç değiştirilmez. "Sorumlu Müdürlük" ve "MİS"
   sütunları da değiştirilmez; yeni eklenen satırlarda bu sütunlar boş kalır.
 - Excel'deki kısaltılmış hizmet adları (örn. "Emlak Ver. Bild. Sureti…") `excel/eslesme.json` ile e-Devlet'teki

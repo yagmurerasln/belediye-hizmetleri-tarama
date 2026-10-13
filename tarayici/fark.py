@@ -5,7 +5,7 @@ Ağ erişimi yoktur; sadece veri yapıları üzerinde çalışır, bu yüzden ko
 
 from dataclasses import dataclass, field
 
-from .ayristir import Hizmet
+from .ayristir import AYRISTIRICI_SURUMU, Hizmet
 from .metin import sadelestir
 
 BELEDIYE_EKLENDI = "BELEDIYE_EKLENDI"
@@ -51,6 +51,8 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
     İlk taramada (durum boşken) olay üretilmez; bu tarama başlangıç noktasıdır.
     """
     ilk_tarama = not durum.get("belediyeler")
+    # Ayrıştırıcı değiştiyse hizmet farkları okuma farkıdır, gerçek değişiklik değildir.
+    yeniden_baz = not ilk_tarama and durum.get("ayristirici_surumu", AYRISTIRICI_SURUMU) != AYRISTIRICI_SURUMU
     eski = durum.get("belediyeler", {})
     yeni = {slug: dict(b) for slug, b in eski.items()}
     olaylar: list[dict] = []
@@ -131,4 +133,7 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
                                  hizmet_sayisi=len(kayit.get("hizmetler", {}))))
             del yeni[slug]
 
-    return {"son_tarama": z, "belediyeler": dict(sorted(yeni.items()))}, olaylar, hatalar
+    if yeniden_baz:
+        olaylar = [o for o in olaylar if not o["tur"].startswith("HIZMET_")]
+    return ({"son_tarama": z, "ayristirici_surumu": AYRISTIRICI_SURUMU, "belediyeler": dict(sorted(yeni.items()))},
+            olaylar, hatalar)

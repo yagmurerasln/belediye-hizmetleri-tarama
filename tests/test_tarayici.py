@@ -38,6 +38,7 @@ def test_belediye_linkleri_sayilari_temizler():
 
 def test_hizmetler_ada_gore_anahtarlanir():
     h = ayristir.hizmetler(oku("yildirim-belediyesi.html"), "yildirim-belediyesi")
+    # Dış siteye giden linkler (CİMER'e giden Bilgi Edinme, kurum sitesi) e-Devlet sayısına girmez.
     assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "borc-islemleri",
                                       "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar", "imar-durumu-sorgulama"]
     assert h[5].baslik == "İmar Durumu Sorgulama"
@@ -73,6 +74,8 @@ def test_belediye_adi_basliktan():
     ("Kırıkkale", "Kırıkkale Belediyesi", turler.IL),
     ("Kırıkkale", "Yahşihan Belediyesi", turler.ILCE),
     ("Mersin", "Yenişehir Belediyesi", turler.ILCE),
+    ("Zonguldak", "Karadeniz Ereğli Belediyesi", turler.ILCE),
+    ("Gümüşhane", "Tekke Belediyesi", turler.BELDE),
 ])
 def test_tur_belirle(il, ad, beklenen):
     assert turler.tur_belirle(il, ad) == beklenen
@@ -352,3 +355,25 @@ def test_excel_degistiyse_e_postaya_eklenir(monkeypatch, tmp_path):
 
     rapor.write_text(json.dumps({"degisiklikler": [], "uyarilar": []}), "utf-8")
     assert bildirim.excel_eki() is None
+
+
+def test_once_haric_tutulan_belediye_yeni_eklendi_sayilmaz(tmp_path):
+    from tarayici.calistir import kaydet
+    veri = tmp_path / "veri"
+    s1 = fark.TaramaSonucu("t1", {"Bursa"}, [fark.BelediyeSonucu("a", "A", "Bursa", "ilce", "u", [])])
+    kaydet(veri, s1, [{"belediye": "b", "ad": "B", "il": "Bursa"}], "t1")
+    s2 = fark.TaramaSonucu("t2", {"Bursa"}, [fark.BelediyeSonucu("a", "A", "Bursa", "ilce", "u", []),
+                                             fark.BelediyeSonucu("b", "B", "Bursa", "ilce", "u", []),
+                                             fark.BelediyeSonucu("c", "C", "Bursa", "ilce", "u", [])])
+    ozet = kaydet(veri, s2, [], "t2")
+    assert [o["belediye"] for o in ozet["olaylar"]] == ["c"]
+
+
+def test_ayristirici_surumu_degisince_hizmet_farki_bildirilmez():
+    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç")]}))
+    d1["ayristirici_surumu"] = fark.AYRISTIRICI_SURUMU - 1  # eski sürümle kaydedilmiş durum
+    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç"), ("cimer", "Bilgi Edinme")], "b": []}))
+    assert [o["tur"] for o in olaylar] == ["BELEDIYE_EKLENDI"]
+    assert "cimer" in d2["belediyeler"]["a"]["hizmetler"]
+    _, olaylar, _ = fark.uygula(d2, sonuc("t3", {"a": [("borc", "Borç")], "b": []}))
+    assert [o["tur"] for o in olaylar] == ["HIZMET_KALDIRILDI"]

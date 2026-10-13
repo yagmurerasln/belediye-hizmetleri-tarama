@@ -17,6 +17,9 @@ from selectolax.parser import HTMLParser
 from .metin import bosluk_temizle, sadelestir
 
 ALAN_ADLARI = {"www.turkiye.gov.tr", "turkiye.gov.tr", ""}
+# Hizmetlerin nasıl okunduğu değiştiğinde artırılır. Sürüm değişince ilk tarama, sahte "eklendi/kaldırıldı"
+# bildirimleri üretmemek için yeni başlangıç durumu olarak kaydedilir.
+AYRISTIRICI_SURUMU = 1
 IL_YOLU = re.compile(r"^/([a-z0-9-]+)-belediyeleri$")
 BELEDIYE_YOLU = re.compile(r"^/([a-z0-9-]+-belediyesi)$")
 
@@ -118,16 +121,24 @@ def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
     bulunan: dict[str, Hizmet] = {}
     for a in agac.css("a[href]"):
         siniflar = (a.attributes.get("class") or "").split()
-        parca = urlsplit((a.attributes.get("href") or "").strip())
-        if parca.netloc not in ALAN_ADLARI or parca.query or not parca.path.strip("/"):
+        href = (a.attributes.get("href") or "").strip()
+        parca = urlsplit(href)
+        entegre = "integratedService" in siniflar
+        if parca.netloc not in ALAN_ADLARI:
+            # Başka siteye giden linkler ('Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler', örn. CİMER'e
+            # giden Bilgi Edinme) hizmet sınıfını taşısa da e-Devlet'in 'N e-hizmet' sayısına girmez; sayılmaz.
             continue
-        yol = "/" + parca.path.strip("/")
-        if "integratedService" not in siniflar and not yol.startswith(onek):
-            continue
+        else:
+            if parca.query or not parca.path.strip("/"):
+                continue
+            yol = "/" + parca.path.strip("/")
+            if not entegre and not yol.startswith(onek):
+                continue
+            url = f"https://www.turkiye.gov.tr{yol}"
         baslik = bosluk_temizle(a.text(separator=" ")) or bosluk_temizle(a.attributes.get("title") or "")
         if not baslik:
             continue
         anahtar = hizmet_anahtari(baslik)
         if anahtar not in bulunan:
-            bulunan[anahtar] = Hizmet(anahtar, baslik, f"https://www.turkiye.gov.tr{yol}")
+            bulunan[anahtar] = Hizmet(anahtar, baslik, url)
     return sorted(bulunan.values(), key=lambda h: h.anahtar)

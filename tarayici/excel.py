@@ -10,6 +10,7 @@ Değişen her hücreye tarihli bir not eklenir ve 'Otomatik Güncellemeler' sayf
 Kullanım:
   python -m tarayici.excel --dosya excel/e-devlet-calismasi.xlsm --olaylar yeni_olaylar.json \\
       --durum docs/veri/durum.json --rapor excel_rapor.json
+  Tüm dosyayı taramadaki duruma eşitlemek için: --esitle (olaylar dosyası yoksa boş geçilir)
 """
 
 import argparse
@@ -182,6 +183,7 @@ class MatrisSayfasi:
         """Satırları yeniden okur (satır eklendikten sonra çağrılır)."""
         ws, a = self.ws, self.ayar
         self.satirlar: dict[str, int] = {}
+        self.satir_anahtari: dict[int, str] = {}   # satır -> asıl anahtar
         self.bolumler: list[tuple[str, int]] = []   # (başlık, satır)
         self.son_satir = a["ilk_veri"] - 1
         haric = False
@@ -200,6 +202,7 @@ class MatrisSayfasi:
             anahtar = self._anahtar(etiket)
             if anahtar:
                 self.satirlar.setdefault(anahtar, r)
+                self.satir_anahtari.setdefault(r, anahtar)
                 self.satirlar.setdefault(esdeger_anahtar(anahtar), r)
 
     def satir(self, anahtar: str) -> int | None:
@@ -277,6 +280,13 @@ class Guncelleyici:
         self.kayitlar.append({"tarih": self.tarih, "sayfa": ws.title, "hucre": hucre.coordinate,
                               "belediye": b.get("ad", slug), "hizmet": hizmet, "islem": islem})
 
+    def _kayitlari_kaydir(self, sayfa: str, idx: int):
+        """Araya satır eklenince daha önce kaydedilen hücre adreslerini de kaydır."""
+        for k in self.kayitlar:
+            m = re.match(r"([A-Z]+)(\d+)$", k["hucre"])
+            if k["sayfa"] == sayfa and m and int(m.group(2)) >= idx:
+                k["hucre"] = f"{m.group(1)}{int(m.group(2)) + 1}"
+
     def _not(self, hucre, metin):
         eski = hucre.comment.text + "\n" if hucre.comment else ""
         hucre.comment = Comment(f"{eski}{self.tarih}: {metin} ({YAZAR})", YAZAR, width=260, height=90)
@@ -343,6 +353,7 @@ class Guncelleyici:
         kategori = self.kategori_bul(o["belediye"], o["baslik"]) if s.ayar["kategorili"] else None
         idx, sablon = s.ekleme_yeri(kategori)
         satir_ekle(s.ws, idx, sablon)
+        self._kayitlari_kaydir(s.ws.title, idx)
         etiket = s.ws.cell(idx, 1)
         etiket.value = o["baslik"]
         self._not(etiket, "Yeni hizmet, otomatik eklendi" + (f" (kategori: {kategori})" if kategori else
@@ -407,6 +418,36 @@ class Guncelleyici:
                     self._sayi_yaz(ws, ws.cell(r, 2), slug, self.bel.hizmet_sayisi(slug))
 
     # --- Kayıt sayfası ------------------------------------------------------------------------
+    # --- Tam eşitleme -------------------------------------------------------------------------
+    def esitle(self, slugler: set[str] | None = None, islem_eki: str = "Eşitleme"):
+        """X işaretlerini ve hizmet sayılarını taramadaki duruma eşitler (olaylardan bağımsız).
+
+        Sadece eşleşen satır ve sütunlara dokunulur; satırı olmayan hizmetler kendi kategorisine eklenir.
+        """
+        hedef = set(self.bel.durum) if slugler is None else slugler
+        for s in self.sayfalar:
+            for slug, sutun in s.sutunlar.items():
+                if slug not in hedef:
+                    continue
+                hizmetler = self.bel.durum[slug]["hizmetler"]
+                varolan = {esdeger_anahtar(k) for k in hizmetler} | set(hizmetler)
+                for r, anahtar in s.satir_anahtari.items():
+                    hucre = s.ws.cell(r, sutun)
+                    var = anahtar in varolan or esdeger_anahtar(anahtar) in varolan
+                    if var and not _x_mi(hucre.value):
+                        hucre.value = "X"
+                        self._not(hucre, "e-Devlet ile karşılaştırıldı: hizmet e-Devlet'te var, X eklendi")
+                        self._kaydet(s.ws, hucre, slug, str(s.ws.cell(r, 1).value).strip(), f"{islem_eki}: eklendi")
+                    elif not var and _x_mi(hucre.value):
+                        hucre.value = None
+                        self._not(hucre, "e-Devlet ile karşılaştırıldı: hizmet e-Devlet'te yok, X kaldırıldı")
+                        self._kaydet(s.ws, hucre, slug, str(s.ws.cell(r, 1).value).strip(), f"{islem_eki}: kaldırıldı")
+                for anahtar, h in sorted(hizmetler.items()):
+                    if s.satir(anahtar) is None:
+                        self._yeni_satir(s, {"belediye": slug, "anahtar": anahtar, "baslik": h["baslik"]})
+        self._sayilari_guncelle(hedef)
+        return self.kayitlar
+
     def kayit_sayfasini_yaz(self):
         if not self.kayitlar:
             return
@@ -452,10 +493,11 @@ def kategori_bul_edevlet(slug: str, baslik: str) -> str | None:
     return None
 
 
-def guncelle(dosya: Path, olaylar: list[dict], durum: dict, esleme: dict, kategori_bul=None) -> dict:
+def guncelle(dosya: Path, olaylar: list[dict], durum: dict, esleme: dict, kategori_bul=None,
+             esitle: bool = False) -> dict:
     wb = openpyxl.load_workbook(dosya, keep_vba=dosya.suffix.lower() == ".xlsm")
     g = Guncelleyici(wb, durum, esleme, kategori_bul)
-    kayitlar = g.uygula(olaylar)
+    kayitlar = g.esitle() if esitle else g.uygula(olaylar)
     if kayitlar:
         g.kayit_sayfasini_yaz()
         wb.save(dosya)
@@ -469,6 +511,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--durum", type=Path, default=Path("docs/veri/durum.json"))
     p.add_argument("--esleme", type=Path, default=ESLESME_DOSYASI)
     p.add_argument("--rapor", type=Path)
+    p.add_argument("--esitle", action="store_true",
+                   help="Olaylara bakmadan tüm X işaretlerini ve sayıları taramadaki duruma eşitle")
     a = p.parse_args(argv)
 
     olaylar = json.loads(a.olaylar.read_text("utf-8")) if a.olaylar.exists() else []
@@ -477,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     durum = json.loads(a.durum.read_text("utf-8"))["belediyeler"]
     esleme = json.loads(a.esleme.read_text("utf-8")) if a.esleme.exists() else {}
-    sonuc = guncelle(a.dosya, olaylar, durum, esleme, kategori_bul_edevlet)
+    sonuc = guncelle(a.dosya, olaylar, durum, esleme, kategori_bul_edevlet, esitle=a.esitle)
 
     if sonuc["esleme"] != esleme.get("satirlar", {}):
         esleme["satirlar"] = dict(sorted(sonuc["esleme"].items()))

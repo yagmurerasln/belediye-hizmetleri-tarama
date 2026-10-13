@@ -26,6 +26,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--zemin); color: var(--metin);
   font: 15px/1.5 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding-bottom: 48px;
 }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -47,7 +48,7 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; font-weight: 600; }
 .menu a:hover { background: var(--ana-acik); text-decoration: none; }
 .menu a.aktif { color: #fff; border-bottom-color: var(--vurgu); background: var(--ana); }
 
-main { padding: 24px 16px 40px; outline: none; }
+main.kap { padding: 24px 16px 40px; outline: none; }
 .sayfa-baslik { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .alt-baslik { color: var(--soluk); margin: 0; }
 .ekmek { font-size: .85rem; color: var(--soluk); margin-bottom: 8px; }
@@ -127,8 +128,6 @@ tbody tr:hover { background: #f8fafc; }
 .cip button { border: 0; background: rgba(0,0,0,.08); color: inherit; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 1; }
 .cip.ana button { background: rgba(255,255,255,.2); }
 
-.cubuk { height: 6px; background: #e8ecf1; border-radius: 3px; overflow: hidden; min-width: 60px; }
-.cubuk span { display: block; height: 100%; background: var(--ana-acik); }
 
 .bilgi { color: var(--soluk); }
 .uyari { background: #fff8e6; border: 1px solid #f3d27a; border-left: 4px solid #e0a800; padding: 12px 16px; border-radius: var(--yari); margin-bottom: 16px; }
@@ -137,7 +136,7 @@ tbody tr:hover { background: #f8fafc; }
 .kucuk-yazi { font-size: .85rem; }
 details summary { cursor: pointer; color: var(--link); }
 
-.alt { background: var(--ana); color: #c8d1e0; font-size: .85rem; padding: 20px 0; }
+.alt { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--ana); color: #c8d1e0; font-size: .8rem; padding: 8px 0; text-align: center; }
 .alt a { color: #fff; }
 .matris td:first-child, .matris th:first-child { min-width: 170px; }
 .ust-sag { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -192,3 +191,6 @@ a.kart.tik:hover { text-decoration: none; }
 .kart.tik .etiket { color: var(--link); }
 tr.tik-satir { cursor: pointer; }
 tr.tik-satir:hover td { background: #f3f6fb; }
+.baslik-ek { font-size: .95rem; font-weight: 400; margin-left: 6px; }
+.duz-liste { list-style: none; margin: 0; padding: 0; columns: 2 260px; }
+.duz-liste li { padding: 4px 0; break-inside: avoid; }
