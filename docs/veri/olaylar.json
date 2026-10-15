@@ -1,1 +1,31 @@
-[]
+[
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-10-15T08:23:30+00:00",
+  "onceki": null,
+  "belediye": "siran-belediyesi",
+  "belediye_adi": "Şiran Belediyesi",
+  "il": "Gümüşhane",
+  "hizmet_sayisi": 2
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-15T08:23:30+00:00",
+  "onceki": "2026-10-14T08:48:45+00:00",
+  "belediye": "develi-belediyesi",
+  "belediye_adi": "Develi Belediyesi",
+  "il": "Kayseri",
+  "anahtar": "borc-islemleri-tuzel-kisi",
+  "baslik": "Borç İşlemleri (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/develi-belediyesi-tuzel-borc-islemleri-v3"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-10-15T08:23:30+00:00",
+  "onceki": null,
+  "belediye": "yakakent-belediyesi",
+  "belediye_adi": "Yakakent Belediyesi",
+  "il": "Samsun",
+  "hizmet_sayisi": 2
+ }
+]
