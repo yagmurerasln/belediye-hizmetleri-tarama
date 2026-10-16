@@ -1,13 +1,13 @@
 name: Belediye taraması
 
 on:
-  # Tarama günde üç kez yapılır: 08:00, 11:00 ve 14:00 (Türkiye saati). Saat başındaki GitHub yoğunluğundan
-  # kaçınmak için birkaç dakika önce istenir. GitHub zamanlanmış görevleri geç başlatabildiğinden, gecikmeli bir
-  # çalıştırma bir öncekine 2 saatten yakınsa tarama yapmadan biter (--en-az-aralik 120).
+  # Tarama günde bir kez yapılır. GitHub zamanlanmış görevleri ~5 saat geç başlattığı için saatler 5 saat erken
+  # istenir; hedef 08:00, yedekler 11:00 ve 14:00 (Türkiye saati). O gün tarama zaten yapıldıysa yedekler
+  # hiçbir şey yapmadan biter (--gunde-bir). Saat başındaki GitHub yoğunluğundan kaçınmak için :55 kullanılır.
   schedule:
-    - cron: "55 4 * * *"    # 07:55 (Türkiye saati)
-    - cron: "55 7 * * *"    # 10:55
-    - cron: "55 10 * * *"   # 13:55
+    - cron: "55 23 * * *"   # 02:55 (Türkiye saati) → gecikmeyle ~08:00
+    - cron: "55 2 * * *"    # 05:55 → ~11:00 (yedek)
+    - cron: "55 5 * * *"    # 08:55 → ~14:00 (yedek)
   workflow_dispatch:
     inputs:
       il:
@@ -50,7 +50,7 @@ jobs:
           for i in $IL; do ARG="$ARG --il $i"; done
           # Siteden gelen isteklerde art arda taramayı engelle.
           if [ "$KAYNAK" = "site" ]; then ARG="$ARG --en-az-aralik 30"; fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then ARG="$ARG --en-az-aralik 120"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARG="$ARG --gunde-bir"; fi
           python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG
 
       # Değişiklikleri Excel çalışmasına işler (excel/ klasörü sitede yayınlanmaz).
