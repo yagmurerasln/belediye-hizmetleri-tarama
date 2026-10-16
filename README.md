@@ -11,7 +11,7 @@ Kaynak: <https://www.turkiye.gov.tr/belediyeler>
 ## Nasıl çalışır?
 
 ```
-GitHub Actions (günde 1, 06:17)       GitHub Pages
+GitHub Actions (günde 1, gece)        GitHub Pages
 ┌──────────────────────────────┐      ┌──────────────────────────┐
 │ python -m tarayici           │      │ docs/index.html          │
 │  1. /belediyeler → iller     │      │  Son değişiklikler       │
@@ -23,8 +23,9 @@ GitHub Actions (günde 1, 06:17)       GitHub Pages
 ```
 
 - **Değişiklik olunca e-posta gelir** (bkz. [E-posta bildirimi](#e-posta-bildirimi)).
-- **Günde bir tarama.** Her sabah 06:17'de çalışır. GitHub zamanlanmış görevleri zaman zaman atlayabildiği için
-  12:17 ve 18:17'de yedek denemeler vardır; o gün tarama yapıldıysa bunlar hiçbir şey yapmadan biter.
+- **Günde bir tarama.** Gece 00:17'den itibaren denenir (00:17, 03:17, 06:17, yedek 12:17). GitHub zamanlanmış
+  görevleri birkaç saat geç başlatabildiği ve bazen atladığı için birden çok deneme vardır; o gün tarama
+  yapıldıysa sonrakiler hiçbir şey yapmadan biter. Tarama genelde sabah mesai başlamadan tamamlanır.
 - **Sunucu gerekmez.** Tarama GitHub Actions'ta çalışır. Sonuçlar `docs/veri/` klasörüne JSON olarak
   kaydedilir. Site bu dosyaları okur.
 - **"Ne zaman?"** Değişikliğin tam anı bilinemez. Bu yüzden her değişiklik

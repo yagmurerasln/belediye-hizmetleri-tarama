@@ -1,12 +1,14 @@
 name: Belediye taraması
 
 on:
-  # Tarama günde bir kez yapılır. GitHub zamanlanmış görevleri yoğunlukta atlayabildiği için günde üç kez
-  # denenir; o gün tarama zaten yapıldıysa sonraki denemeler hiçbir şey yapmadan biter (--gunde-bir).
+  # Tarama günde bir kez yapılır. GitHub zamanlanmış görevleri saatlerce geç başlatabildiği (gözlenen: ~5 saat)
+  # ve yoğunlukta atlayabildiği için gece erken saatlerden itibaren birkaç kez denenir; o gün (Türkiye saatiyle)
+  # tarama zaten yapıldıysa sonraki denemeler hiçbir şey yapmadan biter (--gunde-bir).
   schedule:
-    - cron: "17 3 * * *"    # 06:17 (Türkiye saati)
-    - cron: "17 9 * * *"    # 12:17
-    - cron: "17 15 * * *"   # 18:17
+    - cron: "17 21 * * *"   # 00:17 (Türkiye saati)
+    - cron: "17 0 * * *"    # 03:17
+    - cron: "17 3 * * *"    # 06:17
+    - cron: "17 9 * * *"    # 12:17 (yedek)
   workflow_dispatch:
     inputs:
       il:
