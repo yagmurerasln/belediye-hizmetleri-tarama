@@ -1,5 +1,27 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-16T08:16:11+00:00",
+  "onceki": "2026-10-15T08:23:30+00:00",
+  "belediye": "nilufer-belediyesi",
+  "belediye_adi": "Nilüfer Belediyesi",
+  "il": "Bursa",
+  "anahtar": "belediye-hizmetleri-sorgulama",
+  "baslik": "Belediye Hizmetleri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/nilufer-belediyesi-hizmetleri-sorgulama"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-16T08:16:11+00:00",
+  "onceki": "2026-10-15T08:23:30+00:00",
+  "belediye": "nilufer-belediyesi",
+  "belediye_adi": "Nilüfer Belediyesi",
+  "il": "Bursa",
+  "anahtar": "vefat-bilgisi-sorgulama",
+  "baslik": "Vefat Bilgisi Sorgulama",
+  "url": "https://www.turkiye.gov.tr/nilufer-belediyesi-vefat-sorgulama"
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-10-15T08:23:30+00:00",
   "onceki": null,
