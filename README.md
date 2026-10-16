@@ -23,9 +23,10 @@ GitHub Actions (günde 1, 08:00)       GitHub Pages
 ```
 
 - **Değişiklik olunca e-posta gelir** (bkz. [E-posta bildirimi](#e-posta-bildirimi)).
-- **Günde bir tarama.** Her sabah 08:00'de (Türkiye saati) çalışır. Tarama yapılamazsa 11:00 ve 14:00'te yedek
-  denemeler vardır; o gün tarama yapıldıysa bunlar hiçbir şey yapmadan biter. GitHub zamanlanmış görevleri
-  bazen geç başlatabilir.
+- **Günde bir tarama.** Sabah ~08:00'de (Türkiye saati) yapılır, yedek denemeler ~11:00 ve ~14:00'tedir; o gün
+  tarama yapıldıysa yedekler hiçbir şey yapmadan biter. GitHub zamanlanmış görevleri ~5 saat geç başlattığı
+  için iş akışında saatler 5 saat erken (02:55, 05:55, 08:55) yazılıdır. Gecikme değişirse bu saatler
+  `.github/workflows/tarama.yml` dosyasından kaydırılabilir.
 - **Sunucu gerekmez.** Tarama GitHub Actions'ta çalışır. Sonuçlar `docs/veri/` klasörüne JSON olarak
   kaydedilir. Site bu dosyaları okur.
 - **"Ne zaman?"** Değişikliğin tam anı bilinemez. Bu yüzden her değişiklik
