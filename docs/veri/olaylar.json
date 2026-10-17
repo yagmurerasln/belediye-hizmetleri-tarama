@@ -1,6 +1,39 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-17T01:39:06+00:00",
+  "onceki": "2026-10-16T08:16:11+00:00",
+  "belediye": "nilufer-belediyesi",
+  "belediye_adi": "Nilüfer Belediyesi",
+  "il": "Bursa",
+  "anahtar": "barinak-hayvanlarina-yonelik-islemler",
+  "baslik": "Barınak Hayvanlarına Yönelik İşlemler",
+  "url": "https://www.turkiye.gov.tr/nilufer-belediyesi-kisisel-barınak-hayvan-sahiplenme"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-17T01:39:06+00:00",
+  "onceki": "2026-10-16T08:16:11+00:00",
+  "belediye": "esenler-belediyesi",
+  "belediye_adi": "Esenler Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "belediye-kutuphaneleri-uyelik-bilgileri-sorgulama-ve-uyelik-basvurusu",
+  "baslik": "Belediye Kütüphaneleri Üyelik Bilgileri Sorgulama ve Üyelik Başvurusu",
+  "url": "https://www.turkiye.gov.tr/esenler-belediyesi-kutuphane-uyelik-basvurusu"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-17T01:39:06+00:00",
+  "onceki": "2026-10-16T08:16:11+00:00",
+  "belediye": "esenler-belediyesi",
+  "belediye_adi": "Esenler Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "ruhsat-islemleri",
+  "baslik": "Ruhsat İşlemleri",
+  "url": "https://www.turkiye.gov.tr/esenler-belediyesi-ruhsat-islemleri"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-10-16T08:16:11+00:00",
   "onceki": "2026-10-15T08:23:30+00:00",
   "belediye": "nilufer-belediyesi",
