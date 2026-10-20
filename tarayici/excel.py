@@ -6,6 +6,8 @@ Dosyanın biçimine dokunmadan yalnızca ilgili hücreler değiştirilir:
   * Hizmet adı değişti -> satırdaki ad güncellenir
   * Belediyenin hizmet sayısı (4. satır, büyükşehir başlıkları, bölge ve il tabloları) güncellenir
 Değişen her hücreye tarihli bir not eklenir ve 'Otomatik Güncellemeler' sayfasına kayıt düşülür.
+Son güncellemede değişen hücreler renkli dolguyla işaretlenir (yeşil: eklendi, kırmızı: kaldırıldı,
+sarı: ad/sayı değişti). Bir sonraki güncellemede eski dolgular kaldırılıp hücrelerin önceki biçimi geri yüklenir.
 
 Kullanım:
   python -m tarayici.excel --dosya excel/e-devlet-calismasi.xlsm --olaylar yeni_olaylar.json \\
@@ -32,6 +34,8 @@ from .metin import bosluk_temizle, sadelestir
 TR_SAATI = timezone(timedelta(hours=3))
 YAZAR = "Otomatik tarama"
 KAYIT_SAYFASI = "Otomatik Güncellemeler"
+VURGU_SAYFASI = "_Son Vurgular"  # gizli: son vurgulanan hücreler ve önceki dolguları
+VURGU_RENKLERI = {"eklendi": "C6EFCE", "kaldirildi": "FFC7CE", "degisti": "FFEB9C"}
 ESLESME_DOSYASI = Path(__file__).resolve().parent.parent / "excel" / "eslesme.json"
 
 # X matrisi içeren sayfalar. Bulunmayan sayfa atlanır.
@@ -417,7 +421,6 @@ class Guncelleyici:
                 if slug in etkilenen:
                     self._sayi_yaz(ws, ws.cell(r, 2), slug, self.bel.hizmet_sayisi(slug))
 
-    # --- Kayıt sayfası ------------------------------------------------------------------------
     # --- Tam eşitleme -------------------------------------------------------------------------
     def esitle(self, slugler: set[str] | None = None, islem_eki: str = "Eşitleme"):
         """X işaretlerini ve hizmet sayılarını taramadaki duruma eşitler (olaylardan bağımsız).
@@ -447,6 +450,36 @@ class Guncelleyici:
                         self._yeni_satir(s, {"belediye": slug, "anahtar": anahtar, "baslik": h["baslik"]})
         self._sayilari_guncelle(hedef)
         return self.kayitlar
+
+    # --- Son değişiklik vurgusu ---------------------------------------------------------------
+    def eski_vurgulari_temizle(self):
+        """Önceki güncellemenin dolgularını kaldırır (satır eklenmeden önce, adresler geçerliyken çağrılır)."""
+        if VURGU_SAYFASI not in self.wb.sheetnames:
+            return
+        kayit = self.wb[VURGU_SAYFASI]
+        for r in range(2, kayit.max_row + 1):
+            sayfa, adres = kayit.cell(r, 1).value, kayit.cell(r, 2).value
+            if sayfa in self.wb.sheetnames and adres:
+                self.wb[sayfa][adres].fill = copy(kayit.cell(r, 3).fill)
+        self.wb.remove(kayit)
+
+    def vurgula(self):
+        """Bu güncellemede değişen hücreleri boyar; önceki dolguları gizli sayfada saklar."""
+        kayit = self.wb.create_sheet(VURGU_SAYFASI)
+        kayit.sheet_state = "hidden"
+        kayit.append(["Sayfa", "Hücre", "Önceki dolgu"])
+        yapilan = set()
+        for k in self.kayitlar:
+            if (k["sayfa"], k["hucre"]) in yapilan:
+                continue
+            yapilan.add((k["sayfa"], k["hucre"]))
+            islem = k["islem"].lower()
+            renk = VURGU_RENKLERI["kaldirildi" if "kaldırıldı" in islem else
+                                  "eklendi" if "eklendi" in islem or islem.startswith("yeni") else "degisti"]
+            hucre = self.wb[k["sayfa"]][k["hucre"]]
+            kayit.append([k["sayfa"], k["hucre"]])
+            kayit.cell(kayit.max_row, 3).fill = copy(hucre.fill)
+            hucre.fill = PatternFill("solid", fgColor=renk)
 
     def kayit_sayfasini_yaz(self):
         if not self.kayitlar:
@@ -497,8 +530,10 @@ def guncelle(dosya: Path, olaylar: list[dict], durum: dict, esleme: dict, katego
              esitle: bool = False) -> dict:
     wb = openpyxl.load_workbook(dosya, keep_vba=dosya.suffix.lower() == ".xlsm")
     g = Guncelleyici(wb, durum, esleme, kategori_bul)
+    g.eski_vurgulari_temizle()  # değişiklik yoksa dosya kaydedilmez, eski vurgular kalır
     kayitlar = g.esitle() if esitle else g.uygula(olaylar)
     if kayitlar:
+        g.vurgula()
         g.kayit_sayfasini_yaz()
         wb.save(dosya)
     return {"degisiklikler": kayitlar, "uyarilar": g.uyarilar, "esleme": g.esleme}

@@ -64,7 +64,10 @@ Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değiş
 | Hizmetin adı değişti | Satırdaki ad güncellenir (kısaltılmış adlara dokunulmaz) |
 | Hizmet sayısı değişti | 4. satırdaki sayılar, "BŞ E DEVLET" başlıkları, "bölgeler" ve "il belediyeleri" tablolarındaki sayılar |
 
-- Hücrelerin biçimine (renk, kenarlık, yazı tipi, birleştirilmiş hücreler) dokunulmaz.
+- Hücrelerin biçimine (renk, kenarlık, yazı tipi, birleştirilmiş hücreler) dokunulmaz. Tek istisna **son
+  güncellemenin vurgusudur:** o güncellemede değişen hücrelerin arkası boyanır (yeşil: eklendi, kırmızı: kaldırıldı,
+  sarı: ad veya sayı değişti). Bir sonraki güncellemede bu dolgular silinir, hücreler eski rengine döner ve yalnızca
+  yeni değişiklikler boyanır. Hücrelerin eski renkleri gizli "_Son Vurgular" sayfasında saklanır.
 - Değişen her hücreye **tarihli not** eklenir. Tüm değişikliklerin listesi dosyanın sonundaki
   **"Otomatik Güncellemeler"** sayfasında tutulur.
 - e-Devlet'in kendi hizmetleri sayılır. Başka siteye giden **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan

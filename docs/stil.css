@@ -194,3 +194,22 @@ tr.tik-satir:hover td { background: #f3f6fb; }
 .baslik-ek { font-size: .95rem; font-weight: 400; margin-left: 6px; }
 .duz-liste { list-style: none; margin: 0; padding: 0; columns: 2 260px; }
 .duz-liste li { padding: 4px 0; break-inside: avoid; }
+
+/* Sayfalama */
+.sayfalama { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--cizgi); font-size: .9rem; }
+.sayfalama:empty { display: none; }
+.sayfa-dugmeleri { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.sayfa-no { font: inherit; min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--cizgi); border-radius: var(--yari);
+  background: #fff; color: var(--ana); cursor: pointer; }
+.sayfa-no:hover:not([disabled]) { background: var(--zemin); border-color: #b9c1cd; }
+.sayfa-no.secili { background: var(--ana); border-color: var(--ana); color: #fff; font-weight: 600; cursor: default; }
+.sayfa-no[disabled] { opacity: .45; cursor: not-allowed; }
+.sayfa-bosluk { padding: 0 4px; color: var(--soluk); }
+.satir-etiket { display: inline-flex; align-items: center; gap: 6px; color: var(--soluk); font-size: .9rem; }
+@media (max-width: 640px) { .sayfalama { justify-content: center; } }
+
+.basa-don { position: fixed; right: 16px; bottom: 52px; z-index: 21; font: inherit; font-size: .9rem; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 9px 16px; background: var(--ana); color: #fff; box-shadow: 0 4px 12px rgba(16,24,40,.25); }
+.basa-don:hover { background: var(--ana-acik); }
+.basa-don[hidden] { display: none; }
