@@ -162,6 +162,36 @@ def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     assert _satir(wb[ANA], "e-İmar Plus") and _satir(bs, "e-İmar Plus")
 
 
+def test_son_degisiklikler_boyanir_sonraki_guncellemede_silinir(ortam):
+    dosya, durum, esleme = ortam
+    ana0 = openpyxl.load_workbook(dosya)[ANA]
+    nikah, vefat = _satir(ana0, "Nikah Salonu Durum Sorgulama"), _satir(ana0, "Vefat Bilgisi Sorgulama")
+    yildirim, inegol = f"J{nikah}", f"K{vefat}"
+    dolgu_once = {a: repr(ana0[a].fill) for a in (yildirim, inegol, "J4", "K4")}
+    renk = lambda wb, a: wb[ANA][a].fill.fgColor.rgb[-6:]
+
+    durum["yildirim-belediyesi"]["hizmetler"]["nikah-salonu-durum-sorgulama"] = {
+        "baslik": "Nikah Salonu Durum Sorgulama", "url": "#", "ilk_goruldu": "t"}
+    excel.guncelle(dosya, [_olay("HIZMET_EKLENDI", "yildirim-belediyesi", "nikah-salonu-durum-sorgulama",
+                                 "Nikah Salonu Durum Sorgulama")], durum, esleme)
+    wb = openpyxl.load_workbook(dosya)
+    assert renk(wb, yildirim) == excel.VURGU_RENKLERI["eklendi"]
+    assert renk(wb, "J4") == excel.VURGU_RENKLERI["degisti"]
+    assert wb[excel.VURGU_SAYFASI].sheet_state == "hidden"
+
+    # Değişiklik yoksa vurgu yerinde kalır
+    excel.guncelle(dosya, [], durum, esleme)
+    assert renk(openpyxl.load_workbook(dosya), yildirim) == excel.VURGU_RENKLERI["eklendi"]
+
+    durum["inegol-belediyesi"]["hizmetler"].pop("vefat-bilgisi-sorgulama")
+    excel.guncelle(dosya, [_olay("HIZMET_KALDIRILDI", "inegol-belediyesi", "vefat-bilgisi-sorgulama",
+                                 "Vefat Bilgisi Sorgulama")], durum, esleme)
+    wb = openpyxl.load_workbook(dosya)
+    assert repr(wb[ANA][yildirim].fill) == dolgu_once[yildirim]
+    assert repr(wb[ANA]["J4"].fill) == dolgu_once["J4"]
+    assert renk(wb, inegol) == excel.VURGU_RENKLERI["kaldirildi"]
+
+
 def test_esdeger_anahtar_ayni_satiri_bulur(ortam):
     dosya, durum, esleme = ortam
     g = excel.Guncelleyici(openpyxl.load_workbook(dosya), durum, esleme)

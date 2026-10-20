@@ -103,7 +103,7 @@ function iller() {
   return [...new Set(Object.values(D.durum.belediyeler).map((b) => b.il))].sort(trSirala.compare);
 }
 function secenekler(liste, secili, bos) {
-  return `<option value="">${kacis(bos)}</option>` + liste.map(([d, e]) =>
+  return (bos === undefined ? "" : `<option value="">${kacis(bos)}</option>`) + liste.map(([d, e]) =>
     `<option value="${kacis(d)}"${d === secili ? " selected" : ""}>${kacis(e)}</option>`).join("");
 }
 
@@ -181,16 +181,29 @@ function excelIndir(dosyaAdi, satirlar, sayfaAdi = "Sayfa1") {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-/* Tablo başlığına tıklayınca sıralama */
-function siralanabilir(tablo, veri, satirCiz, varsayilan) {
+/* Tablo başlığına tıklayınca sıralama. boyut verilirse tablo sayfa sayfa gösterilir. */
+function siralanabilir(tablo, veri, satirCiz, varsayilan, boyut = 0) {
   let [alan, yon] = varsayilan;
+  let sayfa = 1;
   const govde = tablo.querySelector("tbody");
+  let gezinti = null;
+  if (boyut) {
+    gezinti = document.createElement("div");
+    gezinti.className = "sayfalama";
+    tablo.closest(".tablo-kap").after(gezinti);
+  }
   const ciz = () => {
-    const s = [...veri].sort((a, b) => {
+    let s = [...veri].sort((a, b) => {
       const x = a[alan], y = b[alan];
       const k = typeof x === "number" ? x - y : trSirala.compare(String(x ?? ""), String(y ?? ""));
       return yon * k;
     });
+    if (gezinti) {
+      sayfa = Math.min(sayfa, Math.max(1, Math.ceil(s.length / boyut)));
+      sayfalayici(gezinti, { toplam: s.length, sayfa, boyut,
+        tikla: (n) => { sayfa = n; ciz(); listeBasinaGit(tablo.closest(".kart") ?? tablo); } });
+      s = s.slice((sayfa - 1) * boyut, sayfa * boyut);
+    }
     govde.innerHTML = s.map(satirCiz).join("") || `<tr><td colspan="20" class="bos">Sonuç yok</td></tr>`;
     tablo.querySelectorAll("th[data-sirala]").forEach((th) => {
       th.setAttribute("aria-sort", th.dataset.sirala === alan ? (yon > 0 ? "ascending" : "descending") : "none");
@@ -199,10 +212,36 @@ function siralanabilir(tablo, veri, satirCiz, varsayilan) {
   };
   tablo.querySelectorAll("th[data-sirala]").forEach((th) => th.addEventListener("click", () => {
     if (alan === th.dataset.sirala) yon = -yon; else { alan = th.dataset.sirala; yon = th.classList.contains("sag") ? -1 : 1; }
+    sayfa = 1;
     ciz();
   }));
   ciz();
-  return (yeniVeri) => { veri = yeniVeri; ciz(); };
+  return (yeniVeri) => { veri = yeniVeri; sayfa = 1; ciz(); };
+}
+
+/* Sayfa sayfa liste: numaralı gezinti çubuğu. tikla(n) seçilen sayfayla çağrılır. */
+function sayfalayici(kap, { toplam, sayfa, boyut, tikla }) {
+  const son = Math.max(1, Math.ceil(toplam / boyut));
+  if (toplam <= boyut) { kap.innerHTML = toplam ? `<span class="soluk">${sayi(toplam)} kayıt</span>` : ""; return; }
+  const no = new Set([1, son, sayfa - 1, sayfa, sayfa + 1].filter((n) => n >= 1 && n <= son));
+  let onceki = 0, dugmeler = "";
+  for (const n of [...no].sort((a, b) => a - b)) {
+    if (n - onceki > 1) dugmeler += `<span class="sayfa-bosluk">…</span>`;
+    dugmeler += `<button type="button" class="sayfa-no${n === sayfa ? " secili" : ""}" data-git="${n}"
+      ${n === sayfa ? 'aria-current="page"' : ""} aria-label="Sayfa ${n}">${n}</button>`;
+    onceki = n;
+  }
+  kap.innerHTML = `<span class="soluk">${sayi((sayfa - 1) * boyut + 1)}–${sayi(Math.min(sayfa * boyut, toplam))} / ${sayi(toplam)}</span>
+    <div class="sayfa-dugmeleri">
+      <button type="button" class="sayfa-no" data-git="${sayfa - 1}" ${sayfa === 1 ? "disabled" : ""} aria-label="Önceki sayfa">‹ Önceki</button>
+      ${dugmeler}
+      <button type="button" class="sayfa-no" data-git="${sayfa + 1}" ${sayfa === son ? "disabled" : ""} aria-label="Sonraki sayfa">Sonraki ›</button>
+    </div>`;
+  kap.querySelectorAll("[data-git]").forEach((d) => d.addEventListener("click", () => tikla(+d.dataset.git)));
+}
+// Sayfa değişince listenin başı görünsün (üst kısım ekrandaysa kaydırma yapılmaz).
+function listeBasinaGit(el) {
+  if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /* ---------- Veri ---------- */
@@ -252,7 +291,8 @@ function olayListesi(olaylar, { belediyeGoster = true } = {}) {
   }).join("") + `</ul>`;
 }
 
-const anaDurum = { arama: "", il: "", tur: "", gun: "30", limit: 100 };
+const anaDurum = { arama: "", il: "", tur: "", gun: "30", sayfa: 1 };
+const ANA_BOYUT = 50;
 
 function sayfaAna() {
   const otuz = gunOnce(30);
@@ -275,6 +315,7 @@ function sayfaAna() {
         <select id="f-gun" aria-label="Dönem">${secenekler([["7", "Son 7 gün"], ["30", "Son 30 gün"], ["365", "Son 1 yıl"]], anaDurum.gun, "Tümü")}</select>
       </div>
       <div id="liste"></div>
+      <div class="sayfalama" id="ana-sayfalama"></div>
     </div>`;
 
   const ciz = () => {
@@ -285,9 +326,10 @@ function sayfaAna() {
       (!anaDurum.tur || o.tur === anaDurum.tur) &&
       (!sinir || o.tespit >= sinir) &&
       (!q || kucuk(`${o.belediye_adi} ${o.baslik ?? ""} ${o.eski ?? ""}`).includes(q)));
-    $("#liste").innerHTML = olayListesi(s.slice(0, anaDurum.limit)) +
-      (s.length > anaDurum.limit ? `<p class="orta"><button class="dugme ikincil" id="daha">Daha fazla göster</button></p>` : "");
-    $("#daha")?.addEventListener("click", () => { anaDurum.limit += 100; ciz(); });
+    anaDurum.sayfa = Math.min(anaDurum.sayfa, Math.max(1, Math.ceil(s.length / ANA_BOYUT)));
+    $("#liste").innerHTML = olayListesi(s.slice((anaDurum.sayfa - 1) * ANA_BOYUT, anaDurum.sayfa * ANA_BOYUT));
+    sayfalayici($("#ana-sayfalama"), { toplam: s.length, sayfa: anaDurum.sayfa, boyut: ANA_BOYUT,
+      tikla: (n) => { anaDurum.sayfa = n; ciz(); listeBasinaGit($("#liste-karti")); } });
     icerik.querySelectorAll("[data-filtre]").forEach((k) => {
       const secili = anaDurum.tur === k.dataset.filtre;
       k.classList.toggle("secili", secili);
@@ -295,12 +337,12 @@ function sayfaAna() {
     });
   };
   for (const [id, alan] of [["f-arama", "arama"], ["f-il", "il"], ["f-gun", "gun"]]) {
-    $("#" + id).addEventListener("input", (e) => { anaDurum[alan] = e.target.value; anaDurum.limit = 100; ciz(); });
+    $("#" + id).addEventListener("input", (e) => { anaDurum[alan] = e.target.value; anaDurum.sayfa = 1; ciz(); });
   }
   icerik.querySelectorAll("[data-filtre]").forEach((k) => k.addEventListener("click", () => {
     anaDurum.tur = anaDurum.tur === k.dataset.filtre ? "" : k.dataset.filtre;
     if (anaDurum.tur) { anaDurum.gun = "30"; $("#f-gun").value = "30"; }
-    anaDurum.limit = 100;
+    anaDurum.sayfa = 1;
     ciz();
   }));
   ciz();
@@ -335,7 +377,7 @@ function sayfaBelediyeler() {
   };
   const guncelle = siralanabilir($("#tablo"), suz(), (b) => `<tr>
       <td>${belLink(b.slug, b.ad)}</td><td>${kacis(b.il)}</td><td>${kacis(b.tur)}</td>
-      <td class="sag">${b.sayi}</td><td class="sag soluk">${b.son ? tarih(b.son) : "—"}</td></tr>`, ["sayi", -1]);
+      <td class="sag">${b.sayi}</td><td class="sag soluk">${b.son ? tarih(b.son) : "—"}</td></tr>`, ["sayi", -1], 50);
   for (const [id, alan] of [["f-arama", "arama"], ["f-il", "il"], ["f-tur", "tur"]]) {
     $("#" + id).addEventListener("input", (e) => { belDurum[alan] = e.target.value; guncelle(suz()); });
   }
@@ -392,7 +434,7 @@ function sayfaHizmetler() {
     return tum.filter((h) => (!hizDurum.nadir || h.sayi <= 5) && (!q || kucuk(h.baslik).includes(q)));
   };
   const guncelle = siralanabilir($("#tablo"), suz(), (h) => `<tr><td>${hizLink(h.anahtar, h.baslik)}</td>
-      <td class="sag">${h.sayi}</td></tr>`, ["sayi", -1]);
+      <td class="sag">${h.sayi}</td></tr>`, ["sayi", -1], 50);
   $("#f-arama").addEventListener("input", (e) => { hizDurum.arama = e.target.value; guncelle(suz()); });
   $("#f-nadir").addEventListener("change", (e) => { hizDurum.nadir = e.target.checked; guncelle(suz()); });
   $("#excel").addEventListener("click", () => excelIndir("hizmetler.xlsx",
@@ -563,18 +605,70 @@ function degisiklikRozetleri(t, o) {
     c.degisti && `<span class="rozet HIZMET_ADI_DEGISTI">${c.degisti} adı değişti</span>`].filter(Boolean).join(" ");
 }
 
+const tarDurum = { donem: "", filtre: "", boyut: 20, sayfa: 1 };
+const TARAMA_FILTRELERI = [["", "Tüm taramalar"], ["degisiklik", "Değişiklik olanlar"], ["eklendi", "Hizmet eklenenler"],
+  ["kaldirildi", "Hizmet kaldırılanlar"], ["hata", "Okunamayan sayfa olanlar"]];
+
 function sayfaTaramalar() {
-  icerik.innerHTML = sayfaBaslik("Taramalar") + `
-    <div class="kart"><div class="tablo-kap"><table id="taramalar"><thead><tr><th>Tarih</th><th>Değişiklikler</th>
-      <th class="sag">Belediye</th><th class="sag">Hizmet</th></tr></thead><tbody>
-      ${D.taramalar.map((t) => `<tr class="tik-satir" data-href="${taramaLinki(t)}" tabindex="0">
-          <td><a href="${taramaLinki(t)}">${tarih(t.baslangic, true)}</a></td><td>${degisiklikRozetleri(t, taramaOlaylari(t))}</td>
-          <td class="sag">${sayi(t.belediye_sayisi)}</td><td class="sag">${sayi(t.hizmet_sayisi)}</td></tr>`).join("")}
-    </tbody></table></div></div>`;
-  icerik.querySelectorAll("tr[data-href]").forEach((tr) => {
-    tr.addEventListener("click", (e) => { if (!e.target.closest("a")) location.hash = tr.dataset.href; });
-    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = tr.dataset.href; });
+  const olayHaritasi = new Map();
+  for (const o of D.olaylar) (olayHaritasi.get(o.tespit) ?? olayHaritasi.set(o.tespit, []).get(o.tespit)).push(o);
+  const tum = D.taramalar.map((t) => {
+    const o = olayHaritasi.get(t.baslangic) ?? [];
+    return { t, o, c: olaySayaci(o) };
   });
+  const degisen = tum.filter((x) => x.o.length).length;
+
+  icerik.innerHTML = sayfaBaslik("Taramalar",
+    `<p class="alt-baslik">${sayi(tum.length)} tarama · ${sayi(degisen)} taramada değişiklik var</p>`) + `
+    <div class="kart" id="tarama-karti">
+      <div class="suzgec">
+        <select id="t-donem" aria-label="Dönem">${secenekler([["7", "Son 7 gün"], ["30", "Son 30 gün"], ["90", "Son 3 ay"]], tarDurum.donem, "Tüm zamanlar")}</select>
+        <select id="t-filtre" aria-label="Filtre">${secenekler(TARAMA_FILTRELERI.slice(1), tarDurum.filtre, TARAMA_FILTRELERI[0][1])}</select>
+        <label class="satir-etiket">Sayfa başına
+          <select id="t-boyut" aria-label="Sayfa başına tarama">${secenekler([10, 20, 50, 100].map((n) => [String(n), String(n)]), String(tarDurum.boyut))}</select>
+        </label>
+        <button type="button" class="dugme ikincil kucuk" id="t-temizle" hidden>Filtreleri temizle</button>
+      </div>
+      <div class="tablo-kap"><table id="taramalar"><thead><tr><th>Tarih</th><th>Değişiklikler</th>
+        <th class="sag">Belediye</th><th class="sag">Hizmet</th></tr></thead><tbody></tbody></table></div>
+      <div class="sayfalama" id="t-sayfalama"></div>
+    </div>`;
+
+  const ciz = () => {
+    const sinir = tarDurum.donem ? gunOnce(+tarDurum.donem) : "";
+    const f = tarDurum.filtre;
+    const s = tum.filter((x) => (!sinir || x.t.baslangic >= sinir) && (
+      !f || (f === "degisiklik" && x.o.length) || (f === "eklendi" && x.c.eklendi) ||
+      (f === "kaldirildi" && x.c.kaldirildi) || (f === "hata" && x.t.hata_sayisi)));
+    tarDurum.sayfa = Math.min(tarDurum.sayfa, Math.max(1, Math.ceil(s.length / tarDurum.boyut)));
+    const parca = s.slice((tarDurum.sayfa - 1) * tarDurum.boyut, tarDurum.sayfa * tarDurum.boyut);
+    $("#taramalar tbody").innerHTML = parca.map(({ t, o }) => `<tr class="tik-satir" data-href="${taramaLinki(t)}" tabindex="0">
+        <td><a href="${taramaLinki(t)}">${tarih(t.baslangic, true)}</a>${t.hata_sayisi
+          ? ` <span class="rozet gri" title="Okunamayan sayfa">${t.hata_sayisi} okunamadı</span>` : ""}</td>
+        <td>${degisiklikRozetleri(t, o)}</td>
+        <td class="sag">${sayi(t.belediye_sayisi)}</td><td class="sag">${sayi(t.hizmet_sayisi)}</td></tr>`).join("")
+      || `<tr><td colspan="4" class="bos">Bu filtrelere uyan tarama yok.</td></tr>`;
+    icerik.querySelectorAll("tr[data-href]").forEach((tr) => {
+      tr.addEventListener("click", (e) => { if (!e.target.closest("a")) location.hash = tr.dataset.href; });
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = tr.dataset.href; });
+    });
+    sayfalayici($("#t-sayfalama"), { toplam: s.length, sayfa: tarDurum.sayfa, boyut: tarDurum.boyut,
+      tikla: (n) => { tarDurum.sayfa = n; ciz(); listeBasinaGit($("#tarama-karti")); } });
+    $("#t-temizle").hidden = !tarDurum.donem && !tarDurum.filtre;
+  };
+  for (const [id, alan] of [["t-donem", "donem"], ["t-filtre", "filtre"], ["t-boyut", "boyut"]]) {
+    $("#" + id).addEventListener("input", (e) => {
+      tarDurum[alan] = alan === "boyut" ? +e.target.value : e.target.value;
+      tarDurum.sayfa = 1;
+      ciz();
+    });
+  }
+  $("#t-temizle").addEventListener("click", () => {
+    Object.assign(tarDurum, { donem: "", filtre: "", sayfa: 1 });
+    $("#t-donem").value = ""; $("#t-filtre").value = "";
+    ciz();
+  });
+  ciz();
 }
 
 const taramaDurum = { tur: "" };
@@ -724,6 +818,13 @@ function yonlendir() {
   (sayfalar[sayfa] ?? sayfaAna)();
   window.scrollTo(0, 0);
 }
+
+/* Uzun sayfalarda "Başa dön" düğmesi */
+(function basaDon() {
+  const d = $("#basa-don");
+  addEventListener("scroll", () => { d.hidden = scrollY < 600; }, { passive: true });
+  d.addEventListener("click", () => { scrollTo({ top: 0, behavior: "smooth" }); icerik.focus({ preventScroll: true }); });
+})();
 
 (async function baslat() {
   let ayarlar;
