@@ -68,7 +68,9 @@ Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değiş
   güncellemenin vurgusudur:** o güncellemede değişen hücrelerin arkası boyanır (yeşil: eklendi, kırmızı: kaldırıldı,
   sarı: ad veya sayı değişti). Bir sonraki güncellemede bu dolgular silinir, hücreler eski rengine döner ve yalnızca
   yeni değişiklikler boyanır. Hücrelerin eski renkleri gizli "_Son Vurgular" sayfasında saklanır.
-- Değişen her hücreye **tarihli not** eklenir. Tüm değişikliklerin listesi dosyanın sonundaki
+- Değişen hücrelere **tarihli not** eklenir (hücrenin sağ üst köşesindeki işaret). Notlar da dolgular gibi yalnızca
+  son güncellemede kalır, bir sonraki güncellemede silinir; elle yazdığınız notlara dokunulmaz. Tüm değişikliklerin
+  listesi dosyanın sonundaki
   **"Otomatik Güncellemeler"** sayfasında tutulur.
 - e-Devlet'in kendi hizmetleri sayılır. Başka siteye giden **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan
   Hizmetler"** (örn. CİMER'e giden Bilgi Edinme) e-Devlet'in "N e-hizmet" sayısına girmediği için X verilmez.

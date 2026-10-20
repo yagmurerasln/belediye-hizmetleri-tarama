@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 
 import openpyxl
+from openpyxl.comments import Comment
 import pytest
 
 from tarayici import excel
@@ -127,15 +128,21 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
     assert kayit.max_row - kayit_once == len(sonuc["degisiklikler"])
     assert {k["islem"] for k in sonuc["degisiklikler"]} >= {"Eklendi", "Kaldırıldı", "Yeni hizmet satırı"}
 
-    # Beklenen hücreler dışında hiçbir şey değişmedi (eklenen satırlardan önceki bölge)
+    # Beklenen hücreler dışında hiçbir şey değişmedi (eklenen satırlardan önceki bölge).
+    # Önceki güncellemenin vurguları (dosyada varsa) bu güncellemede kaldırılır.
+    onceki_vurgu = set()
+    if excel.VURGU_SAYFASI in orijinal.sheetnames:
+        v = orijinal[excel.VURGU_SAYFASI]
+        onceki_vurgu = {(v.cell(r, 1).value, v.cell(r, 2).value) for r in range(2, v.max_row + 1)}
     once, sonra = _hucreler(orijinal), _hucreler(wb)
     degisen = {k for k in once if k[0] == ANA and int("".join(filter(str.isdigit, k[1]))) < sosyal_baslik
                and once[k] != sonra.get(k)}
     beklenen = {(ANA, f"{yildirim}4"), (ANA, f"{inegol}4"), (ANA, f"{nilufer}4"), (ANA, "I4"),
                 (ANA, f"{inegol}{vefat}"), (ANA, f"{yildirim}{nikah}")}
-    assert degisen <= beklenen
+    assert degisen - onceki_vurgu <= beklenen
     diger = {k for k in once if k[0] not in (ANA, IKI, "bölgeler yatay tablo", "bölgeler dikey tablo",
-                                                "il belediyeleri e devlet") and once[k] != sonra.get(k)}
+                                                "il belediyeleri e devlet", excel.VURGU_SAYFASI)
+             and k not in onceki_vurgu and once[k] != sonra.get(k)}
     assert diger == set()
 
 
@@ -190,6 +197,27 @@ def test_son_degisiklikler_boyanir_sonraki_guncellemede_silinir(ortam):
     assert repr(wb[ANA][yildirim].fill) == dolgu_once[yildirim]
     assert repr(wb[ANA]["J4"].fill) == dolgu_once["J4"]
     assert renk(wb, inegol) == excel.VURGU_RENKLERI["kaldirildi"]
+    assert wb[ANA][yildirim].comment is None and "kaldırıldı" in wb[ANA][inegol].comment.text
+
+
+def test_eski_otomatik_notlar_silinir_elle_yazilanlar_kalir(ortam):
+    dosya, durum, esleme = ortam
+    wb = openpyxl.load_workbook(dosya)
+    ana = wb[ANA]
+    ana["A1"].comment = Comment("Benim notum", "Yağmur")
+    vefat = _satir(ana, "Vefat Bilgisi Sorgulama")
+    ana[f"J{vefat}"].comment = Comment(f"01.01.2026: e-Devlet'e eklendi ({excel.YAZAR})", excel.YAZAR)
+    ana[f"L{vefat}"].comment = Comment(f"Elle not\n01.01.2026: Adı değişti ({excel.YAZAR})", excel.YAZAR)
+    wb.save(dosya)
+    durum["yildirim-belediyesi"]["hizmetler"]["nikah-salonu-durum-sorgulama"] = {
+        "baslik": "Nikah Salonu Durum Sorgulama", "url": "#", "ilk_goruldu": "t"}
+    excel.guncelle(dosya, [_olay("HIZMET_EKLENDI", "yildirim-belediyesi", "nikah-salonu-durum-sorgulama",
+                                 "Nikah Salonu Durum Sorgulama")], durum, esleme)
+    ana = openpyxl.load_workbook(dosya)[ANA]
+    assert ana["A1"].comment.text == "Benim notum"
+    assert ana[f"J{vefat}"].comment is None
+    assert ana[f"L{vefat}"].comment.text == "Elle not"
+    assert "eklendi" in ana[f"J{_satir(ana, 'Nikah Salonu Durum Sorgulama')}"].comment.text
 
 
 def test_esdeger_anahtar_ayni_satiri_bulur(ortam):

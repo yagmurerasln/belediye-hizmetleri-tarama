@@ -7,7 +7,8 @@ Dosyanın biçimine dokunmadan yalnızca ilgili hücreler değiştirilir:
   * Belediyenin hizmet sayısı (4. satır, büyükşehir başlıkları, bölge ve il tabloları) güncellenir
 Değişen her hücreye tarihli bir not eklenir ve 'Otomatik Güncellemeler' sayfasına kayıt düşülür.
 Son güncellemede değişen hücreler renkli dolguyla işaretlenir (yeşil: eklendi, kırmızı: kaldırıldı,
-sarı: ad/sayı değişti). Bir sonraki güncellemede eski dolgular kaldırılıp hücrelerin önceki biçimi geri yüklenir.
+sarı: ad/sayı değişti). Bir sonraki güncellemede eski dolgular ve otomatik notlar kaldırılır, hücrelerin önceki biçimi geri yüklenir
+(elle yazılan notlar kalır).
 
 Kullanım:
   python -m tarayici.excel --dosya excel/e-devlet-calismasi.xlsm --olaylar yeni_olaylar.json \\
@@ -463,6 +464,21 @@ class Guncelleyici:
                 self.wb[sayfa][adres].fill = copy(kayit.cell(r, 3).fill)
         self.wb.remove(kayit)
 
+    def eski_notlari_temizle(self):
+        """Önceki güncellemelerin otomatik notlarını (hücre köşesindeki işaret) kaldırır; elle yazılan notlar kalır."""
+        bitis = f"({YAZAR})"
+        for ws in self.wb.worksheets:
+            for satir in ws.iter_rows():
+                for hucre in satir:
+                    if hucre.comment is None:
+                        continue
+                    satirlar = hucre.comment.text.split("\n")
+                    kalan = [s for s in satirlar if not s.rstrip().endswith(bitis)]
+                    if len(kalan) == len(satirlar):
+                        continue
+                    kalan_metin = "\n".join(kalan).strip()
+                    hucre.comment = Comment(kalan_metin, "", width=260, height=90) if kalan_metin else None
+
     def vurgula(self):
         """Bu güncellemede değişen hücreleri boyar; önceki dolguları gizli sayfada saklar."""
         kayit = self.wb.create_sheet(VURGU_SAYFASI)
@@ -530,7 +546,8 @@ def guncelle(dosya: Path, olaylar: list[dict], durum: dict, esleme: dict, katego
              esitle: bool = False) -> dict:
     wb = openpyxl.load_workbook(dosya, keep_vba=dosya.suffix.lower() == ".xlsm")
     g = Guncelleyici(wb, durum, esleme, kategori_bul)
-    g.eski_vurgulari_temizle()  # değişiklik yoksa dosya kaydedilmez, eski vurgular kalır
+    g.eski_vurgulari_temizle()  # değişiklik yoksa dosya kaydedilmez, eski vurgular ve notlar kalır
+    g.eski_notlari_temizle()
     kayitlar = g.esitle() if esitle else g.uygula(olaylar)
     if kayitlar:
         g.vurgula()

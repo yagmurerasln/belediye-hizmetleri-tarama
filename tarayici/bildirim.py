@@ -168,7 +168,7 @@ def _excel_ozeti(excel: dict) -> list[str]:
     sayi = len(excel["degisiklikler"]) - hucre
     satirlar = [f"Excel çalışmanız güncellendi (ekte): {hucre} hizmet hücresi, {sayi} hizmet sayısı. "
                 "Bu güncellemede değişen hücreler renkli dolguyla işaretli (yeşil: eklendi, kırmızı: kaldırıldı, "
-                "sarı: ad/sayı değişti); önceki dolgular kaldırıldı. Tam liste 'Otomatik Güncellemeler' sayfasında."]
+                "sarı: ad/sayı değişti); önceki dolgular ve notlar kaldırıldı. Tam liste 'Otomatik Güncellemeler' sayfasında."]
     satirlar += [f"Uyarı: {u}" for u in excel.get("uyarilar", [])]
     return satirlar
 
