@@ -11,7 +11,7 @@ Kaynak: <https://www.turkiye.gov.tr/belediyeler>
 ## Nasıl çalışır?
 
 ```
-GitHub Actions (günde 1, 08:00)       GitHub Pages
+GitHub Actions (08:00 ve 16:30)      GitHub Pages
 ┌──────────────────────────────┐      ┌──────────────────────────┐
 │ python -m tarayici           │      │ docs/index.html          │
 │  1. /belediyeler → iller     │      │  Son değişiklikler       │
@@ -23,14 +23,14 @@ GitHub Actions (günde 1, 08:00)       GitHub Pages
 ```
 
 - **Değişiklik olunca e-posta gelir** (bkz. [E-posta bildirimi](#e-posta-bildirimi)).
-- **Günde bir tarama.** Sabah ~08:00'de (Türkiye saati) yapılır, yedek denemeler ~11:00 ve ~14:00'tedir; o gün
-  tarama yapıldıysa yedekler hiçbir şey yapmadan biter. GitHub zamanlanmış görevleri ~5 saat geç başlattığı
-  için iş akışında saatler 5 saat erken (02:55, 05:55, 08:55) yazılıdır. Gecikme değişirse bu saatler
-  `.github/workflows/tarama.yml` dosyasından kaydırılabilir.
+- **Günde iki tarama.** ~08:00 ve ~16:30'da (Türkiye saati) yapılır. Her birinin 3 saat sonra bir yedek denemesi
+  vardır (~11:00 ve ~19:30); son tarama 4 saatten yeniyse yedek hiçbir şey yapmadan biter. GitHub zamanlanmış
+  görevleri ~5 saat geç başlattığı için iş akışında saatler 5 saat erken (02:55, 05:55, 11:25, 14:25) yazılıdır.
+  Gecikme değişirse bu saatler `.github/workflows/tarama.yml` dosyasından kaydırılabilir.
 - **Sunucu gerekmez.** Tarama GitHub Actions'ta çalışır. Sonuçlar `docs/veri/` klasörüne JSON olarak
   kaydedilir. Site bu dosyaları okur.
 - **"Ne zaman?"** Değişikliğin tam anı bilinemez. Bu yüzden her değişiklik
-  *önceki tarama – tespit tarihi* aralığıyla gösterilir. Günlük taramada hata payı en fazla 1 gündür.
+  *önceki tarama – tespit tarihi* aralığıyla gösterilir. Günde iki taramada hata payı en fazla yarım gündür.
 - **İlk tarama** başlangıç durumudur. O taramada değişiklik üretilmez.
 - **Güvenlik önlemleri:**
   - Bir belediyenin sayfası okunamazsa ya da birden boş gelirse önceki durumu korunur ve hata olarak kaydedilir.
