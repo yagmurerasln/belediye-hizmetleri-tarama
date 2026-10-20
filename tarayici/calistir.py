@@ -13,6 +13,7 @@ from pathlib import Path
 import httpx
 
 from . import ayristir, fark, turler
+from .metin import sadelestir
 
 VARSAYILAN_TABAN = "https://www.turkiye.gov.tr"
 KULLANICI_AJANI = ("Mozilla/5.0 (compatible; BelediyeHizmetleriTarama/1.0; "
@@ -83,7 +84,14 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
     hatalar: list[dict] = []
     haric: list[dict] = []
     try:
-        il_linkleri = ayristir.il_sayfalari(await ist.getir("/belediyeler"))
+        try:
+            il_linkleri = ayristir.il_sayfalari(await ist.getir("/belediyeler"))
+        except Exception as e:  # noqa: BLE001
+            il_linkleri = {}
+            hatalar.append({"belediye": "belediyeler", "hata": f"il menüsü okunamadı: {e}"})
+        # Menü okunamasa ya da eksik gelse de 81 ilin tamamı, adlarından üretilen adreslerle taranır.
+        for slug, il in turler.il_sayfalari().items():
+            il_linkleri.setdefault(slug, il)
         iller: dict[str, str] = {}
         for slug, metin in il_linkleri.items():
             il = turler.il_adi_bul(slug) or turler.il_adi_bul(metin)
@@ -93,9 +101,6 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
             if il_filtresi and slug not in il_filtresi:
                 continue
             iller[slug] = il
-        if not il_filtresi and len(iller) < 70:
-            raise RuntimeError(f"/belediyeler sayfasında sadece {len(iller)} il bulundu; "
-                               "sayfa yapısı değişmiş veya erişim engellenmiş olabilir.")
 
         il_sonuclari = await asyncio.gather(*(_il_tara(ist, s, a) for s, a in iller.items()),
                                             return_exceptions=True)
@@ -113,6 +118,9 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
                     continue
                 hedefler.append((b_slug, b_ad, il_adi))
 
+        if not il_filtresi and len(taranan_iller) < 70:
+            raise RuntimeError(f"Sadece {len(taranan_iller)} ilin sayfası okunabildi; "
+                               "sayfa yapısı değişmiş veya erişim engellenmiş olabilir.")
         print(f"{len(taranan_iller)} il, {len(hedefler)} belediye taranıyor…", file=sys.stderr)
         belediyeler = await asyncio.gather(*(_belediye_tara(ist, *h) for h in hedefler))
     finally:
@@ -157,7 +165,18 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, haric: list[dict], basla
     _yaz(veri_dizini / "olaylar.json", tum_olaylar)
     _yaz(veri_dizini / "taramalar.json", taramalar[:SAKLANACAK_TARAMA])
     _yaz(veri_dizini / "haric_tutulanlar.json", haric)
+    _yaz(veri_dizini / "adresler.json", adres_sozlugu(yeni_durum))
     return {**ozet, "olaylar": olaylar}
+
+
+def adres_sozlugu(durum: dict) -> dict:
+    """{il: {"il_belediyesi": {ad: adres}, "ilce_belediyeleri": {ad: adres}}}; adresler 'Tüm Hizmetler' sayfasıdır."""
+    sozluk: dict[str, dict] = {}
+    for slug, b in sorted(durum.get("belediyeler", {}).items(), key=lambda x: (x[1]["il"], x[1]["ad"])):
+        il = sozluk.setdefault(b["il"], {"il_belediyesi": {}, "ilce_belediyeleri": {}})
+        grup = "ilce_belediyeleri" if b.get("tur") == turler.ILCE else "il_belediyesi"
+        il[grup][b["ad"]] = f"https://www.turkiye.gov.tr/{slug}?belediye=TumHizmetler"
+    return dict(sorted(sozluk.items(), key=lambda x: sadelestir(x[0])))
 
 
 def _ozet_yazdir(ozet: dict):
