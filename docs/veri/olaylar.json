@@ -1,5 +1,102 @@
 [
  {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": null,
+  "belediye": "kocarli-belediyesi",
+  "belediye_adi": "Koçarlı Belediyesi",
+  "il": "Aydın",
+  "hizmet_sayisi": 3
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "gonen-belediyesi",
+  "belediye_adi": "Gönen Belediyesi",
+  "il": "Balıkesir",
+  "anahtar": "arsa-metrekare-birim-degeri-sorgulama",
+  "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/balikesir-gonen-belediyesi-arsa-rayic-degeri-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "gonen-belediyesi",
+  "belediye_adi": "Gönen Belediyesi",
+  "il": "Balıkesir",
+  "anahtar": "beyan-bilgileri-sorgulama",
+  "baslik": "Beyan Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/balikesir-gonen-belediyesi-beyan-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "gonen-belediyesi",
+  "belediye_adi": "Gönen Belediyesi",
+  "il": "Balıkesir",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/balikesir-gonen-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "gonen-belediyesi",
+  "belediye_adi": "Gönen Belediyesi",
+  "il": "Balıkesir",
+  "anahtar": "elektronik-belge-yonetim-sistemi-evrak-dogrulama",
+  "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
+  "url": "https://www.turkiye.gov.tr/gonen-belediyesi-ebys"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "gonen-belediyesi",
+  "belediye_adi": "Gönen Belediyesi",
+  "il": "Balıkesir",
+  "anahtar": "encumen-meclis-gundem-ve-karar-sorgulama",
+  "baslik": "Encümen / Meclis Gündem ve Karar Sorgulama",
+  "url": "https://www.turkiye.gov.tr/balikesir-gonen-belediyesi-meclis-karari-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "gonen-belediyesi",
+  "belediye_adi": "Gönen Belediyesi",
+  "il": "Balıkesir",
+  "anahtar": "sicil-bilgileri-sorgulama",
+  "baslik": "Sicil Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/balikesir-gonen-belediyesi-sicil-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "sanliurfa-buyuksehir-belediyesi",
+  "belediye_adi": "Şanlıurfa Büyükşehir Belediyesi",
+  "il": "Şanlıurfa",
+  "anahtar": "barkodlu-belge-dogrulama",
+  "baslik": "Barkodlu Belge Doğrulama",
+  "url": "https://www.turkiye.gov.tr/sanliurfa-buyuksehir-belediyesi-barkodlu-belge-dogrulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-20T08:03:20+00:00",
+  "onceki": "2026-10-20T02:11:04+00:00",
+  "belediye": "sanliurfa-buyuksehir-belediyesi",
+  "belediye_adi": "Şanlıurfa Büyükşehir Belediyesi",
+  "il": "Şanlıurfa",
+  "anahtar": "e-bordro-sorgulama",
+  "baslik": "e-Bordro Sorgulama",
+  "url": "https://www.turkiye.gov.tr/sanliurfa-buyuksehir-belediyesi-e-bordro-sorgulama-v3"
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-10-17T01:39:06+00:00",
   "onceki": "2026-10-16T08:16:11+00:00",

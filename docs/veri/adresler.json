@@ -1,0 +1,985 @@
+{
+ "Adana": {
+  "il_belediyesi": {
+   "Adana Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/adana-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Ceyhan Belediyesi": "https://www.turkiye.gov.tr/ceyhan-belediyesi?belediye=TumHizmetler",
+   "Karataş Belediyesi": "https://www.turkiye.gov.tr/karatas-belediyesi?belediye=TumHizmetler",
+   "Kozan Belediyesi": "https://www.turkiye.gov.tr/kozan-belediyesi?belediye=TumHizmetler",
+   "Pozantı Belediyesi": "https://www.turkiye.gov.tr/pozanti-belediyesi?belediye=TumHizmetler",
+   "Sarıçam Belediyesi": "https://www.turkiye.gov.tr/saricam-belediyesi?belediye=TumHizmetler",
+   "Seyhan Belediyesi": "https://www.turkiye.gov.tr/seyhan-belediyesi?belediye=TumHizmetler",
+   "Tufanbeyli Belediyesi": "https://www.turkiye.gov.tr/tufanbeyli-belediyesi?belediye=TumHizmetler",
+   "Yüreğir Belediyesi": "https://www.turkiye.gov.tr/yuregir-belediyesi?belediye=TumHizmetler",
+   "Çukurova Belediyesi": "https://www.turkiye.gov.tr/cukurova-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Adıyaman": {
+  "il_belediyesi": {
+   "Adıyaman Belediyesi": "https://www.turkiye.gov.tr/adiyaman-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Besni Belediyesi": "https://www.turkiye.gov.tr/besni-belediyesi?belediye=TumHizmetler",
+   "Kahta Belediyesi": "https://www.turkiye.gov.tr/kahta-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Afyonkarahisar": {
+  "il_belediyesi": {
+   "Afyonkarahisar Belediyesi": "https://www.turkiye.gov.tr/afyonkarahisar-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bolvadin Belediyesi": "https://www.turkiye.gov.tr/bolvadin-belediyesi?belediye=TumHizmetler",
+   "Emirdağ Belediyesi": "https://www.turkiye.gov.tr/emirdag-belediyesi?belediye=TumHizmetler",
+   "Sandıklı Belediyesi": "https://www.turkiye.gov.tr/sandikli-belediyesi?belediye=TumHizmetler",
+   "Çay Belediyesi": "https://www.turkiye.gov.tr/cay-belediyesi?belediye=TumHizmetler",
+   "İscehisar Belediyesi": "https://www.turkiye.gov.tr/iscehisar-belediyesi?belediye=TumHizmetler",
+   "Şuhut Belediyesi": "https://www.turkiye.gov.tr/suhut-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Ağrı": {
+  "il_belediyesi": {
+   "Ağrı Belediyesi": "https://www.turkiye.gov.tr/agri-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Hamur Belediyesi": "https://www.turkiye.gov.tr/hamur-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Aksaray": {
+  "il_belediyesi": {
+   "Aksaray Belediyesi": "https://www.turkiye.gov.tr/aksaray-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Amasya": {
+  "il_belediyesi": {
+   "Amasya Belediyesi": "https://www.turkiye.gov.tr/amasya-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Merzifon Belediyesi": "https://www.turkiye.gov.tr/merzifon-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Ankara": {
+  "il_belediyesi": {
+   "Ankara Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/ankara-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akyurt Belediyesi": "https://www.turkiye.gov.tr/akyurt-belediyesi?belediye=TumHizmetler",
+   "Altındağ Belediyesi": "https://www.turkiye.gov.tr/altindag-belediyesi?belediye=TumHizmetler",
+   "Ankara Gölbaşı Belediyesi": "https://www.turkiye.gov.tr/ankara-golbasi-belediyesi?belediye=TumHizmetler",
+   "Bala Belediyesi": "https://www.turkiye.gov.tr/bala-belediyesi?belediye=TumHizmetler",
+   "Beypazarı Belediyesi": "https://www.turkiye.gov.tr/beypazari-belediyesi?belediye=TumHizmetler",
+   "Etimesgut Belediyesi": "https://www.turkiye.gov.tr/etimesgut-belediyesi?belediye=TumHizmetler",
+   "Güdül Belediyesi": "https://www.turkiye.gov.tr/gudul-belediyesi?belediye=TumHizmetler",
+   "Kahramankazan Belediyesi": "https://www.turkiye.gov.tr/kahramankazan-belediyesi?belediye=TumHizmetler",
+   "Keçiören Belediyesi": "https://www.turkiye.gov.tr/kecioren-belediyesi?belediye=TumHizmetler",
+   "Kızılcahamam Belediyesi": "https://www.turkiye.gov.tr/kizilcahamam-belediyesi?belediye=TumHizmetler",
+   "Mamak Belediyesi": "https://www.turkiye.gov.tr/mamak-belediyesi?belediye=TumHizmetler",
+   "Nallıhan Belediyesi": "https://www.turkiye.gov.tr/nallihan-belediyesi?belediye=TumHizmetler",
+   "Polatlı Belediyesi": "https://www.turkiye.gov.tr/polatli-belediyesi?belediye=TumHizmetler",
+   "Pursaklar Belediyesi": "https://www.turkiye.gov.tr/pursaklar-belediyesi?belediye=TumHizmetler",
+   "Sincan Belediyesi": "https://www.turkiye.gov.tr/sincan-belediyesi?belediye=TumHizmetler",
+   "Yenimahalle Belediyesi": "https://www.turkiye.gov.tr/yenimahalle-belediyesi?belediye=TumHizmetler",
+   "Çankaya Belediyesi": "https://www.turkiye.gov.tr/cankaya-belediyesi?belediye=TumHizmetler",
+   "Çubuk Belediyesi": "https://www.turkiye.gov.tr/cubuk-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Antalya": {
+  "il_belediyesi": {
+   "Antalya Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/antalya-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akseki Belediyesi": "https://www.turkiye.gov.tr/akseki-belediyesi?belediye=TumHizmetler",
+   "Alanya Belediyesi": "https://www.turkiye.gov.tr/alanya-belediyesi?belediye=TumHizmetler",
+   "Antalya Aksu Belediyesi": "https://www.turkiye.gov.tr/antalya-aksu-belediyesi?belediye=TumHizmetler",
+   "Antalya Kemer Belediyesi": "https://www.turkiye.gov.tr/antalya-kemer-belediyesi?belediye=TumHizmetler",
+   "Antalya Kepez Belediyesi": "https://www.turkiye.gov.tr/antalya-kepez-belediyesi?belediye=TumHizmetler",
+   "Döşemealtı Belediyesi": "https://www.turkiye.gov.tr/dosemealti-belediyesi?belediye=TumHizmetler",
+   "Finike Belediyesi": "https://www.turkiye.gov.tr/finike-belediyesi?belediye=TumHizmetler",
+   "Gazipaşa Belediyesi": "https://www.turkiye.gov.tr/gazipasa-belediyesi?belediye=TumHizmetler",
+   "Gündoğmuş Belediyesi": "https://www.turkiye.gov.tr/gundogmus-belediyesi?belediye=TumHizmetler",
+   "Kaş Belediyesi": "https://www.turkiye.gov.tr/kas-belediyesi?belediye=TumHizmetler",
+   "Konyaaltı Belediyesi": "https://www.turkiye.gov.tr/konyaalti-belediyesi?belediye=TumHizmetler",
+   "Korkuteli Belediyesi": "https://www.turkiye.gov.tr/korkuteli-belediyesi?belediye=TumHizmetler",
+   "Kumluca Belediyesi": "https://www.turkiye.gov.tr/kumluca-belediyesi?belediye=TumHizmetler",
+   "Manavgat Belediyesi": "https://www.turkiye.gov.tr/manavgat-belediyesi?belediye=TumHizmetler",
+   "Muratpaşa Belediyesi": "https://www.turkiye.gov.tr/muratpasa-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Ardahan": {
+  "il_belediyesi": {
+   "Ardahan Belediyesi": "https://www.turkiye.gov.tr/ardahan-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Artvin": {
+  "il_belediyesi": {
+   "Artvin Belediyesi": "https://www.turkiye.gov.tr/artvin-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Arhavi Belediyesi": "https://www.turkiye.gov.tr/arhavi-belediyesi?belediye=TumHizmetler",
+   "Artvin Kemalpaşa Belediyesi": "https://www.turkiye.gov.tr/artvin-kemalpasa-belediyesi?belediye=TumHizmetler",
+   "Hopa Belediyesi": "https://www.turkiye.gov.tr/hopa-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Aydın": {
+  "il_belediyesi": {
+   "Aydın Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/aydin-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bozdoğan Belediyesi": "https://www.turkiye.gov.tr/bozdogan-belediyesi?belediye=TumHizmetler",
+   "Buharkent Belediyesi": "https://www.turkiye.gov.tr/buharkent-belediyesi?belediye=TumHizmetler",
+   "Didim Belediyesi": "https://www.turkiye.gov.tr/didim-belediyesi?belediye=TumHizmetler",
+   "Efeler Belediyesi": "https://www.turkiye.gov.tr/efeler-belediyesi?belediye=TumHizmetler",
+   "Germencik Belediyesi": "https://www.turkiye.gov.tr/germencik-belediyesi?belediye=TumHizmetler",
+   "Karpuzlu Belediyesi": "https://www.turkiye.gov.tr/karpuzlu-belediyesi?belediye=TumHizmetler",
+   "Koçarlı Belediyesi": "https://www.turkiye.gov.tr/kocarli-belediyesi?belediye=TumHizmetler",
+   "Kuyucak Belediyesi": "https://www.turkiye.gov.tr/kuyucak-belediyesi?belediye=TumHizmetler",
+   "Kuşadası Belediyesi": "https://www.turkiye.gov.tr/kusadasi-belediyesi?belediye=TumHizmetler",
+   "Nazilli Belediyesi": "https://www.turkiye.gov.tr/nazilli-belediyesi?belediye=TumHizmetler",
+   "Sultanhisar Belediyesi": "https://www.turkiye.gov.tr/sultanhisar-belediyesi?belediye=TumHizmetler",
+   "Söke Belediyesi": "https://www.turkiye.gov.tr/soke-belediyesi?belediye=TumHizmetler",
+   "Çine Belediyesi": "https://www.turkiye.gov.tr/cine-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Balıkesir": {
+  "il_belediyesi": {
+   "Balıkesir Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/balikesir-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Altıeylül Belediyesi": "https://www.turkiye.gov.tr/altieylul-belediyesi?belediye=TumHizmetler",
+   "Ayvalık Belediyesi": "https://www.turkiye.gov.tr/ayvalik-belediyesi?belediye=TumHizmetler",
+   "Balya Belediyesi": "https://www.turkiye.gov.tr/balya-belediyesi?belediye=TumHizmetler",
+   "Balıkesir Edremit Belediyesi": "https://www.turkiye.gov.tr/balikesir-edremit-belediyesi?belediye=TumHizmetler",
+   "Bandırma Belediyesi": "https://www.turkiye.gov.tr/bandirma-belediyesi?belediye=TumHizmetler",
+   "Burhaniye Belediyesi": "https://www.turkiye.gov.tr/burhaniye-belediyesi?belediye=TumHizmetler",
+   "Gönen Belediyesi": "https://www.turkiye.gov.tr/gonen-belediyesi?belediye=TumHizmetler",
+   "Havran Belediyesi": "https://www.turkiye.gov.tr/havran-belediyesi?belediye=TumHizmetler",
+   "Karesi Belediyesi": "https://www.turkiye.gov.tr/karesi-belediyesi?belediye=TumHizmetler",
+   "Manyas Belediyesi": "https://www.turkiye.gov.tr/manyas-belediyesi?belediye=TumHizmetler",
+   "Susurluk Belediyesi": "https://www.turkiye.gov.tr/susurluk-belediyesi?belediye=TumHizmetler",
+   "Sındırgı Belediyesi": "https://www.turkiye.gov.tr/sindirgi-belediyesi?belediye=TumHizmetler",
+   "İvrindi Belediyesi": "https://www.turkiye.gov.tr/ivrindi-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Bartın": {
+  "il_belediyesi": {
+   "Bartın Belediyesi": "https://www.turkiye.gov.tr/bartin-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Ulus Belediyesi": "https://www.turkiye.gov.tr/ulus-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Batman": {
+  "il_belediyesi": {
+   "Batman Belediyesi": "https://www.turkiye.gov.tr/batman-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Bayburt": {
+  "il_belediyesi": {
+   "Bayburt Belediyesi": "https://www.turkiye.gov.tr/bayburt-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Bilecik": {
+  "il_belediyesi": {
+   "Bilecik Belediyesi": "https://www.turkiye.gov.tr/bilecik-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bilecik Söğüt Belediyesi": "https://www.turkiye.gov.tr/bilecik-sogut-belediyesi?belediye=TumHizmetler",
+   "Bozüyük Belediyesi": "https://www.turkiye.gov.tr/bozuyuk-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Bingöl": {
+  "il_belediyesi": {
+   "Bingöl Belediyesi": "https://www.turkiye.gov.tr/bingol-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Bitlis": {
+  "il_belediyesi": {
+   "Bitlis Belediyesi": "https://www.turkiye.gov.tr/bitlis-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Tatvan Belediyesi": "https://www.turkiye.gov.tr/tatvan-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Bolu": {
+  "il_belediyesi": {
+   "Bolu Belediyesi": "https://www.turkiye.gov.tr/bolu-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Gerede Belediyesi": "https://www.turkiye.gov.tr/gerede-belediyesi?belediye=TumHizmetler",
+   "Mengen Belediyesi": "https://www.turkiye.gov.tr/mengen-belediyesi?belediye=TumHizmetler",
+   "Mudurnu Belediyesi": "https://www.turkiye.gov.tr/mudurnu-belediyesi?belediye=TumHizmetler",
+   "Yeniçağa Belediyesi": "https://www.turkiye.gov.tr/yenicaga-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Burdur": {
+  "il_belediyesi": {
+   "Burdur Belediyesi": "https://www.turkiye.gov.tr/burdur-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Ağlasun Belediyesi": "https://www.turkiye.gov.tr/aglasun-belediyesi?belediye=TumHizmetler",
+   "Gölhisar Belediyesi": "https://www.turkiye.gov.tr/golhisar-belediyesi?belediye=TumHizmetler",
+   "Karamanlı Belediyesi": "https://www.turkiye.gov.tr/karamanli-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Bursa": {
+  "il_belediyesi": {
+   "Bursa Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/bursa-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bursa Yenişehir Belediyesi": "https://www.turkiye.gov.tr/bursa-yenisehir-belediyesi?belediye=TumHizmetler",
+   "Gemlik Belediyesi": "https://www.turkiye.gov.tr/gemlik-belediyesi?belediye=TumHizmetler",
+   "Gürsu Belediyesi": "https://www.turkiye.gov.tr/gursu-belediyesi?belediye=TumHizmetler",
+   "Karacabey Belediyesi": "https://www.turkiye.gov.tr/karacabey-belediyesi?belediye=TumHizmetler",
+   "Kestel Belediyesi": "https://www.turkiye.gov.tr/kestel-belediyesi?belediye=TumHizmetler",
+   "Mudanya Belediyesi": "https://www.turkiye.gov.tr/mudanya-belediyesi?belediye=TumHizmetler",
+   "Mustafakemalpaşa Belediyesi": "https://www.turkiye.gov.tr/mustafakemalpasa-belediyesi?belediye=TumHizmetler",
+   "Nilüfer Belediyesi": "https://www.turkiye.gov.tr/nilufer-belediyesi?belediye=TumHizmetler",
+   "Orhangazi Belediyesi": "https://www.turkiye.gov.tr/orhangazi-belediyesi?belediye=TumHizmetler",
+   "Osmangazi Belediyesi": "https://www.turkiye.gov.tr/osmangazi-belediyesi?belediye=TumHizmetler",
+   "Yıldırım Belediyesi": "https://www.turkiye.gov.tr/yildirim-belediyesi?belediye=TumHizmetler",
+   "İnegöl Belediyesi": "https://www.turkiye.gov.tr/inegol-belediyesi?belediye=TumHizmetler",
+   "İznik Belediyesi": "https://www.turkiye.gov.tr/iznik-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Çanakkale": {
+  "il_belediyesi": {
+   "Çanakkale Belediyesi": "https://www.turkiye.gov.tr/canakkale-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Ayvacık Belediyesi": "https://www.turkiye.gov.tr/ayvacik-belediyesi?belediye=TumHizmetler",
+   "Bayramiç Belediyesi": "https://www.turkiye.gov.tr/bayramic-belediyesi?belediye=TumHizmetler",
+   "Biga Belediyesi": "https://www.turkiye.gov.tr/biga-belediyesi?belediye=TumHizmetler",
+   "Ezine Belediyesi": "https://www.turkiye.gov.tr/ezine-belediyesi?belediye=TumHizmetler",
+   "Gelibolu Belediyesi": "https://www.turkiye.gov.tr/gelibolu-belediyesi?belediye=TumHizmetler",
+   "Çan Belediyesi": "https://www.turkiye.gov.tr/can-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Çankırı": {
+  "il_belediyesi": {
+   "Çankırı Belediyesi": "https://www.turkiye.gov.tr/cankiri-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Kurşunlu Belediyesi": "https://www.turkiye.gov.tr/kursunlu-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Çorum": {
+  "il_belediyesi": {
+   "Çorum Belediyesi": "https://www.turkiye.gov.tr/corum-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Dodurga Belediyesi": "https://www.turkiye.gov.tr/dodurga-belediyesi?belediye=TumHizmetler",
+   "Mecitözü Belediyesi": "https://www.turkiye.gov.tr/mecitozu-belediyesi?belediye=TumHizmetler",
+   "Osmancık Belediyesi": "https://www.turkiye.gov.tr/osmancik-belediyesi?belediye=TumHizmetler",
+   "Sungurlu Belediyesi": "https://www.turkiye.gov.tr/sungurlu-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Denizli": {
+  "il_belediyesi": {
+   "Denizli Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/denizli-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Denizli Bozkurt Belediyesi": "https://www.turkiye.gov.tr/denizli-bozkurt-belediyesi?belediye=TumHizmetler",
+   "Merkezefendi Belediyesi": "https://www.turkiye.gov.tr/merkezefendi-belediyesi?belediye=TumHizmetler",
+   "Pamukkale Belediyesi": "https://www.turkiye.gov.tr/pamukkale-belediyesi?belediye=TumHizmetler",
+   "Çardak Belediyesi": "https://www.turkiye.gov.tr/cardak-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Diyarbakır": {
+  "il_belediyesi": {
+   "Diyarbakır Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/diyarbakir-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bağlar Belediyesi": "https://www.turkiye.gov.tr/baglar-belediyesi?belediye=TumHizmetler",
+   "Dicle Belediyesi": "https://www.turkiye.gov.tr/dicle-belediyesi?belediye=TumHizmetler",
+   "Sur Belediyesi": "https://www.turkiye.gov.tr/sur-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Düzce": {
+  "il_belediyesi": {
+   "Düzce Belediyesi": "https://www.turkiye.gov.tr/duzce-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akçakoca Belediyesi": "https://www.turkiye.gov.tr/akcakoca-belediyesi?belediye=TumHizmetler",
+   "Cumayeri Belediyesi": "https://www.turkiye.gov.tr/cumayeri-belediyesi?belediye=TumHizmetler",
+   "Gölyaka Belediyesi": "https://www.turkiye.gov.tr/golyaka-belediyesi?belediye=TumHizmetler",
+   "Gümüşova Belediyesi": "https://www.turkiye.gov.tr/gumusova-belediyesi?belediye=TumHizmetler",
+   "Yığılca Belediyesi": "https://www.turkiye.gov.tr/yigilca-belediyesi?belediye=TumHizmetler",
+   "Çilimli Belediyesi": "https://www.turkiye.gov.tr/cilimli-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Edirne": {
+  "il_belediyesi": {
+   "Edirne Belediyesi": "https://www.turkiye.gov.tr/edirne-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Enez Belediyesi": "https://www.turkiye.gov.tr/enez-belediyesi?belediye=TumHizmetler",
+   "Keşan Belediyesi": "https://www.turkiye.gov.tr/kesan-belediyesi?belediye=TumHizmetler",
+   "Lalapaşa Belediyesi": "https://www.turkiye.gov.tr/lalapasa-belediyesi?belediye=TumHizmetler",
+   "Uzunköprü Belediyesi": "https://www.turkiye.gov.tr/uzunkopru-belediyesi?belediye=TumHizmetler",
+   "İpsala Belediyesi": "https://www.turkiye.gov.tr/ipsala-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Elazığ": {
+  "il_belediyesi": {
+   "Elazığ Belediyesi": "https://www.turkiye.gov.tr/elazig-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Baskil Belediyesi": "https://www.turkiye.gov.tr/baskil-belediyesi?belediye=TumHizmetler",
+   "Palu Belediyesi": "https://www.turkiye.gov.tr/palu-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Erzincan": {
+  "il_belediyesi": {
+   "Erzincan Belediyesi": "https://www.turkiye.gov.tr/erzincan-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Çayırlı Belediyesi": "https://www.turkiye.gov.tr/cayirli-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Erzurum": {
+  "il_belediyesi": {
+   "Erzurum Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/erzurum-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Aziziye Belediyesi": "https://www.turkiye.gov.tr/aziziye-belediyesi?belediye=TumHizmetler",
+   "Aşkale Belediyesi": "https://www.turkiye.gov.tr/askale-belediyesi?belediye=TumHizmetler",
+   "Palandöken Belediyesi": "https://www.turkiye.gov.tr/palandoken-belediyesi?belediye=TumHizmetler",
+   "Uzundere Belediyesi": "https://www.turkiye.gov.tr/uzundere-belediyesi?belediye=TumHizmetler",
+   "Yakutiye Belediyesi": "https://www.turkiye.gov.tr/yakutiye-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Eskişehir": {
+  "il_belediyesi": {
+   "Eskişehir Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/eskisehir-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Alpu Belediyesi": "https://www.turkiye.gov.tr/alpu-belediyesi?belediye=TumHizmetler",
+   "Odunpazarı Belediyesi": "https://www.turkiye.gov.tr/odunpazari-belediyesi?belediye=TumHizmetler",
+   "Sarıcakaya Belediyesi": "https://www.turkiye.gov.tr/saricakaya-belediyesi?belediye=TumHizmetler",
+   "Seyitgazi Belediyesi": "https://www.turkiye.gov.tr/seyitgazi-belediyesi?belediye=TumHizmetler",
+   "Tepebaşı Belediyesi": "https://www.turkiye.gov.tr/tepebasi-belediyesi?belediye=TumHizmetler",
+   "Çifteler Belediyesi": "https://www.turkiye.gov.tr/cifteler-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Gaziantep": {
+  "il_belediyesi": {
+   "Gaziantep Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/gaziantep-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Nizip Belediyesi": "https://www.turkiye.gov.tr/nizip-belediyesi?belediye=TumHizmetler",
+   "Nurdağı Belediyesi": "https://www.turkiye.gov.tr/nurdagi-belediyesi?belediye=TumHizmetler",
+   "Oğuzeli Belediyesi": "https://www.turkiye.gov.tr/oguzeli-belediyesi?belediye=TumHizmetler",
+   "Yavuzeli Belediyesi": "https://www.turkiye.gov.tr/yavuzeli-belediyesi?belediye=TumHizmetler",
+   "Şahinbey Belediyesi": "https://www.turkiye.gov.tr/sahinbey-belediyesi?belediye=TumHizmetler",
+   "Şehitkamil Belediyesi": "https://www.turkiye.gov.tr/sehitkamil-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Giresun": {
+  "il_belediyesi": {
+   "Giresun Belediyesi": "https://www.turkiye.gov.tr/giresun-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bulancak Belediyesi": "https://www.turkiye.gov.tr/bulancak-belediyesi?belediye=TumHizmetler",
+   "Görele Belediyesi": "https://www.turkiye.gov.tr/gorele-belediyesi?belediye=TumHizmetler",
+   "Keşap Belediyesi": "https://www.turkiye.gov.tr/kesap-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Gümüşhane": {
+  "il_belediyesi": {
+   "Gümüşhane Belediyesi": "https://www.turkiye.gov.tr/gumushane-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Kelkit Belediyesi": "https://www.turkiye.gov.tr/kelkit-belediyesi?belediye=TumHizmetler",
+   "Torul Belediyesi": "https://www.turkiye.gov.tr/torul-belediyesi?belediye=TumHizmetler",
+   "Şiran Belediyesi": "https://www.turkiye.gov.tr/siran-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Hakkari": {
+  "il_belediyesi": {
+   "Hakkari Belediyesi": "https://www.turkiye.gov.tr/hakkari-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Hatay": {
+  "il_belediyesi": {
+   "Hatay Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/hatay-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Altınözü Belediyesi": "https://www.turkiye.gov.tr/altinozu-belediyesi?belediye=TumHizmetler",
+   "Antakya Belediyesi": "https://www.turkiye.gov.tr/antakya-belediyesi?belediye=TumHizmetler",
+   "Arsuz Belediyesi": "https://www.turkiye.gov.tr/arsuz-belediyesi?belediye=TumHizmetler",
+   "Belen Belediyesi": "https://www.turkiye.gov.tr/belen-belediyesi?belediye=TumHizmetler",
+   "Defne Belediyesi": "https://www.turkiye.gov.tr/defne-belediyesi?belediye=TumHizmetler",
+   "Dörtyol Belediyesi": "https://www.turkiye.gov.tr/dortyol-belediyesi?belediye=TumHizmetler",
+   "Hassa Belediyesi": "https://www.turkiye.gov.tr/hassa-belediyesi?belediye=TumHizmetler",
+   "Kumlu Belediyesi": "https://www.turkiye.gov.tr/kumlu-belediyesi?belediye=TumHizmetler",
+   "Kırıkhan Belediyesi": "https://www.turkiye.gov.tr/kirikhan-belediyesi?belediye=TumHizmetler",
+   "Payas Belediyesi": "https://www.turkiye.gov.tr/payas-belediyesi?belediye=TumHizmetler",
+   "Reyhanlı Belediyesi": "https://www.turkiye.gov.tr/reyhanli-belediyesi?belediye=TumHizmetler",
+   "Samandağ Belediyesi": "https://www.turkiye.gov.tr/samandag-belediyesi?belediye=TumHizmetler",
+   "Yayladağı Belediyesi": "https://www.turkiye.gov.tr/yayladagi-belediyesi?belediye=TumHizmetler",
+   "İskenderun Belediyesi": "https://www.turkiye.gov.tr/iskenderun-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Iğdır": {
+  "il_belediyesi": {
+   "Iğdır Belediyesi": "https://www.turkiye.gov.tr/igdir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Isparta": {
+  "il_belediyesi": {
+   "Isparta Belediyesi": "https://www.turkiye.gov.tr/isparta-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Eğirdir Belediyesi": "https://www.turkiye.gov.tr/egirdir-belediyesi?belediye=TumHizmetler",
+   "Isparta Gönen Belediyesi": "https://www.turkiye.gov.tr/isparta-gonen-belediyesi?belediye=TumHizmetler",
+   "Yalvaç Belediyesi": "https://www.turkiye.gov.tr/yalvac-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "İstanbul": {
+  "il_belediyesi": {
+   "İstanbul Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/istanbul-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Arnavutköy Belediyesi": "https://www.turkiye.gov.tr/arnavutkoy-belediyesi?belediye=TumHizmetler",
+   "Ataşehir Belediyesi": "https://www.turkiye.gov.tr/atasehir-belediyesi?belediye=TumHizmetler",
+   "Avcılar Belediyesi": "https://www.turkiye.gov.tr/avcilar-belediyesi?belediye=TumHizmetler",
+   "Bahçelievler Belediyesi": "https://www.turkiye.gov.tr/bahcelievler-belediyesi?belediye=TumHizmetler",
+   "Bakırköy Belediyesi": "https://www.turkiye.gov.tr/bakirkoy-belediyesi?belediye=TumHizmetler",
+   "Bayrampaşa Belediyesi": "https://www.turkiye.gov.tr/bayrampasa-belediyesi?belediye=TumHizmetler",
+   "Bağcılar Belediyesi": "https://www.turkiye.gov.tr/bagcilar-belediyesi?belediye=TumHizmetler",
+   "Başakşehir Belediyesi": "https://www.turkiye.gov.tr/basaksehir-belediyesi?belediye=TumHizmetler",
+   "Beykoz Belediyesi": "https://www.turkiye.gov.tr/beykoz-belediyesi?belediye=TumHizmetler",
+   "Beylikdüzü Belediyesi": "https://www.turkiye.gov.tr/beylikduzu-belediyesi?belediye=TumHizmetler",
+   "Beyoğlu Belediyesi": "https://www.turkiye.gov.tr/beyoglu-belediyesi?belediye=TumHizmetler",
+   "Beşiktaş Belediyesi": "https://www.turkiye.gov.tr/besiktas-belediyesi?belediye=TumHizmetler",
+   "Büyükçekmece Belediyesi": "https://www.turkiye.gov.tr/buyukcekmece-belediyesi?belediye=TumHizmetler",
+   "Esenler Belediyesi": "https://www.turkiye.gov.tr/esenler-belediyesi?belediye=TumHizmetler",
+   "Esenyurt Belediyesi": "https://www.turkiye.gov.tr/esenyurt-belediyesi?belediye=TumHizmetler",
+   "Eyüpsultan Belediyesi": "https://www.turkiye.gov.tr/eyupsultan-belediyesi?belediye=TumHizmetler",
+   "Fatih Belediyesi": "https://www.turkiye.gov.tr/fatih-belediyesi?belediye=TumHizmetler",
+   "Gaziosmanpaşa Belediyesi": "https://www.turkiye.gov.tr/gaziosmanpasa-belediyesi?belediye=TumHizmetler",
+   "Güngören Belediyesi": "https://www.turkiye.gov.tr/gungoren-belediyesi?belediye=TumHizmetler",
+   "Kadıköy Belediyesi": "https://www.turkiye.gov.tr/kadikoy-belediyesi?belediye=TumHizmetler",
+   "Kartal Belediyesi": "https://www.turkiye.gov.tr/kartal-belediyesi?belediye=TumHizmetler",
+   "Kağıthane Belediyesi": "https://www.turkiye.gov.tr/kagithane-belediyesi?belediye=TumHizmetler",
+   "Küçükçekmece Belediyesi": "https://www.turkiye.gov.tr/kucukcekmece-belediyesi?belediye=TumHizmetler",
+   "Maltepe Belediyesi": "https://www.turkiye.gov.tr/maltepe-belediyesi?belediye=TumHizmetler",
+   "Pendik Belediyesi": "https://www.turkiye.gov.tr/pendik-belediyesi?belediye=TumHizmetler",
+   "Sancaktepe Belediyesi": "https://www.turkiye.gov.tr/sancaktepe-belediyesi?belediye=TumHizmetler",
+   "Sarıyer Belediyesi": "https://www.turkiye.gov.tr/sariyer-belediyesi?belediye=TumHizmetler",
+   "Silivri Belediyesi": "https://www.turkiye.gov.tr/silivri-belediyesi?belediye=TumHizmetler",
+   "Sultanbeyli Belediyesi": "https://www.turkiye.gov.tr/sultanbeyli-belediyesi?belediye=TumHizmetler",
+   "Sultangazi Belediyesi": "https://www.turkiye.gov.tr/sultangazi-belediyesi?belediye=TumHizmetler",
+   "Tuzla Belediyesi": "https://www.turkiye.gov.tr/tuzla-belediyesi?belediye=TumHizmetler",
+   "Zeytinburnu Belediyesi": "https://www.turkiye.gov.tr/zeytinburnu-belediyesi?belediye=TumHizmetler",
+   "Çatalca Belediyesi": "https://www.turkiye.gov.tr/catalca-belediyesi?belediye=TumHizmetler",
+   "Çekmeköy Belediyesi": "https://www.turkiye.gov.tr/cekmekoy-belediyesi?belediye=TumHizmetler",
+   "Ümraniye Belediyesi": "https://www.turkiye.gov.tr/umraniye-belediyesi?belediye=TumHizmetler",
+   "Üsküdar Belediyesi": "https://www.turkiye.gov.tr/uskudar-belediyesi?belediye=TumHizmetler",
+   "Şile Belediyesi": "https://www.turkiye.gov.tr/sile-belediyesi?belediye=TumHizmetler",
+   "Şişli Belediyesi": "https://www.turkiye.gov.tr/sisli-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "İzmir": {
+  "il_belediyesi": {
+   "İzmir Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/izmir-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Aliağa Belediyesi": "https://www.turkiye.gov.tr/aliaga-belediyesi?belediye=TumHizmetler",
+   "Balçova Belediyesi": "https://www.turkiye.gov.tr/balcova-belediyesi?belediye=TumHizmetler",
+   "Bayraklı Belediyesi": "https://www.turkiye.gov.tr/bayrakli-belediyesi?belediye=TumHizmetler",
+   "Bergama Belediyesi": "https://www.turkiye.gov.tr/bergama-belediyesi?belediye=TumHizmetler",
+   "Beydağ Belediyesi": "https://www.turkiye.gov.tr/beydag-belediyesi?belediye=TumHizmetler",
+   "Bornova Belediyesi": "https://www.turkiye.gov.tr/bornova-belediyesi?belediye=TumHizmetler",
+   "Buca Belediyesi": "https://www.turkiye.gov.tr/buca-belediyesi?belediye=TumHizmetler",
+   "Dikili Belediyesi": "https://www.turkiye.gov.tr/dikili-belediyesi?belediye=TumHizmetler",
+   "Foça Belediyesi": "https://www.turkiye.gov.tr/foca-belediyesi?belediye=TumHizmetler",
+   "Gaziemir Belediyesi": "https://www.turkiye.gov.tr/gaziemir-belediyesi?belediye=TumHizmetler",
+   "Güzelbahçe Belediyesi": "https://www.turkiye.gov.tr/guzelbahce-belediyesi?belediye=TumHizmetler",
+   "Karabağlar Belediyesi": "https://www.turkiye.gov.tr/karabaglar-belediyesi?belediye=TumHizmetler",
+   "Karaburun Belediyesi": "https://www.turkiye.gov.tr/karaburun-belediyesi?belediye=TumHizmetler",
+   "Karşıyaka Belediyesi": "https://www.turkiye.gov.tr/karsiyaka-belediyesi?belediye=TumHizmetler",
+   "Kemalpaşa Belediyesi": "https://www.turkiye.gov.tr/kemalpasa-belediyesi?belediye=TumHizmetler",
+   "Konak Belediyesi": "https://www.turkiye.gov.tr/konak-belediyesi?belediye=TumHizmetler",
+   "Kınık Belediyesi": "https://www.turkiye.gov.tr/kinik-belediyesi?belediye=TumHizmetler",
+   "Menderes Belediyesi": "https://www.turkiye.gov.tr/menderes-belediyesi?belediye=TumHizmetler",
+   "Menemen Belediyesi": "https://www.turkiye.gov.tr/menemen-belediyesi?belediye=TumHizmetler",
+   "Narlıdere Belediyesi": "https://www.turkiye.gov.tr/narlidere-belediyesi?belediye=TumHizmetler",
+   "Seferihisar Belediyesi": "https://www.turkiye.gov.tr/seferihisar-belediyesi?belediye=TumHizmetler",
+   "Selçuk Belediyesi": "https://www.turkiye.gov.tr/selcuk-belediyesi?belediye=TumHizmetler",
+   "Tire Belediyesi": "https://www.turkiye.gov.tr/tire-belediyesi?belediye=TumHizmetler",
+   "Torbalı Belediyesi": "https://www.turkiye.gov.tr/torbali-belediyesi?belediye=TumHizmetler",
+   "Urla Belediyesi": "https://www.turkiye.gov.tr/urla-belediyesi?belediye=TumHizmetler",
+   "Çeşme Belediyesi": "https://www.turkiye.gov.tr/cesme-belediyesi?belediye=TumHizmetler",
+   "Çiğli Belediyesi": "https://www.turkiye.gov.tr/cigli-belediyesi?belediye=TumHizmetler",
+   "Ödemiş Belediyesi": "https://www.turkiye.gov.tr/odemis-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kahramanmaraş": {
+  "il_belediyesi": {
+   "Kahramanmaraş Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/kahramanmaras-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Afşin Belediyesi": "https://www.turkiye.gov.tr/afsin-belediyesi?belediye=TumHizmetler",
+   "Dulkadiroğlu Belediyesi": "https://www.turkiye.gov.tr/dulkadiroglu-belediyesi?belediye=TumHizmetler",
+   "Elbistan Belediyesi": "https://www.turkiye.gov.tr/elbistan-belediyesi?belediye=TumHizmetler",
+   "Göksun Belediyesi": "https://www.turkiye.gov.tr/goksun-belediyesi?belediye=TumHizmetler",
+   "Onikişubat Belediyesi": "https://www.turkiye.gov.tr/onikisubat-belediyesi?belediye=TumHizmetler",
+   "Pazarcık Belediyesi": "https://www.turkiye.gov.tr/pazarcik-belediyesi?belediye=TumHizmetler",
+   "Türkoğlu Belediyesi": "https://www.turkiye.gov.tr/turkoglu-belediyesi?belediye=TumHizmetler",
+   "Çağlayancerit Belediyesi": "https://www.turkiye.gov.tr/caglayancerit-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Karabük": {
+  "il_belediyesi": {
+   "Karabük Belediyesi": "https://www.turkiye.gov.tr/karabuk-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Eskipazar Belediyesi": "https://www.turkiye.gov.tr/eskipazar-belediyesi?belediye=TumHizmetler",
+   "Safranbolu Belediyesi": "https://www.turkiye.gov.tr/safranbolu-belediyesi?belediye=TumHizmetler",
+   "Yenice Belediyesi": "https://www.turkiye.gov.tr/yenice-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Karaman": {
+  "il_belediyesi": {
+   "Karaman Belediyesi": "https://www.turkiye.gov.tr/karaman-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Ayrancı Belediyesi": "https://www.turkiye.gov.tr/ayranci-belediyesi?belediye=TumHizmetler",
+   "Kazımkarabekir Belediyesi": "https://www.turkiye.gov.tr/kazimkarabekir-belediyesi?belediye=TumHizmetler",
+   "Sarıveliler Belediyesi": "https://www.turkiye.gov.tr/sariveliler-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kars": {
+  "il_belediyesi": {
+   "Kars Belediyesi": "https://www.turkiye.gov.tr/kars-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Sarıkamış Belediyesi": "https://www.turkiye.gov.tr/sarikamis-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kastamonu": {
+  "il_belediyesi": {
+   "Kastamonu Belediyesi": "https://www.turkiye.gov.tr/kastamonu-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Abana Belediyesi": "https://www.turkiye.gov.tr/abana-belediyesi?belediye=TumHizmetler",
+   "Araç Belediyesi": "https://www.turkiye.gov.tr/arac-belediyesi?belediye=TumHizmetler",
+   "Ağlı Belediyesi": "https://www.turkiye.gov.tr/agli-belediyesi?belediye=TumHizmetler",
+   "Cide Belediyesi": "https://www.turkiye.gov.tr/cide-belediyesi?belediye=TumHizmetler",
+   "Tosya Belediyesi": "https://www.turkiye.gov.tr/tosya-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kayseri": {
+  "il_belediyesi": {
+   "Kayseri Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/kayseri-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bünyan Belediyesi": "https://www.turkiye.gov.tr/bunyan-belediyesi?belediye=TumHizmetler",
+   "Develi Belediyesi": "https://www.turkiye.gov.tr/develi-belediyesi?belediye=TumHizmetler",
+   "Kayseri Hacılar Belediyesi": "https://www.turkiye.gov.tr/kayseri-hacilar-belediyesi?belediye=TumHizmetler",
+   "Kocasinan Belediyesi": "https://www.turkiye.gov.tr/kocasinan-belediyesi?belediye=TumHizmetler",
+   "Melikgazi Belediyesi": "https://www.turkiye.gov.tr/melikgazi-belediyesi?belediye=TumHizmetler",
+   "Sarıoğlan Belediyesi": "https://www.turkiye.gov.tr/sarioglan-belediyesi?belediye=TumHizmetler",
+   "Talas Belediyesi": "https://www.turkiye.gov.tr/talas-belediyesi?belediye=TumHizmetler",
+   "Yahyalı Belediyesi": "https://www.turkiye.gov.tr/yahyali-belediyesi?belediye=TumHizmetler",
+   "Yeşilhisar Belediyesi": "https://www.turkiye.gov.tr/yesilhisar-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kilis": {
+  "il_belediyesi": {
+   "Kilis Belediyesi": "https://www.turkiye.gov.tr/kilis-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Kırıkkale": {
+  "il_belediyesi": {
+   "Kırıkkale Belediyesi": "https://www.turkiye.gov.tr/kirikkale-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Delice Belediyesi": "https://www.turkiye.gov.tr/delice-belediyesi?belediye=TumHizmetler",
+   "Yahşihan Belediyesi": "https://www.turkiye.gov.tr/yahsihan-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kırklareli": {
+  "il_belediyesi": {
+   "Kırklareli Belediyesi": "https://www.turkiye.gov.tr/kirklareli-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Lüleburgaz Belediyesi": "https://www.turkiye.gov.tr/luleburgaz-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kırşehir": {
+  "il_belediyesi": {
+   "Kırşehir Belediyesi": "https://www.turkiye.gov.tr/kirsehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Mucur Belediyesi": "https://www.turkiye.gov.tr/mucur-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kocaeli": {
+  "il_belediyesi": {
+   "Kocaeli Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/kocaeli-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Başiskele Belediyesi": "https://www.turkiye.gov.tr/basiskele-belediyesi?belediye=TumHizmetler",
+   "Darıca Belediyesi": "https://www.turkiye.gov.tr/darica-belediyesi?belediye=TumHizmetler",
+   "Derince Belediyesi": "https://www.turkiye.gov.tr/derince-belediyesi?belediye=TumHizmetler",
+   "Dilovası Belediyesi": "https://www.turkiye.gov.tr/dilovasi-belediyesi?belediye=TumHizmetler",
+   "Gebze Belediyesi": "https://www.turkiye.gov.tr/gebze-belediyesi?belediye=TumHizmetler",
+   "Gölcük Belediyesi": "https://www.turkiye.gov.tr/golcuk-belediyesi?belediye=TumHizmetler",
+   "Kandıra Belediyesi": "https://www.turkiye.gov.tr/kandira-belediyesi?belediye=TumHizmetler",
+   "Karamürsel Belediyesi": "https://www.turkiye.gov.tr/karamursel-belediyesi?belediye=TumHizmetler",
+   "Kartepe Belediyesi": "https://www.turkiye.gov.tr/kartepe-belediyesi?belediye=TumHizmetler",
+   "Körfez Belediyesi": "https://www.turkiye.gov.tr/korfez-belediyesi?belediye=TumHizmetler",
+   "Çayırova Belediyesi": "https://www.turkiye.gov.tr/cayirova-belediyesi?belediye=TumHizmetler",
+   "İzmit Belediyesi": "https://www.turkiye.gov.tr/izmit-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Konya": {
+  "il_belediyesi": {
+   "Konya Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/konya-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akşehir Belediyesi": "https://www.turkiye.gov.tr/aksehir-belediyesi?belediye=TumHizmetler",
+   "Beyşehir Belediyesi": "https://www.turkiye.gov.tr/beysehir-belediyesi?belediye=TumHizmetler",
+   "Bozkır Belediyesi": "https://www.turkiye.gov.tr/bozkir-belediyesi?belediye=TumHizmetler",
+   "Cihanbeyli Belediyesi": "https://www.turkiye.gov.tr/cihanbeyli-belediyesi?belediye=TumHizmetler",
+   "Ereğli Belediyesi": "https://www.turkiye.gov.tr/eregli-belediyesi?belediye=TumHizmetler",
+   "Ilgın Belediyesi": "https://www.turkiye.gov.tr/ilgin-belediyesi?belediye=TumHizmetler",
+   "Karatay Belediyesi": "https://www.turkiye.gov.tr/karatay-belediyesi?belediye=TumHizmetler",
+   "Kulu Belediyesi": "https://www.turkiye.gov.tr/kulu-belediyesi?belediye=TumHizmetler",
+   "Meram Belediyesi": "https://www.turkiye.gov.tr/meram-belediyesi?belediye=TumHizmetler",
+   "Sarayönü Belediyesi": "https://www.turkiye.gov.tr/sarayonu-belediyesi?belediye=TumHizmetler",
+   "Selçuklu Belediyesi": "https://www.turkiye.gov.tr/selcuklu-belediyesi?belediye=TumHizmetler",
+   "Seydişehir Belediyesi": "https://www.turkiye.gov.tr/seydisehir-belediyesi?belediye=TumHizmetler",
+   "Çumra Belediyesi": "https://www.turkiye.gov.tr/cumra-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Kütahya": {
+  "il_belediyesi": {
+   "Kütahya Belediyesi": "https://www.turkiye.gov.tr/kutahya-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Altıntaş Belediyesi": "https://www.turkiye.gov.tr/altintas-belediyesi?belediye=TumHizmetler",
+   "Gediz Belediyesi": "https://www.turkiye.gov.tr/gediz-belediyesi?belediye=TumHizmetler",
+   "Kütahya Tavşanlı Belediyesi": "https://www.turkiye.gov.tr/kutahya-tavsanli-belediyesi?belediye=TumHizmetler",
+   "Simav Belediyesi": "https://www.turkiye.gov.tr/simav-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Malatya": {
+  "il_belediyesi": {
+   "Malatya Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/malatya-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Battalgazi Belediyesi": "https://www.turkiye.gov.tr/battalgazi-belediyesi?belediye=TumHizmetler",
+   "Yeşilyurt Belediyesi": "https://www.turkiye.gov.tr/yesilyurt-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Manisa": {
+  "il_belediyesi": {
+   "Manisa Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/manisa-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akhisar Belediyesi": "https://www.turkiye.gov.tr/akhisar-belediyesi?belediye=TumHizmetler",
+   "Alaşehir Belediyesi": "https://www.turkiye.gov.tr/alasehir-belediyesi?belediye=TumHizmetler",
+   "Gölmarmara Belediyesi": "https://www.turkiye.gov.tr/golmarmara-belediyesi?belediye=TumHizmetler",
+   "Gördes Belediyesi": "https://www.turkiye.gov.tr/gordes-belediyesi?belediye=TumHizmetler",
+   "Kula Belediyesi": "https://www.turkiye.gov.tr/kula-belediyesi?belediye=TumHizmetler",
+   "Manisa Demirci Belediyesi": "https://www.turkiye.gov.tr/manisa-demirci-belediyesi?belediye=TumHizmetler",
+   "Salihli Belediyesi": "https://www.turkiye.gov.tr/salihli-belediyesi?belediye=TumHizmetler",
+   "Saruhanlı Belediyesi": "https://www.turkiye.gov.tr/saruhanli-belediyesi?belediye=TumHizmetler",
+   "Sarıgöl Belediyesi": "https://www.turkiye.gov.tr/sarigol-belediyesi?belediye=TumHizmetler",
+   "Selendi Belediyesi": "https://www.turkiye.gov.tr/selendi-belediyesi?belediye=TumHizmetler",
+   "Soma Belediyesi": "https://www.turkiye.gov.tr/soma-belediyesi?belediye=TumHizmetler",
+   "Turgutlu Belediyesi": "https://www.turkiye.gov.tr/turgutlu-belediyesi?belediye=TumHizmetler",
+   "Yunusemre Belediyesi": "https://www.turkiye.gov.tr/yunusemre-belediyesi?belediye=TumHizmetler",
+   "Şehzadeler Belediyesi": "https://www.turkiye.gov.tr/sehzadeler-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Mardin": {
+  "il_belediyesi": {
+   "Mardin Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/mardin-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Kızıltepe Belediyesi": "https://www.turkiye.gov.tr/kiziltepe-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Mersin": {
+  "il_belediyesi": {
+   "Mersin Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/mersin-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akdeniz Belediyesi": "https://www.turkiye.gov.tr/akdeniz-belediyesi?belediye=TumHizmetler",
+   "Anamur Belediyesi": "https://www.turkiye.gov.tr/anamur-belediyesi?belediye=TumHizmetler",
+   "Aydıncık Belediyesi": "https://www.turkiye.gov.tr/aydincik-belediyesi?belediye=TumHizmetler",
+   "Bozyazı Belediyesi": "https://www.turkiye.gov.tr/bozyazi-belediyesi?belediye=TumHizmetler",
+   "Erdemli Belediyesi": "https://www.turkiye.gov.tr/erdemli-belediyesi?belediye=TumHizmetler",
+   "Gülnar Belediyesi": "https://www.turkiye.gov.tr/gulnar-belediyesi?belediye=TumHizmetler",
+   "Mersin Yenişehir Belediyesi": "https://www.turkiye.gov.tr/mersin-yenisehir-belediyesi?belediye=TumHizmetler",
+   "Mezitli Belediyesi": "https://www.turkiye.gov.tr/mezitli-belediyesi?belediye=TumHizmetler",
+   "Mut Belediyesi": "https://www.turkiye.gov.tr/mut-belediyesi?belediye=TumHizmetler",
+   "Silifke Belediyesi": "https://www.turkiye.gov.tr/silifke-belediyesi?belediye=TumHizmetler",
+   "Tarsus Belediyesi": "https://www.turkiye.gov.tr/tarsus-belediyesi?belediye=TumHizmetler",
+   "Toroslar Belediyesi": "https://www.turkiye.gov.tr/toroslar-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Muğla": {
+  "il_belediyesi": {
+   "Muğla Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/mugla-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bodrum Belediyesi": "https://www.turkiye.gov.tr/bodrum-belediyesi?belediye=TumHizmetler",
+   "Datça Belediyesi": "https://www.turkiye.gov.tr/datca-belediyesi?belediye=TumHizmetler",
+   "Fethiye Belediyesi": "https://www.turkiye.gov.tr/fethiye-belediyesi?belediye=TumHizmetler",
+   "Köyceğiz Belediyesi": "https://www.turkiye.gov.tr/koycegiz-belediyesi?belediye=TumHizmetler",
+   "Marmaris Belediyesi": "https://www.turkiye.gov.tr/marmaris-belediyesi?belediye=TumHizmetler",
+   "Menteşe Belediyesi": "https://www.turkiye.gov.tr/mentese-belediyesi?belediye=TumHizmetler",
+   "Milas Belediyesi": "https://www.turkiye.gov.tr/milas-belediyesi?belediye=TumHizmetler",
+   "Ortaca Belediyesi": "https://www.turkiye.gov.tr/ortaca-belediyesi?belediye=TumHizmetler",
+   "Seydikemer Belediyesi": "https://www.turkiye.gov.tr/seydikemer-belediyesi?belediye=TumHizmetler",
+   "Ula Belediyesi": "https://www.turkiye.gov.tr/ula-belediyesi?belediye=TumHizmetler",
+   "Yatağan Belediyesi": "https://www.turkiye.gov.tr/yatagan-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Muş": {
+  "il_belediyesi": {
+   "Muş Belediyesi": "https://www.turkiye.gov.tr/mus-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Nevşehir": {
+  "il_belediyesi": {
+   "Nevşehir Belediyesi": "https://www.turkiye.gov.tr/nevsehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Derinkuyu Belediyesi": "https://www.turkiye.gov.tr/derinkuyu-belediyesi?belediye=TumHizmetler",
+   "Kozaklı Belediyesi": "https://www.turkiye.gov.tr/kozakli-belediyesi?belediye=TumHizmetler",
+   "Ürgüp Belediyesi": "https://www.turkiye.gov.tr/urgup-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Niğde": {
+  "il_belediyesi": {
+   "Niğde Belediyesi": "https://www.turkiye.gov.tr/nigde-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Ordu": {
+  "il_belediyesi": {
+   "Ordu Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/ordu-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Altınordu Belediyesi": "https://www.turkiye.gov.tr/altinordu-belediyesi?belediye=TumHizmetler",
+   "Fatsa Belediyesi": "https://www.turkiye.gov.tr/fatsa-belediyesi?belediye=TumHizmetler",
+   "Gölköy Belediyesi": "https://www.turkiye.gov.tr/golkoy-belediyesi?belediye=TumHizmetler",
+   "Ünye Belediyesi": "https://www.turkiye.gov.tr/unye-belediyesi?belediye=TumHizmetler",
+   "İkizce Belediyesi": "https://www.turkiye.gov.tr/ikizce-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Osmaniye": {
+  "il_belediyesi": {
+   "Osmaniye Belediyesi": "https://www.turkiye.gov.tr/osmaniye-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Bahçe Belediyesi": "https://www.turkiye.gov.tr/bahce-belediyesi?belediye=TumHizmetler",
+   "Düziçi Belediyesi": "https://www.turkiye.gov.tr/duzici-belediyesi?belediye=TumHizmetler",
+   "Kadirli Belediyesi": "https://www.turkiye.gov.tr/kadirli-belediyesi?belediye=TumHizmetler",
+   "Toprakkale Belediyesi": "https://www.turkiye.gov.tr/toprakkale-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Rize": {
+  "il_belediyesi": {
+   "Rize Belediyesi": "https://www.turkiye.gov.tr/rize-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Ardeşen Belediyesi": "https://www.turkiye.gov.tr/ardesen-belediyesi?belediye=TumHizmetler",
+   "Çayeli Belediyesi": "https://www.turkiye.gov.tr/cayeli-belediyesi?belediye=TumHizmetler",
+   "İkizdere Belediyesi": "https://www.turkiye.gov.tr/ikizdere-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Sakarya": {
+  "il_belediyesi": {
+   "Sakarya Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/sakarya-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Adapazarı Belediyesi": "https://www.turkiye.gov.tr/adapazari-belediyesi?belediye=TumHizmetler",
+   "Akyazı Belediyesi": "https://www.turkiye.gov.tr/akyazi-belediyesi?belediye=TumHizmetler",
+   "Arifiye Belediyesi": "https://www.turkiye.gov.tr/arifiye-belediyesi?belediye=TumHizmetler",
+   "Erenler Belediyesi": "https://www.turkiye.gov.tr/erenler-belediyesi?belediye=TumHizmetler",
+   "Geyve Belediyesi": "https://www.turkiye.gov.tr/geyve-belediyesi?belediye=TumHizmetler",
+   "Hendek Belediyesi": "https://www.turkiye.gov.tr/hendek-belediyesi?belediye=TumHizmetler",
+   "Karasu Belediyesi": "https://www.turkiye.gov.tr/karasu-belediyesi?belediye=TumHizmetler",
+   "Kocaali Belediyesi": "https://www.turkiye.gov.tr/kocaali-belediyesi?belediye=TumHizmetler",
+   "Pamukova Belediyesi": "https://www.turkiye.gov.tr/pamukova-belediyesi?belediye=TumHizmetler",
+   "Sapanca Belediyesi": "https://www.turkiye.gov.tr/sapanca-belediyesi?belediye=TumHizmetler",
+   "Serdivan Belediyesi": "https://www.turkiye.gov.tr/serdivan-belediyesi?belediye=TumHizmetler",
+   "Söğütlü Belediyesi": "https://www.turkiye.gov.tr/sogutlu-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Samsun": {
+  "il_belediyesi": {
+   "Samsun Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/samsun-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Atakum Belediyesi": "https://www.turkiye.gov.tr/atakum-belediyesi?belediye=TumHizmetler",
+   "Bafra Belediyesi": "https://www.turkiye.gov.tr/bafra-belediyesi?belediye=TumHizmetler",
+   "Canik Belediyesi": "https://www.turkiye.gov.tr/canik-belediyesi?belediye=TumHizmetler",
+   "Havza Belediyesi": "https://www.turkiye.gov.tr/havza-belediyesi?belediye=TumHizmetler",
+   "Tekkeköy Belediyesi": "https://www.turkiye.gov.tr/tekkekoy-belediyesi?belediye=TumHizmetler",
+   "Terme Belediyesi": "https://www.turkiye.gov.tr/terme-belediyesi?belediye=TumHizmetler",
+   "Vezirköprü Belediyesi": "https://www.turkiye.gov.tr/vezirkopru-belediyesi?belediye=TumHizmetler",
+   "Yakakent Belediyesi": "https://www.turkiye.gov.tr/yakakent-belediyesi?belediye=TumHizmetler",
+   "Çarşamba Belediyesi": "https://www.turkiye.gov.tr/carsamba-belediyesi?belediye=TumHizmetler",
+   "İlkadım Belediyesi": "https://www.turkiye.gov.tr/ilkadim-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Şanlıurfa": {
+  "il_belediyesi": {
+   "Şanlıurfa Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/sanliurfa-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Eyyübiye Belediyesi": "https://www.turkiye.gov.tr/eyyubiye-belediyesi?belediye=TumHizmetler",
+   "Haliliye Belediyesi": "https://www.turkiye.gov.tr/haliliye-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Siirt": {
+  "il_belediyesi": {
+   "Siirt Belediyesi": "https://www.turkiye.gov.tr/siirt-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Tillo Belediyesi": "https://www.turkiye.gov.tr/tillo-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Sinop": {
+  "il_belediyesi": {
+   "Sinop Belediyesi": "https://www.turkiye.gov.tr/sinop-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Boyabat Belediyesi": "https://www.turkiye.gov.tr/boyabat-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Şırnak": {
+  "il_belediyesi": {
+   "Şırnak Belediyesi": "https://www.turkiye.gov.tr/sirnak-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Beytüşşebap Belediyesi": "https://www.turkiye.gov.tr/beytussebap-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Sivas": {
+  "il_belediyesi": {
+   "Sivas Belediyesi": "https://www.turkiye.gov.tr/sivas-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Gemerek Belediyesi": "https://www.turkiye.gov.tr/gemerek-belediyesi?belediye=TumHizmetler",
+   "Kangal Belediyesi": "https://www.turkiye.gov.tr/kangal-belediyesi?belediye=TumHizmetler",
+   "Sivas Altınyayla Belediyesi": "https://www.turkiye.gov.tr/sivas-altinyayla-belediyesi?belediye=TumHizmetler",
+   "Yıldızeli Belediyesi": "https://www.turkiye.gov.tr/yildizeli-belediyesi?belediye=TumHizmetler",
+   "Şarkışla Belediyesi": "https://www.turkiye.gov.tr/sarkisla-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Tekirdağ": {
+  "il_belediyesi": {
+   "Tekirdağ Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/tekirdag-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Ergene Belediyesi": "https://www.turkiye.gov.tr/ergene-belediyesi?belediye=TumHizmetler",
+   "Kapaklı Belediyesi": "https://www.turkiye.gov.tr/kapakli-belediyesi?belediye=TumHizmetler",
+   "Marmaraereğlisi Belediyesi": "https://www.turkiye.gov.tr/marmaraereglisi-belediyesi?belediye=TumHizmetler",
+   "Süleymanpaşa Belediyesi": "https://www.turkiye.gov.tr/suleymanpasa-belediyesi?belediye=TumHizmetler",
+   "Çerkezköy Belediyesi": "https://www.turkiye.gov.tr/cerkezkoy-belediyesi?belediye=TumHizmetler",
+   "Çorlu Belediyesi": "https://www.turkiye.gov.tr/corlu-belediyesi?belediye=TumHizmetler",
+   "Şarköy Belediyesi": "https://www.turkiye.gov.tr/sarkoy-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Tokat": {
+  "il_belediyesi": {
+   "Tokat Belediyesi": "https://www.turkiye.gov.tr/tokat-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Erbaa Belediyesi": "https://www.turkiye.gov.tr/erbaa-belediyesi?belediye=TumHizmetler",
+   "Niksar Belediyesi": "https://www.turkiye.gov.tr/niksar-belediyesi?belediye=TumHizmetler",
+   "Turhal Belediyesi": "https://www.turkiye.gov.tr/turhal-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Trabzon": {
+  "il_belediyesi": {
+   "Trabzon Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/trabzon-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akçaabat Belediyesi": "https://www.turkiye.gov.tr/akcaabat-belediyesi?belediye=TumHizmetler",
+   "Arsin Belediyesi": "https://www.turkiye.gov.tr/arsin-belediyesi?belediye=TumHizmetler",
+   "Of Belediyesi": "https://www.turkiye.gov.tr/of-belediyesi?belediye=TumHizmetler",
+   "Tonya Belediyesi": "https://www.turkiye.gov.tr/tonya-belediyesi?belediye=TumHizmetler",
+   "Trabzon Ortahisar Belediyesi": "https://www.turkiye.gov.tr/trabzon-ortahisar-belediyesi?belediye=TumHizmetler",
+   "Vakfıkebir Belediyesi": "https://www.turkiye.gov.tr/vakfikebir-belediyesi?belediye=TumHizmetler",
+   "Yomra Belediyesi": "https://www.turkiye.gov.tr/yomra-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Tunceli": {
+  "il_belediyesi": {
+   "Tunceli Belediyesi": "https://www.turkiye.gov.tr/tunceli-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {}
+ },
+ "Uşak": {
+  "il_belediyesi": {
+   "Uşak Belediyesi": "https://www.turkiye.gov.tr/usak-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Sivaslı Belediyesi": "https://www.turkiye.gov.tr/sivasli-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Van": {
+  "il_belediyesi": {
+   "Van Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/van-buyuksehir-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Erciş Belediyesi": "https://www.turkiye.gov.tr/ercis-belediyesi?belediye=TumHizmetler",
+   "Tuşba Belediyesi": "https://www.turkiye.gov.tr/tusba-belediyesi?belediye=TumHizmetler",
+   "İpekyolu Belediyesi": "https://www.turkiye.gov.tr/ipekyolu-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Yalova": {
+  "il_belediyesi": {
+   "Yalova Belediyesi": "https://www.turkiye.gov.tr/yalova-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Yalova Altınova Belediyesi": "https://www.turkiye.gov.tr/yalova-altinova-belediyesi?belediye=TumHizmetler",
+   "Çiftlikköy Belediyesi": "https://www.turkiye.gov.tr/ciftlikkoy-belediyesi?belediye=TumHizmetler",
+   "Çınarcık Belediyesi": "https://www.turkiye.gov.tr/cinarcik-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Yozgat": {
+  "il_belediyesi": {
+   "Yozgat Belediyesi": "https://www.turkiye.gov.tr/yozgat-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Akdağmadeni Belediyesi": "https://www.turkiye.gov.tr/akdagmadeni-belediyesi?belediye=TumHizmetler",
+   "Boğazlıyan Belediyesi": "https://www.turkiye.gov.tr/bogazliyan-belediyesi?belediye=TumHizmetler",
+   "Sarıkaya Belediyesi": "https://www.turkiye.gov.tr/sarikaya-belediyesi?belediye=TumHizmetler",
+   "Sorgun Belediyesi": "https://www.turkiye.gov.tr/sorgun-belediyesi?belediye=TumHizmetler",
+   "Yerköy Belediyesi": "https://www.turkiye.gov.tr/yerkoy-belediyesi?belediye=TumHizmetler",
+   "Yozgat Aydıncık Belediyesi": "https://www.turkiye.gov.tr/yozgat-aydincik-belediyesi?belediye=TumHizmetler",
+   "Çayıralan Belediyesi": "https://www.turkiye.gov.tr/cayiralan-belediyesi?belediye=TumHizmetler"
+  }
+ },
+ "Zonguldak": {
+  "il_belediyesi": {
+   "Zonguldak Belediyesi": "https://www.turkiye.gov.tr/zonguldak-belediyesi?belediye=TumHizmetler"
+  },
+  "ilce_belediyeleri": {
+   "Devrek Belediyesi": "https://www.turkiye.gov.tr/devrek-belediyesi?belediye=TumHizmetler",
+   "Karadeniz Ereğli Belediyesi": "https://www.turkiye.gov.tr/karadeniz-eregli-belediyesi?belediye=TumHizmetler",
+   "Kilimli Belediyesi": "https://www.turkiye.gov.tr/kilimli-belediyesi?belediye=TumHizmetler",
+   "Çaycuma Belediyesi": "https://www.turkiye.gov.tr/caycuma-belediyesi?belediye=TumHizmetler"
+  }
+ }
+}
