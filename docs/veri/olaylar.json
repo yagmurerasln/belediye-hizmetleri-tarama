@@ -1,5 +1,27 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-22T08:09:00+00:00",
+  "onceki": "2026-10-22T01:59:14+00:00",
+  "belediye": "gazipasa-belediyesi",
+  "belediye_adi": "Gazipaşa Belediyesi",
+  "il": "Antalya",
+  "anahtar": "e-belediye",
+  "baslik": "e-Belediye",
+  "url": "https://www.turkiye.gov.tr/gazipasa-belediyesi-ebelediye-9150"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-22T08:09:00+00:00",
+  "onceki": "2026-10-22T01:59:14+00:00",
+  "belediye": "erenler-belediyesi",
+  "belediye_adi": "Erenler Belediyesi",
+  "il": "Sakarya",
+  "anahtar": "e-belediye",
+  "baslik": "e-Belediye",
+  "url": "https://www.turkiye.gov.tr/erenler-belediyesi-ebelediye-9179"
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-10-20T08:03:20+00:00",
   "onceki": null,
