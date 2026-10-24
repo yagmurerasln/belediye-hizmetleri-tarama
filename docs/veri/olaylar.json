@@ -1,5 +1,14 @@
 [
  {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-10-24T02:01:58+00:00",
+  "onceki": null,
+  "belediye": "serik-belediyesi",
+  "belediye_adi": "Serik Belediyesi",
+  "il": "Antalya",
+  "hizmet_sayisi": 1
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-10-22T08:09:00+00:00",
   "onceki": "2026-10-22T01:59:14+00:00",
