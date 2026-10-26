@@ -1,5 +1,38 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-26T15:18:28+00:00",
+  "onceki": "2026-10-26T08:18:55+00:00",
+  "belediye": "nilufer-belediyesi",
+  "belediye_adi": "Nilüfer Belediyesi",
+  "il": "Bursa",
+  "anahtar": "beyan-bilgileri-sorgulama-tuzel-kisi",
+  "baslik": "Beyan Bilgileri Sorgulama (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/nilufer-belediyesi-tuzel-beyan-sorgulama"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-26T15:18:28+00:00",
+  "onceki": "2026-10-26T08:18:55+00:00",
+  "belediye": "tire-belediyesi",
+  "belediye_adi": "Tire Belediyesi",
+  "il": "İzmir",
+  "anahtar": "ilan-ve-reklam-vergisi-bildirimi",
+  "baslik": "İlan ve Reklam Vergisi Bildirimi",
+  "url": "https://www.turkiye.gov.tr/tire-belediyesi-ilan-reklam-vergisi-bildirimi-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-10-26T15:18:28+00:00",
+  "onceki": "2026-10-26T08:18:55+00:00",
+  "belediye": "develi-belediyesi",
+  "belediye_adi": "Develi Belediyesi",
+  "il": "Kayseri",
+  "anahtar": "ebys-genel-basvurusu-e-dilekce",
+  "baslik": "EBYS Genel Başvurusu (e-Dilekçe)",
+  "url": "https://www.turkiye.gov.tr/develi-belediyesi-ebys-genel-basvurusu-e-dilekce"
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-10-24T02:01:58+00:00",
   "onceki": null,
