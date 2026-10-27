@@ -1,5 +1,14 @@
 [
  {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-10-27T14:41:41+00:00",
+  "onceki": null,
+  "belediye": "omerli-belediyesi",
+  "belediye_adi": "Ömerli Belediyesi",
+  "il": "Mardin",
+  "hizmet_sayisi": 12
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-10-26T15:18:28+00:00",
   "onceki": "2026-10-26T08:18:55+00:00",
