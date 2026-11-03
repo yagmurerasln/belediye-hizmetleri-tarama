@@ -127,15 +127,22 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
     assert kayit.max_row - kayit_once == len(sonuc["degisiklikler"])
     assert {k["islem"] for k in sonuc["degisiklikler"]} >= {"Eklendi", "Kaldırıldı", "Yeni hizmet satırı"}
 
-    # Beklenen hücreler dışında hiçbir şey değişmedi (eklenen satırlardan önceki bölge)
+    # Beklenen hücreler dışında hiçbir şey değişmedi (eklenen satırlardan önceki bölge).
+    # Dosyada önceki gerçek güncellemeden kalan vurgular (gizli vurgu sayfasındaki hücreler) bu güncellemede
+    # tasarım gereği eski dolgularına döner; bu hücrelerde yalnız değer karşılaştırılır.
     once, sonra = _hucreler(orijinal), _hucreler(wb)
+    eski_vurgu = set()
+    if excel.VURGU_SAYFASI in orijinal.sheetnames:
+        eski_vurgu = {(r[0], r[1]) for r in orijinal[excel.VURGU_SAYFASI].iter_rows(min_row=2, values_only=True) if r[0]}
+    fark_var = lambda k: (once[k][0] != sonra.get(k, (None,))[0]) if k in eski_vurgu else once[k] != sonra.get(k)
     degisen = {k for k in once if k[0] == ANA and int("".join(filter(str.isdigit, k[1]))) < sosyal_baslik
-               and once[k] != sonra.get(k)}
+               and fark_var(k)}
     beklenen = {(ANA, f"{yildirim}4"), (ANA, f"{inegol}4"), (ANA, f"{nilufer}4"), (ANA, "I4"),
                 (ANA, f"{inegol}{vefat}"), (ANA, f"{yildirim}{nikah}")}
     assert degisen <= beklenen
     diger = {k for k in once if k[0] not in (ANA, IKI, "bölgeler yatay tablo", "bölgeler dikey tablo",
-                                                "il belediyeleri e devlet") and once[k] != sonra.get(k)}
+                                                "il belediyeleri e devlet", excel.VURGU_SAYFASI)
+             and once[k] != sonra.get(k)}  # gizli vurgu sayfası her güncellemede yeniden yazılır
     assert diger == set()
 
 
