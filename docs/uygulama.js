@@ -9,6 +9,19 @@ const OLAYLAR = {
   BELEDIYE_EKLENDI: "Belediye eklendi",
   BELEDIYE_CIKARILDI: "Belediye çıkarıldı",
 };
+/* Tek tip çizgi ikonlar (currentColor ile renk alır). Emoji ve Unicode simgeleri ikon olarak kullanılmaz. */
+const IKON_YOL = {
+  yildiz: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  carpi: '<path d="M6 6l12 12M18 6L6 18"/>',
+  onay: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  dis: '<path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/>',
+  indir: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>',
+  sol: '<path d="M14.5 6l-6 6 6 6"/>',
+  sag: '<path d="M9.5 6l6 6-6 6"/>',
+  yukari: '<path d="M6 14.5l6-6 6 6"/>',
+  asagi: '<path d="M6 9.5l6 6 6-6"/>',
+};
+const ikon = (ad, sinif = "") => `<svg class="ikon ${sinif}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IKON_YOL[ad]}</svg>`;
 const SECIM_ANAHTARI = "karsilastirma-secimi";
 const ANA_ANAHTARI = "ana-belediye";
 
@@ -66,10 +79,10 @@ function vurgula(metin, q) {
 }
 // Liste üstünde "N sonuç · Filtreleri temizle" satırı.
 function sonucSatiri(kap, adet, birim, filtreVar, temizle) {
-  kap.innerHTML = `<span>${sayi(adet)} ${birim}</span>${filtreVar ? `<button type="button" class="bag-dugme">✕ Filtreleri temizle</button>` : ""}`;
+  kap.innerHTML = `<span>${sayi(adet)} ${birim}</span>${filtreVar ? `<button type="button" class="bag-dugme">Filtreleri temizle</button>` : ""}`;
   kap.querySelector("button")?.addEventListener("click", temizle);
 }
-const KISAYOL = `<span class="kisayol-ipucu soluk kucuk-yazi">Aramak için <span class="kisayol">/</span></span>`;
+const KISAYOL = `<span class="kisayol-ipucu soluk kucuk-yazi">Aramak için <kbd class="kisayol">/</kbd> tuşuna basın</span>`;
 
 function secim() {
   try { return JSON.parse(localStorage.getItem(SECIM_ANAHTARI)) || []; } catch { return []; }
@@ -243,10 +256,13 @@ function siralanabilir(tablo, veri, satirCiz, varsayilan, boyut = 0) {
     }
     govde.innerHTML = s.map(satirCiz).join("") || `<tr><td colspan="20" class="bos">Sonuç yok</td></tr>`;
     tablo.querySelectorAll("th[data-sirala]").forEach((th) => {
-      th.setAttribute("aria-sort", th.dataset.sirala === alan ? (yon > 0 ? "ascending" : "descending") : "none");
-      th.textContent = th.textContent.replace(/ [▲▼]$/, "") + (th.dataset.sirala === alan ? (yon > 0 ? " ▲" : " ▼") : "");
+      th.dataset.etiket ??= th.textContent;
+      const etkin = th.dataset.sirala === alan;
+      th.setAttribute("aria-sort", etkin ? (yon > 0 ? "ascending" : "descending") : "none");
+      th.innerHTML = `<button type="button" class="sirala">${kacis(th.dataset.etiket)}${etkin ? ikon(yon > 0 ? "yukari" : "asagi") : ""}</button>`;
     });
   };
+  // Başlıklar <button> içerir: klavyeyle de sıralanabilir.
   tablo.querySelectorAll("th[data-sirala]").forEach((th) => th.addEventListener("click", () => {
     if (alan === th.dataset.sirala) yon = -yon; else { alan = th.dataset.sirala; yon = th.classList.contains("sag") ? -1 : 1; }
     sayfa = 1;
@@ -270,9 +286,9 @@ function sayfalayici(kap, { toplam, sayfa, boyut, tikla }) {
   }
   kap.innerHTML = `<span class="soluk">${sayi((sayfa - 1) * boyut + 1)}–${sayi(Math.min(sayfa * boyut, toplam))} / ${sayi(toplam)}</span>
     <div class="sayfa-dugmeleri">
-      <button type="button" class="sayfa-no" data-git="${sayfa - 1}" ${sayfa === 1 ? "disabled" : ""} aria-label="Önceki sayfa">‹ Önceki</button>
+      <button type="button" class="sayfa-no" data-git="${sayfa - 1}" ${sayfa === 1 ? "disabled" : ""} aria-label="Önceki sayfa">${ikon("sol")} Önceki</button>
       ${dugmeler}
-      <button type="button" class="sayfa-no" data-git="${sayfa + 1}" ${sayfa === son ? "disabled" : ""} aria-label="Sonraki sayfa">Sonraki ›</button>
+      <button type="button" class="sayfa-no" data-git="${sayfa + 1}" ${sayfa === son ? "disabled" : ""} aria-label="Sonraki sayfa">Sonraki ${ikon("sag")}</button>
     </div>`;
   kap.querySelectorAll("[data-git]").forEach((d) => d.addEventListener("click", () => tikla(+d.dataset.git)));
 }
@@ -309,8 +325,8 @@ function katalogOlustur() {
 }
 
 /* ---------- Sayfalar ---------- */
-function sayfaBaslik(baslik, sag = "") {
-  return `<div class="sayfa-baslik"><h1>${baslik}</h1>${sag}</div>`;
+function sayfaBaslik(baslik, sag = "", alt = "") {
+  return `<div class="sayfa-baslik"><div><h1>${baslik}</h1>${alt ? `<p class="alt-baslik">${alt}</p>` : ""}</div>${sag}</div>`;
 }
 
 /* Değişiklik listesi. gunlu: aynı güne ait kayıtlar tek bir tarih başlığı altında toplanır. q: vurgulanacak arama. */
@@ -347,14 +363,18 @@ function sayfaAna() {
   const say = (t) => D.olaylar.filter((o) => o.tespit >= otuz && o.tur === t).length;
   const toplamHizmet = Object.values(D.durum.belediyeler).reduce((t, b) => t + Object.keys(b.hizmetler).length, 0);
 
-  icerik.innerHTML = sayfaBaslik("Son Değişiklikler", KISAYOL) + tanitimKarti() + `
-    <div class="ozet">
-      <a class="kart tik" href="#/belediyeler"><div class="sayi">${sayi(D.belediyeSayisi)}</div><div class="etiket">Belediye izleniyor →</div></a>
-      <a class="kart tik" href="#/hizmetler"><div class="sayi">${sayi(toplamHizmet)}</div><div class="etiket">Hizmet kaydı →</div></a>
-      <button type="button" class="kart tik yesil" data-filtre="HIZMET_EKLENDI">
-        <div class="sayi">${sayi(say("HIZMET_EKLENDI"))}</div><div class="etiket">Eklenen hizmet (30 gün) · listele</div></button>
-      <button type="button" class="kart tik kirmizi" data-filtre="HIZMET_KALDIRILDI">
-        <div class="sayi">${sayi(say("HIZMET_KALDIRILDI"))}</div><div class="etiket">Kaldırılan hizmet (30 gün) · listele</div></button>
+  const ekl = say("HIZMET_EKLENDI"), kal = say("HIZMET_KALDIRILDI");
+  const bulgu = ekl || kal
+    ? `Son 30 günde ${sayi(ekl)} hizmet eklendi, ${kal ? `${sayi(kal)} hizmet kaldırıldı` : "hiçbiri kaldırılmadı"}.`
+    : "Son 30 günde hizmet eklenmedi ya da kaldırılmadı.";
+  icerik.innerHTML = sayfaBaslik("Son Değişiklikler", KISAYOL, bulgu) + tanitimKarti() + `
+    <div class="ozet" role="group" aria-label="Özet">
+      <a class="ozet-hucre" href="#/belediyeler"><span class="etiket">İzlenen belediye</span><span class="sayi">${sayi(D.belediyeSayisi)}</span></a>
+      <a class="ozet-hucre" href="#/hizmetler"><span class="etiket">Hizmet kaydı</span><span class="sayi">${sayi(toplamHizmet)}</span></a>
+      <button type="button" class="ozet-hucre" data-filtre="HIZMET_EKLENDI"><span class="etiket">Eklenen, 30 gün</span>
+        <span class="sayi${ekl ? " olumlu" : ""}">${ekl ? "+" : ""}${sayi(ekl)}</span></button>
+      <button type="button" class="ozet-hucre" data-filtre="HIZMET_KALDIRILDI"><span class="etiket">Kaldırılan, 30 gün</span>
+        <span class="sayi${kal ? " olumsuz" : ""}">${kal ? "−" : ""}${sayi(kal)}</span></button>
     </div>
     <div class="kart" id="liste-karti">
       <div class="suzgec">
@@ -462,7 +482,7 @@ function sayfaBelediye(slug) {
 
   icerik.innerHTML = `<div class="ekmek"><a href="#/belediyeler">Belediyeler</a> › ${kacis(b.il)}</div>` +
     sayfaBaslik(`${kacis(b.ad)} <span class="soluk baslik-ek">${kacis(b.il)} · ${hizmetler.length} hizmet</span>`,
-      `<div class="suzgec"><a class="dugme ikincil" href="${kacis(b.url)}" target="_blank" rel="noopener">e-Devlet'te aç ↗</a>
+      `<div class="suzgec"><a class="dugme ikincil" href="${kacis(b.url)}" target="_blank" rel="noopener">e-Devlet'te aç ${ikon("dis")}<span class="gorunmez"> (yeni sekmede açılır)</span></a>
        <a class="dugme kirmizi" href="#/karsilastir?ana=${encodeURIComponent(slug)}">Karşılaştır</a></div>`) + `
     <div class="izgara">
       <div class="kart"><h2>Hizmetler <span class="soluk baslik-ek">(${hizmetler.length})</span></h2>
@@ -496,7 +516,7 @@ const hizDurum = { arama: "", nadir: false };
 
 function sayfaHizmetler() {
   const tum = [...D.katalog.values()].map((k) => ({ anahtar: k.anahtar, baslik: k.baslik, sayi: k.sayi }));
-  icerik.innerHTML = sayfaBaslik("Hizmetler", `<div class="suzgec">${KISAYOL}<button class="dugme ikincil" id="excel">⬇ Excel'e aktar</button></div>`) + `
+  icerik.innerHTML = sayfaBaslik("Hizmetler", `<div class="suzgec">${KISAYOL}<button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button></div>`) + `
     <div class="kart">
       <div class="suzgec">
         <input type="search" id="f-arama" placeholder="Hizmet ara" value="${kacis(hizDurum.arama)}" aria-label="Hizmet ara">
@@ -578,16 +598,16 @@ function sayfaKarsilastir(parametreler) {
     <div class="kart secim-karti">
       <div class="secim-satiri">
         <div class="secim-etiket"><b>Ana belediye</b></div>
-        <div class="secim-alani">${anaB ? `<span class="cip ana"><b>★</b> ${kacis(anaB.ad)}
-            <button type="button" id="ana-kaldir" aria-label="Ana belediyeyi kaldır">×</button></span>` : `<div id="ana-secici"></div>`}</div>
+        <div class="secim-alani">${anaB ? `<span class="cip ana">${ikon("yildiz", "dolu")} ${kacis(anaB.ad)}
+            <button type="button" id="ana-kaldir" aria-label="Ana belediyeyi kaldır">${ikon("carpi")}</button></span>` : `<div id="ana-secici"></div>`}</div>
       </div>
       <div class="secim-satiri">
         <div class="secim-etiket"><b>Karşılaştırılacaklar</b></div>
         <div class="secim-alani">
           <div id="diger-secici"></div>
           <div class="cipler">${digerleri.map((s) => `<span class="cip">${kacis(belediye(s).ad)}
-              <button type="button" class="cip-ana" data-ana="${kacis(s)}" title="Ana belediye yap" aria-label="${kacis(belediye(s).ad)} ana belediye yap">★</button>
-              <button type="button" data-cikar="${kacis(s)}" aria-label="${kacis(belediye(s).ad)} çıkar">×</button></span>`).join("")}</div>
+              <button type="button" class="cip-ana" data-ana="${kacis(s)}" title="Ana belediye yap" aria-label="${kacis(belediye(s).ad)} ana belediye yap">${ikon("yildiz")}</button>
+              <button type="button" data-cikar="${kacis(s)}" aria-label="${kacis(belediye(s).ad)} çıkar">${ikon("carpi")}</button></span>`).join("")}</div>
           <div class="hizli">
             ${anaB && ayniIl.length ? `<button type="button" class="dugme ikincil kucuk" id="ayni-il">+ ${kacis(anaB.il)} belediyeleri</button>` : ""}
             <select id="il-ekle" class="kucuk-secim" aria-label="Bir ilin belediyelerini ekle">${secenekler(iller().map((i) => [i, i]), "", "+ İl ekle")}</select>
@@ -648,11 +668,11 @@ function sayfaKarsilastir(parametreler) {
           ${Object.entries(filtreler).map(([d, [e, f]]) => `<label><input type="radio" name="kf" value="${d}"${karFiltre === d ? " checked" : ""}>${e} (${satirlar.filter(f).length})</label>`).join("")}
         </div>
         <input type="search" id="k-arama" placeholder="Hizmet ara" aria-label="Hizmet ara">
-        <button class="dugme ikincil" id="excel">⬇ Excel'e aktar</button>
+        <button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button>
       </div>
       <div class="tablo-kap matris-kap"><table class="matris" id="tablo"><thead><tr>
         <th data-sirala="baslik" class="sabit">Hizmet</th>
-        ${bels.map((b, i) => `<th class="bel orta${i === 0 ? " ana-sutun" : ""}">${i === 0 ? "★ " : ""}${belLink(sirali[i], b.ad)}</th>`).join("")}
+        ${bels.map((b, i) => `<th class="bel orta${i === 0 ? " ana-sutun" : ""}">${i === 0 ? ikon("yildiz", "dolu") + " " : ""}${belLink(sirali[i], b.ad)}</th>`).join("")}
         <th data-sirala="sayi" class="sag" title="Türkiye'deki tüm belediyeler içinde">Türkiye'de</th>
       </tr></thead><tbody></tbody></table></div>
     </div>`;
@@ -660,7 +680,7 @@ function sayfaKarsilastir(parametreler) {
   siralanabilir($("#ozet-tablo"), bels.map((b, i) => {
     const h = Object.keys(b.hizmetler);
     return { slug: sirali[i], ad: b.ad, sayi: h.length, anadaYok: i === 0 ? -1 : h.filter((k) => !(k in anaH)).length };
-  }), (o) => `<tr class="${o.slug === ana ? "ana-satir" : ""}"><td>${o.slug === ana ? "★ " : ""}${belLink(o.slug, o.ad)}</td>
+  }), (o) => `<tr class="${o.slug === ana ? "ana-satir" : ""}"><td>${o.slug === ana ? ikon("yildiz", "dolu") + " " : ""}${belLink(o.slug, o.ad)}</td>
       <td class="sag">${o.sayi}</td><td class="sag">${o.anadaYok < 0 ? "—" : o.anadaYok}</td></tr>`, ["sayi", -1]);
 
   const suz = () => {
@@ -669,7 +689,7 @@ function sayfaKarsilastir(parametreler) {
   };
   const guncelle = siralanabilir($("#tablo"), suz(), (s) => `<tr class="${s.varlik[0] ? "" : "eksik"}">
       <td class="sabit">${hizLink(s.anahtar, s.baslik)}</td>
-      ${s.varlik.map((v, i) => `<td class="${v ? "var" : "yok"}${i === 0 ? " ana-sutun" : ""}" aria-label="${v ? "var" : "yok"}">${v ? "✓" : "–"}</td>`).join("")}
+      ${s.varlik.map((v, i) => `<td class="${v ? "var" : "yok"}${i === 0 ? " ana-sutun" : ""}" >${v ? ikon("onay") + '<span class="gorunmez">var</span>' : '<span class="tire" aria-hidden="true"></span><span class="gorunmez">yok</span>'}</td>`).join("")}
       <td class="sag soluk">${s.sayi}</td></tr>`, ["sayi", -1]);
   icerik.querySelectorAll("input[name=kf]").forEach((r) => r.addEventListener("change", () => { karFiltre = r.value; guncelle(suz()); }));
   $("#k-arama").addEventListener("input", () => guncelle(suz()));
@@ -773,13 +793,13 @@ function sayfaTarama(baslangic) {
 
   icerik.innerHTML = `<div class="ekmek"><a href="#/taramalar">Taramalar</a></div>` +
     sayfaBaslik(`${tarih(t.baslangic, true)} taraması`,
-      `<div class="suzgec">${eski ? `<a class="dugme ikincil" href="${taramaLinki(eski)}">‹ Önceki</a>` : ""}
-        ${yeni ? `<a class="dugme ikincil" href="${taramaLinki(yeni)}">Sonraki ›</a>` : ""}</div>`) +
+      `<div class="suzgec">${eski ? `<a class="dugme ikincil" href="${taramaLinki(eski)}">${ikon("sol")} Önceki</a>` : ""}
+        ${yeni ? `<a class="dugme ikincil" href="${taramaLinki(yeni)}">Sonraki ${ikon("sag")}</a>` : ""}</div>`) +
     (olaylar.length ? `
-    <div class="ozet">
-      ${[["", "Tümü", olaylar.length, ""], ["eklendi", "Eklenen", c.eklendi, "yesil"],
-         ["kaldirildi", "Kaldırılan", c.kaldirildi, "kirmizi"], ["degisti", "Adı değişen", c.degisti, ""]]
-        .map(([d, e, n, r]) => `<button type="button" class="kart tik ${r}" data-tf="${d}"><div class="sayi">${n}</div><div class="etiket">${e}</div></button>`).join("")}
+    <div class="ozet" role="group" aria-label="Değişiklik türüne göre süz">
+      ${[["", "Tümü", olaylar.length, ""], ["eklendi", "Eklenen", c.eklendi, "olumlu"],
+         ["kaldirildi", "Kaldırılan", c.kaldirildi, "olumsuz"], ["degisti", "Adı değişen", c.degisti, ""]]
+        .map(([d, e, n, r]) => `<button type="button" class="ozet-hucre" data-tf="${d}"><span class="etiket">${e}</span><span class="sayi${n && r ? " " + r : ""}">${sayi(n)}</span></button>`).join("")}
     </div>
     <div class="kart"><div class="suzgec"><input type="search" id="t-arama" placeholder="Belediye veya hizmet ara" aria-label="Ara"></div>
       <div id="t-liste"></div></div>` : `<div class="kart bos">Bu taramada değişiklik yok.</div>`) +
@@ -938,12 +958,19 @@ function yonlendir() {
     ? document.documentElement.dataset.tema === "koyu" : matchMedia("(prefers-color-scheme: dark)").matches;
   const yaz = () => {
     const koyu = koyuMu();
-    d.textContent = koyu ? "☀" : "☾";
+    d.querySelector(".ay").toggleAttribute("hidden", koyu);
+    d.querySelector(".gunes").toggleAttribute("hidden", !koyu);
     d.title = d.ariaLabel = koyu ? "Açık temaya geç" : "Koyu temaya geç";
   };
   d.addEventListener("click", () => {
     const yeni = koyuMu() ? "acik" : "koyu";
+    // Tema değişirken renk geçişleri aynı anda oynamasın (bulanık geçişi önler).
+    const dur = document.createElement("style");
+    dur.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.append(dur);
     document.documentElement.dataset.tema = yeni;
+    getComputedStyle(document.body).color;
+    requestAnimationFrame(() => requestAnimationFrame(() => dur.remove()));
     try { localStorage.setItem("tema", yeni); } catch { /* yok say */ }
     yaz();
   });
@@ -966,7 +993,8 @@ addEventListener("keydown", (e) => {
 })();
 
 (async function baslat() {
-  icerik.innerHTML = `<div class="iskelet" aria-label="Yükleniyor"><div></div><div></div><div></div></div>`;
+  icerik.innerHTML = `<div class="iskelet" role="status"><span class="gorunmez">Veriler yükleniyor</span>
+    <div class="iskelet-baslik"></div><div class="iskelet-serit"></div><div class="iskelet-liste"></div></div>`;
   let ayarlar;
   [D.durum, D.olaylar, D.taramalar, ayarlar] = await Promise.all([
     getir("durum.json", null, false), getir("olaylar.json", []), getir("taramalar.json", []),
@@ -982,7 +1010,7 @@ addEventListener("keydown", (e) => {
     st.title = `${tarih(D.durum.son_tarama, true)}${saat > 14 ? " — beklenenden eski; Taramalar sayfasına bakın" : ""}`;
   } else if (D.durum === false) {
     icerik.innerHTML = `<div class="kart bos"><h2>Veriler yüklenemedi</h2>
-      <p>İnternet bağlantınızı kontrol edip tekrar deneyin.</p>
+      <p>Tarama sonuçları sunucudan alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</p>
       <button type="button" class="dugme" onclick="location.reload()">Tekrar dene</button></div>`;
     taramaButonunuKur(ayarlar?.tetikleme_url);
     return;
