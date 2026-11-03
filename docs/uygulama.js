@@ -367,7 +367,7 @@ function sayfaAna() {
   const bulgu = ekl || kal
     ? `Son 30 günde ${sayi(ekl)} hizmet eklendi, ${kal ? `${sayi(kal)} hizmet kaldırıldı` : "hiçbiri kaldırılmadı"}.`
     : "Son 30 günde hizmet eklenmedi ya da kaldırılmadı.";
-  icerik.innerHTML = sayfaBaslik("Son Değişiklikler", KISAYOL, bulgu) + tanitimKarti() + `
+  icerik.innerHTML = sayfaBaslik("Son değişiklikler", KISAYOL, bulgu) + tanitimKarti() + taramaSeridi() + `
     <div class="ozet" role="group" aria-label="Özet">
       <a class="ozet-hucre" href="#/belediyeler"><span class="etiket">İzlenen belediye</span><span class="sayi">${sayi(D.belediyeSayisi)}</span></a>
       <a class="ozet-hucre" href="#/hizmetler"><span class="etiket">Hizmet kaydı</span><span class="sayi">${sayi(toplamHizmet)}</span></a>
@@ -423,6 +423,34 @@ function sayfaAna() {
     ciz();
   }));
   ciz();
+}
+
+/* Tarama şeridi: son taramaların her biri bir çubuk. Boy = o taramada bulunan değişiklik sayısı;
+   altındaki nokta = okunamayan sayfa. Çubuğa tıklayınca o tarama açılır. */
+const SERIT_ADET = 60;
+function taramaSeridi() {
+  const son = D.taramalar.slice(0, SERIT_ADET).reverse();
+  if (son.length < 2) return "";
+  const sayac = new Map();
+  for (const o of D.olaylar) sayac.set(o.tespit, (sayac.get(o.tespit) ?? 0) + 1);
+  const n = son.map((t) => sayac.get(t.baslangic) ?? 0);
+  const enCok = Math.max(1, ...n);
+  const degisen = n.filter(Boolean).length, toplam = n.reduce((a, b) => a + b, 0);
+  const gunler = Math.max(1, Math.round((new Date(son.at(-1).baslangic) - new Date(son[0].baslangic)) / 864e5));
+  const cubuk = son.map((t, i) => {
+    const yuzde = n[i] ? Math.max(8, Math.round((Math.sqrt(n[i]) / Math.sqrt(enCok)) * 100)) : 2;
+    const metin = `${tarih(t.baslangic, true)} · ${n[i] ? `${n[i]} değişiklik` : "değişiklik yok"}${t.hata_sayisi ? ` · ${t.hata_sayisi} sayfa okunamadı` : ""}`;
+    return `<a href="${taramaLinki(t)}" class="${n[i] ? "var" : ""}${t.hata_sayisi ? " hata" : ""}" aria-label="${metin}">
+      <span class="cubuk" style="height:${yuzde}%"></span><span class="serit-ipucu" aria-hidden="true">${metin}</span></a>`;
+  }).join("");
+  return `<section class="kart serit-kart" aria-labelledby="serit-baslik">
+    <div class="serit-ust"><h2 id="serit-baslik">Son ${son.length} tarama</h2>
+      <p>${gunler} günde ${sayi(degisen)} taramada toplam ${sayi(toplam)} değişiklik bulundu</p></div>
+    <div class="serit">${cubuk}</div>
+    <div class="serit-eksen"><span>${tarih(son[0].baslangic)}</span><span>${tarih(son.at(-1).baslangic)}</span></div>
+    <div class="serit-anahtar"><span><i class="k-var"></i>Değişiklik bulunan tarama</span><span><i class="k-yok"></i>Değişiklik yok</span>${
+      son.some((t) => t.hata_sayisi) ? `<span><i class="k-hata"></i>Okunamayan sayfa var</span>` : ""}</div>
+  </section>`;
 }
 
 const belDurum = { arama: "", il: "", tur: "" };
@@ -826,14 +854,9 @@ function sayfaTarama(baslangic) {
 const TANITIM_ANAHTARI = "tanitim-kapali";
 function tanitimKarti() {
   try { if (localStorage.getItem(TANITIM_ANAHTARI)) return ""; } catch { /* yok say */ }
-  return `<div class="kart tanitim" id="tanitim"><div>
-      <b>Bu site ne yapar?</b>
-      <p>Türkiye'deki il ve ilçe belediyelerinin e-Devlet hizmetleri günde iki kez taranır; eklenen, kaldırılan ve adı değişen hizmetler burada listelenir.</p>
-      <ul>
-        <li>Üstteki kutulara tıklayarak yalnız eklenen ya da kaldırılan hizmetleri görebilirsiniz.</li>
-        <li><a href="#/karsilastir">Karşılaştır</a> ekranında bir belediyede olup sizde olmayan hizmetleri bulabilirsiniz.</li>
-        <li>Sağdaki tarama saatinin üzerine gelince değişikliğin hangi iki tarama arasında olduğu görünür; tıklayınca o taramanın tamamı açılır.</li>
-      </ul></div>
+  return `<div class="kart tanitim" id="tanitim">
+    <p><b>Bu sayfa ne gösterir?</b> Belediyelerin e-Devlet'e eklediği, kaldırdığı ve adını değiştirdiği hizmetler, günde iki taramayla.
+      Başka bir belediyede olup sizde olmayanlar için <a href="#/karsilastir">Karşılaştır</a>'ı kullanın.</p>
     <button type="button" class="dugme ikincil kucuk" id="tanitim-kapat">Anladım</button></div>`;
 }
 function tanitimiKur() {
@@ -977,6 +1000,20 @@ function yonlendir() {
   yaz();
 })();
 
+/* Telefonda/tablette menü: tam ekran açılır; bir sayfa seçilince ya da Esc ile kapanır. */
+(function mobilMenu() {
+  const yan = $("#yan"), d = $("#menu-dugme");
+  const ayarla = (acik) => {
+    yan.classList.toggle("acik", acik);
+    d.setAttribute("aria-expanded", String(acik));
+    d.querySelector("span").textContent = acik ? "Kapat" : "Menü";
+    document.body.style.overflow = acik ? "hidden" : "";
+  };
+  d.addEventListener("click", () => ayarla(!yan.classList.contains("acik")));
+  addEventListener("hashchange", () => ayarla(false));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && yan.classList.contains("acik")) { ayarla(false); d.focus(); } });
+})();
+
 /* "/" tuşu sayfadaki arama kutusuna gider. */
 addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1006,7 +1043,7 @@ addEventListener("keydown", (e) => {
     // İlk tarama = en eski 'ilk görülme' zamanı (o taramada görülen her şey başlangıç durumudur).
     D.ilkTarama = Object.values(D.durum.belediyeler).reduce((m, b) => (b.ilk_goruldu < m ? b.ilk_goruldu : m), D.durum.son_tarama);
     const st = $("#son-tarama"), saat = (Date.now() - new Date(D.durum.son_tarama)) / 36e5;
-    st.innerHTML = `<span class="taze${saat > 14 ? " eski" : ""}" aria-hidden="true"></span>Son tarama: ${goreli(D.durum.son_tarama)}`;
+    st.innerHTML = `<span class="taze${saat > 14 ? " eski" : ""}" aria-hidden="true"></span>Son tarama <b>${goreli(D.durum.son_tarama)}</b>`;
     st.title = `${tarih(D.durum.son_tarama, true)}${saat > 14 ? " — beklenenden eski; Taramalar sayfasına bakın" : ""}`;
   } else if (D.durum === false) {
     icerik.innerHTML = `<div class="kart bos"><h2>Veriler yüklenemedi</h2>
