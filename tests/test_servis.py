@@ -50,8 +50,8 @@ def servis_adresi(sunucu, tmp_path, monkeypatch):  # noqa: F811
     wh.shutdown()
 
 
-def _bitir(adres):
-    for _ in range(300):
+def _bitir(adres, sure=30):
+    for _ in range(int(sure * 10)):
         d = httpx.get(f"{adres}/api/durum").json()
         if not d["calisiyor"]:
             return d["son"]
@@ -99,6 +99,8 @@ def test_tarama_basarisizsa_hata_e_postasi_gider(servis_adresi, monkeypatch):
     adres, _, _ = servis_adresi
     monkeypatch.setenv("TARAMA_ARGUMANLARI", "--taban-url http://127.0.0.1:9 --bekleme 0")
     assert httpx.post(f"{adres}/api/tara").status_code == 202
-    assert not _bitir(adres)["basarili"]
+    # Erişilemeyen adreste tarayıcı her sayfayı artan aralıklarla 4 kez dener (~15-19 sn); /belediyeler ve
+    # il sayfaları art arda denendiği için başarısızlık 30-40 sn sürebilir.
+    assert not _bitir(adres, sure=90)["basarili"]
     (_, veri), = _Webhook.gelen
     assert veri["konu"] == "Belediye taraması başarısız" and veri["excel"] is None
