@@ -1,6 +1,24 @@
 [
  {
   "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-11-03T16:22:37+00:00",
+  "onceki": null,
+  "belediye": "antalya-kumluca-belediyesi",
+  "belediye_adi": "Antalya Kumluca Belediyesi",
+  "il": "Antalya",
+  "hizmet_sayisi": 0
+ },
+ {
+  "tur": "BELEDIYE_CIKARILDI",
+  "tespit": "2026-11-03T16:22:37+00:00",
+  "onceki": "2026-11-03T10:19:36+00:00",
+  "belediye": "kumluca-belediyesi",
+  "belediye_adi": "Kumluca Belediyesi",
+  "il": "Antalya",
+  "hizmet_sayisi": 3
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-10-27T14:41:41+00:00",
   "onceki": null,
   "belediye": "omerli-belediyesi",
