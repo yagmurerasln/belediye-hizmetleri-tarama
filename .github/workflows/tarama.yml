@@ -74,8 +74,16 @@ jobs:
             echo "Değişiklik yok."
           else
             git commit -m "Tarama: $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git pull --rebase
-            git push
+            # GitHub ara sıra geçici hata (ör. 500 Internal Server Error) döndürür; birkaç kez yeniden dene.
+            gonderildi=""
+            for bekle in 5 15 30 60; do
+              if git pull --rebase && git push; then gonderildi=1; break; fi
+              echo "Gönderim başarısız; ${bekle} sn sonra yeniden denenecek."
+              sleep "$bekle"
+            done
+            if [ -z "$gonderildi" ]; then
+              git pull --rebase && git push || { echo "::error::Sonuçlar 5 denemede de gönderilemedi."; exit 1; }
+            fi
             # GITHUB_TOKEN ile yapılan push her zaman Pages derlemesini tetiklemeyebilir; açıkça iste.
             gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null \
               || echo "Pages derlemesi istenemedi (Pages ayarlı değilse normaldir)."
