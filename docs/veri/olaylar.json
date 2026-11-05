@@ -1,5 +1,38 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-05T10:06:04+00:00",
+  "onceki": "2026-11-05T03:47:13+00:00",
+  "belediye": "kocarli-belediyesi",
+  "belediye_adi": "Koçarlı Belediyesi",
+  "il": "Aydın",
+  "anahtar": "barkodlu-belge-dogrulama",
+  "baslik": "Barkodlu Belge Doğrulama",
+  "url": "https://www.turkiye.gov.tr/kocarli-belediyesi-barkodlu-belge-dogrulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-05T10:06:04+00:00",
+  "onceki": "2026-11-05T03:47:13+00:00",
+  "belediye": "kocarli-belediyesi",
+  "belediye_adi": "Koçarlı Belediyesi",
+  "il": "Aydın",
+  "anahtar": "e-bordro-sorgulama",
+  "baslik": "e-Bordro Sorgulama",
+  "url": "https://www.turkiye.gov.tr/kocarli-belediyesi-e-bordro-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-05T10:06:04+00:00",
+  "onceki": "2026-11-05T03:47:13+00:00",
+  "belediye": "usak-belediyesi",
+  "belediye_adi": "Uşak Belediyesi",
+  "il": "Uşak",
+  "anahtar": "e-belediye",
+  "baslik": "e-Belediye",
+  "url": "https://www.turkiye.gov.tr/usak-beledyesi-ebelediye-9154"
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-11-03T16:22:37+00:00",
   "onceki": null,
