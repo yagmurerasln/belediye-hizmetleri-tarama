@@ -1,6 +1,96 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "antalya-kumluca-belediyesi",
+  "belediye_adi": "Antalya Kumluca Belediyesi",
+  "il": "Antalya",
+  "anahtar": "beyan-bilgileri-sorgulama",
+  "baslik": "Beyan Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/kumluca-belediyesi-beyan-sorgulama-v2"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "antalya-kumluca-belediyesi",
+  "belediye_adi": "Antalya Kumluca Belediyesi",
+  "il": "Antalya",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/kumluca-belediyesi-tahsilat-sorgulama-v2"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "antalya-kumluca-belediyesi",
+  "belediye_adi": "Antalya Kumluca Belediyesi",
+  "il": "Antalya",
+  "anahtar": "sicil-bilgileri-sorgulama",
+  "baslik": "Sicil Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/kumluca-belediyesi-sicil-sorgulama-v2"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "baglar-belediyesi",
+  "belediye_adi": "Bağlar Belediyesi",
+  "il": "Diyarbakır",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/baglar-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "baglar-belediyesi",
+  "belediye_adi": "Bağlar Belediyesi",
+  "il": "Diyarbakır",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/baglar-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "onikisubat-belediyesi",
+  "belediye_adi": "Onikişubat Belediyesi",
+  "il": "Kahramanmaraş",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/onikisubat-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "onikisubat-belediyesi",
+  "belediye_adi": "Onikişubat Belediyesi",
+  "il": "Kahramanmaraş",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/onikisubat-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-06T16:01:57+00:00",
+  "onceki": "2026-11-06T06:43:44+00:00",
+  "belediye": "altinordu-belediyesi",
+  "belediye_adi": "Altınordu Belediyesi",
+  "il": "Ordu",
+  "anahtar": "borc-islemleri-tuzel-kisi",
+  "baslik": "Borç İşlemleri (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/altinordu-belediyesi-tuzel-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-05T10:06:04+00:00",
   "onceki": "2026-11-05T03:47:13+00:00",
   "belediye": "kocarli-belediyesi",
