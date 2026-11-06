@@ -222,7 +222,8 @@ def test_uctan_uca(sunucu, tmp_path):
 
 def test_erisim_engellenirse_veri_degismez(tmp_path):
     veri = tmp_path / "veri"
-    assert main(["--veri-dizini", str(veri), "--taban-url", "http://127.0.0.1:9", "--bekleme", "0"]) == 1
+    # Siteye hiç ulaşılamıyorsa 81 il tek tek denenmez; ayrı çıkış koduyla hemen biter (iş akışı yeniden dener).
+    assert main(["--veri-dizini", str(veri), "--taban-url", "http://127.0.0.1:9", "--bekleme", "0"]) == 2
     assert not veri.exists()
 
 
@@ -331,7 +332,7 @@ def test_gunde_bir_bugun_taranduysa_atlanir(tmp_path):
     (veri / "taramalar.json").write_text(json.dumps([{"bitis": simdi.isoformat()}]), "utf-8")
     assert main(arg) == 0  # bugün taranmış: erişilemeyen adrese hiç gidilmez
     (veri / "taramalar.json").write_text(json.dumps([{"bitis": (simdi - timedelta(days=2)).isoformat()}]), "utf-8")
-    assert main(arg) == 1  # dün/önceki gün: tarama denenir (adres erişilemez -> 1)
+    assert main(arg) == 2  # dün/önceki gün: tarama denenir (adres erişilemez -> 2)
 
 
 def test_excel_degistiyse_e_postaya_eklenir(monkeypatch, tmp_path):
