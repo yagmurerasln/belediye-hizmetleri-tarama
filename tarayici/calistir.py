@@ -19,6 +19,11 @@ VARSAYILAN_TABAN = "https://www.turkiye.gov.tr"
 KULLANICI_AJANI = ("Mozilla/5.0 (compatible; BelediyeHizmetleriTarama/1.0; "
                    "+https://github.com/yagmurerasln/belediye-hizmetleri-tarama)")
 SAKLANACAK_TARAMA = 365
+ERISIM_YOK_KODU = 2  # e-Devlet'e hiç ulaşılamadı; iş akışı bir süre bekleyip yeniden dener
+
+
+class ErisimYok(RuntimeError):
+    """e-Devlet sitesine hiç ulaşılamıyor (bakım, kesinti veya engel)."""
 
 
 class Istemci:
@@ -84,10 +89,12 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
     hatalar: list[dict] = []
     haric: list[dict] = []
     try:
+        menu_okunamadi = False
         try:
             il_linkleri = ayristir.il_sayfalari(await ist.getir("/belediyeler"))
         except Exception as e:  # noqa: BLE001
             il_linkleri = {}
+            menu_okunamadi = True
             hatalar.append({"belediye": "belediyeler", "hata": f"il menüsü okunamadı: {e}"})
         # Menü okunamasa ya da eksik gelse de 81 ilin tamamı, adlarından üretilen adreslerle taranır.
         for slug, il in turler.il_sayfalari().items():
@@ -102,8 +109,22 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
                 continue
             iller[slug] = il
 
-        il_sonuclari = await asyncio.gather(*(_il_tara(ist, s, a) for s, a in iller.items()),
-                                            return_exceptions=True)
+        # Menü okunamadıysa önce tek bir il sayfasıyla siteye ulaşılıp ulaşılamadığına bak. O da okunamazsa
+        # 81 ilin her birini zaman aşımına kadar denemek (~45 dk) yerine hemen vazgeç; iş akışı bekleyip yeniden dener.
+        if menu_okunamadi and iller:
+            deneme_slug = next(iter(iller))
+            try:
+                ilk = await _il_tara(ist, deneme_slug, iller[deneme_slug])
+            except Exception as e:  # noqa: BLE001
+                raise ErisimYok(f"e-Devlet'e ulaşılamadı ({e})") from e
+        else:
+            ilk = None
+
+        il_sonuclari = await asyncio.gather(
+            *(_il_tara(ist, s, a) for s, a in iller.items() if ilk is None or s != deneme_slug),
+            return_exceptions=True)
+        if ilk is not None:
+            il_sonuclari.insert(0, ilk)
         taranan_iller: set[str] = set()
         hedefler: list[tuple[str, str, str]] = []
         for (il_slug, il_adi), sonuc in zip(iller.items(), il_sonuclari):
@@ -248,6 +269,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         sonuc, haric = asyncio.run(tara(a.taban_url, il_filtresi, a.es_zamanli, a.bekleme,
                                         a.html_kaydet, a.belde_dahil, baslangic))
+    except ErisimYok as e:
+        print(f"Tarama yapılamadı, veri değiştirilmedi: {e}", file=sys.stderr)
+        return ERISIM_YOK_KODU
     except Exception as e:  # noqa: BLE001
         print(f"Tarama başarısız, veri değiştirilmedi: {e}", file=sys.stderr)
         return 1

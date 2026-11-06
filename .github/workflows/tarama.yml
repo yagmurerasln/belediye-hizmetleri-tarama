@@ -32,7 +32,7 @@ concurrency:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,19 @@ jobs:
           # Siteden gelen isteklerde art arda taramayı engelle.
           if [ "$KAYNAK" = "site" ]; then ARG="$ARG --en-az-aralik 30"; fi
           if [ "${{ github.event_name }}" = "schedule" ]; then ARG="$ARG --en-az-aralik 240"; fi
-          python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG
+          # e-Devlet'e hiç ulaşılamazsa (çıkış kodu 2: bakım/kesinti) 20 dk bekleyip aynı iş içinde yeniden dene.
+          # Böylece kısa kesintilerde bir sonraki zamanlanmış çalıştırmayı (saatlerce gecikebilir) beklemek gerekmez.
+          for deneme in 1 2 3; do
+            kod=0
+            python -m tarayici --olay-dosyasi "$RUNNER_TEMP/yeni_olaylar.json" $ARG || kod=$?
+            if [ "$kod" -ne 2 ]; then exit "$kod"; fi
+            if [ "$deneme" -lt 3 ]; then
+              echo "::warning::e-Devlet'e ulaşılamadı (deneme $deneme/3); 20 dk sonra yeniden denenecek."
+              sleep 1200
+            fi
+          done
+          echo "::error::e-Devlet'e 3 denemede de ulaşılamadı."
+          exit 1
 
       # Değişiklikleri Excel çalışmasına işler (excel/ klasörü sitede yayınlanmaz).
       # Hata olursa tarama verisi yine kaydedilir; e-postada Excel eki olmaz.
