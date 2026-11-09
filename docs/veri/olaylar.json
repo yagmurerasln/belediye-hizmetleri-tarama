@@ -1,5 +1,42 @@
 [
  {
+  "tur": "HIZMET_ADI_DEGISTI",
+  "tespit": "2026-11-09T18:56:59+00:00",
+  "onceki": "2026-11-09T10:40:27+00:00",
+  "belediye": "konak-belediyesi",
+  "belediye_adi": "Konak Belediyesi",
+  "il": "İzmir",
+  "anahtar": "borc-islemleri",
+  "eski_anahtar": "tahsilat-bilgileri-sorgulama",
+  "eski": "Tahsilat Bilgileri Sorgulama",
+  "yeni": "Borç İşlemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/konak-belediyesi-tahsilat-sorgulama"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-09T18:56:59+00:00",
+  "onceki": "2026-11-09T10:40:27+00:00",
+  "belediye": "konak-belediyesi",
+  "belediye_adi": "Konak Belediyesi",
+  "il": "İzmir",
+  "anahtar": "tahakkuk-bilgileri-sorgulama",
+  "baslik": "Tahakkuk Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/konak-belediyesi-borc-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-11-09T18:56:59+00:00",
+  "onceki": "2026-11-09T10:40:27+00:00",
+  "belediye": "konak-belediyesi",
+  "belediye_adi": "Konak Belediyesi",
+  "il": "İzmir",
+  "anahtar": "tahakkuk-bilgileri-sorgulama-ve-odeme",
+  "baslik": "Tahakkuk Bilgileri Sorgulama ve Ödeme",
+  "url": "https://www.turkiye.gov.tr/konak-belediyesi-borc-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-09T10:40:27+00:00",
   "onceki": "2026-11-09T03:03:57+00:00",
