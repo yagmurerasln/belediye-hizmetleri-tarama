@@ -1,6 +1,17 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-09T10:40:27+00:00",
+  "onceki": "2026-11-09T03:03:57+00:00",
+  "belediye": "beypazari-belediyesi",
+  "belediye_adi": "Beypazarı Belediyesi",
+  "il": "Ankara",
+  "anahtar": "borc-islemleri-tuzel-kisi",
+  "baslik": "Borç İşlemleri (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/beypazari-belediyesi-tuzel-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-06T16:01:57+00:00",
   "onceki": "2026-11-06T06:43:44+00:00",
   "belediye": "antalya-kumluca-belediyesi",
