@@ -1,5 +1,28 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-10T16:29:01+00:00",
+  "onceki": "2026-11-10T10:38:14+00:00",
+  "belediye": "sapanca-belediyesi",
+  "belediye_adi": "Sapanca Belediyesi",
+  "il": "Sakarya",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/sapanca-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-11-10T16:29:01+00:00",
+  "onceki": "2026-11-10T10:38:14+00:00",
+  "belediye": "sapanca-belediyesi",
+  "belediye_adi": "Sapanca Belediyesi",
+  "il": "Sakarya",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/sapanca-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
   "tur": "HIZMET_ADI_DEGISTI",
   "tespit": "2026-11-09T18:56:59+00:00",
   "onceki": "2026-11-09T10:40:27+00:00",
