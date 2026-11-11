@@ -1,5 +1,51 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-11T16:22:29+00:00",
+  "onceki": "2026-11-11T10:04:28+00:00",
+  "belediye": "efeler-belediyesi",
+  "belediye_adi": "Efeler Belediyesi",
+  "il": "Aydın",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/efeler-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-11-11T16:22:29+00:00",
+  "onceki": "2026-11-11T10:04:28+00:00",
+  "belediye": "efeler-belediyesi",
+  "belediye_adi": "Efeler Belediyesi",
+  "il": "Aydın",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/efeler-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-11T16:22:29+00:00",
+  "onceki": "2026-11-11T10:04:28+00:00",
+  "belediye": "cigli-belediyesi",
+  "belediye_adi": "Çiğli Belediyesi",
+  "il": "İzmir",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/cigli-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-11-11T16:22:29+00:00",
+  "onceki": "2026-11-11T10:04:28+00:00",
+  "belediye": "cigli-belediyesi",
+  "belediye_adi": "Çiğli Belediyesi",
+  "il": "İzmir",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/cigli-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
   "tur": "HIZMET_KALDIRILDI",
   "tespit": "2026-11-11T10:04:28+00:00",
   "onceki": "2026-11-11T03:12:14+00:00",
