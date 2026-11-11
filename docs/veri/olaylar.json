@@ -1,6 +1,50 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-11T03:12:14+00:00",
+  "onceki": "2026-11-10T16:29:01+00:00",
+  "belediye": "kozan-belediyesi",
+  "belediye_adi": "Kozan Belediyesi",
+  "il": "Adana",
+  "anahtar": "e-imar",
+  "baslik": "e-İmar",
+  "url": "https://www.turkiye.gov.tr/kozan-belediyesi-eimar-9200"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-11T03:12:14+00:00",
+  "onceki": "2026-11-10T16:29:01+00:00",
+  "belediye": "burhaniye-belediyesi",
+  "belediye_adi": "Burhaniye Belediyesi",
+  "il": "Balıkesir",
+  "anahtar": "e-belediye",
+  "baslik": "e-Belediye",
+  "url": "https://www.turkiye.gov.tr/burhaniye-belediyesi-ebelediye-9172"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-11T03:12:14+00:00",
+  "onceki": "2026-11-10T16:29:01+00:00",
+  "belediye": "develi-belediyesi",
+  "belediye_adi": "Develi Belediyesi",
+  "il": "Kayseri",
+  "anahtar": "evrak-takibi",
+  "baslik": "Evrak Takibi",
+  "url": "https://www.turkiye.gov.tr/develi-belediyesi-evrak-takip"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-11T03:12:14+00:00",
+  "onceki": "2026-11-10T16:29:01+00:00",
+  "belediye": "nigde-belediyesi",
+  "belediye_adi": "Niğde Belediyesi",
+  "il": "Niğde",
+  "anahtar": "belediye-kutuphanelerinde-katalog-tarama",
+  "baslik": "Belediye Kütüphanelerinde Katalog Tarama",
+  "url": "https://www.turkiye.gov.tr/nigde-belediyesi-kutuphane-katalog-tarama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-10T16:29:01+00:00",
   "onceki": "2026-11-10T10:38:14+00:00",
   "belediye": "sapanca-belediyesi",
