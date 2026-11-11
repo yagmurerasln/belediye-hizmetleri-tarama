@@ -1,5 +1,17 @@
 [
  {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-11-11T10:04:28+00:00",
+  "onceki": "2026-11-11T03:12:14+00:00",
+  "belediye": "kozan-belediyesi",
+  "belediye_adi": "Kozan Belediyesi",
+  "il": "Adana",
+  "anahtar": "e-imar",
+  "baslik": "e-İmar",
+  "url": "https://www.turkiye.gov.tr/kozan-belediyesi-eimar-9200",
+  "ilk_goruldu": "2026-11-11T03:12:14+00:00"
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-11T03:12:14+00:00",
   "onceki": "2026-11-10T16:29:01+00:00",
