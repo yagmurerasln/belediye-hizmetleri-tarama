@@ -1,5 +1,25 @@
 [
  {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-11-17T17:42:10+00:00",
+  "onceki": null,
+  "belediye": "alaca-belediyesi",
+  "belediye_adi": "Alaca Belediyesi",
+  "il": "Çorum",
+  "hizmet_sayisi": 1
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-17T17:42:10+00:00",
+  "onceki": "2026-11-17T11:22:19+00:00",
+  "belediye": "selendi-belediyesi",
+  "belediye_adi": "Selendi Belediyesi",
+  "il": "Manisa",
+  "anahtar": "borc-islemleri-tuzel-kisi",
+  "baslik": "Borç İşlemleri (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/selendi-belediyesi-tuzel-tahsilat-sorgulama"
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-17T11:22:19+00:00",
   "onceki": "2026-11-17T05:17:00+00:00",
