@@ -1,6 +1,50 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-17T11:22:19+00:00",
+  "onceki": "2026-11-17T05:17:00+00:00",
+  "belediye": "omerli-belediyesi",
+  "belediye_adi": "Ömerli Belediyesi",
+  "il": "Mardin",
+  "anahtar": "cevre-temizlik-vergisi-bildirimi",
+  "baslik": "Çevre Temizlik Vergisi Bildirimi",
+  "url": "https://www.turkiye.gov.tr/omerli-belediyesi-cevre-vergisi-bildirimi-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-17T11:22:19+00:00",
+  "onceki": "2026-11-17T05:17:00+00:00",
+  "belediye": "omerli-belediyesi",
+  "belediye_adi": "Ömerli Belediyesi",
+  "il": "Mardin",
+  "anahtar": "cevre-temizlik-vergisi-bildirimi-tuzel-kisi",
+  "baslik": "Çevre Temizlik Vergisi Bildirimi (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/omerli-belediyesi-cevre-temizlik-vergisi-bildirimi-tuzel-kisi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-17T11:22:19+00:00",
+  "onceki": "2026-11-17T05:17:00+00:00",
+  "belediye": "omerli-belediyesi",
+  "belediye_adi": "Ömerli Belediyesi",
+  "il": "Mardin",
+  "anahtar": "ilan-ve-reklam-vergisi-bildirimi",
+  "baslik": "İlan ve Reklam Vergisi Bildirimi",
+  "url": "https://www.turkiye.gov.tr/omerli-belediyesi-ilan-reklam-vergisi-bildirimi-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-17T11:22:19+00:00",
+  "onceki": "2026-11-17T05:17:00+00:00",
+  "belediye": "omerli-belediyesi",
+  "belediye_adi": "Ömerli Belediyesi",
+  "il": "Mardin",
+  "anahtar": "ilan-ve-reklam-vergisi-bildirimi-tuzel-kisi",
+  "baslik": "İlan ve Reklam Vergisi Bildirimi (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/omerli-belediyesi-ilan-ve-reklam-vergisi-bildirimi-tuzel-kisi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-12T16:54:31+00:00",
   "onceki": "2026-11-12T10:29:32+00:00",
   "belediye": "bayburt-belediyesi",
