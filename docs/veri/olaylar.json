@@ -1,5 +1,71 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-20T10:45:19+00:00",
+  "onceki": "2026-11-20T04:25:57+00:00",
+  "belediye": "alaca-belediyesi",
+  "belediye_adi": "Alaca Belediyesi",
+  "il": "Çorum",
+  "anahtar": "beyan-bilgileri-sorgulama",
+  "baslik": "Beyan Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/alaca-belediyesi-beyan-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-20T10:45:19+00:00",
+  "onceki": "2026-11-20T04:25:57+00:00",
+  "belediye": "alaca-belediyesi",
+  "belediye_adi": "Alaca Belediyesi",
+  "il": "Çorum",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/alaca-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-20T10:45:19+00:00",
+  "onceki": "2026-11-20T04:25:57+00:00",
+  "belediye": "alaca-belediyesi",
+  "belediye_adi": "Alaca Belediyesi",
+  "il": "Çorum",
+  "anahtar": "sicil-bilgileri-sorgulama",
+  "baslik": "Sicil Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/alaca-belediyesi-sicil-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-20T10:45:19+00:00",
+  "onceki": "2026-11-20T04:25:57+00:00",
+  "belediye": "giresun-belediyesi",
+  "belediye_adi": "Giresun Belediyesi",
+  "il": "Giresun",
+  "anahtar": "e-imar",
+  "baslik": "e-İmar",
+  "url": "https://www.turkiye.gov.tr/giresun-belediyesi-eimar-9155"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-20T10:45:19+00:00",
+  "onceki": "2026-11-20T04:25:57+00:00",
+  "belediye": "sancaktepe-belediyesi",
+  "belediye_adi": "Sancaktepe Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "e-belediye",
+  "baslik": "e-Belediye",
+  "url": "https://www.turkiye.gov.tr/sancaktepe-belediyesi-ebelediye-8986"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-20T10:45:19+00:00",
+  "onceki": "2026-11-20T04:25:57+00:00",
+  "belediye": "altinordu-belediyesi",
+  "belediye_adi": "Altınordu Belediyesi",
+  "il": "Ordu",
+  "anahtar": "e-belediye",
+  "baslik": "e-Belediye",
+  "url": "https://www.turkiye.gov.tr/altinordu-belediyesi-ebelediye-9206"
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-11-17T17:42:10+00:00",
   "onceki": null,
