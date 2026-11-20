@@ -951,6 +951,172 @@ function taramaButonunuKur(url) {
   });
 }
 
+/* ---------- İstatistik: değişiklikler haftanın hangi günü ve saatinde oluyor? ----------
+   Değişikliğin tam anı bilinmez; yalnız "önceki tarama – tespit" aralığı bilinir. Her değişiklik bu aralığın
+   ORTA NOKTASINA (Türkiye saati) yazılır. Aralık 14 saatten uzunsa (tarama atlanmış) saat dilimi "belirsiz" sayılır.
+   Sayım varsayılan olarak belediye bazındadır: bir belediyenin aynı taramada eklediği 6 hizmet tek olaydır.
+   Toplu değişiklik: aynı taramada aynı hizmet ≥ TOPLU_ESIK belediyede birden eklenmiş/kaldırılmışsa bu,
+   belediyelerin değil e-Devlet'in yaptığı bir değişikliktir (ör. 12.11.2026'da "Borç İşlemleri"ne geçiş). */
+const GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+const DILIMLER = [["sabah", "Sabah", "08–13"], ["ogle", "Öğleden sonra", "13–18"], ["aksam", "Akşam", "18–24"], ["gece", "Gece", "00–08"]];
+const TOPLU_ESIK = 5;
+const BELIRSIZ_SAAT = 14;
+const istDurum = { tur: "HIZMET_EKLENDI", donem: "", sayim: "belediye", topluHaric: true };
+
+const _trSaat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", hourCycle: "h23" });
+const _GUN_NO = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+function trGunSaat(ms) {
+  const p = Object.fromEntries(_trSaat.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return { gun: _GUN_NO[p.weekday], saat: +p.hour };
+}
+const dilimBul = (saat) => (saat >= 8 && saat < 13 ? "sabah" : saat >= 13 && saat < 18 ? "ogle" : saat >= 18 ? "aksam" : "gece");
+const mesaiMi = (gun, dilim) => gun < 5 && (dilim === "sabah" || dilim === "ogle");
+
+/* Olayları (tespit, belediye) gruplarına ayırır, toplu olanları işaretler, her gruba gün ve saat dilimi verir. */
+function istatistikVerisi(tur, sinir) {
+  const hizmetOlayi = D.olaylar.filter((o) => o.tur.startsWith("HIZMET_") && o.anahtar && (!sinir || o.tespit >= sinir));
+  const kacBelediye = new Map();
+  for (const o of hizmetOlayi) {
+    const k = `${o.tespit}|${o.tur}|${o.anahtar}`;
+    (kacBelediye.get(k) ?? kacBelediye.set(k, new Set()).get(k)).add(o.belediye);
+  }
+  const topluAnahtar = new Set([...kacBelediye].filter(([, s]) => s.size >= TOPLU_ESIK).map(([k]) => k));
+  const topluGrup = new Set(hizmetOlayi.filter((o) => topluAnahtar.has(`${o.tespit}|${o.tur}|${o.anahtar}`))
+    .map((o) => `${o.tespit}|${o.belediye}`));
+
+  const gruplar = new Map();
+  for (const o of hizmetOlayi) {
+    if (o.tur !== tur) continue;
+    const k = `${o.tespit}|${o.belediye}`;
+    let g = gruplar.get(k);
+    if (!g) {
+      const b = Date.parse(o.tespit), a = o.onceki ? Date.parse(o.onceki) : b;
+      const { gun, saat } = trGunSaat((a + b) / 2);
+      const belirsiz = (b - a) / 36e5 > BELIRSIZ_SAAT;
+      gruplar.set(k, (g = { tespit: o.tespit, onceki: o.onceki, belediye: o.belediye, belediye_adi: o.belediye_adi,
+        gun, dilim: belirsiz ? "belirsiz" : dilimBul(saat), toplu: topluGrup.has(k), hizmetler: [] }));
+    }
+    g.hizmetler.push(o.baslik);
+  }
+  return [...gruplar.values()];
+}
+
+/* Dönemde haftanın her gününün kaç kez geçtiği (ilk ve son tarama arası, Türkiye saati). */
+const _trTarih = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" });
+function gunTekrarlari(sinir) {
+  const t = D.taramalar.filter((x) => !sinir || x.baslangic >= sinir);
+  const say = Array(7).fill(0), gorulen = new Set();
+  if (!t.length) return say;
+  for (let ms = Date.parse(t.at(-1).baslangic), son = Date.parse(t[0].baslangic); ms <= son; ms += 36e5) {
+    const gun = _trTarih.format(ms);
+    if (!gorulen.has(gun)) { gorulen.add(gun); say[trGunSaat(ms).gun]++; }
+  }
+  return say;
+}
+
+function sayfaIstatistik() {
+  const eklemeMi = istDurum.tur === "HIZMET_EKLENDI";
+  const fiil = eklemeMi ? "ekleme" : "kaldırma";
+  icerik.innerHTML = sayfaBaslik("İstatistik", "", "Hizmetler haftanın hangi günü ve saatinde ekleniyor ya da kaldırılıyor?") + `
+    <div class="suzgec">
+      <select id="i-tur" aria-label="Değişiklik türü">${secenekler([["HIZMET_EKLENDI", "Eklenen hizmetler"], ["HIZMET_KALDIRILDI", "Kaldırılan hizmetler"]], istDurum.tur)}</select>
+      <select id="i-donem" aria-label="Dönem">${secenekler([["30", "Son 30 gün"], ["90", "Son 3 ay"], ["365", "Son 1 yıl"]], istDurum.donem, "Tüm zamanlar")}</select>
+      <select id="i-sayim" aria-label="Sayım">${secenekler([["belediye", "Belediye bazında say"], ["hizmet", "Hizmet bazında say"]], istDurum.sayim)}</select>
+      <label class="satir-etiket"><input type="checkbox" id="i-toplu"${istDurum.topluHaric ? " checked" : ""}> e-Devlet'in toplu değişikliklerini çıkar</label>
+    </div>
+    <div id="ist"></div>`;
+
+  const ciz = () => {
+    const sinir = istDurum.donem ? gunOnce(+istDurum.donem) : "";
+    const tum = istatistikVerisi(istDurum.tur, sinir);
+    const toplu = tum.filter((g) => g.toplu);
+    const gruplar = istDurum.topluHaric ? tum.filter((g) => !g.toplu) : tum;
+    const agirlik = (g) => (istDurum.sayim === "hizmet" ? g.hizmetler.length : 1);
+    const birim = istDurum.sayim === "hizmet" ? "hizmet" : `${fiil} olayı`;
+    const kap = $("#ist");
+
+    if (!gruplar.length) {
+      kap.innerHTML = `<div class="kart"><p class="bos">Bu dönemde ${eklemeMi ? "eklenen" : "kaldırılan"} hizmet yok.</p></div>`;
+      return;
+    }
+    const gun = Array(7).fill(0), hucre = Array.from({ length: 7 }, () => ({}));
+    let toplam = 0, haftaIci = 0, mesai = 0, saatiBilinen = 0;
+    for (const g of gruplar) {
+      const n = agirlik(g);
+      toplam += n; gun[g.gun] += n;
+      hucre[g.gun][g.dilim] = (hucre[g.gun][g.dilim] ?? 0) + n;
+      if (g.gun < 5) haftaIci += n;
+      if (g.dilim !== "belirsiz") { saatiBilinen += n; if (mesaiMi(g.gun, g.dilim)) mesai += n; }
+    }
+    const yuzde = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+    const enCok = Math.max(...gun), zirve = gun.indexOf(enCok);
+    const tekrar = gunTekrarlari(sinir);
+    const belirsizVar = gruplar.some((g) => g.dilim === "belirsiz");
+    const kolonlar = belirsizVar ? [...DILIMLER, ["belirsiz", "Belirsiz", "tarama atlandı"]] : DILIMLER;
+    const enCokHucre = Math.max(...hucre.flatMap((h) => Object.values(h)));
+
+    const pHaftaIci = yuzde(haftaIci, toplam), pMesai = yuzde(mesai, saatiBilinen);
+    const bulgu = `${eklemeMi ? "Eklemelerin" : "Kaldırmaların"} %${pHaftaIci}'i hafta içi, %${pMesai}'i hafta içi mesai saatinde (08–18) yapılmış.`;
+    const azVeri = Math.max(...tekrar) < 8;
+
+    const cubuklar = GUNLER.map((ad, i) => {
+      const metin = `${ad}: ${sayi(gun[i])} ${birim} · dönemde ${tekrar[i]} ${ad.toLocaleLowerCase("tr")} günü var`;
+      return `<div class="gun-satir${i >= 5 ? " haftasonu" : ""}" title="${metin}">
+        <span class="gun-ad">${ad}</span>
+        <span class="gun-iz"><span class="gun-cubuk" style="width:${gun[i] ? Math.max(2, (gun[i] / enCok) * 100) : 0}%"></span></span>
+        <span class="gun-sayi">${sayi(gun[i])}</span></div>`;
+    }).join("");
+
+    const isi = `<table class="isi"><thead><tr><th>Gün</th>${kolonlar.map(([, ad, s]) => `<th class="orta">${ad}<span>${s}</span></th>`).join("")}
+      <th class="sag">Toplam</th></tr></thead><tbody>${GUNLER.map((ad, i) => `<tr><th scope="row">${ad}</th>${kolonlar.map(([k, kad]) => {
+        const n = hucre[i][k] ?? 0, oran = n ? 0.12 + 0.88 * (n / enCokHucre) : 0;
+        return `<td class="orta${oran > 0.55 ? " koyu" : ""}${mesaiMi(i, k) ? " mesai" : ""}" style="--oran:${Math.round(oran * 100)}%"
+          title="${ad}, ${kad.toLocaleLowerCase("tr")}: ${sayi(n)} ${birim}">${n ? sayi(n) : ""}</td>`;
+      }).join("")}<td class="sag">${sayi(gun[i])}</td></tr>`).join("")}</tbody></table>`;
+
+    const topluListe = toplu.length ? (() => {
+      const tarama = new Map();
+      for (const g of toplu) {
+        const t = tarama.get(g.tespit) ?? tarama.set(g.tespit, { bel: 0, hiz: new Map() }).get(g.tespit);
+        t.bel++;
+        for (const h of g.hizmetler) t.hiz.set(h, (t.hiz.get(h) ?? 0) + 1);
+      }
+      return `<div class="kart"><h2>Toplu değişiklikler</h2>
+        <p class="soluk">Aynı taramada aynı hizmet en az ${TOPLU_ESIK} belediyede ${eklemeMi ? "eklenmiş" : "kaldırılmış"}. Bunu belediyeler tek tek değil, e-Devlet toplu olarak yapmış olmalı.
+        ${istDurum.topluHaric ? "Yukarıdaki sayılara katılmadı." : "Yukarıdaki sayılara katıldı."}</p>
+        <ul class="toplu-liste">${[...tarama].map(([t, x]) => `<li><a href="#/tarama/${encodeURIComponent(t)}">${tarih(t, true)} taraması</a>
+          · ${sayi(x.bel)} belediye · ${[...x.hiz].sort((a, b) => b[1] - a[1]).map(([h, n]) => `${kacis(h)} (${n})`).join(", ")}</li>`).join("")}</ul></div>`;
+    })() : "";
+
+    kap.innerHTML = `<p class="ist-bulgu">${bulgu}</p>
+      <div class="ozet" role="group" aria-label="Özet">
+        <div class="ozet-hucre"><span class="etiket">${istDurum.sayim === "hizmet" ? (eklemeMi ? "Eklenen hizmet" : "Kaldırılan hizmet") : (eklemeMi ? "Ekleme olayı" : "Kaldırma olayı")}</span><span class="sayi">${sayi(toplam)}</span></div>
+        <div class="ozet-hucre"><span class="etiket">Hafta içi</span><span class="sayi">%${pHaftaIci}</span></div>
+        <div class="ozet-hucre"><span class="etiket">Hafta içi mesai saatinde</span><span class="sayi">%${pMesai}</span></div>
+        <div class="ozet-hucre"><span class="etiket">En yoğun gün</span><span class="sayi">${GUNLER[zirve]}</span></div>
+      </div>
+      <div class="kart"><h2>Haftanın günlerine göre</h2>${cubuklar}</div>
+      <div class="kart"><h2>Gün ve saat dilimine göre</h2>
+        <p class="soluk">Çerçeveli hücreler hafta içi mesai saatleridir. Renk yoğunlaştıkça ${fiil} sayısı artar.</p>
+        <div class="tablo-kap">${isi}</div></div>
+      ${topluListe}
+      <div class="kart yontem"><h2>Nasıl hesaplanıyor?</h2><ul>
+        <li>Bir değişikliğin tam ne zaman yapıldığı bilinmez. Yalnızca iki tarama arasında yapıldığı bilinir. Bu yüzden her değişiklik iki taramanın <b>tam ortasındaki</b> saate (Türkiye saati) yazılır.
+          Örneğin akşam 19:30 ile sabah 07:30 taramaları arasında görülen bir değişiklik "gece" sayılır.</li>
+        <li>İki tarama arası ${BELIRSIZ_SAAT} saatten uzunsa (bir tarama atlanmışsa) saat dilimi <b>belirsiz</b> sayılır. Bu kayıtlar mesai oranına katılmaz.</li>
+        <li><b>Belediye bazında</b> sayımda bir belediyenin aynı taramada ${eklemeMi ? "eklediği" : "kaldırdığı"} birden çok hizmet tek olay sayılır.</li>
+        <li>Belediye ilk kez listeye girdiğinde gelen hizmetler sayılmaz. Bunlar "Belediye eklendi" olayıdır.</li>
+        ${azVeri ? `<li><b>Veri henüz az.</b> Bu dönemde her gün en fazla ${Math.max(...tekrar)} kez geçti. Günler arasındaki küçük farklar tesadüf olabilir.</li>` : ""}
+      </ul></div>`;
+  };
+
+  for (const [id, alan] of [["i-tur", "tur"], ["i-donem", "donem"], ["i-sayim", "sayim"]]) {
+    $("#" + id).addEventListener("input", (e) => { istDurum[alan] = e.target.value; ciz(); });
+  }
+  $("#i-toplu").addEventListener("change", (e) => { istDurum.topluHaric = e.target.checked; ciz(); });
+  ciz();
+}
+
 /* ---------- Yönlendirme ---------- */
 function yonlendir() {
   const [yol, sorgu = ""] = location.hash.replace(/^#\/?/, "").split("?");
@@ -968,7 +1134,7 @@ function yonlendir() {
     "": sayfaAna, belediyeler: sayfaBelediyeler, belediye: () => sayfaBelediye(deger),
     hizmetler: sayfaHizmetler, hizmet: () => sayfaHizmet(deger),
     karsilastir: () => sayfaKarsilastir(new URLSearchParams(sorgu)), taramalar: sayfaTaramalar,
-    tarama: () => sayfaTarama(deger),
+    tarama: () => sayfaTarama(deger), istatistik: sayfaIstatistik,
   };
   (sayfalar[sayfa] ?? sayfaAna)();
   window.scrollTo(0, 0);

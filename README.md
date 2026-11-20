@@ -19,6 +19,7 @@ GitHub Actions (08:00 ve 16:30)      GitHub Pages
 │  3. belediye → hizmetler     │ JSON │  Hizmetler               │
 │  4. önceki durumla karşılaştır│      │  Karşılaştır (+ Excel)   │
 │  5. docs/veri/*.json commit  │      │  Taramalar               │
+│                              │      │  İstatistik              │
 └──────────────────────────────┘      └──────────────────────────┘
 ```
 
