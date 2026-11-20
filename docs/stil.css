@@ -421,3 +421,28 @@ mark { background: var(--isaret); color: inherit; border-radius: 2px; padding: 0
 .izgara .olaylar li { grid-template-columns: minmax(0, 1fr) auto; }
 .izgara .olaylar li > span:first-child { grid-column: 1 / -1; }
 .izgara .olaylar li > div { grid-column: 1; }
+
+/* ---------- İstatistik ---------- */
+.ist-bulgu { font-size: 1.0625rem; margin: 0 0 12px; }
+div.ozet-hucre { cursor: default; }
+@media (hover: hover) { div.ozet-hucre:hover { background: none; } }
+.gun-satir { display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px; align-items: center; gap: 12px; padding: 5px 0; font-size: .9375rem; }
+.gun-ad { color: var(--metin); }
+.gun-satir.haftasonu .gun-ad { color: var(--soluk); }
+.gun-iz { height: 14px; }
+.gun-cubuk { display: block; height: 100%; background: var(--veri); border-radius: 0 4px 4px 0; }
+.gun-sayi { text-align: right; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .gun-satir:hover .gun-cubuk { background: var(--metin); } }
+.isi { min-width: 520px; }
+.isi th span { display: block; font-size: .75rem; color: var(--cok-soluk); }
+.isi th[scope="row"] { position: static; font-size: .9375rem; color: var(--metin); border-bottom: 1px solid var(--kural); }
+.isi td.orta { background: color-mix(in srgb, var(--veri) var(--oran), var(--kart)); border: 2px solid var(--kart); font-weight: 500; }
+.isi td.koyu { color: var(--ana-uzeri); }
+.isi td.mesai { box-shadow: inset 0 0 0 1px var(--soluk); }
+@media (hover: hover) { .isi tbody tr:hover td.orta { background: color-mix(in srgb, var(--veri) var(--oran), var(--kart)); } }
+.toplu-liste { margin: 0; padding-left: 18px; }
+.toplu-liste li { margin: 6px 0; }
+.yontem ul { margin: 0; padding-left: 18px; color: var(--soluk); }
+.yontem li { margin: 6px 0; }
+.yontem b { color: var(--metin); font-weight: 500; }
+@media (max-width: 640px) { .gun-satir { grid-template-columns: 84px minmax(0, 1fr) 32px; gap: 8px; } }
