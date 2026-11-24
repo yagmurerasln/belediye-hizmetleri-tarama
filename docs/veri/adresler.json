@@ -72,6 +72,7 @@
    "Etimesgut Belediyesi": "https://www.turkiye.gov.tr/etimesgut-belediyesi?belediye=TumHizmetler",
    "Güdül Belediyesi": "https://www.turkiye.gov.tr/gudul-belediyesi?belediye=TumHizmetler",
    "Kahramankazan Belediyesi": "https://www.turkiye.gov.tr/kahramankazan-belediyesi?belediye=TumHizmetler",
+   "Kalecik Belediyesi": "https://www.turkiye.gov.tr/kalecik-belediyesi?belediye=TumHizmetler",
    "Keçiören Belediyesi": "https://www.turkiye.gov.tr/kecioren-belediyesi?belediye=TumHizmetler",
    "Kızılcahamam Belediyesi": "https://www.turkiye.gov.tr/kizilcahamam-belediyesi?belediye=TumHizmetler",
    "Mamak Belediyesi": "https://www.turkiye.gov.tr/mamak-belediyesi?belediye=TumHizmetler",
@@ -816,14 +817,15 @@
    "Akyazı Belediyesi": "https://www.turkiye.gov.tr/akyazi-belediyesi?belediye=TumHizmetler",
    "Arifiye Belediyesi": "https://www.turkiye.gov.tr/arifiye-belediyesi?belediye=TumHizmetler",
    "Erenler Belediyesi": "https://www.turkiye.gov.tr/erenler-belediyesi?belediye=TumHizmetler",
+   "Ferizli Belediyesi": "https://www.turkiye.gov.tr/ferizli-belediyesi?belediye=TumHizmetler",
    "Geyve Belediyesi": "https://www.turkiye.gov.tr/geyve-belediyesi?belediye=TumHizmetler",
    "Hendek Belediyesi": "https://www.turkiye.gov.tr/hendek-belediyesi?belediye=TumHizmetler",
    "Karasu Belediyesi": "https://www.turkiye.gov.tr/karasu-belediyesi?belediye=TumHizmetler",
    "Kocaali Belediyesi": "https://www.turkiye.gov.tr/kocaali-belediyesi?belediye=TumHizmetler",
    "Pamukova Belediyesi": "https://www.turkiye.gov.tr/pamukova-belediyesi?belediye=TumHizmetler",
+   "Sakarya Söğütlü Belediyesi": "https://www.turkiye.gov.tr/sakarya-sogutlu-belediyesi?belediye=TumHizmetler",
    "Sapanca Belediyesi": "https://www.turkiye.gov.tr/sapanca-belediyesi?belediye=TumHizmetler",
-   "Serdivan Belediyesi": "https://www.turkiye.gov.tr/serdivan-belediyesi?belediye=TumHizmetler",
-   "Söğütlü Belediyesi": "https://www.turkiye.gov.tr/sogutlu-belediyesi?belediye=TumHizmetler"
+   "Serdivan Belediyesi": "https://www.turkiye.gov.tr/serdivan-belediyesi?belediye=TumHizmetler"
   }
  },
  "Samsun": {
@@ -848,6 +850,7 @@
    "Şanlıurfa Büyükşehir Belediyesi": "https://www.turkiye.gov.tr/sanliurfa-buyuksehir-belediyesi?belediye=TumHizmetler"
   },
   "ilce_belediyeleri": {
+   "Bozova Belediyesi": "https://www.turkiye.gov.tr/bozova-belediyesi?belediye=TumHizmetler",
    "Eyyübiye Belediyesi": "https://www.turkiye.gov.tr/eyyubiye-belediyesi?belediye=TumHizmetler",
    "Haliliye Belediyesi": "https://www.turkiye.gov.tr/haliliye-belediyesi?belediye=TumHizmetler"
   }
