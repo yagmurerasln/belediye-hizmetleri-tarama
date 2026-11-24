@@ -1,6 +1,105 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "yildirim-belediyesi",
+  "belediye_adi": "Yıldırım Belediyesi",
+  "il": "Bursa",
+  "anahtar": "bilgilendirilme-istegi",
+  "baslik": "Bilgilendirilme İsteği",
+  "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-bilgilendirme-istegi-basvurusu"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "yildirim-belediyesi",
+  "belediye_adi": "Yıldırım Belediyesi",
+  "il": "Bursa",
+  "anahtar": "cop-toplama-bilgisi-sorgulama",
+  "baslik": "Çöp Toplama Bilgisi Sorgulama",
+  "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-cop-toplama-sorgulama"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "yildirim-belediyesi",
+  "belediye_adi": "Yıldırım Belediyesi",
+  "il": "Bursa",
+  "anahtar": "egitim-kurs-sorgulama",
+  "baslik": "Eğitim / Kurs Sorgulama",
+  "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-egitim-kurs-sorgulama"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "yildirim-belediyesi",
+  "belediye_adi": "Yıldırım Belediyesi",
+  "il": "Bursa",
+  "anahtar": "emlak-vergisi-bildirimi",
+  "baslik": "Emlak Vergisi Bildirimi",
+  "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-emlak-vergisi-bildirimi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "yildirim-belediyesi",
+  "belediye_adi": "Yıldırım Belediyesi",
+  "il": "Bursa",
+  "anahtar": "nikah-salonu-durum-sorgulama",
+  "baslik": "Nikâh Salonu Durum Sorgulama",
+  "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-nikah-salonu-sorgulama"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "altinordu-belediyesi",
+  "belediye_adi": "Altınordu Belediyesi",
+  "il": "Ordu",
+  "anahtar": "emlak-vergisi-bildirimi",
+  "baslik": "Emlak Vergisi Bildirimi",
+  "url": "https://www.turkiye.gov.tr/altinordu-belediyesi-emlak-vergisi-bildirimi-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "haliliye-belediyesi",
+  "belediye_adi": "Haliliye Belediyesi",
+  "il": "Şanlıurfa",
+  "anahtar": "barkodlu-belge-dogrulama",
+  "baslik": "Barkodlu Belge Doğrulama",
+  "url": "https://www.turkiye.gov.tr/haliliye-belediyesi-barkodlu-belge-dogrulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "haliliye-belediyesi",
+  "belediye_adi": "Haliliye Belediyesi",
+  "il": "Şanlıurfa",
+  "anahtar": "e-bordro-sorgulama",
+  "baslik": "e-Bordro Sorgulama",
+  "url": "https://www.turkiye.gov.tr/haliliye-belediyesi-e-bordro-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-24T13:07:21+00:00",
+  "onceki": "2026-11-24T07:07:56+00:00",
+  "belediye": "haliliye-belediyesi",
+  "belediye_adi": "Haliliye Belediyesi",
+  "il": "Şanlıurfa",
+  "anahtar": "nikah-salonu-durum-sorgulama",
+  "baslik": "Nikâh Salonu Durum Sorgulama",
+  "url": "https://www.turkiye.gov.tr/haliliye-belediyesi-nikah-salonu-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-11-20T10:45:19+00:00",
   "onceki": "2026-11-20T04:25:57+00:00",
   "belediye": "alaca-belediyesi",
