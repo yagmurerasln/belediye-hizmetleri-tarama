@@ -1,0 +1,34 @@
+# Veri dosyaları ve eşleştirme
+
+Tarama sonuçları `docs/veri/` klasöründe JSON olarak tutulur ve site bu dosyaları doğrudan okur.
+Bu dosyaları **tarama iş akışı** yazar; elle düzenlemeyin. Her tarama ayrı bir commit olduğu için git geçmişi aynı
+zamanda verinin tam yedeğidir.
+
+| Dosya | İçerik |
+|---|---|
+| `durum.json` | Her belediyenin güncel hizmet listesi ve her hizmetin ilk görülme zamanı |
+| `olaylar.json` | Tüm değişiklikler (yeniden eskiye): `HIZMET_EKLENDI`, `HIZMET_KALDIRILDI`, `HIZMET_ADI_DEGISTI`, `BELEDIYE_EKLENDI`, `BELEDIYE_CIKARILDI` |
+| `taramalar.json` | Tarama geçmişi, sayılar ve hatalar (son 365 tarama) |
+| `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler |
+| `adresler.json` | İl il belediye adres sözlüğü: il belediyesi ve ilçe belediyelerinin "Tüm Hizmetler" adresleri |
+
+## Hizmet eşleştirme
+
+Hizmetler belediyeler arasında **e-Devlet'teki standart adlarına** göre eşleştirilir. Aynı hizmet farklı
+belediyelerde farklı adreslerde olabilir; örneğin "Borç İşlemleri" Yıldırım'da `borc-islemleri-v3`, Nilüfer'de
+`tahsilat-sorgulama-v2` adresindedir. Adı değişen bir hizmet, adresi aynı kaldığı için "adı değişti" olarak tanınır.
+
+## Güvenlik önlemleri
+
+- Bir belediyenin sayfası okunamazsa ya da birden boş gelirse önceki durumu korunur ve hata olarak kaydedilir.
+- Belediyelerin yarısından fazlası okunamazsa (örn. erişim engeli) hiçbir veri değiştirilmez.
+- Yanlışlıkla belde sayılan bir ilçe olursa `tarayici/ilceler.json` dosyasına eklemek yeterlidir.
+
+## Geçmişten veri geri alma
+
+Herhangi bir tarihteki durumu görmek için:
+
+```bash
+git log --oneline -- docs/veri/durum.json        # tarama commit'leri
+git show <commit>:docs/veri/durum.json > eski-durum.json
+```

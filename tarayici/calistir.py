@@ -16,8 +16,10 @@ from . import ayristir, fark, turler
 from .metin import sadelestir
 
 VARSAYILAN_TABAN = "https://www.turkiye.gov.tr"
-KULLANICI_AJANI = ("Mozilla/5.0 (compatible; BelediyeHizmetleriTarama/1.0; "
-                   "+https://github.com/yagmurerasln/belediye-hizmetleri-tarama)")
+# İletişim adresi, GitHub Actions'ta çalışılan repodan alınır; böylece repo taşınınca kendiliğinden güncellenir.
+_REPO = os.environ.get("GITHUB_REPOSITORY", "").strip()
+KULLANICI_AJANI = ("Mozilla/5.0 (compatible; BelediyeHizmetleriTarama/1.0"
+                   + (f"; +https://github.com/{_REPO}" if _REPO else "") + ")")
 SAKLANACAK_TARAMA = 365
 ERISIM_YOK_KODU = 2  # e-Devlet'e hiç ulaşılamadı; iş akışı bir süre bekleyip yeniden dener
 
@@ -127,7 +129,7 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
             il_sonuclari.insert(0, ilk)
         taranan_iller: set[str] = set()
         hedefler: list[tuple[str, str, str]] = []
-        for (il_slug, il_adi), sonuc in zip(iller.items(), il_sonuclari):
+        for (il_slug, il_adi), sonuc in zip(iller.items(), il_sonuclari, strict=False):
             if isinstance(sonuc, Exception):
                 hatalar.append({"belediye": f"{il_slug}-belediyeleri", "hata": str(sonuc)})
                 continue

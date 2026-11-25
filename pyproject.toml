@@ -1,0 +1,34 @@
+[project]
+name = "belediye-hizmetleri-tarama"
+version = "1.0.0"
+description = "Türkiye'deki il ve ilçe belediyelerinin e-Devlet hizmetlerini düzenli tarayıp değişiklikleri izler."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx==0.28.1",
+    "selectolax==0.3.29",
+    "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "ruff==0.16.9"]
+
+[tool.setuptools]
+packages = ["tarayici"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["docs", "html-kayit"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501",   # satır uzunluğunu biçimlendirici değil gözden geçirme belirler
+    "E731",   # testlerde kısa lambda kullanımı bilerek tercih edildi
+    "UP017",  # timezone.utc, datetime.UTC ile aynı; okunurluk için korunuyor
+]

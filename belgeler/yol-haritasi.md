@@ -1,4 +1,4 @@
-# Belediye Hizmetleri Tarama — Proje Planı
+# Yol haritası
 
 Amaç: Türkiye'deki il ve ilçe belediyelerinin e-Devlet hizmetlerini düzenli tarayıp
 **hangi belediye, hangi hizmeti, ne zaman ekledi / kaldırdı** sorusunu cevaplamak ve
@@ -9,7 +9,7 @@ belediyeleri birbiriyle **karşılaştırabilmek**.
 | Konu | Karar |
 |---|---|
 | Barındırma | **GitHub Pages** (statik site, sunucu yok) |
-| Zamanlama | **GitHub Actions**, günde bir tarama (06:17; atlanırsa 12:17 veya 18:17 yedek) |
+| Zamanlama | **GitHub Actions**, günde iki tarama (~08:00 ve ~16:30), her biri için 3 saat sonra yedek deneme |
 | Veri saklama | Repo içinde `docs/veri/*.json` (git geçmişi = ek yedek) |
 | Tarayıcı | Python 3.12 + httpx + selectolax |
 | Arayüz | Saf HTML/CSS/JS, derleme adımı yok |
@@ -25,7 +25,7 @@ belediyeleri birbiriyle **karşılaştırabilmek**.
 - [x] Fark hesabı: hizmet eklendi, kaldırıldı ve adı değişti; belediye eklendi ve çıkarıldı
 - [x] Hata koruması: okunamayan veya boş gelen sayfada önceki durumu koruma, toplu engellemede veriyi değiştirmeme
 - [x] Belde ayıklama (81 il, 973 ilçe referans listesi)
-- [x] GitHub Actions: günlük tarama ve testler
+- [x] GitHub Actions: günde iki tarama, yedek denemeler ve testler
 - [x] Arayüz: son değişiklikler, belediyeler, belediye detayı, hizmetler, hizmet detayı, taramalar
 - [x] **Karşılaştır**: ana belediye ve istenen kadar belediye, ✓/– matrisi, "bizde olmayanlar",
       "sadece bizde olanlar", Türkiye geneli yaygınlık oranı (özgün hizmetler), CSV (Excel) dışa aktarma

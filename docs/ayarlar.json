@@ -1,4 +1,4 @@
 {
-  "_aciklama": "tetikleme_url: 'Şimdi tara' butonunun istek göndereceği adres (n8n webhook veya Cloudflare Worker). Boş bırakılırsa buton görünmez. README → 'Siteden tarama başlatma'.",
+  "_aciklama": "tetikleme_url: 'Şimdi tara' butonunun istek göndereceği adres (n8n webhook veya Cloudflare Worker). Boş bırakılırsa buton görünmez. Ayrıntılar: belgeler/simdi-tara.md",
   "tetikleme_url": ""
 }

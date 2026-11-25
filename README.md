@@ -1,157 +1,139 @@
 # Belediye Hizmetleri Tarama
 
-Türkiye'deki il ve ilçe belediyelerinin **e-Devlet hizmetlerini** her gün tarar ve şu soruları cevaplar:
+[![Testler](../../actions/workflows/test.yml/badge.svg)](../../actions/workflows/test.yml)
+[![Belediye taraması](../../actions/workflows/tarama.yml/badge.svg)](../../actions/workflows/tarama.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+
+Türkiye'deki il ve ilçe belediyelerinin **e-Devlet hizmetlerini** günde iki kez tarar, değişiklikleri kaydeder
+ve şu soruları cevaplar:
 
 - Hangi belediye **yeni bir hizmet ekledi**, hangisi **kaldırdı**, bu **ne zaman** oldu?
-- Bir belediyede olup bizde olmayan hizmetler neler? (**Karşılaştır** ekranı)
+- Bir belediyede olup bizde olmayan hizmetler neler?
 - Hangi hizmetler yaygın, hangileri az belediyede bulunan **özgün** hizmetler?
 
 Kaynak: <https://www.turkiye.gov.tr/belediyeler>
 
+## İçindekiler
+
+- [Özellikler](#özellikler)
+- [Nasıl çalışır?](#nasıl-çalışır)
+- [Hızlı başlangıç](#hızlı-başlangıç)
+- [Proje yapısı](#proje-yapısı)
+- [Belgeler](#belgeler)
+- [Geliştirme](#geliştirme)
+
+## Özellikler
+
+| | |
+|---|---|
+| **Otomatik tarama** | GitHub Actions ile günde iki tarama (~08:00 ve ~16:30), her biri için bir yedek deneme |
+| **Değişiklik takibi** | Hizmet eklendi / kaldırıldı / adı değişti, belediye eklendi / çıkarıldı |
+| **Web arayüzü** | GitHub Pages'te sunucusuz site: son değişiklikler, belediyeler, hizmetler, karşılaştırma, istatistik |
+| **E-posta bildirimi** | Değişiklik olunca SMTP veya n8n üzerinden e-posta; il / belediye filtresi |
+| **Excel entegrasyonu** | Çalışma dosyası (`.xlsm`) biçimi bozulmadan güncellenir ve e-postaya eklenir |
+| **Elle tetikleme** | Sitedeki *Şimdi tara* butonu (n8n veya Cloudflare Worker aracılığıyla) |
+| **Güvenlik önlemleri** | Okunamayan sayfada eski durum korunur; toplu erişim hatasında veri hiç değiştirilmez |
+| **Taşınabilirlik** | İstenirse GitHub olmadan, Docker ile kendi sunucunuzda çalışır |
+
 ## Nasıl çalışır?
 
 ```
-GitHub Actions (08:00 ve 16:30)      GitHub Pages
-┌──────────────────────────────┐      ┌──────────────────────────┐
-│ python -m tarayici           │      │ docs/index.html          │
-│  1. /belediyeler → iller     │      │  Son değişiklikler       │
-│  2. il → belediyeler         │ ───► │  Belediyeler / Detay     │
-│  3. belediye → hizmetler     │ JSON │  Hizmetler               │
+GitHub Actions (günde 2 kez)           GitHub Pages (docs/)
+┌───────────────────────────────┐      ┌──────────────────────────┐
+│ python -m tarayici            │      │ index.html               │
+│  1. /belediyeler → iller      │      │  Son değişiklikler       │
+│  2. il → belediyeler          │ ───► │  Belediyeler / Detay     │
+│  3. belediye → hizmetler      │ JSON │  Hizmetler               │
 │  4. önceki durumla karşılaştır│      │  Karşılaştır (+ Excel)   │
-│  5. docs/veri/*.json commit  │      │  Taramalar               │
-│                              │      │  İstatistik              │
-└──────────────────────────────┘      └──────────────────────────┘
+│  5. docs/veri/*.json commit   │      │  Taramalar / İstatistik  │
+└──────────────┬────────────────┘      └──────────────────────────┘
+               │ değişiklik varsa
+               ▼
+   Excel güncellemesi + e-posta (SMTP / n8n)
 ```
 
-- **Değişiklik olunca e-posta gelir** (bkz. [E-posta bildirimi](#e-posta-bildirimi)).
-- **Günde iki tarama.** ~08:00 ve ~16:30'da (Türkiye saati) yapılır. Her birinin 3 saat sonra bir yedek denemesi
-  vardır (~11:00 ve ~19:30); son tarama 4 saatten yeniyse yedek hiçbir şey yapmadan biter. GitHub zamanlanmış
-  görevleri ~5 saat geç başlattığı için iş akışında saatler 5 saat erken (02:55, 05:55, 11:25, 14:25) yazılıdır.
-  Gecikme değişirse bu saatler `.github/workflows/tarama.yml` dosyasından kaydırılabilir.
-- **Sunucu gerekmez.** Tarama GitHub Actions'ta çalışır. Sonuçlar `docs/veri/` klasörüne JSON olarak
-  kaydedilir. Site bu dosyaları okur.
-- **"Ne zaman?"** Değişikliğin tam anı bilinemez. Bu yüzden her değişiklik
-  *önceki tarama – tespit tarihi* aralığıyla gösterilir. Günde iki taramada hata payı en fazla yarım gündür.
-- **İlk tarama** başlangıç durumudur. O taramada değişiklik üretilmez.
-- **Güvenlik önlemleri:**
-  - Bir belediyenin sayfası okunamazsa ya da birden boş gelirse önceki durumu korunur ve hata olarak kaydedilir.
-  - Belediyelerin yarısından fazlası okunamazsa (örn. erişim engeli) hiçbir veri değiştirilmez.
-- **Belde belediyeleri hariç tutulur.** Bunun için `tarayici/ilceler.json` içindeki 81 il ve 973 ilçe listesi kullanılır.
-  Hariç tutulanlar `docs/veri/haric_tutulanlar.json` dosyasına yazılır. Yanlışlıkla belde sayılan bir ilçe olursa
-  `ilceler.json` dosyasına eklemek yeterlidir.
+- Sonuçlar `docs/veri/` altında JSON olarak tutulur; **git geçmişi aynı zamanda verinin yedeğidir.**
+- Değişikliğin tam anı bilinemez; her değişiklik *önceki tarama – tespit tarihi* aralığıyla gösterilir.
+  Günde iki taramada hata payı en fazla yarım gündür.
+- İlk tarama başlangıç durumudur, değişiklik üretmez.
+- Belde belediyeleri `tarayici/ilceler.json` (81 il, 973 ilçe) ile ayıklanır; hariç tutulanlar
+  `docs/veri/haric_tutulanlar.json` dosyasına yazılır.
 
-## Kurulum (bir kerelik)
+Ayrıntılar: [Mimari ve veri modeli](belgeler/veri.md)
 
-1. Bu dalı `main` dalına birleştirin. Zamanlanmış görevler sadece varsayılan dalda çalışır.
-2. **Settings → Pages → Build and deployment:** *Deploy from a branch*, dal `main`, klasör `/docs`.
-3. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*.
-4. **Actions → (soldan) Belediye taraması → Run workflow** ile ilk taramayı başlatın.
-   Denemek için *il* kutusuna `bursa` yazabilirsiniz.
+## Hızlı başlangıç
 
-Site adresi: `https://yagmurerasln.github.io/belediye-hizmetleri-tarama/`
+### GitHub'da (önerilen)
 
-## Excel çalışması (e-devlet çalışması.xlsm)
+1. **Settings → Pages:** *Deploy from a branch*, dal `main`, klasör `/docs`.
+2. **Settings → Actions → General → Workflow permissions:** *Read and write permissions*.
+3. **Settings → Secrets and variables → Actions:** e-posta için secret'ları girin
+   ([liste](belgeler/kurulum.md#secret-ve-değişkenler)).
+4. **Actions → Belediye taraması → Run workflow** ile ilk taramayı başlatın (denemek için *il*: `bursa`).
 
-Excel çalışmanız `excel/e-devlet-calismasi.xlsm` olarak repoda durur. Site sadece `docs/` klasörünü
-yayınladığı için bu dosya **sitede görünmez**. Repo gizli olduğu için başkası da göremez.
+Ayrıntılı adımlar: [belgeler/kurulum.md](belgeler/kurulum.md)
 
-Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değişiklik e-postasına ek olarak** gönderilir:
-
-| Değişiklik | Excel'de yapılan |
-|---|---|
-| Hizmet eklendi | Belediyenin sütununa **X** |
-| Dosyada olmayan yeni hizmet | e-Devlet'teki kategorisinin başlığı altına, aynı biçimde **yeni satır** (kategorisi bulunamazsa "EKLENECEK HİZMETLER"den önceki son bölüme) |
-| Hizmet kaldırıldı | **X** silinir |
-| Hizmetin adı değişti | Satırdaki ad güncellenir (kısaltılmış adlara dokunulmaz) |
-| Hizmet sayısı değişti | 4. satırdaki sayılar, "BŞ E DEVLET" başlıkları, "bölgeler" ve "il belediyeleri" tablolarındaki sayılar |
-
-- Hücrelerin biçimine (renk, kenarlık, yazı tipi, birleştirilmiş hücreler) dokunulmaz. Tek istisna **son
-  güncellemenin vurgusudur:** o güncellemede değişen hücrelerin arkası boyanır (yeşil: eklendi, kırmızı: kaldırıldı,
-  sarı: ad veya sayı değişti). Bir sonraki güncellemede bu dolgular silinir, hücreler eski rengine döner ve yalnızca
-  yeni değişiklikler boyanır. Hücrelerin eski renkleri gizli "_Son Vurgular" sayfasında saklanır.
-- Değişen her hücreye **tarihli not** eklenir. Tüm değişikliklerin listesi dosyanın sonundaki
-  **"Otomatik Güncellemeler"** sayfasında tutulur.
-- e-Devlet'in kendi hizmetleri sayılır. Başka siteye giden **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan
-  Hizmetler"** (örn. CİMER'e giden Bilgi Edinme) e-Devlet'in "N e-hizmet" sayısına girmediği için X verilmez.
-- **"EKLENECEK HİZMETLER"** bölümü ve "e-belediye" sayfaları hiç değiştirilmez. "Sorumlu Müdürlük" ve "MİS"
-  sütunları da değiştirilmez; yeni eklenen satırlarda bu sütunlar boş kalır.
-- Excel'deki kısaltılmış hizmet adları (örn. "Emlak Ver. Bild. Sureti…") `excel/eslesme.json` ile e-Devlet'teki
-  adlarla eşleştirilir.
-
-**Dosyada kendiniz değişiklik yapmak isterseniz** (not, müdürlük bilgisi, yeni sütun vb.): son e-postadaki
-ya da GitHub'daki güncel dosyayı açın, düzenleyin ve GitHub'da `excel` klasörüne **aynı adla**
-(`e-devlet-calismasi.xlsm`) yükleyin (**Add file → Upload files**). Sonraki güncellemeler sizin sürümünüzün üzerine
-yapılır. Yeni bir belediye sütunu eklerseniz 3. satıra belediye adını, 2. satıra ilini yazmanız yeterlidir; sütun
-otomatik tanınır. Dosya hiç yoksa bu adım atlanır, tarama yine çalışır.
-
-## E-posta bildirimi
-
-Taramada değişiklik bulunursa e-posta gönderilir (Excel güncellendiyse dosya ekte). İki yol var; ikisi birlikte
-de kurulabilir:
-
-- **GitHub'dan (SMTP):** GitHub → Settings → Secrets and variables → Actions → *Secrets*:
-  `BILDIRIM_EPOSTA` (alıcılar, virgülle), `SMTP_KULLANICI` (Gmail adresi), `SMTP_SIFRE` (Gmail uygulama şifresi).
-  İsteğe bağlı *Variables*: `BILDIRIM_FILTRE` (örn. `Bursa, Ankara`), `SMTP_SUNUCU`, `SMTP_PORT`.
-- **n8n üzerinden:** `WEBHOOK_URL` ve `WEBHOOK_ANAHTAR` secret'ları; kurulum [`n8n/README.md`](n8n/README.md).
-
-İkisi birlikte kuruluysa önce n8n denenir; n8n e-postayı gönderdiyse GitHub tekrar göndermez, n8n'e
-ulaşılamazsa e-posta GitHub'dan gider.
-
-## Siteden tarama başlatma ("Şimdi tara" butonu)
-
-Günlük tarama otomatik çalışır. Ara bir zamanda tarama yapmak için iki yol var:
-
-**A) GitHub'dan (repo'ya erişimi olanlar için):**
-[Actions → Belediye taraması](../../actions/workflows/tarama.yml) sayfasında sağdaki **Run workflow** düğmesi.
-Düğme, sol menüden "Belediye taraması" seçilince görünür.
-
-**B) Sitedeki "Şimdi tara" butonuyla (herkes için, GitHub hesabı gerekmez):**
-Repo private olduğu ve GitHub token'ı sitede açıkça duramayacağı için araya token'ı saklayan küçük bir aracı
-konur. Site butonu aracıya istek atar, aracı da GitHub API'si ile taramayı başlatır. Son 30 dakika içinde tarama
-yapıldıysa yeni tarama başlatılmaz; bu yüzden adres başkasının eline geçse bile kötüye kullanılamaz.
-
-1. **Token oluşturun:** GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token
-   - Repository access: *Only select repositories* → `belediye-hizmetleri-tarama`
-   - Permissions → Repository → **Actions: Read and write** (başka yetki gerekmez)
-2. **Aracıyı kurun (ikisinden biri):**
-   - **n8n** (Cloudflare Tunnel vb. ile internete açık olmalı): hazır iş akışı ve kurulum adımları
-     [`n8n/README.md`](n8n/README.md) dosyasında. Aynı iş akışı değişiklik e-postalarını da n8n üzerinden gönderir.
-   - **Cloudflare Worker** (ücretsiz, n8n internete açık değilse): `tetikleyici/cloudflare-worker.js` dosyasının
-     içeriğini yeni bir Worker'a yapıştırın ve dosyanın başında yazan üç değişkeni ekleyin. Worker adresini kopyalayın.
-3. **Adresi siteye yazın:** `docs/ayarlar.json` dosyasında `"tetikleme_url": "<kopyaladığınız adres>"`.
-   Kaydedince başlıkta **Şimdi tara** butonu görünür. Tarama bitince sayfada "Sayfayı yenile" uyarısı çıkar.
-
-## Kendi sunucunuza taşıma
-
-Sistem GitHub olmadan, sürekli açık bir sunucuda da çalışır (tarama servisi + n8n, Docker ile tek komut).
-Site, "Şimdi tara" butonu, Excel güncellemesi ve e-posta aynı şekilde çalışır; GitHub token'ı gerekmez.
-Adımlar: [`sunucu/README.md`](sunucu/README.md).
-
-## Kendi bilgisayarınızda çalıştırma
+### Yerelde
 
 ```bash
-pip install -r requirements.txt
-python -m tarayici --il bursa          # sadece Bursa (deneme)
-python -m tarayici                     # tüm iller
-python -m tarayici --html-kaydet html-kayit   # indirilen sayfaları da kaydet (hata ayıklama)
-
-# Siteyi görmek için:
-python -m http.server -d docs 8000     # http://localhost:8000
+make kur                 # pip install -r requirements-dev.txt
+make tara IL=bursa       # tek il deneme taraması (.yerel-veri/ altına yazar)
+make site                # http://localhost:8000
 ```
 
-Testler: `pip install -r requirements-dev.txt && python -m pytest`
+## Proje yapısı
 
+```
+.
+├── .github/
+│   ├── workflows/
+│   │   ├── tarama.yml        # zamanlanmış tarama, Excel güncellemesi, kayıt ve e-posta
+│   │   ├── test.yml          # ruff + pytest
+│   │   └── teshis.yml        # e-Devlet sayfa yapısı teşhisi ve kaydetmeyen deneme taraması
+│   ├── ISSUE_TEMPLATE/       # hata ve öneri formları
+│   └── dependabot.yml
+├── tarayici/                 # Python paketi (python -m tarayici)
+│   ├── calistir.py           # uçtan uca tarama: indir → ayrıştır → karşılaştır → kaydet
+│   ├── ayristir.py           # e-Devlet HTML ayrıştırıcı
+│   ├── fark.py               # önceki durumla fark hesabı
+│   ├── bildirim.py           # e-posta (SMTP) ve webhook bildirimi
+│   ├── excel.py              # .xlsm çalışma dosyası güncelleyici
+│   ├── servis.py             # sunucu kurulumu için HTTP servisi
+│   ├── teshis.py             # sayfa yapısı teşhis aracı
+│   └── ilceler.json          # belde ayıklama için il/ilçe listesi
+├── docs/                     # GitHub Pages sitesi (derleme adımı yok)
+│   └── veri/                 # tarama sonuçları (iş akışı yazar; elle düzenlemeyin)
+├── excel/                    # Excel çalışma dosyası ve ad eşleştirme tablosu (sitede yayınlanmaz)
+├── n8n/                      # n8n iş akışı: e-posta ve "Şimdi tara"
+├── sunucu/                   # Docker ile kendi sunucunuzda çalıştırma
+├── tetikleyici/              # "Şimdi tara" için Cloudflare Worker
+├── tests/                    # pytest testleri ve örnek HTML sayfaları
+├── belgeler/                 # ayrıntılı kullanım ve bakım belgeleri
+├── Makefile
+└── pyproject.toml
+```
 
-## Veri dosyaları (`docs/veri/`)
+## Belgeler
 
-| Dosya | İçerik |
+| Belge | İçerik |
 |---|---|
-| `durum.json` | Her belediyenin güncel hizmet listesi ve her hizmetin ilk görülme zamanı |
-| `olaylar.json` | Tüm değişiklikler (yeniden eskiye): `HIZMET_EKLENDI`, `HIZMET_KALDIRILDI`, `HIZMET_ADI_DEGISTI`, `BELEDIYE_EKLENDI`, `BELEDIYE_CIKARILDI` |
-| `taramalar.json` | Tarama geçmişi, sayılar ve hatalar |
-| `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler |
-| `adresler.json` | İl il belediye adres sözlüğü: il belediyesi ve ilçe belediyelerinin "Tüm Hizmetler" adresleri |
+| [Kurulum](belgeler/kurulum.md) | GitHub ayarları, secret ve değişkenler, tarama saatleri |
+| [E-posta bildirimi](belgeler/bildirim.md) | SMTP ve n8n ile bildirim, filtreleme |
+| [Excel çalışması](belgeler/excel.md) | Otomatik güncellenen `.xlsm` dosyası ve elle düzenleme |
+| ["Şimdi tara" butonu](belgeler/simdi-tara.md) | Siteden tarama başlatma |
+| [Veri dosyaları](belgeler/veri.md) | `docs/veri/` biçimi ve hizmet eşleştirme |
+| [Organizasyona taşıma](belgeler/tasima.md) | Veri kaybı olmadan başka bir hesaba/organizasyona taşıma |
+| [Kendi sunucunuz](sunucu/README.md) | Docker ile GitHub'sız kurulum |
+| [n8n](n8n/README.md) | n8n iş akışı kurulumu |
+| [Yol haritası](belgeler/yol-haritasi.md) | Kararlar ve sonraki adımlar |
+| [Değişiklik günlüğü](CHANGELOG.md) | Sürümler |
 
-Hizmetler belediyeler arasında **e-Devlet'teki standart adlarına** göre eşleştirilir. Aynı hizmet farklı
-belediyelerde farklı adreslerde olabiliyor; örneğin "Borç İşlemleri" Yıldırım'da `borc-islemleri-v3`, Nilüfer'de
-`tahsilat-sorgulama-v2` adresinde. Adı değişen bir hizmet, adresi aynı kaldığı için "adı değişti" olarak tanınır.
+## Geliştirme
+
+```bash
+make kur      # bağımlılıklar
+make test     # pytest
+make lint     # ruff
+```
+
+Katkı kuralları: [CONTRIBUTING.md](CONTRIBUTING.md) · Güvenlik: [SECURITY.md](SECURITY.md)
