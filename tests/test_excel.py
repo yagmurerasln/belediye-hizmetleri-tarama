@@ -39,7 +39,29 @@ def ortam(tmp_path):
     shutil.copy(DOSYA, dosya)
     durum = json.loads((KOK / "docs" / "veri" / "durum.json").read_text("utf-8"))["belediyeler"]
     esleme = json.loads((KOK / "excel" / "eslesme.json").read_text("utf-8"))
+    _baslangic_durumu(dosya, durum, esleme)
     return dosya, copy.deepcopy(durum), esleme
+
+
+def _baslangic_durumu(dosya, durum, esleme):
+    """Testlerin dayandığı hücreleri bilinen bir başlangıca getirir.
+
+    Çalışma dosyası ve durum.json her taramada değişir (örn. Yıldırım gerçekten "Nikah Salonu" ekleyebilir).
+    Testlerin canlı veriye bağlı kalmaması için kopya üzerinde: önceki güncellemenin vurguları kaldırılır,
+    Yıldırım'da "Nikah Salonu Durum Sorgulama" yok, İnegöl'de "Vefat Bilgisi Sorgulama" var kabul edilir.
+    """
+    wb = openpyxl.load_workbook(dosya, keep_vba=True)
+    excel.Guncelleyici(wb, durum, esleme).eski_vurgulari_temizle()
+    ana = wb[ANA]
+    ana[f"J{_satir(ana, 'Nikah Salonu Durum Sorgulama')}"].value = None
+    ana[f"K{_satir(ana, 'Vefat Bilgisi Sorgulama')}"].value = "X"
+    durum["yildirim-belediyesi"]["hizmetler"].pop("nikah-salonu-durum-sorgulama", None)
+    durum["inegol-belediyesi"]["hizmetler"].setdefault(
+        "vefat-bilgisi-sorgulama", {"baslik": "Vefat Bilgisi Sorgulama", "url": "#", "ilk_goruldu": "t"})
+    # 4. satırdaki hizmet sayıları da bu başlangıçla uyumlu olsun
+    ana["J4"].value = len(durum["yildirim-belediyesi"]["hizmetler"])
+    ana["K4"].value = len(durum["inegol-belediyesi"]["hizmetler"])
+    wb.save(dosya)
 
 
 def _satir(ws, ad):

@@ -1,0 +1,40 @@
+name: Hata bildirimi
+description: Tarama, site, Excel güncellemesi veya e-posta bildiriminde bir sorun bildirin.
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lütfen gizli bilgi (şifre, token, e-posta adresi) ve kişisel veri paylaşmayın.
+  - type: dropdown
+    id: bilesen
+    attributes:
+      label: Bileşen
+      options:
+        - Tarama (GitHub Actions)
+        - Site (GitHub Pages)
+        - Excel güncellemesi
+        - E-posta / n8n bildirimi
+        - '"Şimdi tara" butonu'
+        - Sunucu kurulumu (Docker)
+        - Diğer
+    validations:
+      required: true
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Ne oldu?
+      description: Beklenen davranış ve gerçekleşen davranış.
+    validations:
+      required: true
+  - type: input
+    id: calistirma
+    attributes:
+      label: İlgili Actions çalıştırması
+      description: Varsa Actions sayfasındaki çalıştırmanın bağlantısı.
+  - type: textarea
+    id: kayit
+    attributes:
+      label: Hata kaydı
+      description: Actions çıktısından ilgili satırlar (gizli bilgileri silin).
+      render: text

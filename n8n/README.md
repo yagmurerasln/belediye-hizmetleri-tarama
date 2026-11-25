@@ -34,7 +34,7 @@ Sonra şu düğümleri açıp ayarlayın:
 
 | Düğüm | Ayar |
 |---|---|
-| **GitHub: taramayı başlat** | *Credential* → **Create new** (Header Auth): Name `Authorization`, Value `Bearer github_pat_...` (token'ı oluşturmak için ana README → "Token oluşturun") |
+| **GitHub: taramayı başlat** | *Credential* → **Create new** (Header Auth): Name `Authorization`, Value `Bearer github_pat_...` (token oluşturma: [`belgeler/simdi-tara.md`](../belgeler/simdi-tara.md)) |
 | **Bildirim (GitHub'dan)** | *Credential* → **Create new** (Header Auth): Name `X-Bildirim-Anahtar`, Value: kendi uydurduğunuz uzun bir parola (örn. `k8Fz...`). Aynı parolayı 3. adımda GitHub'a da yazacaksınız. |
 | **Ayarlar** | `alicilar`: e-postanın gideceği adresler (virgülle). `gonderen`: SMTP hesabınızın adresi. |
 | **E-posta** ve **E-posta (Excel ekli)** | *Credential* → **Create new** (SMTP). Gmail için: User = Gmail adresi, Password = uygulama şifresi, Host `smtp.gmail.com`, Port `465`, SSL/TLS açık. İkinci düğümde aynı kimliği seçin. |

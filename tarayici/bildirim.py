@@ -260,7 +260,7 @@ def bildir(olaylar: list[dict]) -> int:
     secili = kanallar()
     if not secili:
         print("Bildirim ayarlanmamış: SMTP bilgileri (BILDIRIM_EPOSTA, SMTP_KULLANICI, SMTP_SIFRE) "
-              "veya WEBHOOK_URL gerekli (README → Bildirimler).")
+              "veya WEBHOOK_URL gerekli (belgeler/bildirim.md).")
         return 0
     site = site_adresi()
     for kanal in secili:

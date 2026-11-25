@@ -3,3 +3,11 @@ __pycache__/
 .pytest_cache/
 .venv/
 html-kayit/
+.ruff_cache/
+.yerel-veri/
+.env
+*.env
+!sunucu/.env.ornek
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# İkili dosyalar
+*.xlsm  binary
+*.xlsx  binary
+*.woff2 binary
+
+# Tarama iş akışının ürettiği veri: PR farklarında daraltılmış gösterilir, dil istatistiğine girmez
+docs/veri/*.json linguist-generated=true
+tests/ornekler/*.html linguist-vendored=true
