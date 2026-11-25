@@ -19,6 +19,7 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 - `make tara` yerel deneme sonuçlarını `docs/veri/` yerine `.yerel-veri/` klasörüne yazıyor.
 
 ### Düzeltildi
+- E-posta adımı alıcı adreslerini Actions kayıtlarına yazıyordu; artık yalnız alıcı sayısı yazılıyor.
 - Excel testleri canlı veriye bağımlıydı; gerçek taramada değişen hücreler testleri bozuyordu. Testler artık
   dosyanın kopyasını bilinen bir başlangıç durumuna getirerek çalışıyor.
 

@@ -37,7 +37,7 @@ Docker yoksa en alttaki "Docker olmadan" bölümüne bakın.
 gelir, farklar kaldığı yerden devam eder.
 
 ```bash
-git clone https://github.com/yagmurerasln/belediye-hizmetleri-tarama.git
+git clone https://github.com/<kurum>/belediye-hizmetleri-tarama.git
 cd belediye-hizmetleri-tarama/sunucu
 cp .env.ornek .env
 ```

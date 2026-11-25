@@ -109,11 +109,14 @@ Tek il taraması diğer illerin verisine dokunmaz.
       (`https://<kurum>.github.io`) ve token kimlik bilgisini güncelleyin. Repodaki şablonlar:
       `n8n/belediye-tarama.json`, `sunucu/n8n-is-akisi.json`.
 - [ ] `docs/ayarlar.json` içindeki `tetikleme_url` değişmediyse dokunmayın.
-- [ ] Sunucu kurulumu varsa `sunucu/README.md` içindeki `git clone` adresini ve sunucudaki `origin` adresini
-      güncelleyin: `git remote set-url origin https://github.com/<kurum>/belediye-hizmetleri-tarama.git`
+- [ ] Sunucu kurulumu varsa sunucudaki `origin` adresini güncelleyin:
+      `git remote set-url origin https://github.com/<kurum>/belediye-hizmetleri-tarama.git`
 
 ### 7. Eski repoyu kapatın
 
+- [ ] Eski Actions çalıştırmalarının kayıtlarında e-posta alıcı adresleri yazılı olabilir (bu sürümden önce
+      kayda yazılıyordu). Transfer ile kayıtlar da taşınır; gerekmiyorsa **Actions → çalıştırma → ••• →
+      Delete all logs** ile silin.
 - [ ] Yeni repoda en az bir **zamanlanmış** taramanın başarıyla bittiğini görün.
 - [ ] Eski repoyu silmek yerine **arşivleyin** (*Settings → General → Archive this repository*) ve bir süre
       yedek olarak saklayın. (Yöntem A'da eski repo zaten yoktur.)
@@ -133,5 +136,4 @@ ayarlarıdır:
 |---|---|
 | Cloudflare Worker değişkenleri (`tetikleyici/cloudflare-worker.js` başındaki açıklama) | `GITHUB_REPO`, `IZINLI_ADRES` |
 | `n8n/belediye-tarama.json` | `allowedOrigins`, GitHub API adresi |
-| `sunucu/README.md` | `git clone` adresi |
 | `SITE_URL` değişkeni (tanımlıysa) | Yeni Pages adresi |

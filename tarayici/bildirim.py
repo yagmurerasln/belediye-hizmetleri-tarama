@@ -215,7 +215,8 @@ def eposta(olaylar, site):
     with smtp:
         smtp.login(kullanici, sifre)
         smtp.send_message(mesaj)
-    print(f"E-posta gönderildi: {', '.join(alicilar)}")
+    # Alıcı adresleri kişisel veridir; Actions kayıtlarına yazılmaz, yalnız sayısı gösterilir.
+    print(f"E-posta gönderildi ({len(alicilar)} alıcı).")
 
 
 def webhook_verisi(olaylar, site, excel: dict | None = None) -> dict:
