@@ -6,7 +6,7 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
-- Organizasyona taşıma rehberi (`belgeler/tasima.md`).
+- Organizasyona taşıma rehberi (`belgeler/tasima.md`): geçmişsiz, temiz başlangıçla taşıma.
 - `pyproject.toml`, `Makefile`, `.editorconfig`, `.gitattributes`.
 - `ruff` kod denetimi ve Testler iş akışında ayrı denetim adımı.
 - Issue ve pull request şablonları, Dependabot yapılandırması.

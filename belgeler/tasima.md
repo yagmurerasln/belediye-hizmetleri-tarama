@@ -3,30 +3,24 @@
 Bu rehber, repoyu kişisel hesaptan bir organizasyona (veya başka bir hesaba) **veri kaybı olmadan** ve tarama /
 e-posta akışı kesintiye uğramadan taşımak içindir. Aşağıda `<kurum>` organizasyonun GitHub adıdır.
 
-## Neler taşınır, neler taşınmaz?
+## Yöntem: temiz başlangıç (geçmişsiz)
 
-| Öğe | Nerede | Taşıma ile gelir mi? |
-|---|---|---|
-| Kod, iş akışları, belgeler | Repo | Evet |
-| Tarama verisi (`docs/veri/*.json`) | Repo | Evet |
-| Excel çalışması (`excel/*.xlsm`) | Repo | Evet |
-| Tarama geçmişi (her tarama bir commit) | Git geçmişi | Evet (tüm geçmiş taşınmalı, aşağıya bakın) |
-| Actions **secrets** ve **variables** | Repo ayarları | **Kontrol edin**; eksikse yeniden girin (değerler okunamaz, elinizde olmalı) |
-| GitHub Pages ayarı | Repo ayarları | Yeniden yapılandırılır; **site adresi değişir** |
-| Workflow permissions | Repo / org ayarları | Yeniden ayarlanır |
-| Fine-grained token ("Şimdi tara") | Kişisel hesap | Hayır; organizasyon için yeni token gerekir |
-| Cloudflare Worker / n8n ayarları | Dış servis | Hayır; repo adı ve site adresi elle güncellenir |
-| Issue, PR, Actions çalıştırma geçmişi | GitHub | Yalnızca **Yöntem A (Transfer)** ile |
+Yeni repoya yalnızca projenin **son çalışan hâli** (kod, belgeler, tarama verisi ve Excel dosyası) tek bir ilk
+commit olarak konur. Eski commit geçmişi taşınmaz; eski repo **arşivlenerek** geçmişin yedeği olarak saklanır.
 
-## Yöntem seçimi
+| Öğe | Yeni repoya gelir mi? |
+|---|---|
+| Kod, iş akışları, belgeler | Evet |
+| Tarama verisi (`docs/veri/*.json`): güncel durum, tüm değişiklik olayları, tarama listesi | Evet |
+| Excel çalışması (`excel/*.xlsm`) | Evet |
+| Eski commit geçmişi | Hayır; eski (arşivlenmiş) repoda kalır |
+| Issue, PR, Actions çalıştırma geçmişi | Hayır |
+| Actions **secrets** ve **variables** | Hayır; yeniden girilir (değerler elinizde olmalı) |
+| Pages, workflow permissions | Hayır; yeniden ayarlanır. **Site adresi değişir** |
+| Fine-grained token, Cloudflare Worker / n8n ayarları | Hayır; elle güncellenir |
 
-- **Yöntem A — Transfer (önerilen):** Repo olduğu gibi organizasyona geçer; geçmiş, issue'lar, PR'lar ve Actions
-  geçmişi korunur, eski adresler yeni adrese yönlendirilir. Organizasyonda repo oluşturma yetkiniz olmalıdır.
-- **Yöntem B — Yeni repo + ayna (mirror) push:** Organizasyonda boş bir repo açılır ve tüm dallar, etiketler ve
-  geçmiş oraya kopyalanır. Eski repo olduğu gibi kalır. Issue / PR geçmişi taşınmaz.
-
-Her iki yöntemde de **tüm git geçmişi** taşınır. Geçmişi kesip yalnızca son durumu kopyalamayın: her taramanın
-commit'i, verinin geriye dönük tek yedeğidir.
+Değişiklik geçmişi `olaylar.json` içinde tutulduğu için sitede ve e-postalarda önceki değişiklikler görünmeye devam
+eder; yalnız `git log` ile eski bir günün dosyasına bakmak için eski repoya gitmek gerekir.
 
 ## Adımlar
 
@@ -44,39 +38,41 @@ commit'i, verinin geriye dönük tek yedeğidir.
 
 1. **Actions → Belediye taraması → ••• → Disable workflow.**
 2. Devam eden bir çalıştırma varsa bitmesini bekleyin.
-3. Son tarama commit'ini not edin:
 
-   ```bash
-   git ls-remote https://github.com/<eski-hesap>/belediye-hizmetleri-tarama.git refs/heads/main
-   ```
+Taramayı durdurduktan **sonra** son hâli alın; aksi hâlde aradaki tarama verisi yeni repoya gelmez.
 
-### 2a. Yöntem A — Transfer
+### 2. Son hâli yeni klasöre alın
 
-**Settings → General → Danger Zone → Transfer ownership** → organizasyonu seçin.
-
-### 2b. Yöntem B — Ayna push
-
-Organizasyonda **boş** bir repo oluşturun (README, .gitignore veya lisans eklemeden; görünürlük: *Private*). Sonra:
+Eski repo sayfasında **Code → Download ZIP** ile `main` dalını indirin ve masaüstünde yeni bir klasöre açın
+(ör. `belediye-hizmetleri-tarama`). Ya da komutla:
 
 ```bash
-git clone --mirror https://github.com/<eski-hesap>/belediye-hizmetleri-tarama.git
-cd belediye-hizmetleri-tarama.git
-git push --mirror https://github.com/<kurum>/belediye-hizmetleri-tarama.git
+git clone --depth 1 https://github.com/<eski-hesap>/belediye-hizmetleri-tarama.git eski-kopya
+mkdir belediye-hizmetleri-tarama
+git -C eski-kopya archive HEAD | tar -x -C belediye-hizmetleri-tarama
 ```
 
-### 3. Verinin eksiksiz geldiğini doğrulayın
+### 3. Yeni repoya ilk commit olarak gönderin
+
+Organizasyonda **boş** bir repo oluşturun (README, .gitignore veya lisans eklemeden; görünürlük: *Private*). Sonra
+klasörün içinde:
 
 ```bash
-git ls-remote https://github.com/<kurum>/belediye-hizmetleri-tarama.git refs/heads/main
+git init -b main
+git add .
+git commit -m "İlk sürüm"
+git remote add origin https://github.com/<kurum>/belediye-hizmetleri-tarama.git
+git push -u origin main
 ```
 
-Çıkan commit kimliği 1. adımda not ettiğinizle **aynı** olmalıdır. Aynı kimlik, tüm dosyaların ve geçmişin birebir
-aynı olduğu anlamına gelir. Ek kontrol için:
+`git status` çıktısında `.env` veya başka bir gizli dosya görünmediğinden emin olun (`.gitignore` bunları dışlar).
+
+**Verinin eksiksiz geldiğini doğrulayın.**
+
+Eski ve yeni kopyada aynı komutu çalıştırıp çıktıları karşılaştırın; satırlar birebir aynı olmalıdır:
 
 ```bash
-git clone https://github.com/<kurum>/belediye-hizmetleri-tarama.git yeni && cd yeni
-git log --oneline | wc -l                                  # commit sayısı eski repo ile aynı olmalı
-sha256sum docs/veri/*.json excel/*.xlsm                    # eski repodaki çıktı ile karşılaştırın
+sha256sum docs/veri/*.json excel/*.xlsm
 ```
 
 ### 4. Yeni repoyu yapılandırın
@@ -86,8 +82,7 @@ sha256sum docs/veri/*.json excel/*.xlsm                    # eski repodaki çık
 - [ ] **Settings → Secrets and variables → Actions:** secret ve değişkenleri kontrol edin, eksikleri girin
       ([liste](kurulum.md#secret-ve-değişkenler)). `SITE_URL` tanımlıysa yeni adresle güncelleyin:
       `https://<kurum>.github.io/belediye-hizmetleri-tarama/`.
-- [ ] **Actions** sekmesinde iş akışları devre dışıysa etkinleştirin (*I understand my workflows, go ahead and
-      enable them* / *Enable workflow*).
+- [ ] **Actions** sekmesinde iş akışlarının etkin olduğunu kontrol edin.
 
 ### 5. Deneme taraması
 
@@ -114,12 +109,11 @@ Tek il taraması diğer illerin verisine dokunmaz.
 
 ### 7. Eski repoyu kapatın
 
-- [ ] Eski Actions çalıştırmalarının kayıtlarında e-posta alıcı adresleri yazılı olabilir (bu sürümden önce
-      kayda yazılıyordu). Transfer ile kayıtlar da taşınır; gerekmiyorsa **Actions → çalıştırma → ••• →
-      Delete all logs** ile silin.
+- [ ] Eski repodaki Actions çalıştırma kayıtlarında e-posta alıcı adresleri yazılı olabilir (bu sürümden önce
+      kayda yazılıyordu). Arşivlemeden önce **Actions → çalıştırma → ••• → Delete all logs** ile silin.
 - [ ] Yeni repoda en az bir **zamanlanmış** taramanın başarıyla bittiğini görün.
-- [ ] Eski repoyu silmek yerine **arşivleyin** (*Settings → General → Archive this repository*) ve bir süre
-      yedek olarak saklayın. (Yöntem A'da eski repo zaten yoktur.)
+- [ ] Eski repoyu silmek yerine **arşivleyin** (*Settings → General → Archive this repository*); commit geçmişinin
+      tek yedeği odur.
 - [ ] Yerel kopyaların adresini güncelleyin:
 
   ```bash
