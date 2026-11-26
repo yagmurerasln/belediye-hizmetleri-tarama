@@ -1,5 +1,49 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-26T20:21:48+00:00",
+  "onceki": "2026-11-26T10:07:19+00:00",
+  "belediye": "tonya-belediyesi",
+  "belediye_adi": "Tonya Belediyesi",
+  "il": "Trabzon",
+  "anahtar": "barkodlu-belge-dogrulama",
+  "baslik": "Barkodlu Belge Doğrulama",
+  "url": "https://www.turkiye.gov.tr/tonya-belediyesi-barkodlu-belge-dogrulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-26T20:21:48+00:00",
+  "onceki": "2026-11-26T10:07:19+00:00",
+  "belediye": "tonya-belediyesi",
+  "belediye_adi": "Tonya Belediyesi",
+  "il": "Trabzon",
+  "anahtar": "e-bordro-sorgulama",
+  "baslik": "e-Bordro Sorgulama",
+  "url": "https://www.turkiye.gov.tr/tonya-belediyesi-e-bordro-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-26T20:21:48+00:00",
+  "onceki": "2026-11-26T10:07:19+00:00",
+  "belediye": "tonya-belediyesi",
+  "belediye_adi": "Tonya Belediyesi",
+  "il": "Trabzon",
+  "anahtar": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama",
+  "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
+  "url": "https://www.turkiye.gov.tr/tonya-belediyesi-emlak-vergisi-bildirim-sureti-sorgu-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-11-26T20:21:48+00:00",
+  "onceki": "2026-11-26T10:07:19+00:00",
+  "belediye": "tonya-belediyesi",
+  "belediye_adi": "Tonya Belediyesi",
+  "il": "Trabzon",
+  "anahtar": "emlak-vergisi-bildirimi",
+  "baslik": "Emlak Vergisi Bildirimi",
+  "url": "https://www.turkiye.gov.tr/tonya-belediyesi-emlak-vergisi-bildirimi-v3"
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-11-24T19:35:01+00:00",
   "onceki": null,
