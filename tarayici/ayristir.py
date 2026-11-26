@@ -12,14 +12,14 @@ import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
-from selectolax.parser import HTMLParser
+from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from .metin import bosluk_temizle, sadelestir
 
 ALAN_ADLARI = {"www.turkiye.gov.tr", "turkiye.gov.tr", ""}
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır. Sürüm değişince ilk tarama, sahte "eklendi/kaldırıldı"
 # bildirimleri üretmemek için yeni başlangıç durumu olarak kaydedilir.
-AYRISTIRICI_SURUMU = 1
+AYRISTIRICI_SURUMU = 2  # 2: selectolax 1.0 ile Modest yerine Lexbor motoru
 IL_YOLU = re.compile(r"^/([a-z0-9-]+)-belediyeleri$")
 BELEDIYE_YOLU = re.compile(r"^/([a-z0-9-]+-belediyesi)$")
 
