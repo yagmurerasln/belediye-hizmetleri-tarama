@@ -502,7 +502,7 @@ class Guncelleyici:
 def kategori_bul_edevlet(slug: str, baslik: str) -> str | None:
     """Hizmetin e-Devlet'teki kategorisini belediyenin kategori sayfalarından bulur."""
     import httpx
-    from selectolax.parser import HTMLParser
+    from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
     from .calistir import KULLANICI_AJANI, VARSAYILAN_TABAN
 
