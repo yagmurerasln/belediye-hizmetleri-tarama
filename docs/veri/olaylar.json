@@ -1,6 +1,29 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-01T19:59:12+00:00",
+  "onceki": "2026-12-01T12:25:03+00:00",
+  "belediye": "ikizdere-belediyesi",
+  "belediye_adi": "İkizdere Belediyesi",
+  "il": "Rize",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/ikizdere-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-01T19:59:12+00:00",
+  "onceki": "2026-12-01T12:25:03+00:00",
+  "belediye": "ikizdere-belediyesi",
+  "belediye_adi": "İkizdere Belediyesi",
+  "il": "Rize",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/ikizdere-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-01T12:25:03+00:00",
   "onceki": "2026-11-30T21:32:38+00:00",
   "belediye": "ceyhan-belediyesi",
