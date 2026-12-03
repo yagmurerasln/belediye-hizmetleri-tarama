@@ -1,6 +1,29 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-03T10:24:52+00:00",
+  "onceki": "2026-12-03T01:09:22+00:00",
+  "belediye": "askale-belediyesi",
+  "belediye_adi": "Aşkale Belediyesi",
+  "il": "Erzurum",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/askale-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-03T10:24:52+00:00",
+  "onceki": "2026-12-03T01:09:22+00:00",
+  "belediye": "askale-belediyesi",
+  "belediye_adi": "Aşkale Belediyesi",
+  "il": "Erzurum",
+  "anahtar": "tahakkuk-bilgileri-sorgulama",
+  "baslik": "Tahakkuk Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/askale-belediyesi-tahakkuk-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-02T18:38:02+00:00",
   "onceki": "2026-12-02T05:57:20+00:00",
   "belediye": "ardahan-belediyesi",
