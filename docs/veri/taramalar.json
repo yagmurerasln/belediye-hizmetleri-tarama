@@ -1,5 +1,17 @@
 [
  {
+  "baslangic": "2026-12-04T11:42:52+00:00",
+  "bitis": "2026-12-04T11:44:43+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 514,
+  "hizmet_sayisi": 4469,
+  "olay_sayisi": 0,
+  "hata_sayisi": 0,
+  "hatalar": [],
+  "haric_tutulan_belde_sayisi": 47
+ },
+ {
   "baslangic": "2026-12-04T03:37:33+00:00",
   "bitis": "2026-12-04T03:39:24+00:00",
   "ilk_tarama": false,
