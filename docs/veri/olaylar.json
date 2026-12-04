@@ -1,6 +1,41 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-04T17:11:02+00:00",
+  "onceki": "2026-12-04T11:42:52+00:00",
+  "belediye": "datca-belediyesi",
+  "belediye_adi": "Datça Belediyesi",
+  "il": "Muğla",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/datca-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-04T17:11:02+00:00",
+  "onceki": "2026-12-04T11:42:52+00:00",
+  "belediye": "datca-belediyesi",
+  "belediye_adi": "Datça Belediyesi",
+  "il": "Muğla",
+  "anahtar": "tahakkuk-bilgileri-sorgulama",
+  "baslik": "Tahakkuk Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/datca-belediyesi-tahakkuk-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-04T17:11:02+00:00",
+  "onceki": "2026-12-04T11:42:52+00:00",
+  "belediye": "datca-belediyesi",
+  "belediye_adi": "Datça Belediyesi",
+  "il": "Muğla",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/datca-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-03T10:24:52+00:00",
   "onceki": "2026-12-03T01:09:22+00:00",
   "belediye": "askale-belediyesi",
