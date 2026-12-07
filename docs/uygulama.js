@@ -169,7 +169,7 @@ const HIZMET_GRUPLARI = {
       "sayacin-tuketim-endeks-beyani", "su-aboneligi-sorgulama", "su-faturasi-sorgulama"],
   },
   tahsilat: {
-    ad: "Borç İşlemleri altına taşınıyor (Tahsilat / Tahakkuk)",
+    ad: "Kaldırılıp Borç İşlemleri altında birleştiriliyor (Tahsilat / Tahakkuk)",
     excelRenk: "FFFCE4D6",
     anahtarlar: ["tahsilat-bilgileri-sorgulama", "tahakkuk-bilgileri-sorgulama", "tahakkuk-bilgileri-sorgulama-ve-odeme"],
   },
