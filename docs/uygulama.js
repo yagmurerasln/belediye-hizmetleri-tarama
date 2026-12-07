@@ -468,7 +468,7 @@ function sayfaBelediyeler() {
       <div class="suzgec">
         <input type="search" id="f-arama" placeholder="Belediye ara" value="${kacis(belDurum.arama)}" aria-label="Belediye ara">
         <select id="f-il" aria-label="İl">${secenekler(iller().map((i) => [i, i]), belDurum.il, "Tüm iller")}</select>
-        <select id="f-tur" aria-label="Tür">${secenekler(Object.entries(TURLER).filter(([k]) => k !== "belde"), belDurum.tur, "Tüm türler")}</select>
+        <select id="f-tur" aria-label="Tür">${secenekler(Object.entries(TURLER), belDurum.tur, "Tüm türler")}</select>
       </div>
       <div class="sonuc-satiri" id="bel-sonuc"></div>
       <div class="tablo-kap"><table id="tablo">

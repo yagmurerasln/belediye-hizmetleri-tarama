@@ -9,8 +9,8 @@ zamanda verinin tam yedeğidir.
 | `durum.json` | Her belediyenin güncel hizmet listesi ve her hizmetin ilk görülme zamanı |
 | `olaylar.json` | Tüm değişiklikler (yeniden eskiye): `HIZMET_EKLENDI`, `HIZMET_KALDIRILDI`, `HIZMET_ADI_DEGISTI`, `BELEDIYE_EKLENDI`, `BELEDIYE_CIKARILDI` |
 | `taramalar.json` | Tarama geçmişi, sayılar ve hatalar (son 365 tarama) |
-| `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler |
-| `adresler.json` | İl il belediye adres sözlüğü: il belediyesi ve ilçe belediyelerinin "Tüm Hizmetler" adresleri |
+| `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler (yalnız `--belde-haric` ile çalıştırılınca dolar; varsayılan olarak boştur) |
+| `adresler.json` | İl il belediye adres sözlüğü: il, ilçe ve belde belediyelerinin "Tüm Hizmetler" adresleri |
 
 ## Hizmet eşleştirme
 
@@ -22,7 +22,8 @@ belediyelerde farklı adreslerde olabilir; örneğin "Borç İşlemleri" Yıldı
 
 - Bir belediyenin sayfası okunamazsa ya da birden boş gelirse önceki durumu korunur ve hata olarak kaydedilir.
 - Belediyelerin yarısından fazlası okunamazsa (örn. erişim engeli) hiçbir veri değiştirilmez.
-- Yanlışlıkla belde sayılan bir ilçe olursa `tarayici/ilceler.json` dosyasına eklemek yeterlidir.
+- Belediye türü (il / ilçe / belde) `tarayici/ilceler.json` ile belirlenir. Yanlışlıkla belde sayılan bir ilçe olursa
+  bu dosyaya eklemek yeterlidir.
 
 ## Geçmişten veri geri alma
 

@@ -15,7 +15,7 @@ belediyeleri birbiriyle **karşılaştırabilmek**.
 | Arayüz | Saf HTML/CSS/JS, derleme adımı yok |
 | Bildirim | E-posta (Gmail SMTP). İsteğe bağlı n8n webhook |
 | n8n | Gerekli değil |
-| Kapsam | İl + ilçe belediyeleri (beldeler hariç) |
+| Kapsam | İl, ilçe ve belde belediyeleri. İlk sürümde beldeler hariç tutulmuştu; karşılaştırmalardaki "kaç belediyede var" sayıları eksik kalmasın diye Aralık 2026'da eklendi. `--belde-haric` ile eski davranış seçilebilir |
 | Başlangıç | İlk tarama başlangıç durumu, farklar sonraki taramalardan itibaren |
 | Tasarım | turkiye.gov.tr renk ve düzeni (lacivert, kırmızı vurgu, beyaz kartlar). Resmî logo ve marka kullanılmaz |
 

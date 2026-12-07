@@ -193,11 +193,15 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, haric: list[dict], basla
 
 
 def adres_sozlugu(durum: dict) -> dict:
-    """{il: {"il_belediyesi": {ad: adres}, "ilce_belediyeleri": {ad: adres}}}; adresler 'Tüm Hizmetler' sayfasıdır."""
+    """{il: {"il_belediyesi": {...}, "ilce_belediyeleri": {...}, "belde_belediyeleri": {...}}}, her biri {ad: adres}.
+
+    Adresler 'Tüm Hizmetler' sayfasıdır. Belde grubu yalnız o ilde belde varsa yazılır.
+    """
     sozluk: dict[str, dict] = {}
     for slug, b in sorted(durum.get("belediyeler", {}).items(), key=lambda x: (x[1]["il"], x[1]["ad"])):
         il = sozluk.setdefault(b["il"], {"il_belediyesi": {}, "ilce_belediyeleri": {}})
-        grup = "ilce_belediyeleri" if b.get("tur") == turler.ILCE else "il_belediyesi"
+        grup = {turler.ILCE: "ilce_belediyeleri", turler.BELDE: "belde_belediyeleri"}.get(b.get("tur"), "il_belediyesi")
+        il.setdefault(grup, {})
         il[grup][b["ad"]] = f"https://www.turkiye.gov.tr/{slug}?belediye=TumHizmetler"
     return dict(sorted(sozluk.items(), key=lambda x: sadelestir(x[0])))
 
@@ -247,7 +251,9 @@ def main(argv: list[str] | None = None) -> int:
                    help="Sadece bu il(ler)i tara, örn. --il bursa (deneme için)")
     p.add_argument("--es-zamanli", type=int, default=4, help="Aynı anda yapılacak istek sayısı")
     p.add_argument("--bekleme", type=float, default=0.5, help="İstekler arası bekleme (sn)")
-    p.add_argument("--belde-dahil", action="store_true", help="Belde belediyelerini de tara")
+    p.add_argument("--belde-haric", action="store_true",
+                   help="Belde belediyelerini tarama (varsayılan: beldeler de taranır)")
+    p.add_argument("--belde-dahil", action="store_true", help=argparse.SUPPRESS)  # eski sürümlerle uyum
     p.add_argument("--html-kaydet", type=Path, help="İndirilen sayfaları bu dizine kaydet (hata ayıklama)")
     p.add_argument("--olay-dosyasi", type=Path,
                    help="Bu taramada bulunan değişiklikleri bu dosyaya yaz (bildirim adımı için)")
@@ -270,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
     il_filtresi = {i.strip().lower() for i in a.il} if a.il else None
     try:
         sonuc, haric = asyncio.run(tara(a.taban_url, il_filtresi, a.es_zamanli, a.bekleme,
-                                        a.html_kaydet, a.belde_dahil, baslangic))
+                                        a.html_kaydet, not a.belde_haric, baslangic))
     except ErisimYok as e:
         print(f"Tarama yapılamadı, veri değiştirilmedi: {e}", file=sys.stderr)
         return ERISIM_YOK_KODU

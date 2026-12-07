@@ -16,6 +16,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Değişti
+- Belde belediyeleri artık varsayılan olarak taranıyor ve sitede "Belde" türüyle listeleniyor; böylece
+  karşılaştırmalardaki "kaç belediyede var" sayıları beldeleri de kapsıyor. Eski davranış için `--belde-haric`.
+  `adresler.json` dosyasına `belde_belediyeleri` grubu eklendi.
 - README sadeleştirildi; ayrıntılar `belgeler/` klasörüne taşındı (`PLAN.md` → `belgeler/yol-haritasi.md`).
 - Tarayıcının kimlik bilgisindeki repo adresi sabit yazılmak yerine `GITHUB_REPOSITORY` değişkeninden alınıyor.
 - Teşhis iş akışı, `tarayici/` değişen tüm geliştirme dallarında (varsayılan dal hariç) çalışıyor.
