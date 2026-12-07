@@ -593,6 +593,7 @@ function sayfaHizmet(anahtar) {
 }
 
 let karFiltre = "tumu";
+const tumDurum = { kapsam: "tumu", enAz: 1, arama: "" };
 
 function karsilastirmaDurumu(parametreler) {
   const liste = (anahtar) => (parametreler.get(anahtar) || "").split(",").map(decodeURIComponent).filter((s) => belediye(s));
@@ -610,12 +611,14 @@ function karsilastirmaDurumu(parametreler) {
 
 function sayfaKarsilastir(parametreler) {
   const { ana, digerleri } = karsilastirmaDurumu(parametreler);
+  const tumMod = parametreler.get("kapsam") === "tum";
   anaKaydet(ana);
   secimKaydet(digerleri);
-  const git = (a, liste) => {
+  const git = (a, liste, tum = tumMod) => {
     const p = new URLSearchParams();
     if (a) p.set("ana", a);
     p.set("b", liste.join(","));
+    if (tum) p.set("kapsam", "tum");
     location.hash = `#/karsilastir?${p.toString().replace(/%2C/g, ",")}`;
   };
   const anaB = belediye(ana);
@@ -625,11 +628,18 @@ function sayfaKarsilastir(parametreler) {
   icerik.innerHTML = sayfaBaslik("Karşılaştır") + `
     <div class="kart secim-karti">
       <div class="secim-satiri">
+        <div class="secim-etiket"><b>Neyle karşılaştırılsın?</b></div>
+        <div class="secim-alani"><div class="secenekler" role="radiogroup" aria-label="Karşılaştırma kapsamı">
+          <label><input type="radio" name="kmod" value="secili"${tumMod ? "" : " checked"}>Seçtiğim belediyelerle</label>
+          <label><input type="radio" name="kmod" value="tum"${tumMod ? " checked" : ""}>Tüm belediyelerle</label>
+        </div></div>
+      </div>
+      <div class="secim-satiri">
         <div class="secim-etiket"><b>Ana belediye</b></div>
         <div class="secim-alani">${anaB ? `<span class="cip ana">${ikon("yildiz", "dolu")} ${kacis(anaB.ad)}
             <button type="button" id="ana-kaldir" aria-label="Ana belediyeyi kaldır">${ikon("carpi")}</button></span>` : `<div id="ana-secici"></div>`}</div>
       </div>
-      <div class="secim-satiri">
+      <div class="secim-satiri"${tumMod ? " hidden" : ""}>
         <div class="secim-etiket"><b>Karşılaştırılacaklar</b></div>
         <div class="secim-alani">
           <div id="diger-secici"></div>
@@ -658,12 +668,24 @@ function sayfaKarsilastir(parametreler) {
   $("#il-ekle").addEventListener("change", (e) => git(ana, [...digerleri,
     ...Object.entries(D.durum.belediyeler).filter(([s, b]) => b.il === e.target.value && !secili.has(s)).map(([s]) => s)]));
   $("#temizle")?.addEventListener("click", () => git(ana, []));
+  icerik.querySelectorAll("input[name=kmod]").forEach((r) => r.addEventListener("change", () => git(ana, digerleri, r.value === "tum")));
+
+  if (tumMod) {
+    if (!anaB) {
+      $("#sonuc").innerHTML = `<div class="kart"><h2>Nasıl kullanılır?</h2><ol class="adimlar">
+        <li><b>Ana belediyeyi seçin</b><span>Genellikle kendi belediyeniz.</span></li>
+        <li><b>Eksikleri görün</b><span>Türkiye'deki diğer belediyelerde olup ana belediyede olmayan hizmetler, kaç belediyede bulunduklarına göre listelenir; Excel'e aktarılabilir.</span></li>
+      </ol></div>`;
+      $("#ana-secici input")?.focus({ preventScroll: true });
+    } else tumBelediyelerleKarsilastir(ana);
+    return;
+  }
 
   if (!anaB || !digerleri.length) {
     $("#sonuc").innerHTML = `<div class="kart"><h2>Nasıl kullanılır?</h2><ol class="adimlar">
       <li class="${anaB ? "tamam" : ""}"><b>Ana belediyeyi seçin</b><span>Genellikle kendi belediyeniz. Diğerleri buna göre karşılaştırılır.</span></li>
       <li class="${digerleri.length ? "tamam" : ""}"><b>Karşılaştırılacakları ekleyin</b><span>Tek tek arayın ya da “+ İl ekle” ile bir ilin tüm belediyelerini ekleyin.</span></li>
-      <li><b>Farkları görün</b><span>“…'nde olmayanlar” süzgeci, ana belediyede eksik olan hizmetleri listeler; Excel'e aktarılabilir.</span></li>
+      <li><b>Farkları görün</b><span>“…'nde olmayanlar” süzgeci, ana belediyede eksik olan hizmetleri listeler; Excel'e aktarılabilir. Türkiye geneliyle kıyaslamak için “Tüm belediyelerle”yi seçin.</span></li>
     </ol></div>`;
     (anaB ? $("#diger-secici input") : $("#ana-secici input"))?.focus({ preventScroll: true });
     return;
@@ -724,6 +746,90 @@ function sayfaKarsilastir(parametreler) {
   $("#excel").addEventListener("click", () => excelIndir(`karsilastirma-${ana}.xlsx`, [
     ["Hizmet", ...bels.map((b, i) => (i === 0 ? `${b.ad} (ana)` : b.ad)), "Türkiye'de belediye sayısı"],
     ...suz().map((s) => [s.baslik, ...s.varlik.map((v) => (v ? "Var" : "Yok")), s.sayi]),
+  ]));
+}
+
+/* Ana belediyeyi taranan tüm belediyelerle karşılaştırır: başka belediyelerde olup anada olmayan hizmetler. */
+function tumBelediyelerleKarsilastir(ana) {
+  const anaB = belediye(ana);
+  const anaH = anaB.hizmetler;
+  const tumBel = Object.entries(D.durum.belediyeler).filter(([s]) => s !== ana);
+  const turAd = TURLER[anaB.tur] ?? anaB.tur;
+  const kapsamlar = {
+    tumu: ["Tüm belediyeler", () => true],
+    tur: [`${turAd} belediyeleri`, (b) => b.tur === anaB.tur],
+    il: [`${anaB.il} belediyeleri`, (b) => b.il === anaB.il],
+  };
+  if (!kapsamlar[tumDurum.kapsam]) tumDurum.kapsam = "tumu";
+  const EN_AZ = [1, 2, 5, 10, 25, 50, 100];
+
+  // Kapsam değişince sayılar yeniden hesaplanır (514+ belediye × birkaç yüz hizmet: anlık).
+  const hesapla = () => {
+    const uygun = kapsamlar[tumDurum.kapsam][1];
+    const kume = new Set(tumBel.filter(([, b]) => uygun(b)).map(([s]) => s));
+    const satirlar = [];
+    for (const k of D.katalog.values()) {
+      if (k.anahtar in anaH) continue;
+      const sahip = k.belediyeler.filter((s) => kume.has(s));
+      if (!sahip.length) continue;
+      const ilde = k.belediyeler.filter((s) => belediye(s).il === anaB.il).length;
+      satirlar.push({ anahtar: k.anahtar, baslik: k.baslik, sayi: sahip.length,
+        oran: Math.round((sahip.length / kume.size) * 1000) / 10, ilde, turkiye: k.sayi });
+    }
+    return { kumeBoyu: kume.size, satirlar };
+  };
+
+  $("#sonuc").innerHTML = `
+    <div class="kart">
+      <div class="suzgec">
+        <div class="secenekler" role="radiogroup" aria-label="Hangi belediyelerle">
+          ${Object.entries(kapsamlar).map(([d, [e]]) => `<label><input type="radio" name="tk" value="${d}"${tumDurum.kapsam === d ? " checked" : ""}>${kacis(e)}</label>`).join("")}
+        </div>
+        <select id="t-enaz" class="kucuk-secim" aria-label="En az kaç belediyede">
+          ${EN_AZ.map((n) => `<option value="${n}"${tumDurum.enAz === n ? " selected" : ""}>${n === 1 ? "En az 1 belediyede" : `En az ${n} belediyede`}</option>`).join("")}
+        </select>
+        <input type="search" id="t-arama" placeholder="Hizmet ara" value="${kacis(tumDurum.arama)}" aria-label="Hizmet ara">
+        <button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button>
+      </div>
+      <div class="sonuc-satiri" id="t-sonuc"></div>
+      <div class="tablo-kap"><table id="tablo"><thead><tr>
+        <th data-sirala="baslik">${kacis(anaB.ad)}'nde olmayan hizmet</th>
+        <th data-sirala="sayi" class="sag">Sunan belediye</th>
+        <th data-sirala="oran" class="sag">Oran</th>
+        <th data-sirala="ilde" class="sag">${kacis(anaB.il)} ilinde</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>`;
+
+  let veri = hesapla();
+  const suz = () => {
+    const q = kucuk(tumDurum.arama.trim());
+    return veri.satirlar.filter((s) => s.sayi >= tumDurum.enAz && (!q || kucuk(s.baslik).includes(q)));
+  };
+  const guncelle = siralanabilir($("#tablo"), suz(), (s) => `<tr>
+      <td>${hizLink(s.anahtar, s.baslik, kucuk(tumDurum.arama.trim()))}</td>
+      <td class="sag">${sayi(s.sayi)}</td>
+      <td class="sag soluk">%${s.oran.toLocaleString("tr-TR")}</td>
+      <td class="sag">${s.ilde || '<span class="soluk">—</span>'}</td></tr>`, ["sayi", -1], 50);
+  const sonuc = () => {
+    const adet = suz().length;
+    const filtreVar = tumDurum.arama || tumDurum.enAz > 1 || tumDurum.kapsam !== "tumu";
+    $("#t-sonuc").innerHTML = `<span>${sayi(veri.kumeBoyu)} belediyeyle karşılaştırıldı: <b>${kacis(anaB.ad)}</b>'nde olmayan
+      <b>${sayi(adet)}</b> hizmet</span>${filtreVar ? `<button type="button" class="bag-dugme">Filtreleri temizle</button>` : ""}`;
+    $("#t-sonuc button")?.addEventListener("click", () => {
+      Object.assign(tumDurum, { kapsam: "tumu", enAz: 1, arama: "" });
+      tumBelediyelerleKarsilastir(ana);
+    });
+  };
+  const yenile = () => { guncelle(suz()); sonuc(); };
+  $("#sonuc").querySelectorAll("input[name=tk]").forEach((r) => r.addEventListener("change", () => {
+    tumDurum.kapsam = r.value; veri = hesapla(); yenile();
+  }));
+  $("#t-enaz").addEventListener("change", (e) => { tumDurum.enAz = +e.target.value; yenile(); });
+  $("#t-arama").addEventListener("input", (e) => { tumDurum.arama = e.target.value; yenile(); });
+  sonuc();
+  $("#excel").addEventListener("click", () => excelIndir(`eksik-hizmetler-${ana}.xlsx`, [
+    [`${anaB.ad}'nde olmayan hizmet`, `Sunan belediye (${kapsamlar[tumDurum.kapsam][0]})`, "Oran (%)", `${anaB.il} ilinde`, "Türkiye'de belediye sayısı"],
+    ...suz().sort((a, b) => b.sayi - a.sayi).map((s) => [s.baslik, s.sayi, s.oran, s.ilde, s.turkiye]),
   ]));
 }
 
