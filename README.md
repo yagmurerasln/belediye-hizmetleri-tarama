@@ -56,8 +56,8 @@ GitHub Actions (günde 2 kez)           GitHub Pages (docs/)
 - Değişikliğin tam anı bilinemez; her değişiklik *önceki tarama – tespit tarihi* aralığıyla gösterilir.
   Günde iki taramada hata payı en fazla yarım gündür.
 - İlk tarama başlangıç durumudur, değişiklik üretmez.
-- Belde belediyeleri `tarayici/ilceler.json` (81 il, 973 ilçe) ile ayıklanır; hariç tutulanlar
-  `docs/veri/haric_tutulanlar.json` dosyasına yazılır.
+- Belde belediyeleri de taranır; tür (il / ilçe / belde) `tarayici/ilceler.json` (81 il, 973 ilçe) ile belirlenir.
+  Beldeleri dışarıda bırakmak için `--belde-haric` kullanılır.
 
 Ayrıntılar: [Mimari ve veri modeli](belgeler/veri.md)
 

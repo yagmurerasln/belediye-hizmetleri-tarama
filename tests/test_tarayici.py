@@ -188,7 +188,7 @@ def test_uctan_uca(sunucu, tmp_path):
     taban, kok = sunucu
     veri = tmp_path / "veri"
     arg = ["--veri-dizini", str(veri), "--taban-url", taban, "--bekleme", "0",
-           "--il", "bursa", "--il", "kirikkale"]
+           "--il", "bursa", "--il", "kirikkale", "--belde-haric"]
 
     assert main(arg) == 0
     durum = json.loads((veri / "durum.json").read_text("utf-8"))
@@ -455,6 +455,18 @@ def test_81_il_adindan_sayfa_adresi_uretilir():
     assert len(adresler) == 81
     assert adresler["sanliurfa"] == "Şanlıurfa" and adresler["kahramanmaras"] == "Kahramanmaraş"
     assert adresler["igdir"] == "Iğdır" and adresler["istanbul"] == "İstanbul"
+
+
+def test_beldeler_varsayilan_olarak_taranir(sunucu, tmp_path):
+    taban, kok = sunucu
+    (kok / "ornek-belde-belediyesi.html").write_bytes((kok / "yildirim-belediyesi.html").read_bytes())
+    veri = tmp_path / "veri"
+    assert main(["--veri-dizini", str(veri), "--taban-url", taban, "--bekleme", "0", "--il", "bursa"]) == 0
+    durum = json.loads((veri / "durum.json").read_text("utf-8"))
+    assert durum["belediyeler"]["ornek-belde-belediyesi"]["tur"] == "belde"
+    assert json.loads((veri / "haric_tutulanlar.json").read_text("utf-8")) == []
+    adresler = json.loads((veri / "adresler.json").read_text("utf-8"))
+    assert list(adresler["Bursa"]["belde_belediyeleri"]) == ["Örnekköy Belediyesi"]
 
 
 def test_adres_sozlugu_il_ve_ilce_belediyelerini_ayirir():
