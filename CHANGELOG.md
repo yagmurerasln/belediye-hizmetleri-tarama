@@ -11,6 +11,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 - `ruff` kod denetimi ve Testler iş akışında ayrı denetim adımı.
 - Issue ve pull request şablonları, Dependabot yapılandırması.
 - `CONTRIBUTING.md`, `SECURITY.md`.
+- Karşılaştır sayfasına "Tüm belediyelerle" seçeneği: ana belediyede olmayıp diğer belediyelerde bulunan
+  hizmetleri, sunan belediye sayısı ve oranıyla listeler; tüm / aynı türdeki / aynı ildeki belediyelerle
+  sınırlanabilir, Excel'e aktarılabilir.
 
 ### Değişti
 - README sadeleştirildi; ayrıntılar `belgeler/` klasörüne taşındı (`PLAN.md` → `belgeler/yol-haritasi.md`).
