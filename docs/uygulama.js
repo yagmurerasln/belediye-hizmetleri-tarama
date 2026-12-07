@@ -171,7 +171,7 @@ const HIZMET_GRUPLARI = {
   tahsilat: {
     ad: "Kaldırılıp Borç İşlemleri altında birleştiriliyor (Tahsilat / Tahakkuk)",
     excelRenk: "FFFCE4D6",
-    anahtarlar: ["tahsilat-bilgileri-sorgulama", "tahakkuk-bilgileri-sorgulama", "tahakkuk-bilgileri-sorgulama-ve-odeme"],
+    anahtarlar: ["tahsilat-bilgileri-sorgulama", "tahakkuk-bilgileri-sorgulama"],
   },
 };
 const hizmetGrubu = (anahtar) => Object.keys(HIZMET_GRUPLARI).find((g) => HIZMET_GRUPLARI[g].anahtarlar.includes(anahtar)) ?? "";
