@@ -177,6 +177,10 @@ def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
 
     bbb = durum["bursa-buyuksehir-belediyesi"]["hizmetler"]
     bbb.pop("evrak-takibi", None)
+    # e-İmar her belediyede yeni adı almış olsun: satır adı ancak o zaman değişir.
+    for b in durum.values():
+        if "e-imar" in b["hizmetler"]:
+            b["hizmetler"]["e-imar-plus"] = {**b["hizmetler"].pop("e-imar"), "baslik": "e-İmar Plus"}
     baslik_sayisi = len(bbb)
     olaylar = [_olay("HIZMET_KALDIRILDI", "bursa-buyuksehir-belediyesi", "evrak-takibi", "Evrak Takibi"),
                _olay("HIZMET_ADI_DEGISTI", "bursa-buyuksehir-belediyesi", "e-imar-plus", "e-İmar Plus",
@@ -189,6 +193,27 @@ def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     assert bs.cell(1, bursa_sutun).value == eski_baslik.rsplit(" ", 1)[0] + f" {baslik_sayisi}"
     # Ad değişikliği tüm matris sayfalarında satır adına yansır
     assert _satir(wb[ANA], "e-İmar Plus") and _satir(bs, "e-İmar Plus")
+
+
+def test_tek_belediyede_ad_degisince_satir_adi_degismez_x_tasinir(ortam):
+    # Konak'ta "Tahsilat Bilgileri Sorgulama" aynı adreste "Borç İşlemleri" olmuştu; diğer belediyelerde Tahsilat
+    # sürdüğü halde satırın adı herkes için değişmişti. Artık yalnız o belediyenin X'i taşınmalı.
+    dosya, durum, esleme = ortam
+    ana0 = openpyxl.load_workbook(dosya)[ANA]
+    ruhsat = _satir(ana0, "Ruhsat İşlemleri")
+    ana0_borc = _satir(ana0, "Borç İşlemleri")
+    durum["inegol-belediyesi"]["hizmetler"].setdefault("ruhsat-islemleri", {"baslik": "Ruhsat İşlemleri", "url": "#", "ilk_goruldu": "t"})
+    yh = durum["yildirim-belediyesi"]["hizmetler"]
+    yh.pop("ruhsat-islemleri", None)
+    yh["borc-islemleri"] = {"baslik": "Borç İşlemleri", "url": "#", "ilk_goruldu": "t"}
+    olay = _olay("HIZMET_ADI_DEGISTI", "yildirim-belediyesi", "borc-islemleri", "Borç İşlemleri",
+                 eski_anahtar="ruhsat-islemleri", eski="Ruhsat İşlemleri", yeni="Borç İşlemleri")
+    excel.guncelle(dosya, [olay], durum, esleme)
+    ana = openpyxl.load_workbook(dosya)[ANA]
+    assert str(ana.cell(ruhsat, 1).value).strip() == "Ruhsat İşlemleri"   # satır adı aynı
+    assert ana[f"J{ruhsat}"].value is None                                 # Yıldırım'ın X'i eski satırdan silindi
+    assert ana[f"J{ana0_borc}"].value == "X"                               # ve yeni adın satırına kondu
+    assert [r for r in range(1, ana.max_row + 1) if str(ana.cell(r, 1).value or "").strip() == "Borç İşlemleri"] == [ana0_borc]
 
 
 def test_son_degisiklikler_boyanir_sonraki_guncellemede_silinir(ortam):
