@@ -222,53 +222,124 @@ function sutunAdi(i) {
   for (i++; i > 0; i = Math.floor((i - 1) / 26)) ad = String.fromCharCode(65 + ((i - 1) % 26)) + ad;
   return ad;
 }
-/* Excel indirir. ekSecenekler (hepsi isteğe bağlı):
-   sayfaAdi: ilk sayfanın adı; satirGruplari: ilk sayfanın veri satırlarının (başlık hariç) HIZMET_GRUPLARI anahtarı, boşsa renksiz;
-   baglantilar: ilk sayfada {hucre: "B2", hedef: "'Detay'!A5"} biçiminde dosya içi bağlantılar;
-   ekSayfalar: [{ad, satirlar}] ilk sayfadan sonra eklenecek sayfalar. */
+/* Coğrafi bölgeler (Detay sayfasında belediye sütunlarını gruplamak için), çalışma dosyasındaki sırayla. */
+const BOLGELER = [
+  ["MARMARA B.", ["Balıkesir", "Bilecik", "Bursa", "Çanakkale", "Edirne", "İstanbul", "Kırklareli", "Kocaeli", "Sakarya", "Tekirdağ", "Yalova"]],
+  ["EGE B.", ["Afyonkarahisar", "Aydın", "Denizli", "İzmir", "Kütahya", "Manisa", "Muğla", "Uşak"]],
+  ["AKDENİZ B.", ["Adana", "Antalya", "Burdur", "Hatay", "Isparta", "Kahramanmaraş", "Mersin", "Osmaniye"]],
+  ["İÇ ANADOLU B.", ["Aksaray", "Ankara", "Çankırı", "Eskişehir", "Karaman", "Kayseri", "Kırıkkale", "Kırşehir", "Konya", "Nevşehir", "Niğde", "Sivas", "Yozgat"]],
+  ["KARADENİZ B.", ["Amasya", "Artvin", "Bartın", "Bayburt", "Bolu", "Çorum", "Düzce", "Giresun", "Gümüşhane", "Karabük", "Kastamonu", "Ordu", "Rize", "Samsun", "Sinop", "Tokat", "Trabzon", "Zonguldak"]],
+  ["DOĞU ANADOLU B.", ["Ağrı", "Ardahan", "Bingöl", "Bitlis", "Elazığ", "Erzincan", "Erzurum", "Hakkari", "Iğdır", "Kars", "Malatya", "Muş", "Tunceli", "Van"]],
+  ["GÜNEYDOĞU ANADOLU B.", ["Adıyaman", "Batman", "Diyarbakır", "Gaziantep", "Kilis", "Mardin", "Siirt", "Şanlıurfa", "Şırnak"]],
+];
+const IL_BOLGE = new Map(BOLGELER.flatMap(([b, iller], i) => iller.map((il) => [il, [i, b]])));
+
+/* Hücre biçimleri. Her biri: font {b, u, sz, renk}, dolgu (ARGB), kenar ("ince" | "kalin"), hiza {y, d, don, sar}. */
+const KALIN = "kalin";
+const EXCEL_STILLERI = {
+  baslik: { font: { b: 1, renk: "FFFFFFFF" }, dolgu: "FF1B2A47" },
+  bag: { font: { u: 1, renk: "FF0563C1" } },
+  // Detay sayfası: çalışma dosyasındaki "e-devlet hizmetleri (2)" düzeni
+  "m-ust": { font: { b: 1, sz: 13, renk: "FFC00000" }, kenar: KALIN, hiza: { y: "center", d: "center", sar: 1 } },
+  "m-bolge": { font: { b: 1, renk: "FFFF0000" }, kenar: KALIN, hiza: { y: "center", d: "center" } },
+  "m-il": { font: { b: 1 }, dolgu: "FFF2F2F2", kenar: KALIN, hiza: { y: "center", d: "center" } },
+  "m-bel": { font: { b: 1 }, kenar: KALIN, hiza: { y: "center", d: "bottom", don: 90 } },
+  "m-sayi": { font: { b: 1 }, kenar: KALIN, hiza: { y: "center" } },
+  "m-etiket": { font: { b: 1, sz: 12 }, kenar: KALIN, hiza: { y: "center", d: "center", sar: 1 } },
+  "m-toplam-bas": { font: { b: 1 }, dolgu: "FFF2F2F2", kenar: KALIN, hiza: { y: "center", d: "bottom", don: 90, sar: 1 } },
+  "m-toplam": { font: { b: 1 }, dolgu: "FFF2F2F2", kenar: KALIN, hiza: { y: "center" } },
+  "m-hizmet": { kenar: KALIN, hiza: { y: "left", d: "center" } },
+  "m-x": { font: { b: 1 }, kenar: KALIN, hiza: { y: "center" } },
+  "m-bos": { kenar: KALIN },
+};
+for (const [g, v] of Object.entries(HIZMET_GRUPLARI)) {
+  EXCEL_STILLERI[`grup-${g}`] = { dolgu: v.excelRenk };
+  EXCEL_STILLERI[`bag-grup-${g}`] = { font: { u: 1, renk: "FF0563C1" }, dolgu: v.excelRenk };
+  EXCEL_STILLERI[`m-hizmet-${g}`] = { kenar: KALIN, dolgu: v.excelRenk, hiza: { y: "left", d: "center" } };
+  EXCEL_STILLERI[`m-toplam-${g}`] = { font: { b: 1 }, dolgu: v.excelRenk, kenar: KALIN, hiza: { y: "center" } };
+}
+
+/* Excel indirir. ilk sayfa: satirlar (ilk satır başlık), secenekler:
+   sayfaAdi; satirGruplari: veri satırlarının HIZMET_GRUPLARI anahtarı (boşsa renksiz);
+   baglantilar: [{hucre: "B2", hedef: "'Detay'!A5"}] dosya içi bağlantılar;
+   ekSayfalar: [{ad, satirlar, stil(i, j, deger) -> stil adı, birlesik: ["B1:K1"], genislik: [..], yukseklik: {satır: pt},
+                 donma: "C5", filtre: false}] ilk sayfadan sonra eklenecek sayfalar. */
 function excelIndir(dosyaAdi, satirlar, { sayfaAdi = "Sayfa1", satirGruplari = [], baglantilar = [], ekSayfalar = [] } = {}) {
-  const gruplar = Object.keys(HIZMET_GRUPLARI), G = gruplar.length;
   const x = (d) => String(d).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]))
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
   const ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
   const rns = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
-  // Hücre biçimleri: 0 varsayılan, 1 başlık, sonra (bağlantı yok / var) × (grup yok / grup 1..G).
-  const bicim = (bag, g) => 2 + (bag ? G + 1 : 0) + (g + 1);
-  const sayfalar = [{ ad: sayfaAdi, satirlar, satirGruplari, baglantilar },
-    ...ekSayfalar.map((s) => ({ satirGruplari: [], baglantilar: [], ...s }))].map((s) => ({ ...s, ad: s.ad.slice(0, 31) }));
-  const sutunSayisi = (s) => Math.max(...s.satirlar.map((r) => r.length));
-  const sayfaXml = (s) => {
-    const genislik = Array.from({ length: sutunSayisi(s) }, (_, j) =>
-      Math.min(60, Math.max(8, ...s.satirlar.map((r) => String(r[j] ?? "").length + 2))));
-    const bagli = new Map(s.baglantilar.map((b) => [b.hucre, b.hedef]));
-    const veri = s.satirlar.map((satir, i) => `<row r="${i + 1}">` + satir.map((h, j) => {
-      const r = `${sutunAdi(j)}${i + 1}`;
-      const g = i > 0 ? gruplar.indexOf(s.satirGruplari[i - 1] ?? "") : -1;
-      const n = i === 0 ? 1 : bicim(bagli.has(r), g);
-      const stil = n === 2 ? "" : ` s="${n}"`;
-      if (typeof h === "number" && isFinite(h)) return `<c r="${r}"${stil}><v>${h}</v></c>`;
-      return `<c r="${r}" t="inlineStr"${stil}><is><t xml:space="preserve">${x(h ?? "")}</t></is></c>`;
-    }).join("") + `</row>`).join("");
-    const son = `${sutunAdi(sutunSayisi(s) - 1)}${s.satirlar.length}`;
-    const linkler = bagli.size
-      ? `<hyperlinks>${[...bagli].map(([hucre, hedef]) => `<hyperlink ref="${hucre}" location="${x(hedef)}" display="Belediyeleri göster"/>`).join("")}</hyperlinks>` : "";
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${ns} ${rns}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${genislik.map((g, j) => `<col min="${j + 1}" max="${j + 1}" width="${g}" customWidth="1"/>`).join("")}</cols><sheetData>${veri}</sheetData><autoFilter ref="A1:${son}"/>${linkler}</worksheet>`;
+  const bagli1 = new Set(baglantilar.map((b) => b.hucre));
+  const ilk = {
+    ad: sayfaAdi, satirlar, baglantilar, donma: "A2", filtre: true,
+    stil: (i, j) => {
+      if (i === 0) return "baslik";
+      const g = satirGruplari[i - 1];
+      const bag = bagli1.has(`${sutunAdi(j)}${i + 1}`);
+      return bag ? (g ? `bag-grup-${g}` : "bag") : g ? `grup-${g}` : null;
+    },
   };
+  const sayfalar = [ilk, ...ekSayfalar].map((s) => ({ baglantilar: [], birlesik: [], yukseklik: {}, ...s, ad: s.ad.slice(0, 31) }));
+  const sutunSayisi = (s) => Math.max(...s.satirlar.map((r) => r.length));
+
+  // Kullanılan biçimlerden font / dolgu / kenar / xf listeleri
+  const fontlar = ['<font><sz val="11"/><name val="Calibri"/></font>'], dolgular = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+  const kenarlar = ["<border><left/><right/><top/><bottom/><diagonal/></border>"], xfler = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+  const sira = (liste, oge) => { let i = liste.indexOf(oge); if (i < 0) { i = liste.length; liste.push(oge); } return i; };
+  const stilNo = new Map();
+  const stil = (ad) => {
+    if (!ad) return 0;
+    if (stilNo.has(ad)) return stilNo.get(ad);
+    const t = EXCEL_STILLERI[ad] ?? {};
+    const f = t.font ?? {};
+    const fontId = t.font ? sira(fontlar, `<font>${f.b ? "<b/>" : ""}${f.u ? "<u/>" : ""}<sz val="${f.sz ?? 11}"/>${f.renk ? `<color rgb="${f.renk}"/>` : ""}<name val="Calibri"/></font>`) : 0;
+    const fillId = t.dolgu ? sira(dolgular, `<fill><patternFill patternType="solid"><fgColor rgb="${t.dolgu}"/></patternFill></fill>`) : 0;
+    const k = (yon) => `<${yon} style="${t.kenar === KALIN ? "medium" : "thin"}"><color auto="1"/></${yon}>`;
+    const borderId = t.kenar ? sira(kenarlar, `<border>${k("left")}${k("right")}${k("top")}${k("bottom")}<diagonal/></border>`) : 0;
+    const h = t.hiza;
+    const hiza = h ? `<alignment${h.y ? ` horizontal="${h.y}"` : ""}${h.d ? ` vertical="${h.d}"` : ""}${h.don ? ` textRotation="${h.don}"` : ""}${h.sar ? ' wrapText="1"' : ""}/>` : "";
+    const no = xfler.length;
+    xfler.push(`<xf numFmtId="0" fontId="${fontId}" fillId="${fillId}" borderId="${borderId}" xfId="0"${fontId ? ' applyFont="1"' : ""}${fillId ? ' applyFill="1"' : ""}${borderId ? ' applyBorder="1"' : ""}${hiza ? ` applyAlignment="1">${hiza}</xf>` : "/>"}`);
+    stilNo.set(ad, no);
+    return no;
+  };
+
+  const sayfaXml = (s) => {
+    const n = sutunSayisi(s);
+    const genislik = s.genislik ?? Array.from({ length: n }, (_, j) =>
+      Math.min(60, Math.max(8, ...s.satirlar.map((r) => String(r[j] ?? "").length + 2))));
+    const veri = s.satirlar.map((satir, i) => {
+      const yuk = s.yukseklik[i + 1];
+      return `<row r="${i + 1}"${yuk ? ` ht="${yuk}" customHeight="1"` : ""}>` + Array.from({ length: n }, (_, j) => {
+        const h = satir[j];
+        const r = `${sutunAdi(j)}${i + 1}`;
+        const no = stil(s.stil?.(i, j, h));
+        const st = no ? ` s="${no}"` : "";
+        if (h === undefined || h === null || h === "") return st ? `<c r="${r}"${st}/>` : "";
+        if (typeof h === "number" && isFinite(h)) return `<c r="${r}"${st}><v>${h}</v></c>`;
+        return `<c r="${r}" t="inlineStr"${st}><is><t xml:space="preserve">${x(h)}</t></is></c>`;
+      }).join("") + `</row>`;
+    }).join("");
+    const son = `${sutunAdi(n - 1)}${s.satirlar.length}`;
+    const [, dSut, dSat] = (s.donma ?? "").match(/^([A-Z]+)(\d+)$/) ?? [];
+    const xSplit = dSut ? dSut.split("").reduce((t, c) => t * 26 + c.charCodeAt(0) - 64, 0) - 1 : 0, ySplit = dSat ? +dSat - 1 : 0;
+    const bolme = xSplit || ySplit
+      ? `<pane${xSplit ? ` xSplit="${xSplit}"` : ""}${ySplit ? ` ySplit="${ySplit}"` : ""} topLeftCell="${s.donma}" activePane="${xSplit && ySplit ? "bottomRight" : ySplit ? "bottomLeft" : "topRight"}" state="frozen"/>` : "";
+    const linkler = s.baglantilar.length
+      ? `<hyperlinks>${s.baglantilar.map((b) => `<hyperlink ref="${b.hucre}" location="${x(b.hedef)}" display="${x(b.metin ?? "Belediyeleri göster")}"/>`).join("")}</hyperlinks>` : "";
+    const birlesik = s.birlesik.length ? `<mergeCells count="${s.birlesik.length}">${s.birlesik.map((m) => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : "";
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${ns} ${rns}><sheetViews><sheetView workbookViewId="0">${bolme}</sheetView></sheetViews><cols>${genislik.map((g, j) => `<col min="${j + 1}" max="${j + 1}" width="${g}" customWidth="1"/>`).join("")}</cols><sheetData>${veri}</sheetData>${s.filtre ? `<autoFilter ref="A1:${son}"/>` : ""}${birlesik}${linkler}</worksheet>`;
+  };
+  const sayfaXmlleri = sayfalar.map(sayfaXml); // biçim listeleri burada dolar, styles.xml ondan sonra yazılır
   const iliski = (id, tur, hedef) => `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${tur}" Target="${hedef}"/>`;
-  const dolgular = [`<fill><patternFill patternType="none"/></fill>`, `<fill><patternFill patternType="gray125"/></fill>`,
-    `<fill><patternFill patternType="solid"><fgColor rgb="FF1B2A47"/></patternFill></fill>`,
-    ...gruplar.map((g) => `<fill><patternFill patternType="solid"><fgColor rgb="${HIZMET_GRUPLARI[g].excelRenk}"/></patternFill></fill>`)];
-  const xf = (font, fill) => `<xf numFmtId="0" fontId="${font}" fillId="${fill}" borderId="0" xfId="0"${font ? ' applyFont="1"' : ""}${fill ? ' applyFill="1"' : ""}/>`;
-  const bicimler = [xf(0, 0), xf(1, 2)];
-  for (const bag of [0, 1]) for (let g = -1; g < G; g++) bicimler.push(xf(bag ? 2 : 0, g < 0 ? 0 : 3 + g));
   const dosyalar = {
     "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sayfalar.map((_, k) => `<Override PartName="/xl/worksheets/sheet${k + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
     "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${iliski("rId1", "officeDocument", "xl/workbook.xml")}</Relationships>`,
-    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${ns} ${rns}><sheets>${sayfalar.map((s, k) => `<sheet name="${x(s.ad)}" sheetId="${k + 1}" r:id="rId${k + 1}"/>`).join("")}</sheets><definedNames>${sayfalar.map((s, k) => `<definedName name="_xlnm._FilterDatabase" localSheetId="${k}" hidden="1">'${x(s.ad)}'!$A$1:$${sutunAdi(sutunSayisi(s) - 1)}$${s.satirlar.length}</definedName>`).join("")}</definedNames></workbook>`,
+    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${ns} ${rns}><sheets>${sayfalar.map((s, k) => `<sheet name="${x(s.ad)}" sheetId="${k + 1}" r:id="rId${k + 1}"/>`).join("")}</sheets><definedNames>${sayfalar.map((s, k) => (s.filtre ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${k}" hidden="1">'${x(s.ad)}'!$A$1:$${sutunAdi(sutunSayisi(s) - 1)}$${s.satirlar.length}</definedName>` : "")).join("")}</definedNames></workbook>`,
     "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sayfalar.map((_, k) => iliski(`rId${k + 1}`, "worksheet", `worksheets/sheet${k + 1}.xml`)).join("")}${iliski(`rId${sayfalar.length + 1}`, "styles", "styles.xml")}</Relationships>`,
-    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ${ns}><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FF0563C1"/><name val="Calibri"/></font></fonts><fills count="${dolgular.length}">${dolgular.join("")}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${bicimler.length}">${bicimler.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ${ns}><fonts count="${fontlar.length}">${fontlar.join("")}</fonts><fills count="${dolgular.length}">${dolgular.join("")}</fills><borders count="${kenarlar.length}">${kenarlar.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfler.length}">${xfler.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
   };
-  sayfalar.forEach((s, k) => { dosyalar[`xl/worksheets/sheet${k + 1}.xml`] = sayfaXml(s); });
+  sayfaXmlleri.forEach((xml, k) => { dosyalar[`xl/worksheets/sheet${k + 1}.xml`] = xml; });
   const blob = zip(dosyalar);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -876,18 +947,49 @@ function tumBelediyelerleKarsilastir(ana) {
   sonuc();
   $("#excel").addEventListener("click", () => {
     const sirali = suz().sort((a, b) => b.sayi - a.sayi);
-    // "Detay" sayfası: her hizmeti sunan belediyeler. Ana sayfadaki sayı, o hizmetin Detay'daki ilk satırına bağlanır.
-    const detay = [["Hizmet", "Belediye", "İl", "Tür"]], baglantilar = [];
+    // "Detay" sayfası, çalışma dosyasındaki "e-devlet hizmetleri (2)" düzeninde: satırlarda hizmetler, sütunlarda
+    // bölge > il > belediye, kesişimde X. Ana sayfadaki "Sunan belediye" sayısı, hizmetin Detay'daki satırına bağlanır.
     const tr = (a, b) => a.localeCompare(b, "tr");
-    sirali.forEach((s, i) => {
-      baglantilar.push({ hucre: `B${i + 2}`, hedef: `'Detay'!A${detay.length + 1}` });
-      const bels = s.sahip.map(belediye).sort((a, b) => tr(a.il, b.il) || tr(a.ad, b.ad));
-      for (const b of bels) detay.push([s.baslik, b.ad, b.il, TURLER[b.tur] ?? b.tur]);
-    });
+    const ust = (m) => m.toLocaleUpperCase("tr");
+    const kisa = (b) => b.ad.replace(/\s+Belediyesi$/i, "");
+    const bels = [...new Set(sirali.flatMap((s) => s.sahip))].map((slug) => ({ slug, ...belediye(slug) }))
+      .sort((a, b) => (IL_BOLGE.get(a.il)?.[0] ?? 99) - (IL_BOLGE.get(b.il)?.[0] ?? 99) || tr(a.il, b.il) || tr(kisa(a), kisa(b)));
+    const ILK = 2; // A: hizmet, B: sunan belediye sayısı, C..: belediyeler
+    const detay = [
+      [`${anaB.ad}'nde olmayan hizmetler: hangi belediyelerde var`, "Sunan belediye", ...bels.map((b) => IL_BOLGE.get(b.il)?.[1] ?? "")],
+      ["", "", ...bels.map((b) => ust(b.il))],
+      ["", "", ...bels.map((b) => ust(kisa(b)))],
+      ["Hizmetler          →  belediyenin toplam e-Devlet hizmet sayısı", "", ...bels.map((b) => Object.keys(b.hizmetler).length)],
+      ...sirali.map((s) => { const v = new Set(s.sahip); return [s.baslik, s.sayi, ...bels.map((b) => (v.has(b.slug) ? "X" : ""))]; }),
+    ];
+    // Aynı bölge ve aynı il art arda gelen sütunlarda birleştirilir.
+    const birlesik = ["A1:A3", "B1:B4"];
+    for (const satir of [0, 1]) {
+      for (let j = ILK; j < detay[0].length;) {
+        let k = j;
+        while (k + 1 < detay[0].length && detay[satir][k + 1] === detay[satir][j] && (satir === 0 || detay[0][k + 1] === detay[0][j])) k++;
+        if (k > j) birlesik.push(`${sutunAdi(j)}${satir + 1}:${sutunAdi(k)}${satir + 1}`);
+        j = k + 1;
+      }
+    }
+    const stil = (i, j, h) => {
+      if (i === 0 && j === 0) return "m-ust";
+      if (j === 1) return i < 4 ? "m-toplam-bas" : sirali[i - 4].grup ? `m-toplam-${sirali[i - 4].grup}` : "m-toplam";
+      if (j === 0) return i === 3 ? "m-etiket" : i < 3 ? "m-ust" : sirali[i - 4].grup ? `m-hizmet-${sirali[i - 4].grup}` : "m-hizmet";
+      return ["m-bolge", "m-il", "m-bel", "m-sayi"][i] ?? (h ? "m-x" : "m-bos");
+    };
     excelIndir(`eksik-hizmetler-${ana}.xlsx`, [
       [`${anaB.ad}'nde olmayan hizmet`, `Sunan belediye (${kapsamlar[tumDurum.kapsam][0]})`, "Oran (%)", `${anaB.il} ilinde`, "Türkiye'de belediye sayısı", "Not"],
       ...sirali.map((s) => [s.baslik, s.sayi, s.oran, s.ilde, s.turkiye, s.grup ? HIZMET_GRUPLARI[s.grup].ad : ""]),
-    ], { satirGruplari: sirali.map((s) => s.grup), baglantilar, ekSayfalar: [{ ad: "Detay", satirlar: detay }] });
+    ], {
+      satirGruplari: sirali.map((s) => s.grup),
+      baglantilar: sirali.map((s, i) => ({ hucre: `B${i + 2}`, hedef: `'Detay'!A${i + 5}` })),
+      ekSayfalar: [{
+        ad: "Detay", satirlar: detay, stil, birlesik, donma: `${sutunAdi(ILK)}5`,
+        genislik: [Math.min(60, Math.max(30, ...sirali.map((s) => s.baslik.length + 2))), 6, ...bels.map(() => 3.7)],
+        yukseklik: { 1: 22, 2: 16, 3: Math.max(60, Math.min(130, 7 * Math.max(...bels.map((b) => kisa(b).length)))), 4: 18 },
+      }],
+    });
   });
 }
 
