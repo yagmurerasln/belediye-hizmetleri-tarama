@@ -839,6 +839,7 @@
   },
   "ilce_belediyeleri": {
    "Altınordu Belediyesi": "https://www.turkiye.gov.tr/altinordu-belediyesi?belediye=TumHizmetler",
+   "Aybastı Belediyesi": "https://www.turkiye.gov.tr/aybasti-belediyesi?belediye=TumHizmetler",
    "Fatsa Belediyesi": "https://www.turkiye.gov.tr/fatsa-belediyesi?belediye=TumHizmetler",
    "Gölköy Belediyesi": "https://www.turkiye.gov.tr/golkoy-belediyesi?belediye=TumHizmetler",
    "Ünye Belediyesi": "https://www.turkiye.gov.tr/unye-belediyesi?belediye=TumHizmetler",
@@ -932,7 +933,8 @@
    "Sinop Belediyesi": "https://www.turkiye.gov.tr/sinop-belediyesi?belediye=TumHizmetler"
   },
   "ilce_belediyeleri": {
-   "Boyabat Belediyesi": "https://www.turkiye.gov.tr/boyabat-belediyesi?belediye=TumHizmetler"
+   "Boyabat Belediyesi": "https://www.turkiye.gov.tr/boyabat-belediyesi?belediye=TumHizmetler",
+   "Türkeli Belediyesi": "https://www.turkiye.gov.tr/turkeli-belediyesi?belediye=TumHizmetler"
   }
  },
  "Şırnak": {
@@ -967,6 +969,7 @@
    "Ergene Belediyesi": "https://www.turkiye.gov.tr/ergene-belediyesi?belediye=TumHizmetler",
    "Kapaklı Belediyesi": "https://www.turkiye.gov.tr/kapakli-belediyesi?belediye=TumHizmetler",
    "Marmaraereğlisi Belediyesi": "https://www.turkiye.gov.tr/marmaraereglisi-belediyesi?belediye=TumHizmetler",
+   "Muratlı Belediyesi": "https://www.turkiye.gov.tr/muratli-belediyesi?belediye=TumHizmetler",
    "Süleymanpaşa Belediyesi": "https://www.turkiye.gov.tr/suleymanpasa-belediyesi?belediye=TumHizmetler",
    "Çerkezköy Belediyesi": "https://www.turkiye.gov.tr/cerkezkoy-belediyesi?belediye=TumHizmetler",
    "Çorlu Belediyesi": "https://www.turkiye.gov.tr/corlu-belediyesi?belediye=TumHizmetler",

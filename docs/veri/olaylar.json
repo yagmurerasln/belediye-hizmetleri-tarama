@@ -1,5 +1,32 @@
 [
  {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-08T20:39:05+00:00",
+  "onceki": null,
+  "belediye": "aybasti-belediyesi",
+  "belediye_adi": "Aybastı Belediyesi",
+  "il": "Ordu",
+  "hizmet_sayisi": 5
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-08T20:39:05+00:00",
+  "onceki": null,
+  "belediye": "turkeli-belediyesi",
+  "belediye_adi": "Türkeli Belediyesi",
+  "il": "Sinop",
+  "hizmet_sayisi": 5
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-08T20:39:05+00:00",
+  "onceki": null,
+  "belediye": "muratli-belediyesi",
+  "belediye_adi": "Muratlı Belediyesi",
+  "il": "Tekirdağ",
+  "hizmet_sayisi": 8
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-08T13:43:07+00:00",
   "onceki": "2026-12-08T08:42:51+00:00",
