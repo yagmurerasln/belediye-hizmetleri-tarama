@@ -1,6 +1,39 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-08T13:43:07+00:00",
+  "onceki": "2026-12-08T08:42:51+00:00",
+  "belediye": "bingol-belediyesi",
+  "belediye_adi": "Bingöl Belediyesi",
+  "il": "Bingöl",
+  "anahtar": "abonelik-sozlesme-feshi-basvurusu",
+  "baslik": "Abonelik Sözleşme Feshi Başvurusu",
+  "url": "https://www.turkiye.gov.tr/bingol-belediyesi-abonelik-sozlesme-feshi-basvurusu"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-08T13:43:07+00:00",
+  "onceki": "2026-12-08T08:42:51+00:00",
+  "belediye": "bingol-belediyesi",
+  "belediye_adi": "Bingöl Belediyesi",
+  "il": "Bingöl",
+  "anahtar": "yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi",
+  "baslik": "Yeni Abonelik (Abonelik Devri / İsim Değişikliği) Başvurusu ve Takibi",
+  "url": "https://www.turkiye.gov.tr/bingol-belediyesi-yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-08T13:43:07+00:00",
+  "onceki": "2026-12-08T08:42:51+00:00",
+  "belediye": "haliliye-belediyesi",
+  "belediye_adi": "Haliliye Belediyesi",
+  "il": "Şanlıurfa",
+  "anahtar": "ruhsat-islemleri",
+  "baslik": "Ruhsat İşlemleri",
+  "url": "https://www.turkiye.gov.tr/haliliye-belediyesi-ruhsat-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-08T08:42:51+00:00",
   "onceki": "2026-12-07T21:59:20+00:00",
   "belediye": "erzincan-belediyesi",
