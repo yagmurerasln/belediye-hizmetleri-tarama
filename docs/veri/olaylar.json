@@ -1,5 +1,40 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-09T15:36:36+00:00",
+  "onceki": "2026-12-09T08:02:32+00:00",
+  "belediye": "kayseri-buyuksehir-belediyesi",
+  "belediye_adi": "Kayseri Büyükşehir Belediyesi",
+  "il": "Kayseri",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/kayseri-buyuksehir-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-09T15:36:36+00:00",
+  "onceki": "2026-12-09T08:02:32+00:00",
+  "belediye": "kayseri-buyuksehir-belediyesi",
+  "belediye_adi": "Kayseri Büyükşehir Belediyesi",
+  "il": "Kayseri",
+  "anahtar": "tahakkuk-bilgileri-sorgulama",
+  "baslik": "Tahakkuk Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/kayseri-buyuksehir-belediyesi-borc-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-09T15:36:36+00:00",
+  "onceki": "2026-12-09T08:02:32+00:00",
+  "belediye": "kayseri-buyuksehir-belediyesi",
+  "belediye_adi": "Kayseri Büyükşehir Belediyesi",
+  "il": "Kayseri",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/kayseri-buyuksehir-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-12-08T20:39:05+00:00",
   "onceki": null,
