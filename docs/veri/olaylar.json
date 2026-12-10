@@ -1,6 +1,76 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-10T11:37:18+00:00",
+  "onceki": "2026-12-09T23:34:12+00:00",
+  "belediye": "duzce-belediyesi",
+  "belediye_adi": "Düzce Belediyesi",
+  "il": "Düzce",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/duzce-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-10T11:37:18+00:00",
+  "onceki": "2026-12-09T23:34:12+00:00",
+  "belediye": "duzce-belediyesi",
+  "belediye_adi": "Düzce Belediyesi",
+  "il": "Düzce",
+  "anahtar": "tahakkuk-bilgileri-sorgulama",
+  "baslik": "Tahakkuk Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/duzce-belediyesi-tahakkuk-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-10T11:37:18+00:00",
+  "onceki": "2026-12-09T23:34:12+00:00",
+  "belediye": "duzce-belediyesi",
+  "belediye_adi": "Düzce Belediyesi",
+  "il": "Düzce",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/duzce-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-10T11:37:18+00:00",
+  "onceki": "2026-12-09T23:34:12+00:00",
+  "belediye": "safranbolu-belediyesi",
+  "belediye_adi": "Safranbolu Belediyesi",
+  "il": "Karabük",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/safranbolu-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-10T11:37:18+00:00",
+  "onceki": "2026-12-09T23:34:12+00:00",
+  "belediye": "safranbolu-belediyesi",
+  "belediye_adi": "Safranbolu Belediyesi",
+  "il": "Karabük",
+  "anahtar": "tahakkuk-bilgileri-sorgulama",
+  "baslik": "Tahakkuk Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/safranbolu-belediyesi-tahakkuk-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-10T11:37:18+00:00",
+  "onceki": "2026-12-09T23:34:12+00:00",
+  "belediye": "safranbolu-belediyesi",
+  "belediye_adi": "Safranbolu Belediyesi",
+  "il": "Karabük",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/safranbolu-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-09T15:36:36+00:00",
   "onceki": "2026-12-09T08:02:32+00:00",
   "belediye": "kayseri-buyuksehir-belediyesi",
