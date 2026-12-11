@@ -1,5 +1,22 @@
 [
  {
+  "baslangic": "2026-12-11T01:43:16+00:00",
+  "bitis": "2026-12-11T01:45:10+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 564,
+  "hizmet_sayisi": 4775,
+  "olay_sayisi": 0,
+  "hata_sayisi": 1,
+  "hatalar": [
+   {
+    "belediye": "gonen-belediyesi",
+    "hata": "hiç hizmet bulunamadı (önceki durum korundu)"
+   }
+  ],
+  "haric_tutulan_belde_sayisi": 0
+ },
+ {
   "baslangic": "2026-12-10T17:21:28+00:00",
   "bitis": "2026-12-10T17:23:26+00:00",
   "ilk_tarama": false,
