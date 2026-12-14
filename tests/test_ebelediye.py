@@ -26,7 +26,7 @@ PORTAL = """<html><head><title>Yıldırım Belediyesi e-Belediye</title></head><
 ALT_SAYFA = """<html><body><a href="/ruhsat">İşyeri Ruhsatı Başvurusu</a>
 <a href="/borc-sorgulama">Borç Sorgulama</a></body></html>"""
 
-SITE = """<html><body><a href="/haberler">Haberler</a>
+SITE = """<html><body><h1>Yıldırım Belediyesi</h1><a href="/haberler">Haberler</a>
 <a href="https://ebelediye.yildirim.bel.tr/">e-Belediye</a></body></html>"""
 
 EDEVLET_YONLENDIRME = """<html><body><a href="/belediyeler">Belediyeler</a>
@@ -145,6 +145,7 @@ def _sayfalar():
 
 
 _GERCEK_TARA = ebelediye.tara
+_GERCEK_LISTE = ebelediye.belediye_listesi
 
 
 def _calistir(tmp_path, sayfalar, monkeypatch, *ek):
@@ -156,6 +157,9 @@ def _calistir(tmp_path, sayfalar, monkeypatch, *ek):
     def sahte_tara(*a, **k):
         return _GERCEK_TARA(*a, **k, transport=_transport(sayfalar))
     monkeypatch.setattr(ebelediye, "tara", sahte_tara)
+    # Test hızlı kalsın: ilceler.json'dan eklenen belediyelerden yalnız Bursa'dakiler.
+    monkeypatch.setattr(ebelediye, "belediye_listesi",
+                        lambda e, el: {s: k for s, k in _GERCEK_LISTE(e, el).items() if k["il"] == "Bursa"})
     monkeypatch.setattr(asyncio, "sleep", _hemen)
     return ebelediye.main(["--veri-dizini", str(tmp_path / "veri"), "--belediye-listesi", str(liste),
                            "--elle-adresler", str(elle), *ek])
@@ -184,7 +188,10 @@ def test_uctan_uca(tmp_path, monkeypatch):
     assert okunamayan["kestel-belediyesi"]["portal"] == "https://e-belediye.kestel.bel.tr/"
     assert "JavaScript" in okunamayan["kestel-belediyesi"]["neden"]
     tarama = json.loads((veri / "taramalar.json").read_text("utf-8"))[0]
-    assert tarama["ilk_tarama"] and tarama["hata_sayisi"] == 0 and tarama["portalsiz_sayisi"] == 1
+    assert tarama["ilk_tarama"] and tarama["hata_sayisi"] == 0
+    # e-Devlet listesinde olmayan Bursa ilçeleri (ör. Osmangazi) de taranır; portalları bu testte yok.
+    assert "osmangazi-belediyesi" in okunamayan and okunamayan["osmangazi-belediyesi"]["portal"] is None
+    assert tarama["portalsiz_sayisi"] == len([o for o in okunamayan.values() if not o["portal"]])
 
     # İkinci tarama: Yıldırım bir hizmet ekliyor; Nilüfer'in portalı geçici olarak açılmıyor (durumu korunur).
     sayfalar["https://ebelediye.yildirim.bel.tr/online-islemler"] += "<a href='/otopark'>Otopark Aboneliği</a>"
@@ -216,3 +223,152 @@ def test_tek_belediye_taramasi_digerlerini_silmez(tmp_path, monkeypatch):
     durum = json.loads((tmp_path / "veri" / "durum.json").read_text("utf-8"))["belediyeler"]
     assert set(durum) == {"yildirim-belediyesi", "nilufer-belediyesi"}
     assert json.loads((tmp_path / "veri" / "olaylar.json").read_text("utf-8")) == []
+
+
+# --- Yanlış portal adreslerinin elenmesi --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("url, beklenen", [
+    ("https://ebelediye.yildirim.bel.tr/", True),
+    ("https://e-belediye.bursa-yenisehir.bel.tr", True),
+    ("https://online.sungurlu.bel.tr/ebelediye/login.xhtml", True),
+    ("https://www.cesme.bel.tr/e-belediye", True),
+    ("https://www.agli.bel.tr/e-belediye.php", True),
+    ("https://www.hacilar.bel.tr/hizmetler/online-islemler/29/", True),
+    ("https://www.tekirdag.bel.tr", False),                                     # sitenin ana sayfası
+    ("https://www.kizilkaya.bel.tr/evlendirme-hizmetleri/", False),             # 'e-hizmet' kelime içinde
+    ("https://www.bala.bel.tr/taziye-hizmetleri", False),
+    ("https://www.tekke.bel.tr/manset/arac-ve-makine-parkimizi-guclendirmeye-devam-ediyoruz/", False),
+    ("https://www.bandirma.bel.tr/sayfalar/evlendirme-hizmeti-icin-gerekli-belgeler", False),
+])
+def test_portal_adresi_mi(url, beklenen):
+    assert ea.portal_adresi_mi(url) is beklenen
+
+
+def test_alan_adi_belediyenin_mi():
+    assert ea.alan_adi_belediyenin_mi("https://e-belediye.kepez.bel.tr/", "Antalya Kepez Belediyesi", "Antalya")
+    assert ea.alan_adi_belediyenin_mi("https://e-belediye.bursa-yenisehir.bel.tr", "Bursa Yenişehir Belediyesi", "Bursa")
+    assert ea.alan_adi_belediyenin_mi("https://ebelediye.bursa.bel.tr", "Bursa Büyükşehir Belediyesi", "Bursa")
+    assert ea.alan_adi_belediyenin_mi("https://www.bahcelievler.istanbul/e-belediye", "Bahçelievler Belediyesi", "İstanbul")
+    assert ea.alan_adi_belediyenin_mi("https://ebelediyev2.muratpasa-bld.gov.tr", "Muratpaşa Belediyesi", "Antalya")
+    # Başka kurumlar ve başka belediyeler
+    assert not ea.alan_adi_belediyenin_mi("https://www.belediye.gov.tr/", "Hakkari Belediyesi", "Hakkari")
+    assert not ea.alan_adi_belediyenin_mi("https://onlineislem.aski.gov.tr/", "Kızılcahamam Belediyesi", "Ankara")
+    assert not ea.alan_adi_belediyenin_mi("https://ebelediye.yildirim.bel.tr/", "Nilüfer Belediyesi", "Bursa")
+    # Site elle verildiyse alan adında belediyenin adı geçmese de aynı alan adı kabul edilir.
+    assert ea.alan_adi_belediyenin_mi("https://portal.ornek.com/", "Orhaneli Belediyesi", "Bursa", "https://www.ornek.com")
+
+
+@pytest.mark.parametrize("metin", [
+    "01.06.2026 Tarihli Meclis Gündemi İlanı", "ÇEŞME BELEDİYE BAŞKANLIĞINDAN İLAN 03 Nisan 2026",
+    "Alaçatı Ot Festivali’nde ‘Adalet için Açık Mikrofon Forumu’ yapılacak", "15 Eylül 2026 İhale Sonuç İlanı",
+    "Başkan Denizli, CEMR Belgesini imzaladı", "İhale ve Doğrudan Teminler", "Evlendirme Hizmeti için Gerekli Belgeler",
+])
+def test_haber_ve_ilan_basliklari_hizmet_sayilmaz(metin):
+    assert not ea.hizmet_metni_mi(metin, site_ici=True)
+
+
+def test_ayri_portalda_ihale_ve_encumen_hizmettir():
+    assert ea.hizmet_metni_mi("İhaleler") and ea.hizmet_metni_mi("Meclis/Encümen Kararları")
+    assert not ea.hizmet_metni_mi("01.06.2026 Tarihli Meclis Gündemi İlanı")   # tarih her yerde elenir
+
+
+def test_kart_linkinde_baslik_okunur():
+    html = """<a href="/borc"><h4>Borç Ödeme</h4><p>Vergi borcu ve diğer borçlarınızı sorgulayıp ödeme
+      yapabilirsiniz.</p></a><a href="/imar"><span class="card-title">İmar Durumu</span> İmar bilgisine ve harç
+      hesabına erişebilirsiniz.</a>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")] == ["Borç Ödeme", "İmar Durumu"]
+
+
+def test_site_icindeki_portal_sayfasinda_menu_ve_alt_bilgi_okunmaz():
+    html = """<header><a href="/imar-durumu">İmar Durumu</a></header><nav><a href="/cenaze">Cenaze İşlemleri</a></nav>
+      <main><a href="https://ebelediye.x.bel.tr/borc">Borç Sorgulama</a></main>
+      <footer><a href="/nikah">Nikah Başvurusu</a></footer>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://www.x.bel.tr/e-belediye")] == ["Borç Sorgulama"]
+    # Ayrı portal alan adında menü de okunur (portalların hizmet menüsü çoğunlukla <nav> içindedir).
+    assert len(ea.hizmetler(html, "https://ebelediye.x.bel.tr/")) == 4
+
+
+def test_belediye_listesi_edevlette_olmayanlari_ekler():
+    edevlet = {"bursa-yenisehir-belediyesi": {"ad": "Bursa Yenişehir Belediyesi", "il": "Bursa", "tur": "ilce",
+                                              "hizmetler": {}},
+               "kirikkale-belediyesi": {"ad": "Kırıkkale Belediyesi", "il": "Kırıkkale", "tur": "il", "hizmetler": {}}}
+    elle = {"ornek-belde-belediyesi": {"ad": "Örnek Belde Belediyesi", "il": "Bursa", "portal": "https://x.bel.tr"},
+            "yildirim-belediyesi": "https://ebelediye.yildirim.bel.tr/"}
+    liste = ebelediye.belediye_listesi(edevlet, elle)
+    # Diyarbakır Yenişehir e-Devlet'te yok; aynı adlı ilçe başka illerde de olduğu için il önekiyle eklenir.
+    assert liste["diyarbakir-yenisehir-belediyesi"]["ad"] == "Yenişehir Belediyesi"
+    assert liste["diyarbakir-yenisehir-belediyesi"]["il"] == "Diyarbakır"
+    # e-Devlet'teki kayıt iki kez eklenmez; büyükşehir olmayan ilin 'Merkez' ilçesi il belediyesidir.
+    assert sum(1 for k in liste.values() if k["il"] == "Bursa" and "Yenişehir" in k["ad"]) == 1
+    assert not any("merkez" in s for s in liste if s.startswith("kirikkale"))
+    assert liste["bursa-buyuksehir-belediyesi"]["tur"] == "buyuksehir"
+    assert liste["osmangazi-belediyesi"]["tur"] == "ilce"
+    assert liste["ornek-belde-belediyesi"]["tur"] == "belde"
+    assert 1000 <= len(liste) <= 1100
+
+
+def _tek(slug, ad, il, **ek):
+    return {slug: {"ad": ad, "il": il, "tur": "ilce", "hizmetler": {}, **ek}}
+
+
+async def _bul(slug, kayit, sayfalar, elle=None, onceki=None):
+    g = ebelediye.Getirici(4, _transport(sayfalar))
+    try:
+        return await ebelediye.portal_bul(g, slug, kayit, elle or {}, onceki)
+    finally:
+        await g.kapat()
+
+
+def test_sitedeki_haber_linki_portal_sayilmaz(monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    site = """<h1>Tekke Belediyesi</h1>
+      <a href="/manset/e-hizmetler-icin-yeni-donem">e-Hizmetler için yeni dönem</a>"""
+    sayfalar = {"https://www.tekke.bel.tr": site,
+                "https://www.tekke.bel.tr/manset/e-hizmetler-icin-yeni-donem": PORTAL}
+    kayit = _tek("tekke-belediyesi", "Tekke Belediyesi", "Tokat")["tekke-belediyesi"]
+    p = asyncio.run(_bul("tekke-belediyesi", kayit, sayfalar))
+    assert not p.hizmetler and "portal adresine benzemiyor" in p.neden
+
+
+def test_ayni_adli_ilcede_il_adi_aranir(monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    site = "<h1>Kepez Belediyesi</h1><p>Antalya</p><a href='https://e-belediye.kepez.bel.tr/'>e-Belediye</a>"
+    portal = "<a href='/borc'>Borç Sorgulama</a><a href='/odeme'>Online Ödeme</a>"
+    sayfalar = {"https://www.kepez.bel.tr": site, "https://e-belediye.kepez.bel.tr/": portal}
+    antalya = {"ad": "Antalya Kepez Belediyesi", "il": "Antalya", "tur": "ilce", "hizmetler": {}}
+    canakkale = {"ad": "Çanakkale Kepez Belediyesi", "il": "Çanakkale", "tur": "belde", "hizmetler": {}}
+    assert asyncio.run(_bul("antalya-kepez-belediyesi", antalya, sayfalar)).hizmetler
+    # Çanakkale'deki Kepez'e Antalya'nın sitesi/portalı yazılmaz (sitede 'Çanakkale' geçmiyor).
+    p = asyncio.run(_bul("canakkale-kepez-belediyesi", canakkale, sayfalar))
+    assert not p.hizmetler and p.portal is None
+
+
+def test_ayni_portal_iki_belediyede_bulunursa_ikisine_de_yazilmaz(monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    portal = "<p>Hacılar Belediyesi Kayseri Kırıkkale</p><a href='/borc'>Borç Sorgulama</a>"
+    belediyeler = {**_tek("kayseri-hacilar-belediyesi", "Kayseri Hacılar Belediyesi", "Kayseri"),
+                   **_tek("kirikkale-hacilar-belediyesi", "Kırıkkale Hacılar Belediyesi", "Kırıkkale")}
+    sayfalar = {"https://ebelediye.hacilar.bel.tr": portal}
+    sonuc, okunamayan = asyncio.run(ebelediye.tara(belediyeler, {}, {}, 4, "2026-01-01T00:00:00+00:00",
+                                                   transport=_transport(sayfalar)))
+    assert all(b.hizmetler is None for b in sonuc.belediyeler)
+    assert all("aynı portal" in o["neden"] for o in okunamayan)
+    # Elle girilen adres çakışma denetiminden muaftır.
+    sonuc, _ = asyncio.run(ebelediye.tara(belediyeler, {"kayseri-hacilar-belediyesi": "https://ebelediye.hacilar.bel.tr"},
+                                          {}, 4, "2026-01-01T00:00:00+00:00", transport=_transport(sayfalar)))
+    assert {b.slug for b in sonuc.belediyeler if b.hizmetler} == {"kayseri-hacilar-belediyesi"}
+
+
+def test_ayristirici_surumu_degisince_veri_bastan_kurulur(tmp_path, monkeypatch):
+    sayfalar = _sayfalar()
+    veri = tmp_path / "veri"
+    veri.mkdir()
+    eski = {"son_tarama": "x", "ayristirici_surumu": 1, "belediyeler": {"orhaneli-belediyesi": {
+        "ad": "Orhaneli Belediyesi", "il": "Bursa", "tur": "ilce", "url": "https://www.belediye.gov.tr/",
+        "hizmetler": {"haber": {"baslik": "Haber", "url": "https://www.belediye.gov.tr/", "ilk_goruldu": "x"}}}}}
+    (veri / "durum.json").write_text(json.dumps(eski), "utf-8")
+    assert _calistir(tmp_path, sayfalar, monkeypatch) == 0
+    durum = json.loads((veri / "durum.json").read_text("utf-8"))
+    assert durum["ayristirici_surumu"] == ea.AYRISTIRICI_SURUMU
+    assert "orhaneli-belediyesi" not in durum["belediyeler"]
+    assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []

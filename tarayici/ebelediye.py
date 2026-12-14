@@ -1,14 +1,17 @@
 """Belediyelerin e-Belediye portallarını tarar: portalı bul -> hizmetleri oku -> karşılaştır -> kaydet.
 
-Belediye listesi e-Devlet taramasının sonucundan (docs/veri/durum.json) alınır; böylece iki kaynakta da belediyeler
-aynı kısa adla (slug) tutulur ve sitede e-Devlet ile e-Belediye arasında geçiş yapılabilir.
+Belediye listesi: e-Devlet'teki belediyeler (aynı kısa ad / slug ile; sitede iki kaynak arasında geçiş yapılabilir)
++ e-Devlet'te olmayan il ve ilçe belediyeleri (tarayici/ilceler.json) + ebelediye_adresleri.json'a elle eklenenler.
 
 Portal adresi şu sırayla aranır (ilk hizmet okunabilen kullanılır):
   1. tarayici/ebelediye_adresleri.json  (elle girilen adres; null verilirse belediye atlanır)
   2. önceki taramada bulunan adres
   3. e-Devlet'teki "e-Belediye" hizmet sayfasının yönlendirdiği adres
-  4. belediyenin sitesindeki (e-Devlet'te yazan ya da <ad>.bel.tr) "e-Belediye" linki
-  5. ebelediye.<ad>.bel.tr / e-belediye.<ad>.bel.tr (sayfada belediyenin adı geçiyorsa)
+  4. belediyenin sitesindeki "e-Belediye" linki (site: elle girilen > e-Devlet'te yazan > <ad>.bel.tr tahmini)
+  5. ebelediye.<alan> / e-belediye.<alan> / online.<alan> (sayfada belediyenin adı geçiyorsa)
+
+Elle girilmeyen her adres doğrulanır: portala benzemeli, alan adı belediyenin olmalı, aynı adlı başka ilde belediye
+varsa il adı geçmeli. Aynı portal iki belediyede bulunursa hiçbirine yazılmaz.
 
 Çalıştırma:  python -m tarayici.ebelediye [--il bursa]
 """
@@ -21,6 +24,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -86,7 +90,8 @@ class Getirici:
         await self.http.aclose()
 
 
-async def _portali_oku(g: Getirici, url: str) -> PortalSonucu:
+async def _portali_oku(g: Getirici, url: str) -> tuple[PortalSonucu, str]:
+    """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner."""
     son_url, html = await g.getir(url)
     bulunan = {h.anahtar: h for h in ea.hizmetler(html, son_url)}
     for alt in ea.alt_sayfalar(html, son_url):
@@ -101,59 +106,110 @@ async def _portali_oku(g: Getirici, url: str) -> PortalSonucu:
         neden = ("portal JavaScript ile çalışıyor; hizmet listesi sayfada yok" if ea.js_ile_mi(html)
                  else "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)")
     return PortalSonucu(son_url, None, sorted(bulunan.values(), key=lambda h: h.anahtar),
-                        ea.saglayici(html, son_url), neden)
+                        ea.saglayici(html, son_url), neden), html
 
 
 @lru_cache
-def _ilce_sayaci() -> dict[str, int]:
-    """İlçe adı -> kaç ilde bu adda ilçe var ('yenisehir' -> 3)."""
+def _ilce_illeri() -> dict[str, frozenset[str]]:
+    """İlçe adı -> bu adda ilçesi olan iller ('yenisehir' -> {'bursa', 'mersin', 'diyarbakir'})."""
     veri = json.loads((Path(turler.__file__).parent / "ilceler.json").read_text("utf-8"))
-    sayac: dict[str, int] = {}
-    for liste in veri["iller"].values():
-        for ilce in {sadelestir(i) for i in liste}:
-            sayac[ilce] = sayac.get(ilce, 0) + 1
-    return sayac
+    sonuc: dict[str, set[str]] = {}
+    for il, liste in veri["iller"].items():
+        for ilce in liste:
+            sonuc.setdefault(sadelestir(ilce), set()).add(sadelestir(il))
+    return {a: frozenset(i) for a, i in sonuc.items()}
 
 
-def _ilce_adi_birden_cok_ilde(slug: str) -> bool:
-    return _ilce_sayaci().get(sadelestir(slug.removesuffix("-belediyesi").replace("-", " ")), 0) > 1
+def _ayni_adli_var_mi(ad: str, il: str) -> bool:
+    """Bu adda başka ilde de belediye olabilir mi? Başka bir ilde aynı adlı ilçe ya da il varsa evet
+    (Kepez: Antalya'da ilçe, Çanakkale'de belde; Hacılar, Yenişehir, Gölbaşı...)."""
+    cekirdek, il_s = ea.ad_cekirdegi(ad, il), sadelestir(il)
+    baska_ilde_ilce = bool(_ilce_illeri().get(cekirdek, frozenset()) - {il_s})
+    baska_il = cekirdek != il_s and cekirdek in {sadelestir(i) for i in _il_adlari()}
+    return baska_ilde_ilce or baska_il
+
+
+@lru_cache
+def _il_adlari() -> tuple[str, ...]:
+    return tuple(json.loads((Path(turler.__file__).parent / "ilceler.json").read_text("utf-8"))["iller"])
+
+
+def _elle_kayit(deger) -> dict:
+    """ebelediye_adresleri.json değeri: "https://..." | null | {"portal": ..., "site": ..., "ad": ..., "il": ...}."""
+    if isinstance(deger, dict):
+        return deger
+    return {"portal": deger}
 
 
 async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: str | None) -> PortalSonucu:
-    """Belediyenin portalını bulur ve hizmetlerini okur."""
+    """Belediyenin portalını bulur, gerçekten bu belediyeye ait olduğunu doğrular ve hizmetlerini okur.
+
+    Elle girilmeyen her aday adres için:
+      - adres bir portala benzemeli (ayrı alan adı ya da '/e-belediye' gibi bir yol; haber sayfası değil),
+      - alan adı belediyenin olmalı (sitesiyle aynı alan adı ya da alan adında belediyenin adı),
+      - aynı adda başka ilde de belediye varsa (Kepez, Hacılar) portalda ya da sitede il adı geçmeli.
+    """
+    ad, il = kayit["ad"], kayit["il"]
+    ayni_adli = _ayni_adli_var_mi(ad, il)
+    ek = _elle_kayit(elle[slug]) if slug in elle else {}
     denenen: set[str] = set()
     ilk_okunamayan: PortalSonucu | None = None
     hatalar: list[str] = []
+    reddedilen: list[str] = []
 
-    async def dene(url: str | None, kaynak: str) -> PortalSonucu | None:
+    if "portal" in ek and not ek["portal"]:
+        return PortalSonucu(neden="elle devre dışı bırakıldı (ebelediye_adresleri.json)")
+
+    async def sayfa(url: str) -> tuple[str, str] | None:
+        try:
+            return await g.getir(url)
+        except Exception as e:  # noqa: BLE001
+            hatalar.append(str(e))
+            return None
+
+    # Belediyenin resmi sitesi: elle girilen > e-Devlet'te yazan > alan adı tahmini (sayfada belediyenin adı ve
+    # gerekiyorsa il adı geçmeli; yoksa 'kepez.bel.tr' Çanakkale'nin Kepez'i için de kabul edilirdi).
+    site = ek.get("site") or kayit.get("web")
+    site_guvenilir = bool(site)
+    site_sayfa = await sayfa(site) if site else None
+    if not site:
+        for alan in ea.alan_adi_tahminleri(slug, il, kayit.get("tur", "")):
+            s = await sayfa(f"https://www.{alan}")
+            if s and ea.belediye_sayfasi_mi(s[1], ad, il, ayni_adli):
+                site, site_sayfa, site_guvenilir = s[0], s, True
+                break
+
+    async def dene(url: str | None, kaynak: str, dogrula: bool = True) -> PortalSonucu | None:
         nonlocal ilk_okunamayan
         if not url or url.rstrip("/") in denenen:
             return None
         denenen.add(url.rstrip("/"))
+        if dogrula and not ea.portal_adresi_mi(url):
+            reddedilen.append(f"{url}: portal adresine benzemiyor")
+            return None
         try:
-            s = await _portali_oku(g, url)
+            s, html = await _portali_oku(g, url)
         except Exception as e:  # noqa: BLE001
             hatalar.append(str(e))
             return None
+        if dogrula:
+            # Yönlendirmeden sonraki adres de denetlenir (ör. başka kurumun sitesine gidiyorsa).
+            if not ea.alan_adi_belediyenin_mi(s.portal, ad, il, site if site_guvenilir else None):
+                reddedilen.append(f"{s.portal}: alan adı bu belediyenin değil")
+                return None
+            ayni_alan = site_guvenilir and ea.kayitli_alan(ea._host(s.portal)) == ea.kayitli_alan(ea._host(site))
+            if ayni_adli and not ayni_alan and not ea.il_adi_geciyor_mu(html, s.portal, il):
+                reddedilen.append(f"{s.portal}: aynı adlı başka belediyenin portalı olabilir ({il} adı geçmiyor)")
+                return None
         s.kaynak = kaynak
         if s.hizmetler:
             return s
         ilk_okunamayan = ilk_okunamayan or s
         return None
 
-    async def sayfadaki_link(url: str, her_dis_link: bool) -> str | None:
-        try:
-            son_url, html = await g.getir(url)
-        except Exception as e:  # noqa: BLE001
-            hatalar.append(str(e))
-            return None
-        return ea.portal_linki(html, son_url, her_dis_link=her_dis_link)
-
-    if slug in elle:
-        if not elle[slug]:
-            return PortalSonucu(neden="elle devre dışı bırakıldı (ebelediye_adresleri.json)")
-        return await dene(elle[slug], "elle") or ilk_okunamayan or PortalSonucu(
-            elle[slug], "elle", neden=hatalar[-1] if hatalar else "okunamadı")
+    if ek.get("portal"):
+        return await dene(ek["portal"], "elle", dogrula=False) or ilk_okunamayan or PortalSonucu(
+            ek["portal"], "elle", neden=hatalar[-1] if hatalar else "okunamadı")
 
     if s := await dene(onceki, "onceki"):
         return s
@@ -161,33 +217,77 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     # e-Devlet'teki "e-Belediye" hizmeti kurumun portalına yönlendirir.
     for anahtar in EBELEDIYE_HIZMETLERI:
         h = kayit.get("hizmetler", {}).get(anahtar)
-        if h and (s := await dene(await sayfadaki_link(h["url"], True), "e-devlet")):
-            return s
+        if h and (yon := await sayfa(h["url"])):
+            if s := await dene(ea.portal_linki(yon[1], yon[0], her_dis_link=True), "e-devlet"):
+                return s
 
-    tahminler = ea.alan_adi_tahminleri(slug, kayit["il"], kayit.get("tur", ""))
-    siteler = [kayit["web"]] if kayit.get("web") else [f"https://www.{a}" for a in tahminler]
-    for site in siteler:
-        if s := await dene(await sayfadaki_link(site, False), "web-sitesi"):
-            return s
+    if site_sayfa and (s := await dene(ea.portal_linki(site_sayfa[1], site_sayfa[0]), "web-sitesi")):
+        return s
 
-    # Tahmin edilen alt alan adları başka bir belediyeye ait olabilir: sayfada belediyenin adı aranır.
-    il_de = _ilce_adi_birden_cok_ilde(slug) or slug.startswith(sadelestir(kayit["il"]).replace(" ", "") + "-")
-    for alan in tahminler:
-        for onek in ("ebelediye", "e-belediye"):
+    # Alt alan adı tahmini: ebelediye.<alan>, e-belediye.<alan>, online.<alan>. Sayfada belediyenin adı geçmeli.
+    tahmin_denenen: set[str] = set()
+    alanlar = ([ea.kayitli_alan(ea._host(site))] if site else []) + ea.alan_adi_tahminleri(slug, il, kayit.get("tur", ""))
+    for alan in dict.fromkeys(alanlar):
+        for onek in ("ebelediye", "e-belediye", "online"):
             url = f"https://{onek}.{alan}"
-            if url in denenen:
+            if url in denenen or url in tahmin_denenen:
                 continue
-            denenen.add(url)
+            tahmin_denenen.add(url)   # 'denenen'e eklenmez: aşağıdaki dene() aynı adresi okuyabilmeli
             try:
                 son_url, html = await g.getir(url)
             except Exception:  # noqa: BLE001
                 continue
-            if ea.belediye_sayfasi_mi(html, kayit["ad"], kayit["il"], il_de) and (s := await dene(son_url, "tahmin")):
+            if ea.belediye_sayfasi_mi(html, ad, il, ayni_adli and alan != (site and ea.kayitli_alan(ea._host(site)))) \
+                    and (s := await dene(son_url, "tahmin")):
                 return s
 
     if ilk_okunamayan:
         return ilk_okunamayan
+    if reddedilen:
+        return PortalSonucu(neden="bulunan adres(ler) bu belediyeye ait görünmüyor: " + "; ".join(reddedilen[:3]))
     return PortalSonucu(neden="e-Belediye portalı bulunamadı")
+
+
+def _portal_anahtari(url: str) -> str:
+    p = urlsplit(url)
+    return f"{(p.hostname or '').removeprefix('www.')}{p.path.rstrip('/')}".lower()
+
+
+def belediye_listesi(edevlet: dict, elle: dict) -> dict:
+    """Taranacak belediyeler: e-Devlet'teki belediyeler + e-Devlet'te olmayan il/ilçe belediyeleri + elle eklenenler.
+
+    e-Devlet'te sayfası olmayan (ya da e-Belediye hizmeti olmayan) belediyelerin de kendi portalı olabilir
+    (ör. Diyarbakır Yenişehir). İl ve ilçe listesi tarayici/ilceler.json'dan gelir; belde belediyelerinin resmi
+    listesi olmadığı için e-Devlet'te olmayan bir belde ebelediye_adresleri.json'a ad ve il ile eklenebilir.
+    """
+    liste = {s: dict(k) for s, k in edevlet.items()}
+    bilinen = {(sadelestir(k["il"]), ea.ad_cekirdegi(k["ad"], k["il"])) for k in liste.values()}
+    veri = json.loads((Path(turler.__file__).parent / "ilceler.json").read_text("utf-8"))
+    buyuksehirler = set(veri["buyuksehirler"])
+    for il, ilceler in veri["iller"].items():
+        il_s = sadelestir(il)
+        if il in buyuksehirler:
+            adaylar = [(f"{il} Büyükşehir Belediyesi", turler.BUYUKSEHIR, f"{il_s}-buyuksehir-belediyesi")]
+        else:
+            adaylar = [(f"{il} Belediyesi", turler.IL, f"{il_s}-belediyesi")]
+        for ilce in ilceler:
+            if sadelestir(ilce) == "merkez":
+                continue  # büyükşehir olmayan ilde merkez ilçenin belediyesi il belediyesidir
+            c = sadelestir(ilce)
+            ayni = len(_ilce_illeri().get(c, ())) > 1 or (c in {sadelestir(i) for i in veri["iller"]} and c != il_s)
+            slug = f"{il_s}-{c}-belediyesi" if ayni else f"{c}-belediyesi"
+            adaylar.append((f"{ilce} Belediyesi", turler.ILCE, slug.replace(" ", "-")))
+        for ad, tur, slug in adaylar:
+            slug = slug.replace(" ", "-")
+            if (il_s, ea.ad_cekirdegi(ad, il)) in bilinen or slug in liste:
+                continue
+            liste[slug] = {"ad": ad, "il": il, "tur": tur, "hizmetler": {}}
+    for slug, deger in elle.items():
+        k = _elle_kayit(deger)
+        if slug not in liste and k.get("ad") and k.get("il"):
+            liste[slug] = {"ad": k["ad"], "il": k["il"], "tur": k.get("tur") or turler.tur_belirle(k["il"], k["ad"]),
+                           "hizmetler": {}}
+    return liste
 
 
 async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: int,
@@ -204,6 +304,20 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
         sonuclar = await asyncio.gather(*(bir(s, k) for s, k in belediyeler.items()))
     finally:
         await g.kapat()
+
+    # Aynı portal birden çok belediyede bulunduysa (ör. iki ildeki Kepez ya da Hacılar) hangisinin olduğu
+    # bilinemez: otomatik bulunanların hiçbirine yazılmaz, elle doğrulanması için okunamayanlara yazılır.
+    # Portal elle bir belediyeye verildiyse, onu otomatik bulan diğer belediyelere yazılmaz.
+    sahipler: dict[str, list[str]] = {}
+    for slug, _k, p in sonuclar:
+        if p.hizmetler:
+            sahipler.setdefault(_portal_anahtari(p.portal), []).append(slug)
+    for slug, _k, p in sonuclar:
+        diger = [x for x in sahipler.get(_portal_anahtari(p.portal or ""), []) if x != slug] if p.hizmetler else []
+        if diger and p.kaynak != "elle":
+            p.hizmetler = []
+            p.neden = (f"aynı portal başka belediyede de bulundu ({', '.join(diger)}); hangisinin olduğu "
+                       "ebelediye_adresleri.json'a elle yazılmalı")
 
     bel_sonuclari, okunamayanlar = [], []
     for slug, k, p in sonuclar:
@@ -273,17 +387,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--olay-dosyasi", type=Path, help="Bu taramada bulunan değişiklikleri bu dosyaya yaz")
     a = p.parse_args(argv)
 
-    liste = _oku(a.belediye_listesi, {}).get("belediyeler", {})
-    if not liste:
+    edevlet = _oku(a.belediye_listesi, {}).get("belediyeler", {})
+    if not edevlet:
         print(f"Belediye listesi yok ({a.belediye_listesi}); önce e-Devlet taraması yapılmalı.", file=sys.stderr)
         return 1
+    elle = {s: u for s, u in _oku(a.elle_adresler, {}).items() if not s.startswith("_")}
+    liste = belediye_listesi(edevlet, elle)
     if a.il:
         istenen = {sadelestir(i).replace(" ", "-") for i in a.il}
         liste = {s: k for s, k in liste.items() if sadelestir(k["il"]).replace(" ", "-") in istenen}
     if a.belediye:
         liste = {s: k for s, k in liste.items() if s in set(a.belediye)}
-    elle = {s: u for s, u in _oku(a.elle_adresler, {}).items() if not s.startswith("_")}
     durum = _oku(a.veri_dizini / "durum.json", {})
+    if durum.get("belediyeler") and durum.get("ayristirici_surumu") != ea.AYRISTIRICI_SURUMU:
+        # Portal bulma/okuma kuralları değişti: önceki sürümün (yanlış olabilecek) portal adresleri ve hizmet
+        # listeleri taşınmaz; veri yeni kurallarla baştan kurulur (ilk tarama gibi, olay üretilmez).
+        print("Ayrıştırıcı sürümü değişti; e-Belediye verisi yeni kurallarla baştan kuruluyor.", file=sys.stderr)
+        durum = {}
+        for dosya in ("durum.json", "olaylar.json"):
+            (a.veri_dizini / dosya).unlink(missing_ok=True)
 
     baslangic = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     print(f"{len(liste)} belediyenin e-Belediye portalı taranıyor…", file=sys.stderr)

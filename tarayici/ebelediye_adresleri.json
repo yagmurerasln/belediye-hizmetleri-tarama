@@ -1,3 +1,3 @@
 {
- "_aciklama": "e-Belediye portalı otomatik bulunamayan ya da yanlış bulunan belediyeler için elle adres. Anahtar: e-Devlet'teki kısa ad (örn. yildirim-belediyesi). Değer: portal adresi; null verilirse belediye e-Belediye taramasında atlanır. Ayrıntılar: belgeler/ebelediye.md"
+ "_aciklama": "e-Belediye portalı otomatik bulunamayan ya da yanlış bulunan belediyeler için elle adres. Anahtar: e-Devlet'teki kısa ad (örn. yildirim-belediyesi). Değer: portal adresi (metin); null verilirse belediye atlanır. Ayrıca {\"portal\": ..., \"site\": ..., \"ad\": ..., \"il\": ...} biçimi kullanılabilir: 'site' belediyenin resmi sitesidir (portal oradan aranır), 'ad' ve 'il' e-Devlet'te olmayan bir belde belediyesini listeye ekler. Elle girilen portal doğrulanmadan kullanılır. Ayrıntılar: belgeler/ebelediye.md"
 }
