@@ -177,7 +177,8 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, haric: list[dict], basla
         "ilk_tarama": ilk,
         "il_sayisi": len(sonuc.taranan_iller),
         "belediye_sayisi": len(yeni_durum["belediyeler"]),
-        "hizmet_sayisi": sum(len(b["hizmetler"]) for b in yeni_durum["belediyeler"].values()),
+        "hizmet_sayisi": sum(ayristir.hizmet_sayisi(h.get("grup") for h in b["hizmetler"].values())
+                             for b in yeni_durum["belediyeler"].values()),
         "olay_sayisi": len(olaylar),
         "hata_sayisi": len(hatalar),
         "hatalar": hatalar[:200],

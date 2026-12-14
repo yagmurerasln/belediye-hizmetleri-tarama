@@ -38,13 +38,36 @@ def test_belediye_linkleri_sayilari_temizler():
 
 def test_hizmetler_ada_gore_anahtarlanir():
     h = ayristir.hizmetler(oku("yildirim-belediyesi.html"), "yildirim-belediyesi")
-    # Dış siteye giden linkler (CİMER'e giden Bilgi Edinme, kurum sitesi) e-Devlet sayısına girmez.
-    assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "borc-islemleri",
-                                      "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar", "imar-durumu-sorgulama"]
-    assert h[5].baslik == "İmar Durumu Sorgulama"
+    # Hizmet sınıfı taşımayan dış linkler (kurum sitesi) hizmet değildir.
+    assert [x.anahtar for x in h] == ["arsa-metrekare-birim-degeri-sorgulama", "bilgi-edinme-basvurusu-ve-sorgulamasi",
+                                      "borc-islemleri", "borc-islemleri-tuzel-kisi", "e-belediye", "e-imar",
+                                      "imar-durumu-sorgulama"]
+    assert h[6].baslik == "İmar Durumu Sorgulama"
     # Göreli linkler tam adrese çevrilir; belediye önekiyle başlamayan hizmet linkleri de alınır.
-    assert h[1].url == "https://www.turkiye.gov.tr/yildirim-belediyesi-borc-islemleri-v3"
-    assert h[4].url == "https://www.turkiye.gov.tr/e-imar-6403"
+    assert h[2].url == "https://www.turkiye.gov.tr/yildirim-belediyesi-borc-islemleri-v3"
+    assert h[5].url == "https://www.turkiye.gov.tr/e-imar-6403"
+
+
+def test_kimlik_dogrulama_ve_kuruma_ait_hizmetler_gruplanir():
+    h = {x.anahtar: x for x in ayristir.hizmetler(oku("yildirim-belediyesi.html"), "yildirim-belediyesi")}
+    # Adresi hizmet numarasıyla biten hizmetler 'Kimlik Doğrulama Hizmetleri' başlığı altındadır.
+    assert h["e-belediye"].grup == h["e-imar"].grup == ayristir.KIMLIK
+    # Başka siteye giden hizmet linki 'Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler' başlığı altındadır.
+    assert h["bilgi-edinme-basvurusu-ve-sorgulamasi"].grup == ayristir.KURUM
+    assert h["bilgi-edinme-basvurusu-ve-sorgulamasi"].url == "https://www.cimer.gov.tr/?bim=abc"
+    assert h["borc-islemleri"].grup is None
+    assert h["borc-islemleri-tuzel-kisi"].grup is None  # '-v3' gibi sürüm ekleri hizmet numarası değildir
+
+
+@pytest.mark.parametrize("gruplar, beklenen", [
+    ([None, None], 2),
+    ([None, "kimlik", "kimlik", "kimlik"], 2),  # başlık altındaki tüm hizmetler 1 sayılır
+    ([None, "kimlik", "kurum", "kurum"], 3),
+    (["kurum"], 1),
+    ([], 0),
+])
+def test_hizmet_sayisi_gruplari_baslik_basina_bir_sayar(gruplar, beklenen):
+    assert ayristir.hizmet_sayisi(gruplar) == beklenen
 
 
 @pytest.mark.parametrize("baslik, anahtar", [
@@ -91,8 +114,9 @@ def test_il_adi_bul():
 # --- Fark hesabı ------------------------------------------------------------
 
 def sonuc(zaman, hizmetler, il_okundu=True):
+    # Hizmet: (anahtar, ad) ya da gruplu hizmet için (anahtar, ad, grup)
     belediyeler = [fark.BelediyeSonucu(slug, slug.title(), "Bursa", "ilce", f"u/{slug}",
-                                       None if h is None else [Hizmet(a, b, f"u/{a}") for a, b in h])
+                                       None if h is None else [Hizmet(x[0], x[1], f"u/{x[0]}", *x[2:]) for x in h])
                    for slug, h in hizmetler.items()]
     return fark.TaramaSonucu(zaman, {"Bursa"} if il_okundu else set(), belediyeler)
 
@@ -101,6 +125,25 @@ def test_ilk_tarama_olay_uretmez():
     durum, olaylar, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç")]}))
     assert olaylar == []
     assert durum["belediyeler"]["a"]["hizmetler"]["borc"]["ilk_goruldu"] == "t1"
+
+
+def test_hizmet_grubu_kaydedilir_ve_belediye_sayisi_gruplari_bir_sayar():
+    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç"), ("ebel", "e-Belediye", "kimlik")]}))
+    assert d1["belediyeler"]["a"]["hizmetler"]["ebel"]["grup"] == "kimlik"
+    assert "grup" not in d1["belediyeler"]["a"]["hizmetler"]["borc"]
+    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {
+        "a": [("borc", "Borç"), ("ebel", "e-Belediye")],  # grubu kalktıysa kayıttan da silinir
+        "b": [("borc", "Borç"), ("ebel", "e-Belediye", "kimlik"), ("eimar", "e-İmar", "kimlik"),
+              ("cimer", "Bilgi Edinme", "kurum")]}))
+    assert "grup" not in d2["belediyeler"]["a"]["hizmetler"]["ebel"]
+    assert [(o["tur"], o["hizmet_sayisi"]) for o in olaylar] == [("BELEDIYE_EKLENDI", 3)]
+
+
+def test_kuruma_ait_hizmet_eklendi_olarak_bildirilir_ve_grubu_yazilir():
+    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç")]}))
+    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç"), ("cimer", "Bilgi Edinme", "kurum")]}))
+    assert [(o["tur"], o["anahtar"], o.get("grup")) for o in olaylar] == [("HIZMET_EKLENDI", "cimer", "kurum")]
+    assert d2["belediyeler"]["a"]["hizmetler"]["cimer"]["grup"] == "kurum"
 
 
 def test_eklenen_kaldirilan_hizmetler_ve_yazim_farki():
@@ -195,7 +238,9 @@ def test_uctan_uca(sunucu, tmp_path):
     assert set(durum["belediyeler"]) == {"bursa-buyuksehir-belediyesi", "bursa-yenisehir-belediyesi",
                                          "yildirim-belediyesi", "nilufer-belediyesi", "kirikkale-belediyesi"}
     assert durum["belediyeler"]["bursa-yenisehir-belediyesi"]["tur"] == "ilce"
-    assert len(durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]) == 6
+    yildirim = durum["belediyeler"]["yildirim-belediyesi"]["hizmetler"]
+    assert len(yildirim) == 7  # 4 hizmet + 2 kimlik doğrulama + 1 kuruma ait (e-Devlet'te 6 e-hizmet sayılır)
+    assert ayristir.hizmet_sayisi(h.get("grup") for h in yildirim.values()) == 6
     assert durum["belediyeler"]["kirikkale-belediyesi"]["tur"] == "il"
     assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []
     haric = json.loads((veri / "haric_tutulanlar.json").read_text("utf-8"))

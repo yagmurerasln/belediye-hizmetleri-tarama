@@ -23,8 +23,11 @@ Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değiş
   yeni değişiklikler boyanır. Eski renkler gizli `_Son Vurgular` sayfasında saklanır.
 - Değişen her hücreye **tarihli not** eklenir. Tüm değişikliklerin listesi dosyanın sonundaki
   **"Otomatik Güncellemeler"** sayfasında tutulur.
-- e-Devlet'in kendi hizmetleri sayılır. Başka siteye giden **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan
-  Hizmetler"** (örn. CİMER'e giden Bilgi Edinme) e-Devlet'in "N e-hizmet" sayısına girmediği için X verilmez.
+- Hizmet sayılarında **"Kimlik Doğrulama Hizmetleri"** ve **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan
+  Hizmetler"** (örn. CİMER'e giden Bilgi Edinme) başlıklarının altındaki hizmetler tek tek sayılmaz; her başlık
+  toplamda 1 sayılır ([ayrıntılar](veri.md#hizmet-grupları-ve-hizmet-sayısı)).
+- **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler"** e-Devlet'in kendi hizmetleri olmadığı için X verilmez;
+  belediyenin o hizmetin satırındaki hücresi yalnız **açık yeşile boyanır** (not, kayıt ve yeni satır eklenmez).
 - **"EKLENECEK HİZMETLER"** bölümü ve "e-belediye" sayfaları hiç değiştirilmez. "Sorumlu Müdürlük" ve "MİS"
   sütunları da değiştirilmez; yeni eklenen satırlarda bu sütunlar boş kalır.
 - Excel'deki kısaltılmış hizmet adları (örn. "Emlak Ver. Bild. Sureti…") `excel/eslesme.json` ile e-Devlet'teki
