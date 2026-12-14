@@ -1,0 +1,68 @@
+name: e-Belediye taraması
+
+# Belediyelerin kendi e-Belediye portallarını günde bir kez tarar. Belediye listesi e-Devlet taramasından
+# (docs/veri/durum.json) alınır; sonuçlar docs/veri/ebelediye/ altına yazılır. Ayrıntılar: belgeler/ebelediye.md
+on:
+  schedule:
+    - cron: "40 1 * * *"   # 04:40 (Türkiye saati); GitHub gecikmesiyle sabah saatlerinde çalışır
+  workflow_dispatch:
+    inputs:
+      il:
+        description: "Sadece bu il(ler)i tara (boşluk ile ayırın, örn: bursa ankara). Boş = tümü"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+
+# e-Devlet taramasıyla aynı grup: iki iş aynı anda commit/push yapmasın.
+concurrency:
+  group: tarama
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Tara
+        env:
+          IL: ${{ github.event.inputs.il }}
+        run: |
+          ARG=""
+          for i in $IL; do ARG="$ARG --il $i"; done
+          python -m tarayici.ebelediye $ARG
+
+      - name: Sonuçları kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/veri/ebelediye
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "e-Belediye taraması: $(date -u +'%Y-%m-%d %H:%M') UTC"
+            gonderildi=""
+            for bekle in 5 15 30 60; do
+              if git pull --rebase && git push; then gonderildi=1; break; fi
+              echo "Gönderim başarısız; ${bekle} sn sonra yeniden denenecek."
+              sleep "$bekle"
+            done
+            if [ -z "$gonderildi" ]; then
+              git pull --rebase && git push || { echo "::error::Sonuçlar 5 denemede de gönderilemedi."; exit 1; }
+            fi
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null \
+              || echo "Pages derlemesi istenemedi (Pages ayarlı değilse normaldir)."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

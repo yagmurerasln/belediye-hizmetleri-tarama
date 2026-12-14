@@ -24,6 +24,7 @@ class BelediyeSonucu:
     url: str
     hizmetler: list[Hizmet] | None  # None: sayfa okunamadı
     hata: str | None = None
+    ek: dict = field(default_factory=dict)  # kayda olduğu gibi yazılan ek alanlar (örn. web sitesi, portal yazılımı)
 
 
 @dataclass
@@ -45,14 +46,15 @@ def yazim_farki_mi(olay: dict) -> bool:
             and sadelestir(olay.get("eski", "")) == sadelestir(olay.get("yeni", "")))
 
 
-def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dict]]:
+def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) -> tuple[dict, list[dict], list[dict]]:
     """Durumu günceller. (yeni_durum, olaylar, hatalar) döner.
 
     İlk taramada (durum boşken) olay üretilmez; bu tarama başlangıç noktasıdır.
+    surum: ayrıştırıcı sürümü (e-Devlet ve e-Belediye tarayıcılarının sürümleri ayrıdır).
     """
     ilk_tarama = not durum.get("belediyeler")
     # Ayrıştırıcı değiştiyse hizmet farkları okuma farkıdır, gerçek değişiklik değildir.
-    yeniden_baz = not ilk_tarama and durum.get("ayristirici_surumu", AYRISTIRICI_SURUMU) != AYRISTIRICI_SURUMU
+    yeniden_baz = not ilk_tarama and durum.get("ayristirici_surumu", surum) != surum
     eski = durum.get("belediyeler", {})
     yeni = {slug: dict(b) for slug, b in eski.items()}
     olaylar: list[dict] = []
@@ -74,7 +76,7 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
 
         if onceki_kayit is None:
             yeni[b.slug] = {
-                "ad": b.ad, "il": b.il, "tur": b.tur, "url": b.url,
+                "ad": b.ad, "il": b.il, "tur": b.tur, "url": b.url, **b.ek,
                 "ilk_goruldu": z, "son_basarili_tarama": z,
                 "hizmetler": {h.anahtar: {"baslik": h.baslik, "url": h.url, "ilk_goruldu": z}
                               for h in b.hizmetler},
@@ -120,7 +122,7 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
                                      anahtar=anahtar, baslik=e["baslik"], url=e["url"],
                                      ilk_goruldu=e.get("ilk_goruldu")))
 
-        kayit = {**onceki_kayit, "ad": b.ad, "il": b.il, "tur": b.tur, "url": b.url,
+        kayit = {**onceki_kayit, "ad": b.ad, "il": b.il, "tur": b.tur, "url": b.url, **b.ek,
                  "son_basarili_tarama": z, "hizmetler": yeni_hizmetler}
         kayit.pop("son_hata", None)
         yeni[b.slug] = kayit
@@ -135,5 +137,5 @@ def uygula(durum: dict, sonuc: TaramaSonucu) -> tuple[dict, list[dict], list[dic
 
     if yeniden_baz:
         olaylar = [o for o in olaylar if not o["tur"].startswith("HIZMET_")]
-    return ({"son_tarama": z, "ayristirici_surumu": AYRISTIRICI_SURUMU, "belediyeler": dict(sorted(yeni.items()))},
+    return ({"son_tarama": z, "ayristirici_surumu": surum, "belediyeler": dict(sorted(yeni.items()))},
             olaylar, hatalar)

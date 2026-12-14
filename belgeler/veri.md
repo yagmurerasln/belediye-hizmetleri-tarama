@@ -6,10 +6,11 @@ zamanda verinin tam yedeğidir.
 
 | Dosya | İçerik |
 |---|---|
-| `durum.json` | Her belediyenin güncel hizmet listesi ve her hizmetin ilk görülme zamanı |
+| `durum.json` | Her belediyenin güncel hizmet listesi, her hizmetin ilk görülme zamanı ve (e-Devlet sayfasında yazıyorsa) internet sitesi (`web`) |
 | `olaylar.json` | Tüm değişiklikler (yeniden eskiye): `HIZMET_EKLENDI`, `HIZMET_KALDIRILDI`, `HIZMET_ADI_DEGISTI`, `BELEDIYE_EKLENDI`, `BELEDIYE_CIKARILDI` |
 | `taramalar.json` | Tarama geçmişi, sayılar ve hatalar (son 365 tarama) |
 | `haric_tutulanlar.json` | Belde olduğu için taranmayan belediyeler (yalnız `--belde-haric` ile çalıştırılınca dolar; varsayılan olarak boştur) |
+| `ebelediye/` | e-Belediye portal taramasının dosyaları ([ayrıntılar](ebelediye.md)) |
 | `adresler.json` | İl il belediye adres sözlüğü: il, ilçe ve belde belediyelerinin "Tüm Hizmetler" adresleri |
 
 ## Hizmet eşleştirme

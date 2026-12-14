@@ -2,7 +2,7 @@
 PYTHON ?= python3
 IL ?= bursa
 
-.PHONY: yardim kur test lint duzelt tara tara-hepsi site
+.PHONY: yardim kur test lint duzelt tara tara-hepsi ebelediye site
 
 yardim: ## Komutları listeler
 	@grep -E "^[a-z-]+:.*## " $(MAKEFILE_LIST) | awk -F ":.*## " '{printf "  %-12s %s\n", $$1, $$2}'
@@ -24,6 +24,9 @@ tara: ## Tek il için deneme taraması (örn. make tara IL=ankara); sonuç .yere
 
 tara-hepsi: ## Tüm illerin deneme taraması; sonuç .yerel-veri/ altına yazılır
 	$(PYTHON) -m tarayici --veri-dizini .yerel-veri
+
+ebelediye: ## Tek il için e-Belediye portal taraması (örn. make ebelediye IL=bursa); sonuç .yerel-veri/ebelediye/ altına yazılır
+	$(PYTHON) -m tarayici.ebelediye --veri-dizini .yerel-veri/ebelediye --il $(IL)
 
 site: ## Siteyi yerelde açar: http://localhost:8000
 	$(PYTHON) -m http.server -d docs 8000

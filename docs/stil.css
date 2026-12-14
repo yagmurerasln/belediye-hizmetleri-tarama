@@ -132,6 +132,19 @@ kbd { font: inherit; }
 
 .tuval { min-width: 0; display: flex; flex-direction: column; }
 main.kap { width: 100%; max-width: 1240px; padding: 32px 40px 48px; outline: none; flex: 1 0 auto; }
+/* Veri kaynağı seçimi (e-Devlet / e-Belediye): tüm sayfaların üstünde, her ekran boyutunda görünür. */
+.kaynak-cubugu { max-width: 1240px; width: 100%; padding: 20px 40px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kaynak-sec { display: inline-flex; gap: 2px; padding: 3px; background: var(--ikincil); border-radius: var(--r-kontrol); }
+.kaynak-sec button { font: inherit; font-size: .9375rem; font-weight: 500; min-height: 34px; padding: 0 16px; border: 0; border-radius: 4px;
+  background: none; color: var(--soluk); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.kaynak-sec button[aria-pressed="true"] { background: var(--kart); color: var(--metin); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+@media (hover: hover) { .kaynak-sec button[aria-pressed="false"]:hover { color: var(--metin); } }
+.kaynak-sec button:focus-visible { outline: 3px solid var(--odak); outline-offset: 1px; }
+.kaynak-aciklama { font-size: .8125rem; color: var(--soluk); }
+.kaynak-cubugu + #tarama-durumu + main.kap { padding-top: 20px; }
+.portal-bilgi { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -8px 0 16px; font-size: .875rem; color: var(--soluk); }
+.portal-bilgi b { color: var(--metin); font-weight: 500; }
+.kirp { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #tarama-durumu { max-width: 1240px; padding: 0 40px; }
 #tarama-durumu:empty { display: none; }
 .alt { max-width: 1240px; width: 100%; padding: 24px 40px 32px; color: var(--soluk); font-size: .8125rem; border-top: 1px solid var(--cizgi); }
@@ -395,11 +408,14 @@ mark { background: var(--isaret); color: inherit; border-radius: 2px; padding: 0
   .yan.acik .menu a { min-height: 48px; font-size: 1.0625rem; }
   .yan.acik .yan-alt { display: grid; }
   main.kap { padding: 24px 24px 40px; }
-  #tarama-durumu, .alt { padding-left: 24px; padding-right: 24px; }
+  #tarama-durumu, .alt, .kaynak-cubugu { padding-left: 24px; padding-right: 24px; }
 }
 @media (max-width: 640px) {
   main.kap { padding: 20px 16px 32px; }
-  #tarama-durumu, .alt { padding-left: 16px; padding-right: 16px; }
+  #tarama-durumu, .alt, .kaynak-cubugu { padding-left: 16px; padding-right: 16px; }
+  .kaynak-cubugu { padding-top: 16px; }
+  .kaynak-sec { width: 100%; }
+  .kaynak-sec button { flex: 1; min-height: 44px; }
   h1 { font-size: 1.375rem; }
   .kart { padding: 16px; }
   .ozet { grid-template-columns: repeat(2, minmax(0, 1fr)); }

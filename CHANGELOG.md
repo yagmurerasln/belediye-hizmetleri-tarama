@@ -6,6 +6,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- e-Belediye taraması (`python -m tarayici.ebelediye`, `e-Belediye taraması` iş akışı): belediyelerin kendi
+  e-Belediye portalları bulunur, hizmetleri okunur ve değişiklikler `docs/veri/ebelediye/` altına kaydedilir.
+  Ayrıntılar: `belgeler/ebelediye.md`.
+- Sitede **e-Devlet / e-Belediye** kaynak seçimi: tüm sorgulama ekranları seçili kaynağın verisiyle çalışır.
+  e-Belediye'de belediye listesinde portal yazılımı süzgeci ve hizmetleri okunamayan belediyeler tablosu var.
+- e-Devlet taraması belediyenin internet sitesi adresini (`web`) de kaydediyor.
 - Organizasyona taşıma rehberi (`belgeler/tasima.md`).
 - `pyproject.toml`, `Makefile`, `.editorconfig`, `.gitattributes`.
 - `ruff` kod denetimi ve Testler iş akışında ayrı denetim adımı.

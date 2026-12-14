@@ -81,8 +81,9 @@ async def _belediye_tara(ist: Istemci, slug: str, ad: str, il: str) -> fark.Bele
     except Exception as e:  # noqa: BLE001 - her türlü hata kaydedilip tarama sürmeli
         return fark.BelediyeSonucu(slug, ad or slug, il, turler.tur_belirle(il, ad or slug), url, None, str(e))
     ad = ad or ayristir.belediye_adi(html) or slug.replace("-", " ").title()
+    web = ayristir.belediye_web_sitesi(html)
     return fark.BelediyeSonucu(slug, ad, il, turler.tur_belirle(il, ad), url,
-                               ayristir.hizmetler(html, slug))
+                               ayristir.hizmetler(html, slug), ek={"web": web} if web else {})
 
 
 async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, bekleme: float,
