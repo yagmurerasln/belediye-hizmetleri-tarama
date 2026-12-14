@@ -1,0 +1,16 @@
+[
+ {
+  "baslangic": "2026-12-14T08:22:57+00:00",
+  "bitis": "2026-12-14T08:34:21+00:00",
+  "ilk_tarama": true,
+  "il_sayisi": 81,
+  "belediye_sayisi": 264,
+  "hizmet_sayisi": 3956,
+  "olay_sayisi": 0,
+  "hata_sayisi": 0,
+  "hatalar": [],
+  "taranan_belediye_sayisi": 564,
+  "portalsiz_sayisi": 217,
+  "okunamayan_portal_sayisi": 83
+ }
+]

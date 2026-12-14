@@ -1,0 +1,2702 @@
+[
+ {
+  "belediye": "ceyhan-belediyesi",
+  "ad": "Ceyhan Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "cukurova-belediyesi",
+  "ad": "Çukurova Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karatas-belediyesi",
+  "ad": "Karataş Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kozan-belediyesi",
+  "ad": "Kozan Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": "https://ebelediye.kozan.bel.tr/page/AnaSayfa",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "pozanti-belediyesi",
+  "ad": "Pozantı Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.pozanti.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "tufanbeyli-belediyesi",
+  "ad": "Tufanbeyli Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.tufanbeyli.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "yuregir-belediyesi",
+  "ad": "Yüreğir Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "besni-belediyesi",
+  "ad": "Besni Belediyesi",
+  "il": "Adıyaman",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kahta-belediyesi",
+  "ad": "Kahta Belediyesi",
+  "il": "Adıyaman",
+  "tur": "ilce",
+  "portal": "https://online.kahta.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "afyonkarahisar-belediyesi",
+  "ad": "Afyonkarahisar Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "cay-belediyesi",
+  "ad": "Çay Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "ilce",
+  "portal": "https://online.cay.bel.tr/page/AnaSayfa",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "emirdag-belediyesi",
+  "ad": "Emirdağ Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "haydarli-belediyesi",
+  "ad": "Haydarlı Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "iscehisar-belediyesi",
+  "ad": "İscehisar Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sandikli-belediyesi",
+  "ad": "Sandıklı Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tasoluk-belediyesi",
+  "ad": "Taşoluk Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tinaztepe-belediyesi",
+  "ad": "Tınaztepe Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "agri-belediyesi",
+  "ad": "Ağrı Belediyesi",
+  "il": "Ağrı",
+  "tur": "il",
+  "portal": "https://ebelediye.agri.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "hamur-belediyesi",
+  "ad": "Hamur Belediyesi",
+  "il": "Ağrı",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "aksaray-belediyesi",
+  "ad": "Aksaray Belediyesi",
+  "il": "Aksaray",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ziyaret-belediyesi",
+  "ad": "Ziyaret Belediyesi",
+  "il": "Amasya",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ankara-buyuksehir-belediyesi",
+  "ad": "Ankara Büyükşehir Belediyesi",
+  "il": "Ankara",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kalecik-belediyesi",
+  "ad": "Kalecik Belediyesi",
+  "il": "Ankara",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kecioren-belediyesi",
+  "ad": "Keçiören Belediyesi",
+  "il": "Ankara",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sincan-belediyesi",
+  "ad": "Sincan Belediyesi",
+  "il": "Ankara",
+  "tur": "ilce",
+  "portal": "https://ebelediye.sincan.bel.tr/ResponsiveBootStrap/SicilAramaResponsive.aspx",
+  "saglayici": "Ulakbel",
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "yenimahalle-belediyesi",
+  "ad": "Yenimahalle Belediyesi",
+  "il": "Ankara",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "akseki-belediyesi",
+  "ad": "Akseki Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "antalya-aksu-belediyesi",
+  "ad": "Antalya Aksu Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "antalya-kumluca-belediyesi",
+  "ad": "Antalya Kumluca Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "konyaalti-belediyesi",
+  "ad": "Konyaaltı Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "korkuteli-belediyesi",
+  "ad": "Korkuteli Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.korkuteli.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "serik-belediyesi",
+  "ad": "Serik Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "artvin-belediyesi",
+  "ad": "Artvin Belediyesi",
+  "il": "Artvin",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "artvin-kemalpasa-belediyesi",
+  "ad": "Artvin Kemalpaşa Belediyesi",
+  "il": "Artvin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "hopa-belediyesi",
+  "ad": "Hopa Belediyesi",
+  "il": "Artvin",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.hopa.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "aydin-buyuksehir-belediyesi",
+  "ad": "Aydın Büyükşehir Belediyesi",
+  "il": "Aydın",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bozdogan-belediyesi",
+  "ad": "Bozdoğan Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.bozdogan.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "buharkent-belediyesi",
+  "ad": "Buharkent Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "didim-belediyesi",
+  "ad": "Didim Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "efeler-belediyesi",
+  "ad": "Efeler Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": "https://ebelediye.efeler.bel.tr/anasayfa",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "karpuzlu-belediyesi",
+  "ad": "Karpuzlu Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.karpuzlu.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kuyucak-belediyesi",
+  "ad": "Kuyucak Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.kuyucak.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "soke-belediyesi",
+  "ad": "Söke Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": "https://ebelediye.soke.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "sultanhisar-belediyesi",
+  "ad": "Sultanhisar Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "altieylul-belediyesi",
+  "ad": "Altıeylül Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.altieylul.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "ayvalik-belediyesi",
+  "ad": "Ayvalık Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "burhaniye-belediyesi",
+  "ad": "Burhaniye Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": "https://ebelediye.burhaniye.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "gonen-belediyesi",
+  "ad": "Gönen Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ivrindi-belediyesi",
+  "ad": "İvrindi Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karesi-belediyesi",
+  "ad": "Karesi Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "manyas-belediyesi",
+  "ad": "Manyas Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "susurluk-belediyesi",
+  "ad": "Susurluk Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kozcagiz-belediyesi",
+  "ad": "Kozcağız Belediyesi",
+  "il": "Bartın",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bilecik-sogut-belediyesi",
+  "ad": "Bilecik Söğüt Belediyesi",
+  "il": "Bilecik",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bingol-belediyesi",
+  "ad": "Bingöl Belediyesi",
+  "il": "Bingöl",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bitlis-belediyesi",
+  "ad": "Bitlis Belediyesi",
+  "il": "Bitlis",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tatvan-belediyesi",
+  "ad": "Tatvan Belediyesi",
+  "il": "Bitlis",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bolu-belediyesi",
+  "ad": "Bolu Belediyesi",
+  "il": "Bolu",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yenicaga-belediyesi",
+  "ad": "Yeniçağa Belediyesi",
+  "il": "Bolu",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "burdur-belediyesi",
+  "ad": "Burdur Belediyesi",
+  "il": "Burdur",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karamanli-belediyesi",
+  "ad": "Karamanlı Belediyesi",
+  "il": "Burdur",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karacabey-belediyesi",
+  "ad": "Karacabey Belediyesi",
+  "il": "Bursa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kestel-belediyesi",
+  "ad": "Kestel Belediyesi",
+  "il": "Bursa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "biga-belediyesi",
+  "ad": "Biga Belediyesi",
+  "il": "Çanakkale",
+  "tur": "ilce",
+  "portal": "https://ebelediye.biga.bel.tr/",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "can-belediyesi",
+  "ad": "Çan Belediyesi",
+  "il": "Çanakkale",
+  "tur": "ilce",
+  "portal": "https://e-belediye.can.bel.tr/page/AnaSayfa",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "ezine-belediyesi",
+  "ad": "Ezine Belediyesi",
+  "il": "Çanakkale",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "geyikli-belediyesi",
+  "ad": "Geyikli Belediyesi",
+  "il": "Çanakkale",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "cankiri-belediyesi",
+  "ad": "Çankırı Belediyesi",
+  "il": "Çankırı",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "corum-belediyesi",
+  "ad": "Çorum Belediyesi",
+  "il": "Çorum",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "osmancik-belediyesi",
+  "ad": "Osmancık Belediyesi",
+  "il": "Çorum",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "pamukkale-belediyesi",
+  "ad": "Pamukkale Belediyesi",
+  "il": "Denizli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "baglar-belediyesi",
+  "ad": "Bağlar Belediyesi",
+  "il": "Diyarbakır",
+  "tur": "ilce",
+  "portal": "https://ebelediye.baglar.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "dicle-belediyesi",
+  "ad": "Dicle Belediyesi",
+  "il": "Diyarbakır",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sur-belediyesi",
+  "ad": "Sur Belediyesi",
+  "il": "Diyarbakır",
+  "tur": "ilce",
+  "portal": "http://ebelediye.sur.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "akcakoca-belediyesi",
+  "ad": "Akçakoca Belediyesi",
+  "il": "Düzce",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "beykoy-belediyesi",
+  "ad": "Beyköy Belediyesi",
+  "il": "Düzce",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "cumayeri-belediyesi",
+  "ad": "Cumayeri Belediyesi",
+  "il": "Düzce",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "duzce-belediyesi",
+  "ad": "Düzce Belediyesi",
+  "il": "Düzce",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "gumusova-belediyesi",
+  "ad": "Gümüşova Belediyesi",
+  "il": "Düzce",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "edirne-belediyesi",
+  "ad": "Edirne Belediyesi",
+  "il": "Edirne",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ipsala-belediyesi",
+  "ad": "İpsala Belediyesi",
+  "il": "Edirne",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.ipsala.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kesan-belediyesi",
+  "ad": "Keşan Belediyesi",
+  "il": "Edirne",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "uzunkopru-belediyesi",
+  "ad": "Uzunköprü Belediyesi",
+  "il": "Edirne",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "baskil-belediyesi",
+  "ad": "Baskil Belediyesi",
+  "il": "Elazığ",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "elazig-belediyesi",
+  "ad": "Elazığ Belediyesi",
+  "il": "Elazığ",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "cayirli-belediyesi",
+  "ad": "Çayırlı Belediyesi",
+  "il": "Erzincan",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "erzincan-belediyesi",
+  "ad": "Erzincan Belediyesi",
+  "il": "Erzincan",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "askale-belediyesi",
+  "ad": "Aşkale Belediyesi",
+  "il": "Erzurum",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yakutiye-belediyesi",
+  "ad": "Yakutiye Belediyesi",
+  "il": "Erzurum",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "cifteler-belediyesi",
+  "ad": "Çifteler Belediyesi",
+  "il": "Eskişehir",
+  "tur": "ilce",
+  "portal": "https://e-belediye.cifteler.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "eskisehir-buyuksehir-belediyesi",
+  "ad": "Eskişehir Büyükşehir Belediyesi",
+  "il": "Eskişehir",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "odunpazari-belediyesi",
+  "ad": "Odunpazarı Belediyesi",
+  "il": "Eskişehir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "nizip-belediyesi",
+  "ad": "Nizip Belediyesi",
+  "il": "Gaziantep",
+  "tur": "ilce",
+  "portal": "https://ebelediye.nizip.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "nurdagi-belediyesi",
+  "ad": "Nurdağı Belediyesi",
+  "il": "Gaziantep",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "oguzeli-belediyesi",
+  "ad": "Oğuzeli Belediyesi",
+  "il": "Gaziantep",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.oguzeli.bel.tr/#/modules/ortak/borclar",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "sehitkamil-belediyesi",
+  "ad": "Şehitkamil Belediyesi",
+  "il": "Gaziantep",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kesap-belediyesi",
+  "ad": "Keşap Belediyesi",
+  "il": "Giresun",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "arzularkabakoy-belediyesi",
+  "ad": "Arzularkabaköy Belediyesi",
+  "il": "Gümüşhane",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "altinozu-belediyesi",
+  "ad": "Altınözü Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.altinozu.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "antakya-belediyesi",
+  "ad": "Antakya Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "arsuz-belediyesi",
+  "ad": "Arsuz Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "belen-belediyesi",
+  "ad": "Belen Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "defne-belediyesi",
+  "ad": "Defne Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.defne.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "hassa-belediyesi",
+  "ad": "Hassa Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "iskenderun-belediyesi",
+  "ad": "İskenderun Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kumlu-belediyesi",
+  "ad": "Kumlu Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.kumlu.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "samandag-belediyesi",
+  "ad": "Samandağ Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yayladagi-belediyesi",
+  "ad": "Yayladağı Belediyesi",
+  "il": "Hatay",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "egirdir-belediyesi",
+  "ad": "Eğirdir Belediyesi",
+  "il": "Isparta",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "isparta-belediyesi",
+  "ad": "Isparta Belediyesi",
+  "il": "Isparta",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "isparta-gonen-belediyesi",
+  "ad": "Isparta Gönen Belediyesi",
+  "il": "Isparta",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kuleonu-belediyesi",
+  "ad": "Kuleönü Belediyesi",
+  "il": "Isparta",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bagcilar-belediyesi",
+  "ad": "Bağcılar Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "basaksehir-belediyesi",
+  "ad": "Başakşehir Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bayrampasa-belediyesi",
+  "ad": "Bayrampaşa Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "buyukcekmece-belediyesi",
+  "ad": "Büyükçekmece Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "catalca-belediyesi",
+  "ad": "Çatalca Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": "https://ebld.catalca.bel.tr/ebelediye",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "cekmekoy-belediyesi",
+  "ad": "Çekmeköy Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "esenler-belediyesi",
+  "ad": "Esenler Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "eyupsultan-belediyesi",
+  "ad": "Eyüpsultan Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "gaziosmanpasa-belediyesi",
+  "ad": "Gaziosmanpaşa Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "gungoren-belediyesi",
+  "ad": "Güngören Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "istanbul-buyuksehir-belediyesi",
+  "ad": "İstanbul Büyükşehir Belediyesi",
+  "il": "İstanbul",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kadikoy-belediyesi",
+  "ad": "Kadıköy Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": "https://eybs.kadikoy.bel.tr/ebelediye",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "maltepe-belediyesi",
+  "ad": "Maltepe Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": "https://ebys.maltepe.bel.tr/ebelediye",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "pendik-belediyesi",
+  "ad": "Pendik Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sancaktepe-belediyesi",
+  "ad": "Sancaktepe Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sariyer-belediyesi",
+  "ad": "Sarıyer Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "silivri-belediyesi",
+  "ad": "Silivri Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": "https://ebys.silivri.bel.tr/ebelediye",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "sisli-belediyesi",
+  "ad": "Şişli Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sultangazi-belediyesi",
+  "ad": "Sultangazi Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tuzla-belediyesi",
+  "ad": "Tuzla Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "uskudar-belediyesi",
+  "ad": "Üsküdar Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": "https://ebelediye.uskudar.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "zeytinburnu-belediyesi",
+  "ad": "Zeytinburnu Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "balcova-belediyesi",
+  "ad": "Balçova Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://www.balcova.bel.tr/e-belediye",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "beydag-belediyesi",
+  "ad": "Beydağ Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.beydag.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "cigli-belediyesi",
+  "ad": "Çiğli Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "dikili-belediyesi",
+  "ad": "Dikili Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "gaziemir-belediyesi",
+  "ad": "Gaziemir Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "guzelbahce-belediyesi",
+  "ad": "Güzelbahçe Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.guzelbahce.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "karabaglar-belediyesi",
+  "ad": "Karabağlar Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karaburun-belediyesi",
+  "ad": "Karaburun Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kemalpasa-belediyesi",
+  "ad": "Kemalpaşa Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kinik-belediyesi",
+  "ad": "Kınık Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.kinik.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "konak-belediyesi",
+  "ad": "Konak Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "menemen-belediyesi",
+  "ad": "Menemen Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.menemen.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "narlidere-belediyesi",
+  "ad": "Narlıdere Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "odemis-belediyesi",
+  "ad": "Ödemiş Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://ebelediye.odemis.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "selcuk-belediyesi",
+  "ad": "Selçuk Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://ebelediye.selcuk.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "tire-belediyesi",
+  "ad": "Tire Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "torbali-belediyesi",
+  "ad": "Torbalı Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "afsin-belediyesi",
+  "ad": "Afşin Belediyesi",
+  "il": "Kahramanmaraş",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "dulkadiroglu-belediyesi",
+  "ad": "Dulkadiroğlu Belediyesi",
+  "il": "Kahramanmaraş",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "goksun-belediyesi",
+  "ad": "Göksun Belediyesi",
+  "il": "Kahramanmaraş",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "onikisubat-belediyesi",
+  "ad": "Onikişubat Belediyesi",
+  "il": "Kahramanmaraş",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "pazarcik-belediyesi",
+  "ad": "Pazarcık Belediyesi",
+  "il": "Kahramanmaraş",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.pazarcik.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "turkoglu-belediyesi",
+  "ad": "Türkoğlu Belediyesi",
+  "il": "Kahramanmaraş",
+  "tur": "ilce",
+  "portal": "https://ebelediye.turkoglu.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "eskipazar-belediyesi",
+  "ad": "Eskipazar Belediyesi",
+  "il": "Karabük",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "akcasehir-belediyesi",
+  "ad": "Akçaşehir Belediyesi",
+  "il": "Karaman",
+  "tur": "belde",
+  "portal": "https://e-hizmet.akcasehir.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "ayranci-belediyesi",
+  "ad": "Ayrancı Belediyesi",
+  "il": "Karaman",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "goktepe-belediyesi",
+  "ad": "Göktepe Belediyesi",
+  "il": "Karaman",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "guneyyurt-belediyesi",
+  "ad": "Güneyyurt Belediyesi",
+  "il": "Karaman",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karaman-belediyesi",
+  "ad": "Karaman Belediyesi",
+  "il": "Karaman",
+  "tur": "il",
+  "portal": "https://ebelediyem.karaman.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "kazimkarabekir-belediyesi",
+  "ad": "Kazımkarabekir Belediyesi",
+  "il": "Karaman",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sariveliler-belediyesi",
+  "ad": "Sarıveliler Belediyesi",
+  "il": "Karaman",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "suduragi-belediyesi",
+  "ad": "Sudurağı Belediyesi",
+  "il": "Karaman",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "abana-belediyesi",
+  "ad": "Abana Belediyesi",
+  "il": "Kastamonu",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.abana.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "arac-belediyesi",
+  "ad": "Araç Belediyesi",
+  "il": "Kastamonu",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "cide-belediyesi",
+  "ad": "Cide Belediyesi",
+  "il": "Kastamonu",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.cide.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "tosya-belediyesi",
+  "ad": "Tosya Belediyesi",
+  "il": "Kastamonu",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "develi-belediyesi",
+  "ad": "Develi Belediyesi",
+  "il": "Kayseri",
+  "tur": "ilce",
+  "portal": "https://ebelediye.develi.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kayseri-buyuksehir-belediyesi",
+  "ad": "Kayseri Büyükşehir Belediyesi",
+  "il": "Kayseri",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yahyali-belediyesi",
+  "ad": "Yahyalı Belediyesi",
+  "il": "Kayseri",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yesilhisar-belediyesi",
+  "ad": "Yeşilhisar Belediyesi",
+  "il": "Kayseri",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.yesilhisar.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kilis-belediyesi",
+  "ad": "Kilis Belediyesi",
+  "il": "Kilis",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kirikkale-belediyesi",
+  "ad": "Kırıkkale Belediyesi",
+  "il": "Kırıkkale",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yahsihan-belediyesi",
+  "ad": "Yahşihan Belediyesi",
+  "il": "Kırıkkale",
+  "tur": "ilce",
+  "portal": "https://ebelediye.yahsihan.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "luleburgaz-belediyesi",
+  "ad": "Lüleburgaz Belediyesi",
+  "il": "Kırklareli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "mucur-belediyesi",
+  "ad": "Mucur Belediyesi",
+  "il": "Kırşehir",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.mucur.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "basiskele-belediyesi",
+  "ad": "Başiskele Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "darica-belediyesi",
+  "ad": "Darıca Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": "https://ebys.darica.bel.tr/ebelediye",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "dilovasi-belediyesi",
+  "ad": "Dilovası Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": "https://ebelediye.dilovasi.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "golcuk-belediyesi",
+  "ad": "Gölcük Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "izmit-belediyesi",
+  "ad": "İzmit Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kartepe-belediyesi",
+  "ad": "Kartepe Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kocaeli-buyuksehir-belediyesi",
+  "ad": "Kocaeli Büyükşehir Belediyesi",
+  "il": "Kocaeli",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "korfez-belediyesi",
+  "ad": "Körfez Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "eregli-belediyesi",
+  "ad": "Ereğli Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ilgin-belediyesi",
+  "ad": "Ilgın Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karatay-belediyesi",
+  "ad": "Karatay Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": "https://online.karatay.bel.tr/#/odeme-islemleri/odeme-islemleri",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "konya-buyuksehir-belediyesi",
+  "ad": "Konya Büyükşehir Belediyesi",
+  "il": "Konya",
+  "tur": "buyuksehir",
+  "portal": "https://ebelediye.konya.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "seydisehir-belediyesi",
+  "ad": "Seydişehir Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "gediz-belediyesi",
+  "ad": "Gediz Belediyesi",
+  "il": "Kütahya",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.gediz.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kutahya-belediyesi",
+  "ad": "Kütahya Belediyesi",
+  "il": "Kütahya",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kutahya-tavsanli-belediyesi",
+  "ad": "Kütahya Tavşanlı Belediyesi",
+  "il": "Kütahya",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.tavsanli.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "simav-belediyesi",
+  "ad": "Simav Belediyesi",
+  "il": "Kütahya",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.simav.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "battalgazi-belediyesi",
+  "ad": "Battalgazi Belediyesi",
+  "il": "Malatya",
+  "tur": "ilce",
+  "portal": "https://ebelediye.battalgazi.bel.tr/",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "malatya-buyuksehir-belediyesi",
+  "ad": "Malatya Büyükşehir Belediyesi",
+  "il": "Malatya",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "akhisar-belediyesi",
+  "ad": "Akhisar Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "alasehir-belediyesi",
+  "ad": "Alaşehir Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.alasehir.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kula-belediyesi",
+  "ad": "Kula Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": "https://ebelediye.kula.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "manisa-buyuksehir-belediyesi",
+  "ad": "Manisa Büyükşehir Belediyesi",
+  "il": "Manisa",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "manisa-demirci-belediyesi",
+  "ad": "Manisa Demirci Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sarigol-belediyesi",
+  "ad": "Sarıgöl Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "saruhanli-belediyesi",
+  "ad": "Saruhanlı Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.saruhanli.bel.tr/#/modules/ortak/borclar",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "sehzadeler-belediyesi",
+  "ad": "Şehzadeler Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "soma-belediyesi",
+  "ad": "Soma Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kiziltepe-belediyesi",
+  "ad": "Kızıltepe Belediyesi",
+  "il": "Mardin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "omerli-belediyesi",
+  "ad": "Ömerli Belediyesi",
+  "il": "Mardin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "aydincik-belediyesi",
+  "ad": "Aydıncık Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bozyazi-belediyesi",
+  "ad": "Bozyazı Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "gulnar-belediyesi",
+  "ad": "Gülnar Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.gulnar.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "mersin-yenisehir-belediyesi",
+  "ad": "Mersin Yenişehir Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": "https://ebelediye.yenisehir.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "mezitli-belediyesi",
+  "ad": "Mezitli Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "mut-belediyesi",
+  "ad": "Mut Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.mut.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "toroslar-belediyesi",
+  "ad": "Toroslar Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "fethiye-belediyesi",
+  "ad": "Fethiye Belediyesi",
+  "il": "Muğla",
+  "tur": "ilce",
+  "portal": "https://ebelediye.fethiye.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "marmaris-belediyesi",
+  "ad": "Marmaris Belediyesi",
+  "il": "Muğla",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "milas-belediyesi",
+  "ad": "Milas Belediyesi",
+  "il": "Muğla",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "mugla-buyuksehir-belediyesi",
+  "ad": "Muğla Büyükşehir Belediyesi",
+  "il": "Muğla",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ortaca-belediyesi",
+  "ad": "Ortaca Belediyesi",
+  "il": "Muğla",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ula-belediyesi",
+  "ad": "Ula Belediyesi",
+  "il": "Muğla",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "mus-belediyesi",
+  "ad": "Muş Belediyesi",
+  "il": "Muş",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "derinkuyu-belediyesi",
+  "ad": "Derinkuyu Belediyesi",
+  "il": "Nevşehir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "goreme-belediyesi",
+  "ad": "Göreme Belediyesi",
+  "il": "Nevşehir",
+  "tur": "belde",
+  "portal": "https://e-hizmet.goreme.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kaymakli-belediyesi",
+  "ad": "Kaymaklı Belediyesi",
+  "il": "Nevşehir",
+  "tur": "belde",
+  "portal": "https://e-hizmet.kaymakli.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "nevsehir-belediyesi",
+  "ad": "Nevşehir Belediyesi",
+  "il": "Nevşehir",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "urgup-belediyesi",
+  "ad": "Ürgüp Belediyesi",
+  "il": "Nevşehir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yazihuyuk-belediyesi",
+  "ad": "Yazıhüyük Belediyesi",
+  "il": "Nevşehir",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "edikli-belediyesi",
+  "ad": "Edikli Belediyesi",
+  "il": "Niğde",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "konakli-belediyesi",
+  "ad": "Konaklı Belediyesi",
+  "il": "Niğde",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "nigde-belediyesi",
+  "ad": "Niğde Belediyesi",
+  "il": "Niğde",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "orhanli-belediyesi",
+  "ad": "Orhanlı Belediyesi",
+  "il": "Niğde",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "altinordu-belediyesi",
+  "ad": "Altınordu Belediyesi",
+  "il": "Ordu",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "bahce-belediyesi",
+  "ad": "Bahçe Belediyesi",
+  "il": "Osmaniye",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.bahce.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "duzici-belediyesi",
+  "ad": "Düziçi Belediyesi",
+  "il": "Osmaniye",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ellek-belediyesi",
+  "ad": "Ellek Belediyesi",
+  "il": "Osmaniye",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kadirli-belediyesi",
+  "ad": "Kadirli Belediyesi",
+  "il": "Osmaniye",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "toprakkale-belediyesi",
+  "ad": "Toprakkale Belediyesi",
+  "il": "Osmaniye",
+  "tur": "ilce",
+  "portal": "https://ebelediye.toprakkale.bel.tr/",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "ardesen-belediyesi",
+  "ad": "Ardeşen Belediyesi",
+  "il": "Rize",
+  "tur": "ilce",
+  "portal": "https://ebelediye.ardesen.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "cayeli-belediyesi",
+  "ad": "Çayeli Belediyesi",
+  "il": "Rize",
+  "tur": "ilce",
+  "portal": "http://ebelediye.cayeli.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "rize-belediyesi",
+  "ad": "Rize Belediyesi",
+  "il": "Rize",
+  "tur": "il",
+  "portal": "https://ebelediyem.rize.bel.tr/anasayfa",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "adapazari-belediyesi",
+  "ad": "Adapazarı Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "akyazi-belediyesi",
+  "ad": "Akyazı Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ferizli-belediyesi",
+  "ad": "Ferizli Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "hendek-belediyesi",
+  "ad": "Hendek Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "pamukova-belediyesi",
+  "ad": "Pamukova Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": "http://ebelediye.pamukova.bel.tr/engine/saysis.php?szbrtys=Iy2HLG",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "sakarya-buyuksehir-belediyesi",
+  "ad": "Sakarya Büyükşehir Belediyesi",
+  "il": "Sakarya",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "serdivan-belediyesi",
+  "ad": "Serdivan Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "atakum-belediyesi",
+  "ad": "Atakum Belediyesi",
+  "il": "Samsun",
+  "tur": "ilce",
+  "portal": "https://interaktif.atakum.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "carsamba-belediyesi",
+  "ad": "Çarşamba Belediyesi",
+  "il": "Samsun",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ilkadim-belediyesi",
+  "ad": "İlkadım Belediyesi",
+  "il": "Samsun",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "samsun-buyuksehir-belediyesi",
+  "ad": "Samsun Büyükşehir Belediyesi",
+  "il": "Samsun",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "terme-belediyesi",
+  "ad": "Terme Belediyesi",
+  "il": "Samsun",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.terme.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "yakakent-belediyesi",
+  "ad": "Yakakent Belediyesi",
+  "il": "Samsun",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "haliliye-belediyesi",
+  "ad": "Haliliye Belediyesi",
+  "il": "Şanlıurfa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sanliurfa-buyuksehir-belediyesi",
+  "ad": "Şanlıurfa Büyükşehir Belediyesi",
+  "il": "Şanlıurfa",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "atabagi-belediyesi",
+  "ad": "Atabağı Belediyesi",
+  "il": "Siirt",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tillo-belediyesi",
+  "ad": "Tillo Belediyesi",
+  "il": "Siirt",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "turkeli-belediyesi",
+  "ad": "Türkeli Belediyesi",
+  "il": "Sinop",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "beytussebap-belediyesi",
+  "ad": "Beytüşşebap Belediyesi",
+  "il": "Şırnak",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sirnak-belediyesi",
+  "ad": "Şırnak Belediyesi",
+  "il": "Şırnak",
+  "tur": "il",
+  "portal": "https://online.sirnak.bel.tr/",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "deliilyas-belediyesi",
+  "ad": "Deliilyas Belediyesi",
+  "il": "Sivas",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "gurcayir-belediyesi",
+  "ad": "Gürçayır Belediyesi",
+  "il": "Sivas",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kangal-belediyesi",
+  "ad": "Kangal Belediyesi",
+  "il": "Sivas",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.kangal.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "sarkisla-belediyesi",
+  "ad": "Şarkışla Belediyesi",
+  "il": "Sivas",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sivas-belediyesi",
+  "ad": "Sivas Belediyesi",
+  "il": "Sivas",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ergene-belediyesi",
+  "ad": "Ergene Belediyesi",
+  "il": "Tekirdağ",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kapakli-belediyesi",
+  "ad": "Kapaklı Belediyesi",
+  "il": "Tekirdağ",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "marmaraereglisi-belediyesi",
+  "ad": "Marmaraereğlisi Belediyesi",
+  "il": "Tekirdağ",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "muratli-belediyesi",
+  "ad": "Muratlı Belediyesi",
+  "il": "Tekirdağ",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sarkoy-belediyesi",
+  "ad": "Şarköy Belediyesi",
+  "il": "Tekirdağ",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "suleymanpasa-belediyesi",
+  "ad": "Süleymanpaşa Belediyesi",
+  "il": "Tekirdağ",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "niksar-belediyesi",
+  "ad": "Niksar Belediyesi",
+  "il": "Tokat",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tokat-belediyesi",
+  "ad": "Tokat Belediyesi",
+  "il": "Tokat",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "akcaabat-belediyesi",
+  "ad": "Akçaabat Belediyesi",
+  "il": "Trabzon",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "trabzon-ortahisar-belediyesi",
+  "ad": "Trabzon Ortahisar Belediyesi",
+  "il": "Trabzon",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sivasli-belediyesi",
+  "ad": "Sivaslı Belediyesi",
+  "il": "Uşak",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "usak-belediyesi",
+  "ad": "Uşak Belediyesi",
+  "il": "Uşak",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tusba-belediyesi",
+  "ad": "Tuşba Belediyesi",
+  "il": "Van",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "van-buyuksehir-belediyesi",
+  "ad": "Van Büyükşehir Belediyesi",
+  "il": "Van",
+  "tur": "buyuksehir",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "ciftlikkoy-belediyesi",
+  "ad": "Çiftlikköy Belediyesi",
+  "il": "Yalova",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "esenkoy-belediyesi",
+  "ad": "Esenköy Belediyesi",
+  "il": "Yalova",
+  "tur": "belde",
+  "portal": "https://e-hizmet.esenkoy.bel.tr/#/login?redirectTo=%2Fmodules%2Fortak%2Fborclar",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kaytazdere-belediyesi",
+  "ad": "Kaytazdere Belediyesi",
+  "il": "Yalova",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "koru-belediyesi",
+  "ad": "Koru Belediyesi",
+  "il": "Yalova",
+  "tur": "belde",
+  "portal": "https://e-hizmet.koru.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "tavsanli-belediyesi",
+  "ad": "Tavşanlı Belediyesi",
+  "il": "Yalova",
+  "tur": "belde",
+  "portal": "https://e-hizmet.tavsanli.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "yalova-altinova-belediyesi",
+  "ad": "Yalova Altınova Belediyesi",
+  "il": "Yalova",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yalova-kadikoy-belediyesi",
+  "ad": "Yalova Kadıköy Belediyesi",
+  "il": "Yalova",
+  "tur": "belde",
+  "portal": "https://e-hizmet.yalova-kadikoy.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "yalova-subasi-belediyesi",
+  "ad": "Yalova Subaşı Belediyesi",
+  "il": "Yalova",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yalova-taskopru-belediyesi",
+  "ad": "Yalova Taşköprü Belediyesi",
+  "il": "Yalova",
+  "tur": "belde",
+  "portal": "https://e-hizmet.yalovataskopru.bel.tr/#/login?redirectTo=%2Fmodules%2Fortak%2Fborclar",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "bogazliyan-belediyesi",
+  "ad": "Boğazlıyan Belediyesi",
+  "il": "Yozgat",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.bogazliyan.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "cayiralan-belediyesi",
+  "ad": "Çayıralan Belediyesi",
+  "il": "Yozgat",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sarikaya-belediyesi",
+  "ad": "Sarıkaya Belediyesi",
+  "il": "Yozgat",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sorgun-belediyesi",
+  "ad": "Sorgun Belediyesi",
+  "il": "Yozgat",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yerkoy-belediyesi",
+  "ad": "Yerköy Belediyesi",
+  "il": "Yozgat",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "yozgat-belediyesi",
+  "ad": "Yozgat Belediyesi",
+  "il": "Yozgat",
+  "tur": "il",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "caycuma-belediyesi",
+  "ad": "Çaycuma Belediyesi",
+  "il": "Zonguldak",
+  "tur": "ilce",
+  "portal": "https://ebelediyem.caycuma.bel.tr",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "caydegirmeni-belediyesi",
+  "ad": "Çaydeğirmeni Belediyesi",
+  "il": "Zonguldak",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "karadeniz-eregli-belediyesi",
+  "ad": "Karadeniz Ereğli Belediyesi",
+  "il": "Zonguldak",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "zonguldak-karapinar-belediyesi",
+  "ad": "Zonguldak Karapınar Belediyesi",
+  "il": "Zonguldak",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ }
+]
