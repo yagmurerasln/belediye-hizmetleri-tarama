@@ -4,19 +4,23 @@
 //   1. Tarayıcıda https://detsis.gov.tr/birim/24350161/24350161/<bugünün tarihi> sayfasını açın.
 //   2. F12 → Console sekmesine bu dosyanın tamamını yapıştırıp Enter'a basın.
 //      (Chrome ilk seferde "allow pasting" yazmanızı isteyebilir.)
-//   3. Bitince "detsis_belediyeler.csv" iner. Ayrıca ilk yanıtlar "detsis_ornek.json" olarak iner;
-//      CSV beklenmedik çıkarsa bu dosya yanıtların yapısını görmek için kullanılır.
+//   3. Bitince "detsis_belediyeler.csv" ve yanıt örnekleri ("detsis_ornek.json") iner.
 //
 // DETSİS sunucusu yurt dışı IP adreslerini kabul etmediği için betik tarayıcıda (Türkiye'den) çalışır.
+//
+// API (yetkiliapi.detsis.gov.tr/api/backoffice/unauthorizedaccessdata):
+//   kategorikbirimler/<tarih>/<birimId>?pageSize=&page=  → {page, pageSize, totalCount, data: [birim...]}
+//     birim: birimId, birimAdi, kategoriGrubuMu, birimUavtIlAdi, birimUavtIlceAdi...
+//   birimkunye?birimId=&kilometreTasiTarih=               → birimin künyesi (web adresi burada)
+// 24350161 (Mahalli idareler) → 82150602 "Belediyeler" → belediyeler / belediye grupları.
 
 (async () => {
-  const KOK = 24350161;                       // DETSİS'te belediyelerin listelendiği birim
+  const BELEDIYELER = 82150602;               // DETSİS'te "Belediyeler" birimi
   const TARIH = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
   const API = "https://yetkiliapi.detsis.gov.tr/api/backoffice/unauthorizedaccessdata";
-  const SAYFA_BOYUTLARI = [100, 50, 20, 10, 5, 3];  // sunucu büyük sayfada 500 hatası veriyor; kabul edileni bulur
-  let sayfaBoyutu = null;
+  const SAYFA_BOYUTLARI = [100, 50, 20, 10, 5, 3];  // sunucu büyük sayfada 500 hatası veriyor
   const ESZAMAN = 6;                          // aynı anda en fazla bu kadar istek
-  const ALT_BIRIMLERE_IN = true;              // belediyelerin altındaki belediyeleri de ara (ör. il → ilçe)
+  const ALT_BIRIMLERE_IN = true;              // belediyelerin altında başka belediye var mı diye bak
 
   const ornekler = {};
   async function al(yol, deneme = 4) {
@@ -26,55 +30,16 @@
           headers: { accept: "application/json, text/plain, */*", "accept-version": "v1" },
           credentials: "omit",
         });
-        if (r.status >= 400 && r.status < 600 && r.status !== 429 && r.status !== 503 && deneme === 1) return null;
         if (!r.ok) throw new Error("HTTP " + r.status);
         const j = await r.json();
         const tur = yol.split("?")[0].split("/")[1];
-        if (!ornekler[tur]) ornekler[tur] = { yol, yanit: j };
+        (ornekler[tur] ||= []).length < 5 && ornekler[tur].push({ yol, yanit: structuredClone(j) });
         return j;
       } catch (e) {
-        if (i >= deneme) { console.warn("alınamadı:", yol, e.message); return null; }
-        await new Promise((s) => setTimeout(s, 1000 * i));
+        if (i >= deneme) { if (deneme > 1) console.warn("alınamadı:", yol, e.message); return null; }
+        await new Promise((s) => setTimeout(s, 800 * i));
       }
     }
-  }
-
-  // Yanıtın yapısı bilinmediği için içindeki birim nesnelerini genel olarak bulur:
-  // kimliği ve adı olan, içinde başka nesne listesi olmayan nesneler.
-  const ID_ANAHTAR = /^(birimId|id|detsisNo|birimKodu|kurumId)$/i;
-  const AD_ANAHTAR = /^(birimAdi|birimAd|adi|ad|name|kurumAdi|unvan|birimUnvani)$/i;
-  function birimleriBul(j, cikti = []) {
-    if (Array.isArray(j)) { j.forEach((x) => birimleriBul(x, cikti)); return cikti; }
-    if (!j || typeof j !== "object") return cikti;
-    const anahtarlar = Object.keys(j);
-    const idK = anahtarlar.find((k) => ID_ANAHTAR.test(k) && /^\d+$/.test(String(j[k])));
-    const adK = anahtarlar.find((k) => AD_ANAHTAR.test(k) && typeof j[k] === "string");
-    const listeVar = anahtarlar.some((k) => Array.isArray(j[k]) && j[k].some((x) => x && typeof x === "object"));
-    if (idK && adK && !listeVar) cikti.push({ id: String(j[idK]), ad: j[adK].trim() });
-    anahtarlar.forEach((k) => { if (j[k] && typeof j[k] === "object") birimleriBul(j[k], cikti); });
-    return cikti;
-  }
-  const belediyeMi = (ad) => /belediye/i.test(ad) && !/^belediyeler$/i.test(ad.trim());
-
-  const katYolu = (id, boyut, sayfa) => `/kategorikbirimler/${TARIH}/${id}?pageSize=${boyut}&page=${sayfa}`;
-  async function sayfaBoyutuBul(id) {
-    for (const b of SAYFA_BOYUTLARI) {
-      const j = await al(katYolu(id, b, 1), 1);
-      if (j) { console.log("Kabul edilen sayfa boyutu:", b); return b; }
-      console.log("pageSize", b, "kabul edilmedi");
-    }
-    return null;
-  }
-  async function altBirimler(id) {
-    const bulunan = new Map();
-    for (let sayfa = 1; sayfa <= 2000; sayfa++) {
-      const j = await al(katYolu(id, sayfaBoyutu, sayfa));
-      if (!j) break;
-      const once = bulunan.size;
-      birimleriBul(j).forEach((b) => { if (b.id !== String(id)) bulunan.set(b.id, b); });
-      if (bulunan.size === once) break;      // yeni birim gelmediyse sayfalar bitti
-    }
-    return [...bulunan.values()];
   }
 
   async function havuz(isler, fn) {
@@ -84,29 +49,57 @@
     }));
   }
 
-  console.log("Belediye listesi alınıyor…", TARIH);
-  sayfaBoyutu = await sayfaBoyutuBul(KOK);
-  if (!sayfaBoyutu) {
-    console.error("Sunucu hiçbir sayfa boyutunu kabul etmedi. Sayfadaki 'Belediyeler' bölümünün birim numarasını kontrol edin.");
-    return;
+  const katYolu = (id, boyut, sayfa) => `/kategorikbirimler/${TARIH}/${id}?pageSize=${boyut}&page=${sayfa}`;
+  let boyut = null;
+  for (const b of SAYFA_BOYUTLARI) {
+    if (await al(katYolu(BELEDIYELER, b, 1), 1)) { boyut = b; break; }
   }
-  const ilk = await al(katYolu(KOK, sayfaBoyutu, 1));
-  console.log("İlk yanıt (yapıyı görmek için, bunu Claude'a gönderin):\n" + JSON.stringify(ilk).slice(0, 3000));
-  const belediyeler = new Map();
-  let kuyruk = (await altBirimler(KOK)).filter((b) => belediyeMi(b.ad));
-  kuyruk.forEach((b) => belediyeler.set(b.id, b));
-  console.log("Kök birimde", kuyruk.length, "belediye bulundu.");
+  if (!boyut) { console.error("Sunucu hiçbir sayfa boyutunu kabul etmedi."); return; }
+  console.log("Sayfa boyutu:", boyut, "· tarih:", TARIH);
 
-  while (ALT_BIRIMLERE_IN && kuyruk.length) {
-    const yeni = [];
-    await havuz(kuyruk, async (b, n) => {
-      for (const a of await altBirimler(b.id)) {
-        if (belediyeMi(a.ad) && !belediyeler.has(a.id)) { belediyeler.set(a.id, a); yeni.push(a); }
-      }
-      if (n % 100 === 0) console.log(`alt birimler: ${n}/${kuyruk.length}, toplam ${belediyeler.size}`);
+  // Bir birimin bütün alt birimleri (totalCount'a göre bütün sayfalar).
+  async function altBirimler(id) {
+    const ilk = await al(katYolu(id, boyut, 1));
+    if (!ilk || !Array.isArray(ilk.data)) return [];
+    const liste = [...ilk.data];
+    const sayfaSayisi = Math.ceil((ilk.totalCount || 0) / boyut);
+    const sayfalar = Array.from({ length: Math.max(0, sayfaSayisi - 1) }, (_, i) => i + 2);
+    await havuz(sayfalar, async (s) => {
+      const j = await al(katYolu(id, boyut, s));
+      if (j && Array.isArray(j.data)) liste.push(...j.data);
     });
-    console.log("Alt birimlerden", yeni.length, "belediye daha bulundu.");
-    kuyruk = yeni;
+    return liste;
+  }
+
+  const ad = (b) => (b.birimAdi || b.kategoriAdi || "").trim();
+  // "X Belediyesi" / "X Belediye Başkanlığı" → belediye. "Belde Belediyeleri" gibi gruplar → içine girilir.
+  const belediyeMi = (b) => /belediye(si)?(\s+başkanlığı)?\s*$/i.test(ad(b)) && !/belediyeler/i.test(ad(b));
+  const grupMu = (b) => b.kategoriGrubuMu || /belediyeler/i.test(ad(b));
+
+  const belediyeler = new Map();
+  const gezilen = new Set([String(BELEDIYELER)]);
+  const digerleri = new Map();               // belediye olmayan, atlanan birimler (kontrol için)
+  // Bir belediyenin altında yalnız belediyeler ve "… Belediyeleri" grupları izlenir; müdürlüklere inilmez.
+  let kuyruk = [{ id: BELEDIYELER, belediyeAlti: false }];
+  let derinlik = 0;
+  while (kuyruk.length && derinlik < 5) {
+    const sonraki = [];
+    await havuz(kuyruk, async ({ id, belediyeAlti }, n) => {
+      for (const b of await altBirimler(id)) {
+        if (!b.birimId) { digerleri.set(ad(b), "birimId yok"); continue; }
+        const bid = String(b.birimId);
+        if (belediyeMi(b)) {
+          if (!belediyeler.has(bid)) belediyeler.set(bid, b);
+          if (ALT_BIRIMLERE_IN && !gezilen.has(bid)) { gezilen.add(bid); sonraki.push({ id: bid, belediyeAlti: true }); }
+        } else if (belediyeAlti ? /belediyeler/i.test(ad(b)) : grupMu(b)) {
+          if (!gezilen.has(bid)) { gezilen.add(bid); sonraki.push({ id: bid, belediyeAlti }); }
+        } else if (!belediyeAlti) digerleri.set(ad(b), bid);
+      }
+      if (n % 100 === 0) console.log(`seviye ${derinlik}: ${n}/${kuyruk.length} · ${belediyeler.size} belediye`);
+    });
+    console.log(`seviye ${derinlik} bitti · ${belediyeler.size} belediye`);
+    kuyruk = sonraki;
+    derinlik++;
   }
 
   // Künyeler
@@ -117,32 +110,35 @@
     return c;
   };
   const bul = (d, re) => { const k = Object.keys(d).find((k) => re.test(k.split(".").pop())); return k ? d[k] : ""; };
-  const WEB = /^(https?:\/\/|www\.)|\.(bel|gov|k12)\.tr(\/|$)|\.(com|org|net)(\.tr)?(\/|$)|\.[a-z]+\/?$/i;
+  const WEB = /^(https?:\/\/|www\.)|\.(bel|gov|k12)\.tr(\/|$)|\.(com|org|net|tr|istanbul)\/?$/i;
 
   await havuz(liste, async (b, n) => {
-    const k = await al(`/birimkunye?birimId=${b.id}&kilometreTasiTarih=${TARIH}`);
+    const k = await al(`/birimkunye?birimId=${b.birimId}&kilometreTasiTarih=${TARIH}`);
     const d = k ? duz(k) : {};
+    delete d.message;
+    for (const x of Object.keys(d)) if (/logo|bytearray/i.test(x)) delete d[x];
     const webK = Object.keys(d).find((x) => /web|site|url|internet/i.test(x) && WEB.test(d[x].trim()))
       || Object.keys(d).find((x) => !/mail|posta/i.test(x) && /^(https?:\/\/|www\.)/i.test(d[x].trim()));
     b.web = webK ? d[webK].trim() : "";
-    b.il = bul(d, /^il(Adi|Ad)?$/i);
-    b.ilce = bul(d, /^ilce(Adi|Ad)?$/i);
     b.eposta = bul(d, /e?-?posta|mail/i);
     b.telefon = bul(d, /telefon|tel$/i);
-    b.kunye = k ? JSON.stringify(k) : "";
+    b.kunye = JSON.stringify(d);
     if (n % 100 === 0) console.log(`künye: ${n}/${liste.length}`);
   });
 
-  const alanlar = ["id", "ad", "web", "il", "ilce", "eposta", "telefon", "kunye"];
+  const satir = (b) => [b.birimId, ad(b), b.web, b.birimUavtIlAdi, b.birimUavtIlceAdi, b.eposta, b.telefon, b.kunye];
+  const basliklar = ["birim_id", "ad", "web", "il", "ilce", "eposta", "telefon", "kunye"];
   const hucre = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-  const csv = "﻿" + [alanlar.join(";"), ...liste.map((b) => alanlar.map((a) => hucre(b[a])).join(";"))].join("\r\n");
+  const csv = "﻿" + [basliklar, ...liste.map(satir)].map((r) => r.map(hucre).join(";")).join("\r\n");
 
-  const indir = (ad, icerik, tur) => {
+  const indir = (dosya, icerik, tur) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([icerik], { type: tur }));
-    a.download = ad; document.body.appendChild(a); a.click(); a.remove();
+    a.download = dosya; document.body.appendChild(a); a.click(); a.remove();
   };
   indir("detsis_belediyeler.csv", csv, "text/csv;charset=utf-8");
-  indir("detsis_ornek.json", JSON.stringify(ornekler, null, 1), "application/json");
+  indir("detsis_ornek.json", JSON.stringify({ ornekler, atlanan_birimler: Object.fromEntries(digerleri) }, null, 1),
+    "application/json");
   console.log(`Bitti: ${liste.length} belediye, ${liste.filter((b) => b.web).length} tanesinde web adresi var.`);
+  console.log("Atlanan (belediye sayılmayan) birim adlarından örnekler:", [...digerleri.keys()].slice(0, 30));
 })();
