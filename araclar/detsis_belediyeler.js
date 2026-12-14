@@ -73,8 +73,10 @@
 
   const ad = (b) => (b.birimAdi || b.kategoriAdi || "").trim();
   // "X Belediyesi" / "X Belediye Başkanlığı" → belediye. "Belde Belediyeleri" gibi gruplar → içine girilir.
-  const belediyeMi = (b) => /belediye(si)?(\s+başkanlığı)?\s*$/i.test(ad(b)) && !/belediyeler/i.test(ad(b));
-  const grupMu = (b) => b.kategoriGrubuMu || /belediyeler/i.test(ad(b));
+  // Adlar büyük harfle de gelir ("BELEDİYESİ"); /i Türkçe İ'yi i saymadığı için önce küçük harfe çevrilir.
+  const kucuk = (b) => ad(b).toLocaleLowerCase("tr");
+  const belediyeMi = (b) => /belediye(si)?(\s+başkanlığı)?\s*$/.test(kucuk(b)) && !/belediyeler/.test(kucuk(b));
+  const grupMu = (b) => b.kategoriGrubuMu || /belediyeler/.test(kucuk(b));
 
   const belediyeler = new Map();
   const gezilen = new Set([String(BELEDIYELER)]);
@@ -91,7 +93,7 @@
         if (belediyeMi(b)) {
           if (!belediyeler.has(bid)) belediyeler.set(bid, b);
           if (ALT_BIRIMLERE_IN && !gezilen.has(bid)) { gezilen.add(bid); sonraki.push({ id: bid, belediyeAlti: true }); }
-        } else if (belediyeAlti ? /belediyeler/i.test(ad(b)) : grupMu(b)) {
+        } else if (belediyeAlti ? /belediyeler/.test(kucuk(b)) : grupMu(b)) {
           if (!gezilen.has(bid)) { gezilen.add(bid); sonraki.push({ id: bid, belediyeAlti }); }
         } else if (!belediyeAlti) digerleri.set(ad(b), bid);
       }
