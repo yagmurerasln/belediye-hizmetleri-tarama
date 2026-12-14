@@ -203,7 +203,7 @@ const HIZMET_GRUPLARI = {
   },
 };
 const hizmetGrubu = (anahtar) => Object.keys(HIZMET_GRUPLARI).find((g) => HIZMET_GRUPLARI[g].anahtarlar.includes(anahtar)) ?? "";
-const grupAciklamasi = () => `<p class="grup-aciklama">${Object.entries(HIZMET_GRUPLARI).map(([g, v]) =>
+const grupAciklamasi = () => KAYNAK !== "edevlet" ? "" : `<p class="grup-aciklama">${Object.entries(HIZMET_GRUPLARI).map(([g, v]) =>
   `<span><span class="grup-isaret ${g}" aria-hidden="true"></span>${kacis(v.ad)}</span>`).join("")}</p>`;
 
 /* Excel (.xlsx) dosyası üretir. Dış kütüphane kullanmaz: xlsx, birkaç XML dosyasının sıkıştırılmamış zip'idir. */
@@ -630,7 +630,7 @@ function okunamayanlariKur() {
   };
   const guncelle = siralanabilir($("#o-tablo"), suz(), (o) => `<tr><td>${kacis(o.ad)}</td><td>${kacis(o.il)}</td>
     <td class="kirp">${o.portal ? `<a href="${kacis(o.portal)}" target="_blank" rel="noopener">${kacis(o.portal.replace(/^https?:\/\//, ""))}</a>` : "—"}</td>
-    <td class="soluk kucuk-yazi">${kacis(o.neden ?? "")}</td></tr>`, ["il", 1], 50);
+    <td class="soluk kucuk-yazi"${o.denemeler?.length ? ` title="Denenenler:\n${kacis(o.denemeler.join("\n"))}"` : ""}>${kacis(o.neden ?? "")}</td></tr>`, ["il", 1], 50);
   $("#o-arama").addEventListener("input", (e) => { okuDurum.arama = e.target.value; guncelle(suz()); });
   $("#o-neden").addEventListener("input", (e) => { okuDurum.neden = e.target.value; guncelle(suz()); });
 }

@@ -22,6 +22,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Değişti
+- e-Belediye ayrıştırıcısı (sürüm 2): kurumsal site sayfalarında menü/haber/duyuru okunmuyor, ayrı portal
+  sunucusuna geçiliyor; ilan, tarih, birim adı ve kart açıklamaları hizmet sayılmıyor; giriş sayfaları tanınıyor;
+  okunamayan belediyeler için denenen adresler kaydediliyor. Adresteki "…ve-hizmet-…" gibi parçaların
+  "e-hizmet" sanılması düzeltildi. İlk taramada bu sürümle durum sıfırdan kurulur.
 - Belde belediyeleri artık varsayılan olarak taranıyor ve sitede "Belde" türüyle listeleniyor; böylece
   karşılaştırmalardaki "kaç belediyede var" sayıları beldeleri de kapsıyor. Eski davranış için `--belde-haric`.
   `adresler.json` dosyasına `belde_belediyeleri` grubu eklendi.

@@ -28,6 +28,12 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
    düğmeler okunur. Metni bir belediye hizmetine benzeyenler (borç, ödeme, sorgulama, beyan, ruhsat, imar, nikah,
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
    linkler atılır. Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
+   Belediyenin kurumsal sitesindeki bir sayfada (`www.<ad>.bel.tr/...`) üst menü, alt bilgi, haber ve duyuru
+   bölümleri okunmaz. Sayfa ayrı bir portal sunucusuna (`ebelediye.`, `online.` ile başlayan) link veriyorsa
+   asıl portal o sayılır. Tarih içeren başlıklar, ilanlar, "… Müdürlüğü", "Meclis", "Komisyon" gibi birim adları,
+   kart açıklamaları ve ikon adları hizmet sayılmaz. En az 2 hizmet bulunamayan sayfa portal sayılmaz
+   (giriş sayfaları "giriş gerekiyor" nedeniyle listelenir). Başka kurumların sitelerine (örn. su idaresi)
+   giden linkler portal kabul edilmez.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
 
@@ -41,7 +47,7 @@ yeni bir firma `SAGLAYICILAR` sözlüğüne eklenebilir.
 | `durum.json` | Portalı okunan belediyeler: portal adresi (`url`), bulunma yolu (`kaynak`), yazılım (`saglayici`), e-Devlet sayfası (`edevlet`), hizmetler |
 | `olaylar.json` | Değişiklikler (e-Devlet'tekiyle aynı biçim) |
 | `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi` |
-| `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
+| `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler, nedeni ve denenen adresler (`denemeler`; sitede nedenin üzerine gelince görünür) |
 
 ## Elle adres girme
 
@@ -68,6 +74,9 @@ Otomatik bulunamayan ya da yanlış bulunan portal için `tarayici/ebelediye_adr
   bu belediyeler okunamayabilir; gerekirse tarama [kendi sunucunuzda](kurulum.md) çalıştırılabilir.
 
 ## Güvenlik önlemleri
+
+- Ayrıştırıcı sürümü (`AYRISTIRICI_SURUMU`) değişince e-Belediye durumu sıfırdan kurulur: eski (hatalı olabilecek)
+  okumalar ve adresler kullanılmaz, o tarama olay üretmez.
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
 - Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez.

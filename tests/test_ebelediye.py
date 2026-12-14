@@ -136,7 +136,7 @@ def _sayfalar():
         "https://ebelediye.yildirim.bel.tr/online-islemler": ALT_SAYFA,
         # Nilüfer: e-Devlet'teki e-Belediye hizmeti portala yönlendirir.
         "https://www.turkiye.gov.tr/nilufer-belediyesi-ebelediye-1": EDEVLET_YONLENDIRME,
-        "https://online.nilufer.bel.tr/": "<html><body><a href='/borc'>Borç Ödeme</a></body></html>",
+        "https://online.nilufer.bel.tr/": "<html><body><a href='/borc'>Borç Ödeme</a><a href='/beyan'>Emlak Beyanı</a></body></html>",
         # Kestel: portal JavaScript ile çalışıyor.
         "https://www.kestel.bel.tr": "<a href='https://e-belediye.kestel.bel.tr/'>e-Belediye</a>",
         "https://e-belediye.kestel.bel.tr/": '<html><body><div id="app"></div></body></html>',
@@ -200,7 +200,7 @@ def test_uctan_uca(tmp_path, monkeypatch):
 
 def test_elle_adres_ve_devre_disi(tmp_path, monkeypatch):
     sayfalar = _sayfalar()
-    sayfalar["https://portal.ornek.com/"] = "<a href='/vergi'>Vergi Borcu Sorgulama</a>"
+    sayfalar["https://portal.ornek.com/"] = "<a href='/vergi'>Vergi Borcu Sorgulama</a><a href='/ruhsat'>Ruhsat Başvurusu</a>"
     (tmp_path / "elle.json").write_text(json.dumps({
         "_aciklama": "x", "orhaneli-belediyesi": "https://portal.ornek.com/", "yildirim-belediyesi": None}), "utf-8")
     assert _calistir(tmp_path, sayfalar, monkeypatch) == 0
@@ -216,3 +216,86 @@ def test_tek_belediye_taramasi_digerlerini_silmez(tmp_path, monkeypatch):
     durum = json.loads((tmp_path / "veri" / "durum.json").read_text("utf-8"))["belediyeler"]
     assert set(durum) == {"yildirim-belediyesi", "nilufer-belediyesi"}
     assert json.loads((tmp_path / "veri" / "olaylar.json").read_text("utf-8")) == []
+
+
+# --- Gerçek taramada görülen hatalar -----------------------------------------
+
+def test_kelime_icindeki_e_hizmet_portal_sayilmaz():
+    # Yıldırım'da 'kultur-ve-hizmet-guvence-komisyonu' adresi 'e-hizmet' sanılıp portal seçilmişti.
+    site = """<a href="/kurumsal-yapi/egitim-kultur-ve-hizmet-guvence-komisyonu.html">Hizmet Güvence Komisyonu</a>
+      <a href="/hizmetrehberi/strateji-gelistirme-hizmetleri">Strateji</a>"""
+    assert ea.portal_linki(site, "https://www.yildirim.bel.tr/") is None
+    assert ea.portal_linki('<a href="/e-hizmetler">Hizmetler</a>', "https://www.x.bel.tr/") == "https://www.x.bel.tr/e-hizmetler"
+
+
+@pytest.mark.parametrize("metin", [
+    "06.04.2026 Tarihli Meclis Gündem İlanı", "Zabıta Müdürlüğü", "Stratejik Plan", "Kira İhale İlanı",
+    "Dijital Temizlik 2 yıl önce", "Encümen Üyeleri", "E-Posta Doğrulama Linki", "Zabıta Hizmetleri", "Askı İlanları",
+    "Alaçatı Kentsel Tasarım Rehberi esnafla paylaşıldı: “Alaçatı kimliğine sahip çıkıyor”", "Plan ve Bütçe Komisyonu",
+    "20 Aralık Pazar", "VATANDAŞLARIMIZA ONLİNE ÖDEME...",
+])
+def test_haber_ilan_ve_birim_adlari_hizmet_sayilmaz(metin):
+    assert not ea.hizmet_metni_mi(metin)
+
+
+def test_kart_basligi_ikon_ve_aciklama_ayiklanir():
+    html = """<a href="/a"><span class="material-icons">verified</span> Evrak Doğrula <span class="material-icons">open_in_new</span></a>
+      <a href="/b"><h3>Belge Doğrulama</h3><p>Resmi belgelerinizi güvenle kontrol edin.</p></a>
+      <a href="/c">Online Ödeme ↗ (yeni sekmede açılır)</a>
+      <a href="/d">- ENCÜMEN KARARLARI - ENCÜMEN KARARLARI</a>
+      <a href="/e"><span>Doğrulama</span><span>Evrak Sorgulama</span><span>Belediye evrakını doğrulayın</span></a>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")] == [
+        "Belge Doğrulama", "Doğrulama", "Evrak Doğrula", "Online Ödeme"]
+
+
+def test_kurumsal_sitede_menu_ve_haberler_okunmaz():
+    html = """<header><a href="/odeme">Online Ödeme</a></header><nav><a href="/abone">Abone ol</a></nav>
+      <div class="haberler"><a href="/h">Nikah Salonu Açıldı</a></div>
+      <main><a href="/borc">Borç Sorgulama</a><a href="/beyan">Emlak Beyanı</a></main><footer><a href="/k">KVKK</a></footer>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://www.x.bel.tr/e-belediye")] == ["Borç Sorgulama", "Emlak Beyanı"]
+    # Ayrı portal sunucusunda menü de hizmet listesidir.
+    assert [h.baslik for h in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")] == [
+        "Borç Sorgulama", "Emlak Beyanı", "Online Ödeme"]
+
+
+def test_baska_kurumun_sitesi_portal_sayilmaz():
+    site = '<a href="https://onlineislem.aski.gov.tr/">Online İşlemler</a>'
+    assert ea.portal_linki(site, "https://www.kizilcahamam.bel.tr/") is None
+    assert ea.portal_linki('<a href="https://e.bahcelievler.istanbul/">e-Belediye</a>',
+                           "https://www.bahcelievler.istanbul/") == "https://e.bahcelievler.istanbul/"
+
+
+def test_giris_sayfasi_taninir():
+    assert ea.giris_sayfasi_mi("https://online.torul.bel.tr/ebelediye/login.xhtml", "")
+    assert ea.giris_sayfasi_mi("https://e.x.bel.tr/", "<form><input type=password></form>")
+    assert not ea.giris_sayfasi_mi("https://e.x.bel.tr/", "<a href='/borc'>Borç</a>")
+
+
+def test_kurumsal_sayfadan_ayri_portala_gecilir(tmp_path, monkeypatch):
+    sayfalar = _sayfalar()
+    # Sitenin e-Belediye sayfası yalnız tanıtım; asıl portal ayrı sunucuda.
+    sayfalar["https://www.yildirim.bel.tr/"] = '<a href="/e-belediye">e-Belediye</a>'
+    sayfalar["https://www.yildirim.bel.tr/e-belediye"] = (
+        '<main><a href="https://ebelediye.yildirim.bel.tr/">Online Ödeme</a><a href="/beyan">Emlak Beyanı</a></main>')
+    assert _calistir(tmp_path, sayfalar, monkeypatch) == 0
+    durum = json.loads((tmp_path / "veri" / "durum.json").read_text("utf-8"))["belediyeler"]
+    assert durum["yildirim-belediyesi"]["url"] == "https://ebelediye.yildirim.bel.tr/"
+    okunamayan = {o["belediye"]: o for o in json.loads((tmp_path / "veri" / "okunamayanlar.json").read_text("utf-8"))}
+    assert okunamayan["orhaneli-belediyesi"]["denemeler"]  # neyin denendiği kayda geçer
+
+
+def test_ayristirici_surumu_degisince_durum_yeniden_kurulur(tmp_path, monkeypatch):
+    veri = tmp_path / "veri"
+    veri.mkdir()
+    eski = {"son_tarama": "2026-01-01T00:00:00+00:00", "ayristirici_surumu": 1, "belediyeler": {
+        "yildirim-belediyesi": {"ad": "Yıldırım Belediyesi", "il": "Bursa", "tur": "ilce",
+                                "url": "https://www.yildirim.bel.tr/kurumsal-yapi/komisyon.html",
+                                "hizmetler": {"askı-ilanlari": {"baslik": "Askı İlanları", "url": "x", "ilk_goruldu": "x"}}},
+        "kestel-belediyesi": {"ad": "Kestel Belediyesi", "il": "Bursa", "tur": "ilce", "url": "x", "hizmetler": {"a": {}}}}}
+    (veri / "durum.json").write_text(json.dumps(eski), "utf-8")
+    assert _calistir(tmp_path, _sayfalar(), monkeypatch) == 0
+    durum = json.loads((veri / "durum.json").read_text("utf-8"))
+    assert durum["ayristirici_surumu"] == ea.AYRISTIRICI_SURUMU
+    assert durum["belediyeler"]["yildirim-belediyesi"]["url"] == "https://ebelediye.yildirim.bel.tr/"
+    assert "kestel-belediyesi" not in durum["belediyeler"]  # eski hatalı okuma korunmaz
+    assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []

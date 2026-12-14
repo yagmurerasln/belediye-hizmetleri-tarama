@@ -21,29 +21,53 @@ from .ayristir import Hizmet, hizmet_anahtari
 from .metin import bosluk_temizle, sadelestir
 
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır (sahte "eklendi/kaldırıldı" olaylarını önler).
-AYRISTIRICI_SURUMU = 1
+AYRISTIRICI_SURUMU = 2  # 2: haber/ilan/müdürlük adları ve kart açıklamaları ayıklanıyor, portal seçimi sıkılaştı
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
     "abone", "arsa", "basvur", "belge", "beyan", "borc", "cenaze", "ceza", "cevre", "defin", "dilekce", "dogrula",
-    "ecrimisil", "emlak", "encumen", "evlen", "evrak", "fatura", "harc", "ihale", "ihbar", "ilan", "imar",
+    "ecrimisil", "emlak", "evlen", "evrak", "fatura", "harc", "ihbar", "imar",
     "insaat", "isyeri", "iskan", "kira", "makbuz", "mezar", "nikah", "numarataj", "odeme", "ode", "otopark",
-    "parsel", "randevu", "rayic", "reklam", "rehber", "ruhsat", "sayac", "sikayet", "sorgu", "tahakkuk", "tahsilat",
+    "parsel", "randevu", "rayic", "reklam", "ruhsat", "sayac", "sikayet", "sorgu", "tahakkuk", "tahsilat",
     "tahsis", "talep", "tebligat", "temizlik", "tapu", "vergi", "yapi", "zabita",
 )
 # Kısa olduğu için yalnız tam kelime olarak eşleşenler ('su' -> 'Su Faturası', ama 'sure' değil).
-HIZMET_KELIMELERI = {"su", "ada", "plan", "adres", "hal", "pazar", "harita"}
-# Hizmet kelimesi içerse de hizmet olmayan (hesap, gizlilik, gezinme) linkler.
+HIZMET_KELIMELERI = {"su", "ada", "adres", "harita"}
+# Kök listesinde olmasa da hizmet sayılan ifadeler.
+HIZMET_IFADELERI = ("kent rehberi",)
+# Hizmet kelimesi içerse de hizmet olmayan linkler: hesap/gizlilik/gezinme, birim adları, haber ve ilanlar,
+# mevzuat ve bilgi sayfaları. Sadeleştirilmiş metinde kelime başında aranır.
 HIZMET_DEGIL = (
     "kisisel veri", "kvkk", "aydinlatma metni", "gizlilik", "cerez", "sifre", "giris yap", "uye ol", "uyelik",
     "kayit ol", "oturum", "cikis", "iletisim", "hakkimizda", "yardim", "sikca sorulan", "kullanim kosul",
     "facebook", "twitter", "instagram", "youtube", "whatsapp", "linkedin", "mobil uygulama", "app store",
-    "google play", "tumunu gor", "devamini oku", "detay",
+    "google play", "abone ol", "bulten", "tumunu gor", "devamini oku", "detay", "tiklayiniz", "acik riza",
+    # birimler ve yönetim
+    "mudurlugu", "mudurlugun", "baskanligi", "baskanligin", "memurlugu", "meclis", "encumen", "komisyon",
+    "stratejik", "faaliyet rapor", "idari yapi", "ekonomik yapi", "nufus",
+    # haber, ilan, duyuru
+    "haber", "duyuru", "vefat", "festival", "toren", "proje", "belgesel", "ihale", "askida", "askidaki", "kurs",
+    # mevzuat, bilgi ve doğrulama adımları
+    "yonetmelik", "kanun", "sayili", "tarife", "kalite belge", "kilavuz", "rehberi", "dogrulama linki",
+    "dogrulama kodu", "telefon dogrulama", "posta dogrulama", "ornekleri",
 )
+_DEGIL = re.compile(r"(?<![a-z0-9])(" + "|".join(re.escape(d) for d in HIZMET_DEGIL) + ")")
+# Haber başlığı izleri: tarih, "2 yıl önce", tırnak, iki nokta, üç nokta.
+_HABER_IZI = re.compile(
+    r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b\d{1,2}\s+(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|"
+    r"kasim|aralik)\b|\b(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+\d{4}\b|"
+    r"\b\d+\s+(dakika|saat|gun|hafta|ay|yil)\s+once\b|\b(pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)$")
+_HABER_ISARETI = re.compile(r"[“”\"«»:]|\.\.\.|…")
+# Material/Font Awesome ikon adları ('verified', 'open_in_new', 'chevron_right') ve yön işaretleri.
+_IKON_ADI = re.compile(r"^[a-z]+(_[a-z]+)*$")
+_KENAR = "|•·-–—›»→↗>*:;,. "
 # Portalın hizmet listesini içerebilecek alt sayfalar.
-ALT_SAYFA = re.compile(r"\b(online|e) (islem|hizmet)|tum hizmet|hizmetler$|islemler$|e belediye", re.I)
-# e-Belediye linkini tanımak için (adres ve metin).
-EBELEDIYE_ADRES = re.compile(r"e-?belediye|ebel\b|online-?islem|eislem|e-?hizmet", re.I)
+ALT_SAYFA = re.compile(r"\b(online|e) (islem|hizmet)|tum hizmet|^hizmetler$|islemler$|e belediye", re.I)
+# e-Belediye linkini tanımak için (adres ve metin). Kelime başında aranır: 'gelistirme-hizmetleri' eşleşmez.
+EBELEDIYE_ADRES = re.compile(r"(?<![a-z0-9])(e-?belediye|ebel(?![a-z])|online-?islem|e-?islem|e-?hizmet)", re.I)
+# Portal (e-Belediye yazılımı) olduğu alan adından anlaşılan sunucular: ebelediye.x.bel.tr, online.x.bel.tr...
+PORTAL_ALT_ALANI = re.compile(r"^(e-?belediye|online|onlineislem|e-?islem|e-?hizmet(ler)?|ebys|portal|eportal|"
+                              r"ebelediyeportal|vatandas|e-?odeme)\d*\.", re.I)
 EBELEDIYE_METIN = re.compile(r"\be ?belediye\b|online (islem|hizmet|odeme)|e (islem|hizmet)", re.I)
 
 DIS_SITE = ("turkiye.gov.tr", "cimer.gov.tr", "facebook.com", "twitter.com", "x.com", "instagram.com",
@@ -79,26 +103,84 @@ def _dis_site_mi(host: str) -> bool:
 
 
 def hizmet_metni_mi(metin: str) -> bool:
+    if _HABER_ISARETI.search(metin):
+        return False
     s = sadelestir(metin)
-    if not 3 <= len(s) <= 90 or len(s.split()) > 10 or s.isdigit():
-        return False
-    if any(d in s for d in HIZMET_DEGIL):
-        return False
     kelimeler = s.split()
-    return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
+    if not 3 <= len(s) <= 70 or len(kelimeler) > 8 or s.isdigit():
+        return False
+    if any(i == s or s.endswith(" " + i) for i in HIZMET_IFADELERI):
+        return True
+    if _DEGIL.search(s) or _HABER_IZI.search(s):
+        return False
+    # 'İlan Reklam Vergisi' hizmettir, 'Kira İhale İlanı' / 'İmar ve Şehircilik İlanları' değildir.
+    if any(k.startswith("ilan") for k in kelimeler) and "reklam" not in kelimeler:
+        return False
+    # 'Zabıta Hizmetleri', 'Temizlik ve Atık Hizmetleri' gibi birim/tanıtım sayfaları.
+    if kelimeler[-1] in ("hizmetleri", "hizmeti", "hizmetlerimiz"):
+        return False
+    return (any(i in s for i in HIZMET_IFADELERI)
+            or any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler))
+
+
+def _parcalar(dugum) -> list[str]:
+    """Düğümün metin parçaları; ikon adları ve kenardaki işaretler atılır."""
+    sonuc = []
+    for p in dugum.text(separator="\n").split("\n"):
+        p = re.sub(r"\s*\(yeni sekmede açılır\)$", "", bosluk_temizle(p), flags=re.I).strip(_KENAR)
+        if p and not _IKON_ADI.match(p):
+            sonuc.append(p)
+    return sonuc
+
+
+def _yinelenen_yari(metin: str) -> str:
+    """'ENCÜMEN KARARLARI ENCÜMEN KARARLARI' -> 'ENCÜMEN KARARLARI'."""
+    k = metin.split()
+    if len(k) % 2 == 0 and k[: len(k) // 2] == k[len(k) // 2:]:
+        return " ".join(k[: len(k) // 2])
+    return metin
 
 
 def _metin(dugum) -> str:
-    return (bosluk_temizle(dugum.text(separator=" "))
-            or bosluk_temizle(dugum.attributes.get("title") or "")
+    """Linkin görünen adı. Kartlarda (başlık + açıklama) yalnız başlık alınır."""
+    for secici in ("h1, h2, h3, h4, h5, h6", "strong, b", "[class*=title], [class*=baslik], [class*=name]"):
+        baslik = dugum.css_first(secici)
+        if baslik:
+            p = _parcalar(baslik)
+            if p:
+                return _yinelenen_yari(p[0])
+    parcalar = _parcalar(dugum)
+    if len(parcalar) > 1:
+        # Kategori etiketi + başlık + açıklama: hizmete benzeyen ilk parça başlıktır.
+        for p in parcalar:
+            if hizmet_metni_mi(p):
+                return _yinelenen_yari(p)
+        return _yinelenen_yari(parcalar[0])
+    if parcalar:
+        return _yinelenen_yari(parcalar[0])
+    return (bosluk_temizle(dugum.attributes.get("title") or "")
             or bosluk_temizle(dugum.attributes.get("aria-label") or ""))
 
 
-def _temiz_agac(html: str):
+def _temiz_agac(html: str, ana_site: bool = False):
+    """Script, stil ve ikonlar atılmış ağaç. ana_site=True ise (belediyenin kurumsal sitesindeki bir sayfa)
+    üst menü, alt bilgi, haber ve duyuru bölümleri de atılır: oradaki linkler o sayfanın hizmetleri değildir."""
     agac = HTMLParser(html)
-    for gereksiz in agac.css("script, style, noscript, template"):
+    for gereksiz in agac.css("script, style, noscript, template, svg, i, [class*=icon], [class*=material]"):
+        gereksiz.decompose()
+    # Haber, duyuru, alt bilgi her sayfada atılır; üst menü yalnız kurumsal sitede (portalda menü = hizmet listesi).
+    secici = ("footer, [class*=footer], [id*=footer], [class*=haber], [class*=news], [class*=duyuru], "
+              "[class*=slider], [class*=breadcrumb]")
+    if ana_site:
+        secici += ", header, nav, aside, [class*=menu], [id*=menu], [class*=header], [id*=header]"
+    for gereksiz in agac.css(secici):
         gereksiz.decompose()
     return agac
+
+
+def portal_sunucusu_mu(url: str) -> bool:
+    """Adres, belediyenin ayrı e-Belediye sunucusunda mı (ebelediye.x.bel.tr, online.x.bel.tr)?"""
+    return bool(PORTAL_ALT_ALANI.match(_host(url)))
 
 
 def portal_linki(html: str, sayfa_url: str, *, her_dis_link: bool = False) -> str | None:
@@ -109,8 +191,10 @@ def portal_linki(html: str, sayfa_url: str, *, her_dis_link: bool = False) -> st
     herhangi bir belediye linki de aday sayılır.
     """
     adaylar: list[tuple[int, int, str]] = []
-    for sira, a in enumerate(_temiz_agac(html).css("a[href]")):
-        href = (a.attributes.get("href") or "").strip()
+    agac = _temiz_agac(html)
+    dugumler = agac.css("a[href], form[action]")
+    for sira, a in enumerate(dugumler):
+        href = (a.attributes.get("href") or a.attributes.get("action") or "").strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
         url = urljoin(sayfa_url, href)
@@ -118,24 +202,41 @@ def portal_linki(html: str, sayfa_url: str, *, her_dis_link: bool = False) -> st
         host = (parca.hostname or "").lower()
         if parca.scheme not in ("http", "https") or not host or _dis_site_mi(host):
             continue
-        metin = sadelestir(_metin(a))
+        metin = sadelestir(_metin(a) if a.tag == "a" else "")
         puan = 0
         if EBELEDIYE_ADRES.search(host) or EBELEDIYE_ADRES.search(parca.path):
             puan += 3
+        if PORTAL_ALT_ALANI.match(host):
+            puan += 2  # ayrı portal sunucusu, sitedeki tanıtım sayfasından iyidir
         if EBELEDIYE_METIN.search(metin):
             puan += 2
         if her_dis_link and (host.endswith(".bel.tr") or puan):
             puan += 1
+        if puan and not izinli_sunucu(host, sayfa_url):
+            continue
         if puan:
             adaylar.append((-puan, sira, url))
     return min(adaylar)[2] if adaylar else None
+
+
+def izinli_sunucu(host: str, kaynak_url: str) -> bool:
+    """Belediyeye ait sayılabilecek sunucu: .bel.tr uzantılı ya da linki veren sitenin alan adında.
+    Başka kurumların sitelerine (örn. su idaresi aski.gov.tr) giden linkler portal sayılmaz."""
+    if host.endswith(".bel.tr"):
+        return True
+    kaynak = _host(kaynak_url)
+    return kaynak != "www.turkiye.gov.tr" and kaynak_alan(kaynak) == kaynak_alan(host)
+
+
+def kaynak_alan(host: str) -> str:
+    return kayitli_alan(host)
 
 
 def alt_sayfalar(html: str, sayfa_url: str, sinir: int = 3) -> list[str]:
     """Portal içinde hizmet listesini taşıyabilecek alt sayfalar ('Online İşlemler', 'Tüm Hizmetler'...)."""
     alan = kayitli_alan(_host(sayfa_url))
     sonuc: list[str] = []
-    for a in _temiz_agac(html).css("a[href]"):
+    for a in _temiz_agac(html, ana_site=not portal_sunucusu_mu(sayfa_url)).css("a[href]"):
         href = (a.attributes.get("href") or "").strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
@@ -157,7 +258,7 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
     """
     alan = kayitli_alan(_host(sayfa_url))
     bulunan: dict[str, Hizmet] = {}
-    for dugum in _temiz_agac(html).css("a, button, [role=menuitem]"):
+    for dugum in _temiz_agac(html, ana_site=not portal_sunucusu_mu(sayfa_url)).css("a, button, [role=menuitem]"):
         metin = _metin(dugum)
         if not hizmet_metni_mi(metin):
             continue
@@ -190,6 +291,15 @@ def saglayici(html: str, url: str = "") -> str | None:
         if any(i in iz for i in izler):
             return ad
     return None
+
+
+def giris_sayfasi_mi(url: str, html: str) -> bool:
+    """Portal yalnız giriş formu gösteriyor mu (hizmetler girişten sonra)?"""
+    yol = urlsplit(url).path.lower()
+    if re.search(r"login|giris|signin|oturum", yol):
+        return True
+    agac = HTMLParser(html)
+    return bool(agac.css_first("input[type=password]")) and len(agac.css("a[href]")) < 25
 
 
 def js_ile_mi(html: str) -> bool:

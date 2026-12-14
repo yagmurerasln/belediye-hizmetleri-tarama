@@ -31,6 +31,7 @@ from .metin import sadelestir
 
 ELLE_ADRESLER = Path(__file__).parent / "ebelediye_adresleri.json"
 SAKLANACAK_TARAMA = 365
+EN_AZ_HIZMET = 2  # tek bir "hizmet" bulunan sayfa büyük ihtimalle portal değildir (örn. giriş sayfası)
 EBELEDIYE_HIZMETLERI = ("e-belediye", "e-belediye-hizmetleri", "e-belediye-islemleri")
 
 
@@ -41,6 +42,8 @@ class PortalSonucu:
     hizmetler: list = field(default_factory=list)
     saglayici: str | None = None
     neden: str | None = None           # hizmet okunamadıysa nedeni
+    portal_linki: str | None = None    # kurumsal site sayfasıysa, sayfadaki ayrı portal sunucusunun adresi
+    denemeler: list = field(default_factory=list)  # okunamadıysa: denenen adresler ve sonuçları (hata ayıklama)
 
 
 class Getirici:
@@ -97,11 +100,23 @@ async def _portali_oku(g: Getirici, url: str) -> PortalSonucu:
         for h in ea.hizmetler(alt_html, alt_url):
             bulunan.setdefault(h.anahtar, h)
     neden = None
-    if not bulunan:
-        neden = ("portal JavaScript ile çalışıyor; hizmet listesi sayfada yok" if ea.js_ile_mi(html)
-                 else "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)")
+    if len(bulunan) < EN_AZ_HIZMET:
+        if ea.giris_sayfasi_mi(son_url, html):
+            neden = "portal giriş sayfası açıyor; hizmetler girişten sonra görünüyor"
+        elif ea.js_ile_mi(html):
+            neden = "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+        else:
+            neden = "sayfada hizmet listesi bulunamadı"
+        bulunan = {}
+    # Kurumsal sitedeki bir tanıtım sayfası ayrı bir portal sunucusuna (ebelediye.x.bel.tr) link veriyorsa
+    # asıl portal odur; önce o denenir.
+    portal = None
+    if not ea.portal_sunucusu_mu(son_url):
+        aday = ea.portal_linki(html, son_url)
+        if aday and ea.portal_sunucusu_mu(aday):
+            portal = aday
     return PortalSonucu(son_url, None, sorted(bulunan.values(), key=lambda h: h.anahtar),
-                        ea.saglayici(html, son_url), neden)
+                        ea.saglayici(html, son_url), neden, portal)
 
 
 @lru_cache
@@ -120,10 +135,18 @@ def _ilce_adi_birden_cok_ilde(slug: str) -> bool:
 
 
 async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: str | None) -> PortalSonucu:
-    """Belediyenin portalını bulur ve hizmetlerini okur."""
+    """Belediyenin portalını bulur ve hizmetlerini okur. Bulunamazsa denenen adresler sonuca yazılır."""
+    hatalar: list[str] = []
+    s = await _portal_ara(g, slug, kayit, elle, onceki, hatalar)
+    if not s.hizmetler:
+        s.denemeler = hatalar[-8:]
+    return s
+
+
+async def _portal_ara(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: str | None,
+                      hatalar: list[str]) -> PortalSonucu:
     denenen: set[str] = set()
     ilk_okunamayan: PortalSonucu | None = None
-    hatalar: list[str] = []
 
     async def dene(url: str | None, kaynak: str) -> PortalSonucu | None:
         nonlocal ilk_okunamayan
@@ -133,11 +156,14 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         try:
             s = await _portali_oku(g, url)
         except Exception as e:  # noqa: BLE001
-            hatalar.append(str(e))
+            hatalar.append(str(e)[:160])
             return None
         s.kaynak = kaynak
+        if s.portal_linki and (asil := await dene(s.portal_linki, kaynak)):
+            return asil
         if s.hizmetler:
             return s
+        hatalar.append(f"{s.portal}: {s.neden}")
         ilk_okunamayan = ilk_okunamayan or s
         return None
 
@@ -145,9 +171,12 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         try:
             son_url, html = await g.getir(url)
         except Exception as e:  # noqa: BLE001
-            hatalar.append(str(e))
+            hatalar.append(str(e)[:160])
             return None
-        return ea.portal_linki(html, son_url, her_dis_link=her_dis_link)
+        link = ea.portal_linki(html, son_url, her_dis_link=her_dis_link)
+        if not link:
+            hatalar.append(f"{son_url}: e-Belediye linki yok")
+        return link
 
     if slug in elle:
         if not elle[slug]:
@@ -216,7 +245,8 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
             # Okunamayan belediye: daha önce okunduysa fark.uygula önceki durumu korur ve hata yazar.
             bel_sonuclari.append(fark.BelediyeSonucu(slug, k["ad"], k["il"], tur, p.portal or "", None, p.neden))
             okunamayanlar.append({"belediye": slug, "ad": k["ad"], "il": k["il"], "tur": tur,
-                                  "portal": p.portal, "saglayici": p.saglayici, "neden": p.neden})
+                                  "portal": p.portal, "saglayici": p.saglayici, "neden": p.neden,
+                                  "denemeler": p.denemeler})
     # Yalnız birkaç belediye tarandıysa listede olmayanlar "çıkarıldı" sayılmasın.
     iller = {k["il"] for k in belediyeler.values()} if il_tamami else set()
     return fark.TaramaSonucu(zaman, iller, bel_sonuclari), okunamayanlar
@@ -233,6 +263,10 @@ def _yaz(yol: Path, veri):
 def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict], baslangic: str) -> dict:
     veri_dizini.mkdir(parents=True, exist_ok=True)
     durum = _oku(veri_dizini / "durum.json", {})
+    if durum.get("belediyeler") and durum.get("ayristirici_surumu") != ea.AYRISTIRICI_SURUMU:
+        # Ayrıştırıcı değişti: eski okumalar (yanlış seçilmiş sayfalar dahil) korunmaz; bu tarama yeni başlangıçtır.
+        print("Ayrıştırıcı sürümü değişti; e-Belediye durumu yeniden oluşturuluyor (olay üretilmez).", file=sys.stderr)
+        durum = {}
     ilk = not durum.get("belediyeler")
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc, ea.AYRISTIRICI_SURUMU)
     # Portalı hiç bulunamayan belediye her taramada "okunamadı" sayılmasın: hata yalnız daha önce okunmuş
@@ -284,14 +318,16 @@ def main(argv: list[str] | None = None) -> int:
         liste = {s: k for s, k in liste.items() if s in set(a.belediye)}
     elle = {s: u for s, u in _oku(a.elle_adresler, {}).items() if not s.startswith("_")}
     durum = _oku(a.veri_dizini / "durum.json", {})
+    # Ayrıştırıcı değiştiyse önceki adresler ve sayılar kullanılmaz (yanlış seçilmiş sayfalar yeniden denenmesin).
+    ayni_surum = durum.get("ayristirici_surumu") == ea.AYRISTIRICI_SURUMU
 
     baslangic = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     print(f"{len(liste)} belediyenin e-Belediye portalı taranıyor…", file=sys.stderr)
-    sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum, a.es_zamanli, baslangic,
+    sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum if ayni_surum else {}, a.es_zamanli, baslangic,
                                              il_tamami=not a.belediye))
 
     # Toplu erişim sorununda (ör. yurt dışı IP engeli, ağ kesintisi) veri bozulmasın.
-    onceki_okunan = len(durum.get("belediyeler", {}))
+    onceki_okunan = len(durum.get("belediyeler", {})) if ayni_surum else 0
     okunan = sum(1 for b in sonuc.belediyeler if b.hizmetler)
     if not a.il and not a.belediye and onceki_okunan >= 20 and okunan < onceki_okunan / 2:
         print(f"Daha önce {onceki_okunan} portal okunurken bu kez {okunan} okunabildi; erişim sorunu olabilir. "
