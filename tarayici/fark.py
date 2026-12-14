@@ -5,7 +5,7 @@ Ağ erişimi yoktur; sadece veri yapıları üzerinde çalışır, bu yüzden ko
 
 from dataclasses import dataclass, field
 
-from .ayristir import AYRISTIRICI_SURUMU, Hizmet, hizmet_sayisi
+from .ayristir import AYRISTIRICI_SURUMU, KURUM, Hizmet, hizmet_sayisi
 from .metin import sadelestir
 
 BELEDIYE_EKLENDI = "BELEDIYE_EKLENDI"
@@ -56,11 +56,19 @@ def yazim_farki_mi(olay: dict) -> bool:
             and sadelestir(olay.get("eski", "")) == sadelestir(olay.get("yeni", "")))
 
 
-def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) -> tuple[dict, list[dict], list[dict]]:
+# Belediye kaydında: kuruma ait sitelerdeki hizmetler bu belediyede okunmaya başlandı mı?
+KURUM_OKUNDU = "kurum_okundu"
+
+
+def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU,
+           kurum: bool = False) -> tuple[dict, list[dict], list[dict]]:
     """Durumu günceller. (yeni_durum, olaylar, hatalar) döner.
 
     İlk taramada (durum boşken) olay üretilmez; bu tarama başlangıç noktasıdır.
     surum: ayrıştırıcı sürümü (e-Devlet ve e-Belediye tarayıcılarının sürümleri ayrıdır).
+    kurum: e-Devlet taraması. Kuruma ait sitelerdeki hizmetler (grup 'kurum') önceden okunmuyordu; bir belediyede
+    ilk okunduklarında zaten var olan hizmetlerdir, sessizce kaydedilir ("eklendi" olayı ve bildirimi olmaz).
+    Belediye kaydına KURUM_OKUNDU yazılır; sonra eklenen ya da kaldırılan kuruma ait hizmetler bildirilir.
     """
     ilk_tarama = not durum.get("belediyeler")
     # Ayrıştırıcı değiştiyse hizmet farkları okuma farkıdır, gerçek değişiklik değildir.
@@ -89,6 +97,7 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
                 "ad": b.ad, "il": b.il, "tur": b.tur, "url": b.url, **b.ek,
                 "ilk_goruldu": z, "son_basarili_tarama": z,
                 "hizmetler": {h.anahtar: _hizmet_kaydi(h, {"ilk_goruldu": z}) for h in b.hizmetler},
+                **({KURUM_OKUNDU: True} if kurum else {}),
             }
             if not ilk_tarama:
                 olaylar.append(_olay(BELEDIYE_EKLENDI, z, None, meta, hizmet_sayisi=hizmet_sayisi(h.grup for h in b.hizmetler)))
@@ -102,6 +111,7 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
             continue
 
         onceki_zaman = onceki_kayit.get("son_basarili_tarama")
+        kurum_sessiz = kurum and not onceki_kayit.get(KURUM_OKUNDU)
         yeni_anahtarlar = {h.anahtar for h in b.hizmetler}
         # Anahtar hizmet adından üretilir. Adı değişen hizmeti, adresi aynı kaldığı için tanırız.
         adresle = {e["url"]: a for a, e in eski_hizmetler.items() if a not in yeni_anahtarlar}
@@ -123,6 +133,8 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
                                      baslik=h.baslik, url=h.url))
             else:
                 yeni_hizmetler[h.anahtar] = _hizmet_kaydi(h, {"ilk_goruldu": z})
+                if kurum_sessiz and h.grup == KURUM:
+                    continue  # önceden okunmayan, zaten var olan hizmet: bildirilmez
                 olaylar.append(_olay(HIZMET_EKLENDI, z, onceki_zaman, meta, anahtar=h.anahtar, baslik=h.baslik,
                                      url=h.url, **({"grup": h.grup} if h.grup else {})))
         for anahtar, e in eski_hizmetler.items():
@@ -133,6 +145,8 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
 
         kayit = {**onceki_kayit, "ad": b.ad, "il": b.il, "tur": b.tur, "url": b.url, **b.ek,
                  "son_basarili_tarama": z, "hizmetler": yeni_hizmetler}
+        if kurum:
+            kayit[KURUM_OKUNDU] = True
         kayit.pop("son_hata", None)
         yeni[b.slug] = kayit
 

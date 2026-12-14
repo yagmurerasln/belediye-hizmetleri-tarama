@@ -164,7 +164,7 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, haric: list[dict], basla
     veri_dizini.mkdir(parents=True, exist_ok=True)
     durum = _oku(veri_dizini / "durum.json", {})
     ilk = not durum.get("belediyeler")
-    yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc)
+    yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc, kurum=True)
     # Önceki taramada belde sanılıp hariç tutulan belediye e-Devlet'e yeni eklenmiş sayılmaz.
     eski_haric = {h["belediye"] for h in _oku(veri_dizini / "haric_tutulanlar.json", [])}
     olaylar = [o for o in olaylar if not (o["tur"] == fark.BELEDIYE_EKLENDI and o["belediye"] in eski_haric)]
