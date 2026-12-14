@@ -536,7 +536,8 @@ def test_portal_listesi(tmp_path, monkeypatch):
     assert liste["orhaneli-belediyesi"]["durum"] == "bulunamadı" and liste["orhaneli-belediyesi"]["e_belediye"] is None
     assert next(iter(liste.values()))["tur"] == "buyuksehir"   # il başında büyükşehir
     csv = (veri / "portallar.csv").read_text("utf-8")
-    assert csv.startswith("\ufeffil;ad;tur;e_belediye") and "ebelediye.yildirim.bel.tr" in csv
+    assert csv.startswith("\ufeffil;ad;tur;site;e_belediye") and "ebelediye.yildirim.bel.tr" in csv
+    assert liste["kestel-belediyesi"]["site"] == "https://www.kestel.bel.tr"
     # Tarama yapmadan yeniden üretilebilir.
     (veri / "portallar.json").unlink()
     assert ebelediye.main(["--veri-dizini", str(veri), "--sadece-liste"]) == 0

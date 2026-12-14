@@ -469,12 +469,13 @@ def _yaz(yol: Path, veri):
     yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", "utf-8")
 
 
-def portal_listesi(durum: dict, okunamayanlar: list[dict]) -> list[dict]:
+def portal_listesi(durum: dict, okunamayanlar: list[dict], siteler: dict | None = None) -> list[dict]:
     """Taranan bütün belediyeler ve e-Belediye sayfaları (bulunamayanlar dahil), il ve ada göre sıralı.
 
     durum: 'hizmetler okundu' (hizmet listesi okunan portal), 'portal okunamadı' (portal bulundu, hizmetleri
     okunamadı: JavaScript, giriş gerekli...), 'e-Devlet üzerinden' (ayrı portal yok, e-Devlet'teki e-Belediye
-    hizmeti), 'bulunamadı'."""
+    hizmeti), 'bulunamadı'. siteler: belediye -> resmi internet sitesi (e-Devlet'te yazan adres)."""
+    siteler = siteler or {}
     liste = []
     for slug, b in durum.get("belediyeler", {}).items():
         liste.append({"belediye": slug, "ad": b["ad"], "il": b["il"], "tur": b.get("tur"), "e_belediye": b.get("url"),
@@ -493,6 +494,8 @@ def portal_listesi(durum: dict, okunamayanlar: list[dict]) -> list[dict]:
         liste.append({"belediye": o["belediye"], "ad": o["ad"], "il": o["il"], "tur": o.get("tur"),
                       "e_belediye": o["portal"], "kaynak": o.get("kaynak"), "durum": d, "hizmet_sayisi": 0,
                       "saglayici": o.get("saglayici"), "not": o.get("neden")})
+    for x in liste:
+        x["site"] = siteler.get(x["belediye"])
     return sorted(liste, key=lambda x: (sadelestir(x["il"]), x["tur"] not in (turler.BUYUKSEHIR, turler.IL),
                                         sadelestir(x["ad"])))
 
@@ -501,7 +504,7 @@ def _csv_yaz(yol: Path, liste: list[dict]):
     """Excel'de doğrudan açılabilsin diye UTF-8 BOM ve ';' ayırıcıyla."""
     import csv
     import io
-    alanlar = ["il", "ad", "tur", "e_belediye", "durum", "kaynak", "hizmet_sayisi", "saglayici", "not", "belediye"]
+    alanlar = ["il", "ad", "tur", "site", "e_belediye", "durum", "kaynak", "hizmet_sayisi", "saglayici", "not", "belediye"]
     tampon = io.StringIO()
     w = csv.DictWriter(tampon, fieldnames=alanlar, delimiter=";", extrasaction="ignore", lineterminator="\n")
     w.writeheader()
@@ -509,9 +512,14 @@ def _csv_yaz(yol: Path, liste: list[dict]):
     yol.write_text("\ufeff" + tampon.getvalue(), "utf-8")
 
 
-def listeyi_yaz(veri_dizini: Path) -> list[dict]:
-    """portallar.json / portallar.csv: durum.json ve okunamayanlar.json'dan bütün belediyelerin e-Belediye sayfaları."""
-    liste = portal_listesi(_oku(veri_dizini / "durum.json", {}), _oku(veri_dizini / "okunamayanlar.json", []))
+def listeyi_yaz(veri_dizini: Path, edevlet_durumu: Path | None = None) -> list[dict]:
+    """portallar.json / portallar.csv: durum.json ve okunamayanlar.json'dan bütün belediyelerin e-Belediye sayfaları.
+    edevlet_durumu: belediyelerin internet sitesi adresleri (`web`) buradan alınır."""
+    edevlet = _oku(edevlet_durumu, {}).get("belediyeler", {}) if edevlet_durumu else {}
+    siteler = {s: b["web"] for s, b in edevlet.items() if b.get("web")}
+    elle = _oku(ELLE_ADRESLER, {})
+    siteler |= {s: d["site"] for s, d in elle.items() if isinstance(d, dict) and d.get("site")}
+    liste = portal_listesi(_oku(veri_dizini / "durum.json", {}), _oku(veri_dizini / "okunamayanlar.json", []), siteler)
     _yaz(veri_dizini / "portallar.json", liste)
     _csv_yaz(veri_dizini / "portallar.csv", liste)
     return liste
@@ -565,7 +573,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="Tarama yapma; mevcut veriden portallar.json / portallar.csv listesini yeniden üret")
     a = p.parse_args(argv)
     if a.sadece_liste:
-        liste = listeyi_yaz(a.veri_dizini)
+        liste = listeyi_yaz(a.veri_dizini, a.belediye_listesi)
         print(f"{len(liste)} belediye listelendi; e-Belediye sayfası olan: {sum(1 for x in liste if x['e_belediye'])}")
         return 0
 
@@ -609,7 +617,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ozet = kaydet(a.veri_dizini, sonuc, okunamayanlar, baslangic)
     if not a.il and not a.belediye:  # kısmi taramada okunamayanlar listesi eksik olur; tam liste yazılmaz
-        listeyi_yaz(a.veri_dizini)
+        listeyi_yaz(a.veri_dizini, a.belediye_listesi)
     _ozet_yazdir({**ozet, "haric_tutulan_belde_sayisi": 0})
     print(f"- Portalı bulunamayan: {ozet['portalsiz_sayisi']}, portalı olup hizmeti okunamayan: "
           f"{ozet['okunamayan_portal_sayisi']}")
