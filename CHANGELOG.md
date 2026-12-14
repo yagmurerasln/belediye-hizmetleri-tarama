@@ -6,6 +6,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- "Kimlik Doğrulama Hizmetleri" ve "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" başlıkları altındaki
+  hizmetler sitede ayrı renkte gösteriliyor (belediye sayfası, Hizmetler, Karşılaştır ve bunların Excel'leri).
+  Tarayıcı bu hizmetlere `grup` alanını (`kimlik`, `kurum`) yazıyor; kuruma ait sitelerdeki hizmetler (örn. CİMER'e
+  giden Bilgi Edinme) artık atlanmıyor. Ayrıntılar: `belgeler/veri.md`.
+- Teşhis aracı hizmet listesinin başlık yapısını da yazdırıyor.
 - e-Belediye taraması (`python -m tarayici.ebelediye`, `e-Belediye taraması` iş akışı): belediyelerin kendi
   e-Belediye portalları bulunur, hizmetleri okunur ve değişiklikler `docs/veri/ebelediye/` altına kaydedilir.
   Ayrıntılar: `belgeler/ebelediye.md`.
@@ -41,6 +46,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   olayı üretilmiyor.
 
 ### Değişti
+- Hizmet sayısı e-Devlet'teki gibi hesaplanıyor: yukarıdaki iki başlığın altındaki hizmetler +1 eklemiyor, her
+  başlık toplamda 1 sayılıyor (site, Excel çalışması, tarama özeti ve bildirimler). e-Devlet ayrıştırıcı sürümü 3:
+  ilk tarama yeni başlangıç olarak kaydedilir, kuruma ait hizmetler için sahte "eklendi" bildirimi gitmez.
+- Excel çalışmasındaki hizmet sayıları her güncellemede yalnız değişiklik olan belediyeler için değil, tüm
+  belediyeler için taramadaki duruma eşitleniyor. Çalışmadaki 89 sayı hücresi yeni kurala göre güncellendi.
 - e-Belediye taraması yalnız e-Devlet'teki belediyeleri değil, `ilceler.json`'daki tüm il ve ilçe belediyelerini
   tarıyor (ör. e-Devlet'te olmayan Diyarbakır Yenişehir). `ebelediye_adresleri.json` artık belediyenin sitesini
   (`site`) ve e-Devlet'te olmayan belde belediyelerini (`ad`, `il`) de alabiliyor.

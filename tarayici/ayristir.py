@@ -19,7 +19,8 @@ from .metin import bosluk_temizle, sadelestir
 ALAN_ADLARI = {"www.turkiye.gov.tr", "turkiye.gov.tr", ""}
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır. Sürüm değişince ilk tarama, sahte "eklendi/kaldırıldı"
 # bildirimleri üretmemek için yeni başlangıç durumu olarak kaydedilir.
-AYRISTIRICI_SURUMU = 2  # 2: selectolax 1.0 ile Modest yerine Lexbor motoru
+# 2: selectolax 1.0 ile Modest yerine Lexbor motoru; 3: hizmet grupları ve kuruma ait sitelerdeki hizmetler
+AYRISTIRICI_SURUMU = 3
 IL_YOLU = re.compile(r"^/([a-z0-9-]+)-belediyeleri$")
 BELEDIYE_YOLU = re.compile(r"^/([a-z0-9-]+-belediyesi)$")
 
@@ -30,11 +31,31 @@ class Link:
     metin: str
 
 
+# e-Devlet'in belediye sayfasında ayrı başlık altında listelenen hizmet grupları. Bu başlıkların altındaki
+# hizmetler, kaç tane olursa olsun e-Devlet'in "N e-hizmet" sayısına başlık başına 1 olarak girer.
+KIMLIK = "kimlik"  # 'Kimlik Doğrulama Hizmetleri' (e-Belediye, e-İmar gibi kurumun kendi sistemine yönlendirenler)
+KURUM = "kurum"  # 'Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler' (örn. CİMER'e giden Bilgi Edinme)
+GRUP_ADLARI = {KIMLIK: "Kimlik Doğrulama Hizmetleri", KURUM: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler"}
+# Kimlik doğrulama hizmetlerinin adresi sayısal bir hizmet numarasıyla biter: 'e-imar-6403',
+# 'yildirim-belediyesi-e-belediye-8748'. Belediyenin kendi hizmetleri ise '-v2', '-sorgulama' gibi biter.
+_KIMLIK_YOLU = re.compile(r"-\d{4,}$")
+
+
 @dataclass(frozen=True)
 class Hizmet:
     anahtar: str
     baslik: str
     url: str
+    grup: str | None = None  # None: belediyenin e-Devlet'teki kendi hizmeti; KIMLIK veya KURUM
+
+
+def hizmet_sayisi(gruplar) -> int:
+    """e-Devlet'in "N e-hizmet" sayısı. gruplar: her hizmetin grubu (None, KIMLIK, KURUM).
+
+    Gruplu hizmetler başlık başına 1 sayılır: 12 normal + 3 kimlik doğrulama + 1 kuruma ait hizmet = 14.
+    """
+    gruplar = list(gruplar)
+    return sum(1 for g in gruplar if not g) + len({g for g in gruplar if g})
 
 
 def _linkler(html: str) -> list[Link]:
@@ -143,6 +164,7 @@ def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
     e-Devlet hizmet linkleri 'integratedService' sınıfını taşır. Linkler genellikle belediye adıyla
     başlar ('yildirim-belediyesi-borc-islemleri-v3') ama başlamayanlar da vardır ('e-imar-6403');
     sınıf bulunmayan eski sayfalar için belediye önekiyle başlayan linkler de kabul edilir.
+    'Kimlik Doğrulama' ve 'Kuruma Ait İnternet Sitesi' başlıkları altındaki hizmetlerin grubu işaretlenir.
     """
     onek = f"/{belediye_slug}-"
     agac = HTMLParser(html)
@@ -153,9 +175,12 @@ def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
         parca = urlsplit(href)
         entegre = "integratedService" in siniflar
         if parca.netloc not in ALAN_ADLARI:
-            # Başka siteye giden linkler ('Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler', örn. CİMER'e
-            # giden Bilgi Edinme) hizmet sınıfını taşısa da e-Devlet'in 'N e-hizmet' sayısına girmez; sayılmaz.
-            continue
+            # Başka siteye giden hizmet linkleri 'Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler' başlığı
+            # altındadır (örn. CİMER'e giden Bilgi Edinme). Hizmet sınıfı taşımayan dış linkler (belediyenin sitesi,
+            # sosyal medya) hizmet değildir.
+            if not entegre or parca.scheme not in ("http", "https"):
+                continue
+            url, grup = href, KURUM
         else:
             if parca.query or not parca.path.strip("/"):
                 continue
@@ -163,10 +188,11 @@ def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
             if not entegre and not yol.startswith(onek):
                 continue
             url = f"https://www.turkiye.gov.tr{yol}"
+            grup = KIMLIK if _KIMLIK_YOLU.search(yol) else None
         baslik = bosluk_temizle(a.text(separator=" ")) or bosluk_temizle(a.attributes.get("title") or "")
         if not baslik:
             continue
         anahtar = hizmet_anahtari(baslik)
         if anahtar not in bulunan:
-            bulunan[anahtar] = Hizmet(anahtar, baslik, url)
+            bulunan[anahtar] = Hizmet(anahtar, baslik, url, grup)
     return sorted(bulunan.values(), key=lambda h: h.anahtar)

@@ -45,7 +45,7 @@
   --eklendi: #217a3c; --eklendi-zemin: #dcfae5; --eklendi-yazi: #04250e;
   --kaldirildi: #c4242a; --kaldirildi-zemin: #ffedea; --kaldirildi-yazi: #831c1e;
   --degisti: #92400e; --degisti-zemin: #fff4d6; --degisti-yazi: #6b2e05;
-  --su-zemin: #ddebf7; --tahsilat-zemin: #fce4d6;
+  --su-zemin: #ddebf7; --tahsilat-zemin: #fce4d6; --kimlik-zemin: #ece6f6; --kurum-zemin: #e2f0da;
   --gri-zemin: #eceef1; --gri-yazi: #3b4048;
   --isaret: #fff0a0;
   --odak: #1d5fbf;
@@ -63,7 +63,7 @@
     --eklendi: #5cc983; --eklendi-zemin: #13291b; --eklendi-yazi: #b7f0c9;
     --kaldirildi: #f2817c; --kaldirildi-zemin: #34191a; --kaldirildi-yazi: #ffc9c5;
     --degisti: #e3b65a; --degisti-zemin: #2e2613; --degisti-yazi: #f6dfa8;
-    --su-zemin: #14283d; --tahsilat-zemin: #33221a;
+    --su-zemin: #14283d; --tahsilat-zemin: #33221a; --kimlik-zemin: #2a2340; --kurum-zemin: #1c2c1a;
     --gri-zemin: #25272b; --gri-yazi: #cfd2d7; --isaret: #5b4a0c; --odak: #6ea2f2;
   }
 }
@@ -77,7 +77,7 @@
   --eklendi: #5cc983; --eklendi-zemin: #13291b; --eklendi-yazi: #b7f0c9;
   --kaldirildi: #f2817c; --kaldirildi-zemin: #34191a; --kaldirildi-yazi: #ffc9c5;
   --degisti: #e3b65a; --degisti-zemin: #2e2613; --degisti-yazi: #f6dfa8;
-  --su-zemin: #14283d; --tahsilat-zemin: #33221a;
+  --su-zemin: #14283d; --tahsilat-zemin: #33221a; --kimlik-zemin: #2a2340; --kurum-zemin: #1c2c1a;
   --gri-zemin: #25272b; --gri-yazi: #cfd2d7; --isaret: #5b4a0c; --odak: #6ea2f2;
 }
 
@@ -466,11 +466,16 @@ div.ozet-hucre { cursor: default; }
 .yontem b { color: var(--metin); font-weight: 500; }
 @media (max-width: 640px) { .gun-satir { grid-template-columns: 84px minmax(0, 1fr) 32px; gap: 8px; } }
 
-/* Ayrı renkle gösterilen hizmet grupları (eksik hizmetler) */
+/* Ayrı renkle gösterilen hizmet grupları (eksik hizmetler; Kimlik Doğrulama ve Kuruma Ait başlıkları her yerde) */
 tr.grup-su td { background: var(--su-zemin); }
 tr.grup-tahsilat td { background: var(--tahsilat-zemin); }
+tr.grup-kimlik td, .duz-liste li.grup-kimlik, .matris td.sabit.grup-kimlik { background: var(--kimlik-zemin); }
+tr.grup-kurum td, .duz-liste li.grup-kurum, .matris td.sabit.grup-kurum { background: var(--kurum-zemin); }
+.duz-liste li.grup-kimlik, .duz-liste li.grup-kurum { padding-left: 8px; padding-right: 8px; margin-bottom: 2px; border-radius: 4px; }
 .grup-aciklama { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; font-size: .875rem; }
 .grup-aciklama > span { display: inline-flex; align-items: center; gap: 6px; }
 .grup-isaret { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--cizgi); }
 .grup-isaret.su { background: var(--su-zemin); }
 .grup-isaret.tahsilat { background: var(--tahsilat-zemin); }
+.grup-isaret.kimlik { background: var(--kimlik-zemin); }
+.grup-isaret.kurum { background: var(--kurum-zemin); }

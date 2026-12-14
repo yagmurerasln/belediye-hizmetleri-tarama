@@ -8,7 +8,7 @@ from pathlib import Path
 import openpyxl
 import pytest
 
-from tarayici import excel
+from tarayici import ayristir, excel
 
 KOK = Path(__file__).resolve().parent.parent
 DOSYA = KOK / "excel" / "e-devlet-calismasi.xlsm"
@@ -58,9 +58,8 @@ def _baslangic_durumu(dosya, durum, esleme):
     durum["yildirim-belediyesi"]["hizmetler"].pop("nikah-salonu-durum-sorgulama", None)
     durum["inegol-belediyesi"]["hizmetler"].setdefault(
         "vefat-bilgisi-sorgulama", {"baslik": "Vefat Bilgisi Sorgulama", "url": "#", "ilk_goruldu": "t"})
-    # 4. satırdaki hizmet sayıları da bu başlangıçla uyumlu olsun
-    ana["J4"].value = len(durum["yildirim-belediyesi"]["hizmetler"])
-    ana["K4"].value = len(durum["inegol-belediyesi"]["hizmetler"])
+    # Tüm sayfalardaki hizmet sayıları da bu başlangıçla uyumlu olsun (vurgu ve not eklemeden)
+    excel.Guncelleyici(wb, durum, esleme)._sayilari_guncelle(set(durum))
     wb.save(dosya)
 
 
@@ -137,12 +136,13 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
     assert _satir(iki, "Kreş Ön Başvurusu") == ikinci_son + 1
     assert iki.auto_filter.ref == filtre_once.replace(str(ikinci_son), str(ikinci_son + 1))
 
-    # Hizmet sayıları
-    assert ana[f"{yildirim}4"].value == len(durum["yildirim-belediyesi"]["hizmetler"])
-    assert ana[f"{inegol}4"].value == len(durum["inegol-belediyesi"]["hizmetler"])
+    # Hizmet sayıları (Kimlik Doğrulama / Kuruma Ait başlıkları başlık başına 1)
+    n = excel.Belediyeler(durum).hizmet_sayisi
+    assert ana[f"{yildirim}4"].value == n("yildirim-belediyesi")
+    assert ana[f"{inegol}4"].value == n("inegol-belediyesi") < len(durum["inegol-belediyesi"]["hizmetler"])
     yatay = wb["bölgeler yatay tablo"]
     satir = next(r for r in range(3, yatay.max_row + 1) if yatay.cell(r, 2).value == "Yıldırım")
-    assert yatay.cell(satir, 3).value == len(durum["yildirim-belediyesi"]["hizmetler"])
+    assert yatay.cell(satir, 3).value == n("yildirim-belediyesi")
 
     # Kayıt sayfası
     kayit = wb[excel.KAYIT_SAYFASI]
@@ -168,6 +168,17 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
     assert diger == set()
 
 
+def test_hizmet_sayisi_gruplu_hizmetleri_baslik_basina_bir_sayar(ortam):
+    _, durum, _ = ortam
+    durum["yildirim-belediyesi"]["hizmetler"] = {
+        "borc": {"baslik": "Borç İşlemleri", "url": "#"},
+        "e-belediye": {"baslik": "e-Belediye", "url": "#", "grup": "kimlik"},
+        "e-imar": {"baslik": "e-İmar", "url": "#", "grup": "kimlik"},
+        "bilgi-edinme": {"baslik": "Bilgi Edinme", "url": "#", "grup": "kurum"},
+    }
+    assert excel.Belediyeler(durum).hizmet_sayisi("yildirim-belediyesi") == 3
+
+
 def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     dosya, durum, esleme = ortam
     bs0 = openpyxl.load_workbook(dosya)[BS]
@@ -177,7 +188,7 @@ def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
 
     bbb = durum["bursa-buyuksehir-belediyesi"]["hizmetler"]
     bbb.pop("evrak-takibi", None)
-    baslik_sayisi = len(bbb)
+    baslik_sayisi = ayristir.hizmet_sayisi(h.get("grup") for h in bbb.values())
     olaylar = [_olay("HIZMET_KALDIRILDI", "bursa-buyuksehir-belediyesi", "evrak-takibi", "Evrak Takibi"),
                _olay("HIZMET_ADI_DEGISTI", "bursa-buyuksehir-belediyesi", "e-imar-plus", "e-İmar Plus",
                      eski_anahtar="e-imar", eski="e-İmar", yeni="e-İmar Plus")]

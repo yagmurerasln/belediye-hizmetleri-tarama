@@ -28,7 +28,7 @@ from openpyxl.comments import Comment
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from .ayristir import hizmet_anahtari
+from .ayristir import hizmet_anahtari, hizmet_sayisi
 from .metin import bosluk_temizle, sadelestir
 
 TR_SAATI = timezone(timedelta(hours=3))
@@ -99,7 +99,8 @@ class Belediyeler:
         return adaylar[0][0] if len(adaylar) == 1 else None
 
     def hizmet_sayisi(self, slug: str) -> int:
-        return len(self.durum[slug]["hizmetler"])
+        """e-Devlet'teki gibi: Kimlik Doğrulama ve Kuruma Ait başlıklarının altındaki hizmetler başlık başına 1."""
+        return hizmet_sayisi(h.get("grup") for h in self.durum[slug]["hizmetler"].values())
 
     def var_mi(self, slug: str, anahtar: str) -> bool:
         return anahtar in self.durum[slug]["hizmetler"]
@@ -315,7 +316,9 @@ class Guncelleyici:
                     self._kaldir(s, o)
                 elif "eski_anahtar" in o:
                     self._ad_degistir(s, o, adi_degisen)
-        self._sayilari_guncelle(etkilenen)
+        # Sayılar tüm belediyeler için taramadaki duruma eşitlenir (yalnız farklı olan hücreler yazılır): olay üretmeyen
+        # değişiklikler de (örn. ayrıştırıcı sürümü değişince sessizce eklenen kuruma ait hizmetler) sayıya yansır.
+        self._sayilari_guncelle(etkilenen | set(self.bel.durum))
         return self.kayitlar
 
     def _ekle(self, s: MatrisSayfasi, o: dict):

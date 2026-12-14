@@ -62,6 +62,25 @@ def incele(http: httpx.Client, yol: str):
         elif re.search(r"belediye|\.json|ajax|fetch\(|url", icerik, re.I):
             print(f"  SCRIPT (satır içi, {len(icerik)} karakter): {' '.join(icerik.split())[:300]}")
 
+    # Hizmet listesinin başlık yapısı (örn. 'Kimlik Doğrulama Hizmetleri', 'Kuruma Ait İnternet Sitesi Üzerinden
+    # Sunulan Hizmetler'): hizmet linklerini içeren bölümdeki başlıklar ve linkler sayfadaki sırasıyla yazılır.
+    ilk = agac.css_first("a.integratedService")
+    kap = ilk
+    for _ in range(4):
+        if kap is not None and kap.parent is not None and kap.parent.tag != "body":
+            kap = kap.parent
+    if kap is not None:
+        print(f"  YAPI ({kap.tag} class={kap.attributes.get('class')}):")
+        for d in kap.traverse():
+            if d.tag in ("h1", "h2", "h3", "h4", "h5", "h6", "legend", "dt", "strong", "b") or (
+                    d.tag in ("div", "span", "p", "li", "ul", "section") and re.search(
+                        r"title|baslik|head|categor|group", d.attributes.get("class") or "", re.I)):
+                metin = re.sub(r"\s+", " ", d.text(separator=" ")).strip()[:90]
+                print(f"    B  <{d.tag} class={d.attributes.get('class')}> {metin}")
+            elif d.tag == "a":
+                metin = re.sub(r"\s+", " ", d.text(separator=" ")).strip()[:60]
+                print(f"    A  {metin} | class={d.attributes.get('class')}")
+
     # Ham HTML'den ipucu: 'belediye' geçen ilk kısımlar
     for m in list(re.finditer(r"belediye", y.text, re.I))[:0]:
         parca = re.sub(r"\s+", " ", y.text[max(0, m.start() - 200): m.end() + 200])

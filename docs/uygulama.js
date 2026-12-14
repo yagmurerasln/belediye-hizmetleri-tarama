@@ -128,7 +128,7 @@ function anaKaydet(slug) {
 /* Yazdıkça öneri gösteren belediye seçici (Türkçe karaktere duyarsız, klavye ile kullanılabilir). */
 function belediyeSecici(kap, { yerTutucu, haric = new Set(), secince }) {
   const tum = Object.entries(D.durum.belediyeler).map(([slug, b]) => ({
-    slug, ad: b.ad, il: b.il, tur: TURLER[b.tur] ?? b.tur, sayi: Object.keys(b.hizmetler).length,
+    slug, ad: b.ad, il: b.il, tur: TURLER[b.tur] ?? b.tur, sayi: hizmetSayisi(b),
     ara: kucuk(`${b.ad} ${b.il}`), adSade: kucuk(b.ad),
   }));
   const id = `oneri-${Math.random().toString(36).slice(2, 8)}`;
@@ -185,8 +185,22 @@ function secenekler(liste, secili, bos) {
     `<option value="${kacis(d)}"${d === secili ? " selected" : ""}>${kacis(e)}</option>`).join("");
 }
 
-/* Ayrı renkle gösterilen hizmet grupları (eksik hizmetler tablosu ve Excel'i). Anahtar: e-Devlet adından üretilen hizmet anahtarı. */
+/* Ayrı renkle gösterilen hizmet grupları. Anahtar: e-Devlet adından üretilen hizmet anahtarı.
+   veriden: grup, tarayıcının hizmete yazdığı "grup" alanından gelir (e-Devlet'teki ayrı başlıklar). Bu başlıkların
+   altındaki hizmetler, kaç tane olursa olsun e-Devlet'in "N e-hizmet" sayısına başlık başına 1 girer (hizmetSayisi). */
 const HIZMET_GRUPLARI = {
+  kimlik: {
+    ad: "Kimlik Doğrulama Hizmetleri (hepsi birlikte 1 hizmet sayılır)",
+    excelRenk: "FFE4DFEC",
+    veriden: true,
+    anahtarlar: [],
+  },
+  kurum: {
+    ad: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler (hepsi birlikte 1 hizmet sayılır)",
+    excelRenk: "FFE2EFDA",
+    veriden: true,
+    anahtarlar: [],
+  },
   su: {
     ad: "Su ve kanalizasyon hizmet standardı",
     excelRenk: "FFDDEBF7",
@@ -202,9 +216,23 @@ const HIZMET_GRUPLARI = {
     anahtarlar: ["tahsilat-bilgileri-sorgulama", "tahakkuk-bilgileri-sorgulama"],
   },
 };
-const hizmetGrubu = (anahtar) => Object.keys(HIZMET_GRUPLARI).find((g) => HIZMET_GRUPLARI[g].anahtarlar.includes(anahtar)) ?? "";
-const grupAciklamasi = () => `<p class="grup-aciklama">${Object.entries(HIZMET_GRUPLARI).map(([g, v]) =>
-  `<span><span class="grup-isaret ${g}" aria-hidden="true"></span>${kacis(v.ad)}</span>`).join("")}</p>`;
+const hizmetGrubu = (anahtar) => Object.keys(HIZMET_GRUPLARI).find((g) => HIZMET_GRUPLARI[g].anahtarlar.includes(anahtar))
+  ?? D.katalog?.get(anahtar)?.grup ?? "";
+/* Yalnız e-Devlet'teki ayrı başlıktan gelen grup (kimlik, kurum). Belediye, hizmet ve karşılaştırma listeleri bunu kullanır;
+   su/tahsilat gibi elle tanımlı gruplar yalnız "Tüm belediyelerle" karşılaştırmasında renklendirilir. */
+const baslikGrubu = (anahtar) => D.katalog?.get(anahtar)?.grup ?? "";
+/* gruplar: açıklamada gösterilecek gruplar (varsayılan: hepsi). */
+const grupAciklamasi = (gruplar = Object.keys(HIZMET_GRUPLARI)) => gruplar.length ? `<p class="grup-aciklama">${gruplar.map((g) =>
+  `<span><span class="grup-isaret ${g}" aria-hidden="true"></span>${kacis(HIZMET_GRUPLARI[g].ad)}</span>`).join("")}</p>` : "";
+const grupSinifi = (g) => (g ? ` grup-${g}" title="${kacis(HIZMET_GRUPLARI[g].ad)}` : "");
+/* Belediyenin e-Devlet'teki "N e-hizmet" sayısı: 'Kimlik Doğrulama' ve 'Kuruma Ait İnternet Sitesi' başlıklarının
+   altındaki hizmetler +1 eklemez, her başlık toplamda 1 sayılır. Grup bilgisi olmayan (e-Belediye) veride kayıt sayısıdır. */
+function hizmetSayisi(b) {
+  const gruplar = new Set();
+  let n = 0;
+  for (const h of Object.values(b.hizmetler)) h.grup ? gruplar.add(h.grup) : n++;
+  return n + gruplar.size;
+}
 
 /* Excel (.xlsx) dosyası üretir. Dış kütüphane kullanmaz: xlsx, birkaç XML dosyasının sıkıştırılmamış zip'idir. */
 const CRC_TABLO = Array.from({ length: 256 }, (_, n) => {
@@ -387,6 +415,7 @@ function katalogOlustur() {
       let e = k.get(anahtar);
       if (!e) k.set(anahtar, (e = { anahtar, basliklar: new Map(), belediyeler: [], ilk: h.ilk_goruldu }));
       e.belediyeler.push(slug);
+      (e.gruplar ??= new Set()).add(h.grup ?? "");
       e.basliklar.set(h.baslik, (e.basliklar.get(h.baslik) || 0) + 1);
       if (h.ilk_goruldu < e.ilk) e.ilk = h.ilk_goruldu;
     }
@@ -394,6 +423,8 @@ function katalogOlustur() {
   for (const e of k.values()) {
     e.baslik = [...e.basliklar.entries()].sort((a, b) => b[1] - a[1])[0][0];
     e.sayi = e.belediyeler.length;
+    // Ortak listelerde (hizmetler, karşılaştırma) yalnız her belediyede aynı başlık altındaysa renklendirilir.
+    e.grup = e.gruplar.size === 1 ? [...e.gruplar][0] : "";
   }
   D.katalog = k;
 }
@@ -534,7 +565,7 @@ function sayfaBelediyeler() {
   for (const o of D.olaylar) if (!sonDegisim.has(o.belediye)) sonDegisim.set(o.belediye, o.tespit);
   const tum = Object.entries(D.durum.belediyeler).map(([slug, b]) => ({
     slug, ad: b.ad, il: b.il, tur: TURLER[b.tur] ?? b.tur, turKod: b.tur,
-    sayi: Object.keys(b.hizmetler).length, son: sonDegisim.get(slug) ?? "", yazilim: b.saglayici ?? "",
+    sayi: hizmetSayisi(b), son: sonDegisim.get(slug) ?? "", yazilim: b.saglayici ?? "",
   }));
   const eb = KAYNAK === "ebelediye";
   const yazilimlar = [...new Set(tum.map((b) => b.yazilim).filter(Boolean))].sort(trSirala.compare);
@@ -640,8 +671,12 @@ function sayfaBelediye(slug) {
   const b = belediye(slug);
   if (!b) { belediyeYok(slug); return; }
   const hizmetler = Object.entries(b.hizmetler).map(([anahtar, h]) => ({
-    anahtar, baslik: h.baslik, url: h.url, yeni: h.ilk_goruldu > D.ilkTarama, ilk: h.ilk_goruldu,
+    anahtar, baslik: h.baslik, url: h.url, yeni: h.ilk_goruldu > D.ilkTarama, ilk: h.ilk_goruldu, grup: h.grup ?? "",
   }));
+  const hSayi = hizmetSayisi(b);
+  const varOlanGruplar = Object.keys(HIZMET_GRUPLARI).filter((g) => hizmetler.some((h) => h.grup === g));
+  const sayiAciklama = hSayi !== hizmetler.length
+    ? ` title="${hizmetler.length} kayıt; ayrı renkli başlıkların altındaki hizmetler başlık başına 1 sayılır"` : "";
   const olaylar = D.olaylar.filter((o) => o.belediye === slug);
   const ayniTur = Object.values(D.durum.belediyeler).filter((x) => x.tur === b.tur);
   const eksik = [...D.katalog.values()].filter((k) => !(k.anahtar in b.hizmetler))
@@ -650,12 +685,13 @@ function sayfaBelediye(slug) {
 
   const diger = KAYNAK === "edevlet" ? "ebelediye" : "edevlet";
   icerik.innerHTML = `<div class="ekmek"><a href="#/belediyeler">Belediyeler</a> › ${kacis(b.il)}</div>` +
-    sayfaBaslik(`${kacis(b.ad)} <span class="soluk baslik-ek">${kacis(b.il)} · ${hizmetler.length} hizmet</span>`,
+    sayfaBaslik(`${kacis(b.ad)} <span class="soluk baslik-ek"${sayiAciklama}>${kacis(b.il)} · ${hSayi} hizmet</span>`,
       `<div class="suzgec"><a class="dugme ikincil" href="${kacis(b.url)}" target="_blank" rel="noopener">${K().acDugme} ${ikon("dis")}<span class="gorunmez"> (yeni sekmede açılır)</span></a>
        <button type="button" class="dugme ikincil" data-kaynak-gec="${diger}">${KAYNAKLAR[diger].ad} hizmetleri</button>
        <a class="dugme kirmizi" href="#/karsilastir?ana=${encodeURIComponent(slug)}">Karşılaştır</a></div>`) + portalBilgisi(b) + `
     <div class="izgara">
-      <div class="kart"><h2>Hizmetler <span class="soluk baslik-ek">(${hizmetler.length})</span></h2>
+      <div class="kart"><h2>Hizmetler <span class="soluk baslik-ek"${sayiAciklama}>(${hSayi})</span></h2>
+        ${grupAciklamasi(varOlanGruplar)}
         ${hizmetler.length > 8 ? `<div class="suzgec"><input type="search" id="h-arama" placeholder="Bu belediyenin hizmetlerinde ara" aria-label="Hizmetlerde ara"></div>` : ""}
         <ul class="duz-liste" id="h-liste"></ul>
       </div>
@@ -664,17 +700,19 @@ function sayfaBelediye(slug) {
         <div class="kart"><h2>Bu belediyede olmayanlar</h2>
           <p class="soluk kucuk-yazi" style="margin-top:0">Aynı türdeki belediyelerde en sık görülen, burada bulunmayan hizmetler.</p>
           <div class="tablo-kap"><table><thead><tr><th>Hizmet</th><th class="sag" title="Aynı türdeki (${TURLER[b.tur] ?? ""}) belediyelerden kaçında var">${TURLER[b.tur] ?? ""} belediyelerinde</th></tr></thead><tbody>
-          ${eksik.map((k) => `<tr><td>${hizLink(k.anahtar, k.baslik)}</td><td class="sag">${k.turSayi}</td></tr>`).join("")
+          ${eksik.map((k) => `<tr class="${grupSinifi(k.grup)}"><td>${hizLink(k.anahtar, k.baslik)}</td><td class="sag">${k.turSayi}</td></tr>`).join("")
             || `<tr><td colspan="2" class="bos">Yok</td></tr>`}
           </tbody></table></div>
         </div>
       </div>
     </div>`;
-  const sirali = hizmetler.sort((x, y) => trSirala.compare(x.baslik, y.baslik));
+  // Gruplu hizmetler e-Devlet'teki gibi ayrı başlıklarının altında, listenin sonunda.
+  const grupSirasi = (h) => (h.grup ? Object.keys(HIZMET_GRUPLARI).indexOf(h.grup) + 1 : 0);
+  const sirali = hizmetler.sort((x, y) => grupSirasi(x) - grupSirasi(y) || trSirala.compare(x.baslik, y.baslik));
   const hCiz = () => {
     const q = kucuk(($("#h-arama")?.value ?? "").trim());
     const s = sirali.filter((h) => !q || kucuk(h.baslik).includes(q));
-    $("#h-liste").innerHTML = s.map((h) => `<li>${hizLink(h.anahtar, h.baslik, q)}${h.yeni
+    $("#h-liste").innerHTML = s.map((h) => `<li class="${grupSinifi(h.grup)}">${hizLink(h.anahtar, h.baslik, q)}${h.yeni
       ? ` <span class="rozet HIZMET_EKLENDI" title="İlk görülme: ${tarih(h.ilk, true)}">yeni</span>` : ""}</li>`).join("")
       || `<li class="soluk">Eşleşen hizmet yok.</li>`;
   };
@@ -685,7 +723,8 @@ function sayfaBelediye(slug) {
 const hizDurum = { arama: "", nadir: false };
 
 function sayfaHizmetler() {
-  const tum = [...D.katalog.values()].map((k) => ({ anahtar: k.anahtar, baslik: k.baslik, sayi: k.sayi }));
+  const tum = [...D.katalog.values()].map((k) => ({ anahtar: k.anahtar, baslik: k.baslik, sayi: k.sayi, grup: baslikGrubu(k.anahtar) }));
+  const varOlanGruplar = Object.keys(HIZMET_GRUPLARI).filter((g) => tum.some((h) => h.grup === g));
   icerik.innerHTML = sayfaBaslik("Hizmetler", `<div class="suzgec">${KISAYOL}<button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button></div>`) + `
     <div class="kart">
       <div class="suzgec">
@@ -693,6 +732,7 @@ function sayfaHizmetler() {
         <label title="En fazla 5 belediyede bulunan, özgün hizmetler"><input type="checkbox" id="f-nadir"${hizDurum.nadir ? " checked" : ""}> Yalnız az belediyede olanlar (≤ 5)</label>
       </div>
       <div class="sonuc-satiri" id="hiz-sonuc"></div>
+      ${grupAciklamasi(varOlanGruplar)}
       <div class="tablo-kap"><table id="tablo"><thead><tr><th data-sirala="baslik">Hizmet</th>
         <th data-sirala="sayi" class="sag">Kaç belediyede</th></tr></thead><tbody></tbody></table></div>
     </div>`;
@@ -700,7 +740,7 @@ function sayfaHizmetler() {
     const q = kucuk(hizDurum.arama.trim());
     return tum.filter((h) => (!hizDurum.nadir || h.sayi <= 5) && (!q || kucuk(h.baslik).includes(q)));
   };
-  const guncelle = siralanabilir($("#tablo"), suz(), (h) => `<tr><td>${hizLink(h.anahtar, h.baslik, kucuk(hizDurum.arama.trim()))}</td>
+  const guncelle = siralanabilir($("#tablo"), suz(), (h) => `<tr class="${grupSinifi(h.grup)}"><td>${hizLink(h.anahtar, h.baslik, kucuk(hizDurum.arama.trim()))}</td>
       <td class="sag">${h.sayi}</td></tr>`, ["sayi", -1], 50);
   const sonuc = () => sonucSatiri($("#hiz-sonuc"), suz().length, "hizmet", hizDurum.arama || hizDurum.nadir, () => {
     Object.assign(hizDurum, { arama: "", nadir: false });
@@ -710,8 +750,11 @@ function sayfaHizmetler() {
   $("#f-arama").addEventListener("input", (e) => { hizDurum.arama = e.target.value; guncelle(suz()); sonuc(); });
   $("#f-nadir").addEventListener("change", (e) => { hizDurum.nadir = e.target.checked; guncelle(suz()); sonuc(); });
   sonuc();
-  $("#excel").addEventListener("click", () => excelIndir(`hizmetler-${KAYNAK}.xlsx`,
-    [["Hizmet", "Belediye sayısı"], ...suz().map((h) => [h.baslik, h.sayi])]));
+  $("#excel").addEventListener("click", () => {
+    const s = suz();
+    excelIndir(`hizmetler-${KAYNAK}.xlsx`, [["Hizmet", "Belediye sayısı", "Not"],
+      ...s.map((h) => [h.baslik, h.sayi, h.grup ? HIZMET_GRUPLARI[h.grup].ad : ""])], { satirGruplari: s.map((h) => h.grup) });
+  });
 }
 
 function sayfaHizmet(anahtar) {
@@ -840,7 +883,8 @@ function sayfaKarsilastir(parametreler) {
   const satirlar = [...new Set(bels.flatMap((b) => Object.keys(b.hizmetler)))].map((anahtar) => {
     const varlik = bels.map((b) => anahtar in b.hizmetler);
     const k = D.katalog.get(anahtar);
-    return { anahtar, baslik: k?.baslik ?? anahtar, varlik, adet: varlik.filter(Boolean).length, sayi: k?.sayi ?? 0 };
+    return { anahtar, baslik: k?.baslik ?? anahtar, varlik, adet: varlik.filter(Boolean).length, sayi: k?.sayi ?? 0,
+      grup: baslikGrubu(anahtar) };
   });
   const filtreler = {
     tumu: ["Tümü", () => true],
@@ -862,6 +906,7 @@ function sayfaKarsilastir(parametreler) {
         <input type="search" id="k-arama" placeholder="Hizmet ara" aria-label="Hizmet ara">
         <button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button>
       </div>
+      ${grupAciklamasi(Object.keys(HIZMET_GRUPLARI).filter((g) => satirlar.some((s) => s.grup === g)))}
       <div class="tablo-kap matris-kap"><table class="matris" id="tablo"><thead><tr>
         <th data-sirala="baslik" class="sabit">Hizmet</th>
         ${bels.map((b, i) => `<th class="bel orta${i === 0 ? " ana-sutun" : ""}">${i === 0 ? ikon("yildiz", "dolu") + " " : ""}${belLink(sirali[i], b.ad)}</th>`).join("")}
@@ -871,7 +916,7 @@ function sayfaKarsilastir(parametreler) {
 
   siralanabilir($("#ozet-tablo"), bels.map((b, i) => {
     const h = Object.keys(b.hizmetler);
-    return { slug: sirali[i], ad: b.ad, sayi: h.length, anadaYok: i === 0 ? -1 : h.filter((k) => !(k in anaH)).length };
+    return { slug: sirali[i], ad: b.ad, sayi: hizmetSayisi(b), anadaYok: i === 0 ? -1 : h.filter((k) => !(k in anaH)).length };
   }), (o) => `<tr class="${o.slug === ana ? "ana-satir" : ""}"><td>${o.slug === ana ? ikon("yildiz", "dolu") + " " : ""}${belLink(o.slug, o.ad)}</td>
       <td class="sag">${o.sayi}</td><td class="sag">${o.anadaYok < 0 ? "—" : o.anadaYok}</td></tr>`, ["sayi", -1]);
 
@@ -880,7 +925,7 @@ function sayfaKarsilastir(parametreler) {
     return satirlar.filter((s) => (!q || kucuk(s.baslik).includes(q)) && filtreler[karFiltre][1](s));
   };
   const guncelle = siralanabilir($("#tablo"), suz(), (s) => `<tr class="${s.varlik[0] ? "" : "eksik"}">
-      <td class="sabit">${hizLink(s.anahtar, s.baslik)}</td>
+      <td class="sabit${grupSinifi(s.grup)}">${hizLink(s.anahtar, s.baslik)}</td>
       ${s.varlik.map((v, i) => `<td class="${v ? "var" : "yok"}${i === 0 ? " ana-sutun" : ""}" >${v ? ikon("onay") + '<span class="gorunmez">var</span>' : '<span class="tire" aria-hidden="true"></span><span class="gorunmez">yok</span>'}</td>`).join("")}
       <td class="sag soluk">${s.sayi}</td></tr>`, ["sayi", -1]);
   icerik.querySelectorAll("input[name=kf]").forEach((r) => r.addEventListener("change", () => { karFiltre = r.value; guncelle(suz()); }));
@@ -888,7 +933,7 @@ function sayfaKarsilastir(parametreler) {
   $("#excel").addEventListener("click", () => excelIndir(`karsilastirma-${KAYNAK}-${ana}.xlsx`, [
     ["Hizmet", ...bels.map((b, i) => (i === 0 ? `${b.ad} (ana)` : b.ad)), "Türkiye'de belediye sayısı"],
     ...suz().map((s) => [s.baslik, ...s.varlik.map((v) => (v ? "Var" : "Yok")), s.sayi]),
-  ]));
+  ], { satirGruplari: suz().map((s) => s.grup) }));
 }
 
 /* Ana belediyeyi taranan tüm belediyelerle karşılaştırır: başka belediyelerde olup anada olmayan hizmetler. */

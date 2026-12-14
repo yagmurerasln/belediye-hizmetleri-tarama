@@ -13,7 +13,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/abana-belediyesi-e-imar-7534",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -118,7 +119,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/adapazari-belediyesi-eimar-8893",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -213,7 +215,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/adiyaman-belediyesi-eimar-8587",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -283,12 +286,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/afsin-belediyesi-ebelediye-8981",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/afsin-belediyesi-eimar-8613",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -358,7 +363,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/afyon-belediyesi-eimar-8457",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -648,7 +654,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6655",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
@@ -698,7 +705,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/akcakoca-belediyesi-ebelediye-8866",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -718,7 +726,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/akcasehir-belediyesi-ebelediye-7788",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -843,7 +852,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/akdeniz-belediyesi-ebelediye-8788",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -888,7 +898,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/akhisar-belediyesi-imar-yonetim-sistemi-6088",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -933,12 +944,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/aksaray-belediyesi-ebelediye-8031",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/aksaray-belediyesi-eimar-8112",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -1118,7 +1131,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/akyazi-belediysi-eimar-7942",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -1158,12 +1172,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6370",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/akyurt-belediyesi-eimar-9044",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -1188,7 +1204,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/alaca-belediyesi-ebelediye-9199",
-     "ilk_goruldu": "2026-11-17T17:42:10+00:00"
+     "ilk_goruldu": "2026-11-17T17:42:10+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -1228,7 +1245,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6471",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -1238,7 +1256,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6778",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "ebys-genel-basvurusu-e-dilekce": {
      "baslik": "EBYS Genel Başvurusu(e-Dilekçe)",
@@ -1303,7 +1322,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7373",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -1338,7 +1358,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/aliaga-belediyesi-ebelediye-8421",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -1408,7 +1429,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/altieylul-belediyesi-e-hizmet-kapisi-6082",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -1508,7 +1530,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/altinordu-belediyesi-ebelediye-9206",
-     "ilk_goruldu": "2026-11-20T10:45:19+00:00"
+     "ilk_goruldu": "2026-11-20T10:45:19+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -1518,7 +1541,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7209",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -1563,7 +1587,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/altinozu-belediyesi-ebelediye-8841",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -1593,7 +1618,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/e-belediye-6331",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -1633,7 +1659,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/amasya-belediyesi-eimar-8348",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -1698,7 +1725,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/anamur-belediyesi-eimar-8779",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -1758,12 +1786,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7048",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/abb-eimar-8705",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -1808,12 +1838,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/golbasi-belediyesi-ebelediye-8827",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/golbasi-belediyesi-eimar-8828",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -1858,7 +1890,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7050",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -1868,7 +1901,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/antakya-belediyesi-eimar-8671",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "ruhsat-islemleri": {
      "baslik": "Ruhsat İşlemleri",
@@ -1908,7 +1942,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6656",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -1948,7 +1983,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/abb-e-belediye-7544",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -1978,7 +2014,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/antalya-kemer-belediyesi-e-belediye-7600",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -2023,12 +2060,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/antalya-kepez-belediyesi-ebelediye-7687",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/antalya-kepez-belediyesi-eimar-9126",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -2243,7 +2282,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/arhavi-belediyesi-ebelediye-8529",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -2348,7 +2388,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/arnavutkoy-belediyesi-ebelediye-8891",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -2528,12 +2569,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/arsuz-belediyesi-ebelediye-8651",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/arsuz-belediyesi-eimar-8777",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -2833,7 +2876,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/atasehir-belediyesi-ebelediye-8397",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -2928,7 +2972,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/avcilar-belediyesi-e-belediye-7473",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -3033,7 +3078,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/aydincik-belediyesi-ebelediye-7754",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -3248,7 +3294,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/aziziye-belediyesi-eimar-8972",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -3428,7 +3475,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bagcilar-belediyesi-ebelediye-7946",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -3598,7 +3646,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bahce-belediyesi-ebelediye-8394",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -3693,7 +3742,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bahcelievler-belediyesi-ebelediye-8798",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -3703,7 +3753,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6406",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "ebys-genel-basvurusu-e-dilekce": {
      "baslik": "EBYS Genel Başvurusu(e-Dilekçe)",
@@ -3813,7 +3864,8 @@
     "talep-ve-basvuru-sistemi": {
      "baslik": "Talep ve Başvuru Sistemi",
      "url": "https://www.turkiye.gov.tr/bahcelievler-belediyesi-talep-basvuru-sistemi-9019",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "ucret-tarifesi-sorgulama": {
      "baslik": "Ücret Tarifesi Sorgulama",
@@ -3853,12 +3905,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7112",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/bakirkoy-belediyesi-eimar-8881",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -3968,7 +4022,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/balcova-belediyesi-e-belediye-7506",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -3998,7 +4053,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/balikesir-balikesir-buyuksehir-belediyesi-e-belediye-uygulamasina-e-devlet-ile-giris-yapilabilmesi-4468",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -4143,12 +4199,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6773",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6771",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "evrak-takibi": {
      "baslik": "Evrak Takibi",
@@ -4283,7 +4341,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/basaksehir-belediyesi-ebelediye-8141",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -4338,7 +4397,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6697",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -4553,7 +4613,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/battalgazi-belediyesi-eimar-8511",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -4643,7 +4704,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6685",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -4738,7 +4800,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bayrampasa-belediyesi-ebelediye-7692",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -4838,12 +4901,14 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/bergama-belediyesi-e-hizmet-kapisi-6083",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6404",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -4898,7 +4963,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/besni-belediyesi-ebelediye-7764",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -4933,7 +4999,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/beydag-belediyesi-ebelediye-8189",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -5118,7 +5185,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/beylikduzu-belediyesi-ebelediye-8966",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -5253,7 +5321,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/beyoglu-belediyesi-ebelediye-8046",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -5263,7 +5332,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/beyoglu-belediyesi-e-imar-7620",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -5313,7 +5383,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/beypazari-belediyesi-ebelediye-8872",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -5348,7 +5419,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6777",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -5463,12 +5535,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/biga-belediyesi-ebelediye-9148",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7333",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -5513,7 +5587,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bilecik-belediyesi-ebelediye-7923",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -5523,7 +5598,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/bilecik-belediyesi-eimar-7988",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -5758,7 +5834,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6698",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -5768,7 +5845,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6781",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "kariyer-kapisi-kamu-ise-alim": {
      "baslik": "Kariyer Kapısı - Kamu İşe Alım",
@@ -5793,7 +5871,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bogazliyan-belediyesi-ebelediye-8720",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -5848,7 +5927,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/bolu-belediyesi-eimar-9087",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -5923,12 +6003,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bornova-belediyesi-ebelediye-8076",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/bornova-belediyesi-eimar-8297",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -6038,7 +6120,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bozdogan-belediyesi-e-belediye-7562",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -6133,7 +6216,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/bozyazi-belediyesi-e-hizmet-kapisi-6100",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -6158,12 +6242,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6682",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/buca-belediyesi-e-imar-6730",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -6193,7 +6279,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/e-belediye-6573",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -6253,7 +6340,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/bulancak-belediyesi-eimar-8732",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -6433,7 +6521,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/burhaniye-belediyesi-ebelediye-9172",
-     "ilk_goruldu": "2026-11-11T03:12:14+00:00"
+     "ilk_goruldu": "2026-11-11T03:12:14+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -6463,7 +6552,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/bursa-buyuksehir-belediyesi-ebelediye-8884",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -6858,7 +6948,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/can-belediyesi-e-belediye-8747",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -6963,7 +7054,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/canakkale-belediyesi-ebelediye-8709",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -6973,7 +7065,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/canakkale-belediyesi-eimar-8585",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -7078,7 +7171,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/canakkale-kepez-belediyesi-ebelediye-9209",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -7228,7 +7322,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/cankaya-belediyesi-ebelediye-8452",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -7238,7 +7333,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/cankaya-belediyesi-eimar-8477",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -7393,7 +7489,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/carsamba-belediyesi-e-imar-7557",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -7433,12 +7530,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/catalca-belediyesi-ebelediye-8592",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/catalca-belediyesi-eimar-9127",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -7538,7 +7637,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/caycuma-belediyesi-ebelediye-9147",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -7548,7 +7648,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/caycuma-belediyesi-eimar-8758",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "encumen-meclis-gundem-ve-karar-sorgulama": {
      "baslik": "Encümen / Meclis Gündem ve Karar Sorgulama",
@@ -7848,7 +7949,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7113",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -7858,7 +7960,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/cayirova-belediyesi-eimar-8528",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -7913,7 +8016,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/cekmekoy-belediyesi-ebelediye-8126",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
@@ -8063,12 +8167,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/cesme-belediyesi-e-belediye-7554",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/cesme-belediyesi-e-imar-7595",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirimi": {
      "baslik": "Emlak Vergisi Bildirimi",
@@ -8213,7 +8319,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6572",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -8283,7 +8390,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/ciftlikkoy-belediyesi-eimar-8776",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -8563,7 +8671,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/cine-belediyesi-ebelediye-8629",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -8608,7 +8717,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7312",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -8618,7 +8728,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/corlu-belediyesi-eimar-8230",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -8728,12 +8839,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6566",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6506",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -8788,7 +8901,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/cubuk-belediyesi-eimar-9084",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti(Rayiç Bedel) Belgesi Sorgulama",
@@ -8848,7 +8962,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/cukurova-belediyesi-eimar-9092",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -8988,7 +9103,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/cumra-belediyesi-eimar-9017",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -9103,7 +9219,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/datca-belediyesi-ebelediye-8980",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -9133,7 +9250,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/defne-belediyesi-ebelediye-8834",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -9428,7 +9546,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/derince-belediyesi-ebelediye-8417",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "evrak-takibi": {
      "baslik": "Evrak Takibi",
@@ -9458,7 +9577,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/derinkuyu-belediyesi-ebelediye-7762",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -9503,7 +9623,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6599",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -9683,12 +9804,14 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/didim-belediyesi-e-hizmet-kapisi-6081",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/didim-belediyesi-eimar-8341",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -9728,12 +9851,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/dikili-belediyesi-ebelediye-7793",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/dikili-belediyesi-eimar-8928",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -9763,12 +9888,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7415",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/dilovasi-belediyesi-eimar-8595",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -9883,7 +10010,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/dortyol-belediyesi-eimar-8789",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -9988,7 +10116,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/duzce-belediyesi-e-belediye-7629",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -10023,7 +10152,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7285",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi": {
      "baslik": "Yeni Abonelik (Abonelik Devri / İsim Değişikliği) Başvurusu ve Takibi",
@@ -10043,7 +10173,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/edikli-belediyesi-ebelediye-8095",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -10108,7 +10239,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7358",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -10118,7 +10250,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6622",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -10203,7 +10336,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/efeler-belediyesi-eimar-8347",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "evrak-takibi": {
      "baslik": "Evrak Takibi",
@@ -10343,7 +10477,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/elazig-belediyesi-ebelediye-8630",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -10378,7 +10513,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/elbistan-belediyesi-ebelediye-9115",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -10628,7 +10764,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/erdemli-belediyesi-ebelediye-8800",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -10748,7 +10885,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/erenler-belediyesi-ebelediye-9179",
-     "ilk_goruldu": "2026-10-22T08:09:00+00:00"
+     "ilk_goruldu": "2026-10-22T08:09:00+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -10803,7 +10941,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7051",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -10813,7 +10952,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/ergene-belediyesi-e-imar-7535",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -11058,7 +11198,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/esenler-belediyesi-online-islemler-5739",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -11068,7 +11209,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/esenler-belediyesi-eimar-9093",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "egitim-kurs-sorgulama": {
      "baslik": "Eğitim / Kurs Sorgulama",
@@ -11178,7 +11320,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/esenyurt-belediyesi-ebelediye-8058",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -11188,7 +11331,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/esenyurt-belediyesi-eimar-8586",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -11368,7 +11512,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7046",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -11378,7 +11523,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/etimesgut-belediyesi-eimar-8970",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -11458,7 +11604,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/eyupsultan-belediyesi-e-belediye-7531",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -11468,7 +11615,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/eyupsultan-belediyesi-e-imar-7543",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -11523,7 +11671,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/eyyubiye-belediyesi-ebelediye-9020",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -11573,7 +11722,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/ezine-belediyesi-ebelediye-9107",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -11633,7 +11783,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7342",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -11643,7 +11794,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7462",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -11793,7 +11945,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/ferizli-belediyesi-ebelediye-9205",
-     "ilk_goruldu": "2026-11-24T19:35:01+00:00"
+     "ilk_goruldu": "2026-11-24T19:35:01+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -11818,12 +11971,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/fethiye-belediyesi-ebelediye-9108",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/fethiye-belediyesi-eimar-8710",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -11938,12 +12093,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/izmir-foca-belediyesi-ebelediye-7686",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/foca-belediyesi-eimar-8885",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -11988,7 +12145,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gaziantep-büyüksehir-belediyesi-ebelediye-7675",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -12038,7 +12196,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gaziemir-belediyesi-e-belediye-7505",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -12048,7 +12207,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7111",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -12093,7 +12253,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gaziosmanpasa-belediyesi-ebelediye-7709",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -12143,7 +12304,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gazipasa-belediyesi-ebelediye-9150",
-     "ilk_goruldu": "2026-10-22T08:09:00+00:00"
+     "ilk_goruldu": "2026-10-22T08:09:00+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -12193,7 +12355,8 @@
     "bilim-sanat-merkezleri-yonetim-uygulamasi": {
      "baslik": "Bilim Sanat Merkezleri Yönetim Uygulaması",
      "url": "https://www.turkiye.gov.tr/gebze-belediyesi-bilim-sanat-merkezleri-8770",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "borc-islemleri": {
      "baslik": "Borç İşlemleri",
@@ -12208,7 +12371,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6438",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -12218,7 +12382,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6330",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -12233,7 +12398,8 @@
     "kutuphane-uygulamasi": {
      "baslik": "Kütüphane Uygulaması",
      "url": "https://www.turkiye.gov.tr/gebze-belediyesi-kutuphane-hizmeti-8760",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "mezar-yeri-sorgulama": {
      "baslik": "Mezar Yeri Sorgulama",
@@ -12328,12 +12494,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gelibolu-belediyesi-ebelediye-8868",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/gelibolu-belediyesi-eimar-8530",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -12608,7 +12776,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/germencik-belediyesi-eimar-9062",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -12763,12 +12932,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/giresun-belediyesi-ebelediye-9141",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/giresun-belediyesi-eimar-9155",
-     "ilk_goruldu": "2026-11-20T10:45:19+00:00"
+     "ilk_goruldu": "2026-11-20T10:45:19+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -12848,7 +13019,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/goktepe-belediyesi-ebelediye-8132",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -12878,12 +13050,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/golcuk-belediyesi-ebelediye-7646",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/golcuk-belediyesi-eimar-7748",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -13259,7 +13433,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/goreme-belediyesi-ebelediye-8846",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -13289,7 +13464,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gudul-belediyesi-ebelediye-8918",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -13329,7 +13505,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gulnar-belediyesi-ebelediye-7766",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -13549,7 +13726,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/guneyyurt-belediyesi-ebelediye-7765",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -13584,7 +13762,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/gungoren-belediyesi-ebelediye-7881",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -13594,7 +13773,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/gungoren-belediyesi-eimar-8669",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirimi": {
      "baslik": "Emlak Vergisi Bildirimi",
@@ -13774,7 +13954,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/guzelbahce-belediyesi-e-belediye-7524",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -13904,7 +14085,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/haliliye-belediyesi-ebelediye-8133",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -14044,7 +14226,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/hassa-belediyesi-ebelediye-9144",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -14094,7 +14277,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/hatay-buyuksehir-belediyesi-ebelediye-8067",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -14159,7 +14343,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/havran-belediyesi-ebelediye-8880",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -14179,7 +14364,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6600",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -14259,7 +14445,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/hendek-belediyesi-eimar-8965",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -14279,7 +14466,8 @@
     "talep-ve-basvuru-sistemi": {
      "baslik": "Talep ve Başvuru Sistemi",
      "url": "https://www.turkiye.gov.tr/hendek-belediyesi-talep-basvuru-8949",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -14459,7 +14647,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7210",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -14489,12 +14678,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/ilkadim-belediyesi-e-belediye-7491",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/ilkadim-belediyesi-e-imar-7542",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -14594,7 +14785,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/inegol-belediyesi-ebelediye-8152",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -14604,7 +14796,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/inegol-belediyesi-eimar-8153",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "ebys-genel-basvurusu-e-dilekce": {
      "baslik": "EBYS Genel Başvurusu(e-Dilekçe)",
@@ -14779,7 +14972,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6363",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -14859,12 +15053,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/iskenderun-belediyesi-ebelediye-8232",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/iskenderun-belediyesi-eimar-8207",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -14909,12 +15105,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/isparta-belediyesi-ebelediye-8073",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/isparta-belediyesi-eimar-8131",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -14959,7 +15157,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/isparta-gonen-belediyesi-ebelediye-8917",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -15004,7 +15203,8 @@
     "ibb-kutuphane-hizmetleri": {
      "baslik": "İBB Kütüphane Hizmetleri",
      "url": "https://www.turkiye.gov.tr/ibb-kutuphane-hizmetleri-7192",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "is-basvurusu": {
      "baslik": "İş Başvurusu",
@@ -15089,7 +15289,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/ibb-ebelediye-8757",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -15159,12 +15360,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/izmit-belediyesi-ebelediye-7739",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/izmit-belediyesi-eimar-7922",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -15409,7 +15612,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kagithane-belediyesi-ebelediye-8077",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -15489,12 +15693,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kahramankazan-belediyesi-ebelediye-8098",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kahramankazan-belediyesi-eimar-8656",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -15759,7 +15965,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kangal-belediyesi-ebelediye-8395",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -15879,7 +16086,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/karabaglar-belediyesi-e-belediye-7639",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -16039,12 +16247,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/karaburun-belediyesi-ebelediye-9011",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/karaburun-belediyesi-eimar-9038",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -16104,7 +16314,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/karacabey-belediyesi-ebelediye-8396",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -16114,7 +16325,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/karacabey-belediyesi-eimar-8446",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "evrak-takibi": {
      "baslik": "Evrak Takibi",
@@ -16459,7 +16671,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7022",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -16509,7 +16722,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7211",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "tahakkuk-bilgileri-sorgulama": {
      "baslik": "Tahakkuk Bilgileri Sorgulama",
@@ -16554,7 +16768,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/karatay-belediyesi-eimar-8769",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -16619,7 +16834,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/e-hizmet-6242",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -16684,7 +16900,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6684",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -16749,12 +16966,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7212",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kartal-belediyesi-eimar-9125",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -16814,7 +17033,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kartepe-belediyesi-eimar-8775",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -16924,12 +17144,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kastamonu-belediyesi-ebelediye-9109",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kastamonu-belediyesi-eimar-8914",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -16984,7 +17206,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7456",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -17169,7 +17392,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kazımkarabekir-belediyesi-ebelediye-7693",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -17199,7 +17423,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kecioren-belediyesi-eimar-8093",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -17299,7 +17524,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kemalpasa-belediyesi-ebelediye-7880",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -17604,7 +17830,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/kinik-belediyesi-ebelediye-8233",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -17619,7 +17846,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/kirikhan-belediyesi-ebelediye-8392",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -17824,7 +18052,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kirsehir-belediyesi-ebelediye-8867",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -18129,7 +18358,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6250",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -18299,7 +18529,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/konak-belediyesi-ebelediye-7992",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -18309,7 +18540,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7054",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -18339,7 +18571,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/konakli-belediyesi-ebelediye-8096",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -18354,7 +18587,8 @@
     "benim-iklimim": {
      "baslik": "Benim İklimim",
      "url": "https://www.turkiye.gov.tr/kbb-evimin-iklimi-8476",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "beyan-bilgileri-sorgulama": {
      "baslik": "Beyan Bilgileri Sorgulama",
@@ -18369,7 +18603,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6454",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "egitim-kurs-basvuru-ve-talep-islemleri": {
      "baslik": "Eğitim / Kurs Başvuru ve Talep İşlemleri",
@@ -18434,7 +18669,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/konyaalti-belediyesi-e-belediye-7556",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "evrak-takibi": {
      "baslik": "Evrak Takibi",
@@ -18504,7 +18740,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6473",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -18514,7 +18751,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7008",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -18569,7 +18807,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/korkuteli-belediyesi-e-hizmet-kapisi-6099",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -18599,7 +18838,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7359",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -18634,7 +18874,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/koycegiz-belediyesi-ebelediye-8878",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -18644,7 +18885,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/koycegiz-belediysi-eimar-7935",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -18769,7 +19011,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6549",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -18829,7 +19072,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kucukcekmece-belediyesi-ebelediye-8959",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -18839,7 +19083,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kucukcekmece-belediyesi-eimar-8979",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -18964,7 +19209,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6405",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -18984,7 +19230,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kuleonu-belediyesi-ebelediye-8091",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -19034,7 +19281,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/kumlu-belediyesi-ebelediye-8393",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -19064,7 +19312,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kursunlu-belediyesi-ebelediye-9057",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-itiraz-basvurusu": {
      "baslik": "Fatura İtiraz Başvurusu",
@@ -19114,7 +19363,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kusadasi-belediyesi-eimar-8620",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -19174,12 +19424,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kutahya-belediyesi-ebelediye-8768",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kutahya-belediyesi-eimar-8820",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -19239,7 +19491,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kutahya-tavsanli-belediyesi-ebelediye-8650",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -19249,7 +19502,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/kutahya-tavsanli-belediyesi-eimar-8627",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -19309,7 +19563,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/kuyucak-belediyesi-ebelediye-7715",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -19379,12 +19634,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/luleburgaz-belediyesi-e-belediye-7474",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/luleburgaz-belediyesi-eimar-8318",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -19494,7 +19751,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/maltepe-belediyesi-ebelediye-8594",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -19504,7 +19762,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6457",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -19694,7 +19953,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/manisa-demirci-belediyesi-ebelediye-8847",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -19719,7 +19979,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6779",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -19794,7 +20055,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/marmaraereğlisi-belediyesi-eimar-8774",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -19824,12 +20086,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/marmaris-belediyesi-ebelediye-8900",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/marmaris-belediyesi-eimar-9045",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -19859,7 +20123,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/mecitozu-belediyesi-ebelediye-8504",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -19899,12 +20164,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/melikgazi-belediyesi-ebelediye-9106",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7311",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -19924,7 +20191,8 @@
     "talep-ve-basvuru-sistemi": {
      "baslik": "Talep ve Başvuru Sistemi",
      "url": "https://www.turkiye.gov.tr/melikgazi-belediyesi-talep-basvuru-sistemi-9225",
-     "ilk_goruldu": "2026-11-30T21:32:38+00:00"
+     "ilk_goruldu": "2026-11-30T21:32:38+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -19964,7 +20232,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6776",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -19974,7 +20243,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/menderes-belediyesi-e-imar-7471",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -20024,7 +20294,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/menemen-belediyesi-e-hizmet-kapisi-6087",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -20104,7 +20375,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/mentese-belediyesi-eimar-7934",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -20209,7 +20481,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/merkezefendi-belediyesi-ebelediye-8103",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -20244,7 +20517,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-8811",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "evrak-takibi": {
      "baslik": "Evrak Takibi",
@@ -20314,7 +20588,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/merzifon-belediyesi-eimar-8166",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -20349,7 +20624,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/mezitli-belediyesi-ebelediye-8787",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -20394,7 +20670,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/milas-belediyesi-ebelediye-8106",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -20404,7 +20681,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/milas-belediyesi-e-imar-7499",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -20444,7 +20722,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/mucur-belediyesi-e-belediye-8749",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -20484,12 +20763,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6683",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/mudanya-belediyesi-eimar-7794",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -20549,7 +20830,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/mbb-e-belediye-7566",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -20699,7 +20981,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/mut-belediyesi-ebelediye-8799",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -20754,7 +21037,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/nallihan-belediyesi-eimar-9039",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -20794,7 +21078,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/narlidere-belediyesi-ebelediye-8032",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -20849,7 +21134,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/nazilli-belediyesi-ebelediye-8916",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -20859,7 +21145,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/nazilli-belediyesi-eimar-9050",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -20959,7 +21246,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/nigde-belediyesi-eimar-8140",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -21014,7 +21302,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/niksar-belediyesi-e-hizmet-kapisi-6118",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -21079,7 +21368,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6353",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -21089,7 +21379,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6403",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -21159,7 +21450,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6523",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -21184,7 +21476,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6455",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -21234,7 +21527,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/odunpazari-belediyesi-ebelediye-8072",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -21244,7 +21538,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6574",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -21304,7 +21599,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/oguzeli-belediyesi-ebelediye-8075",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -21439,7 +21735,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/onikisubat-belediyesi-eimar-8308",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "etkinlik-bilgisi-sorgulama": {
      "baslik": "Etkinlik Bilgisi Sorgulama",
@@ -21519,7 +21816,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7334",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -21539,7 +21837,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/orhanli-belediyesi-ebelediye-8097",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -21554,7 +21853,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/ortaca-belediyesi-eimar-7871",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -21679,7 +21979,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6613",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -21689,7 +21990,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/osmangazi-belediyesi-eimar-8708",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -21774,7 +22076,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/palandöken-belediyesi-eimar-9083",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -22009,7 +22312,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/pazarcik-belediyesi-ebelediye-7750",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -22064,7 +22368,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/pendik-belediyesi-e-belediye-7504",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -22149,7 +22454,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/polatli-belediyesi-ebelediye-8657",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -22159,7 +22465,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/polatli-belediyesi-eimar-8971",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -22179,7 +22486,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/pozanti-belediyesi-ebelediye-7751",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -22209,7 +22517,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6621",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -22219,7 +22528,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/imar-yonetim-sistemi-6123",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -22324,7 +22634,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7390",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -22334,7 +22645,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/rize-belediyesi-eimar-9082",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -22454,7 +22766,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/belnet-6436",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -22504,12 +22817,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7464",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-uygulama": {
      "baslik": "e-Uygulama",
      "url": "https://www.turkiye.gov.tr/sakarya-buyuksehir-belediyesi-euygulama-7904",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "encumen-meclis-gundem-ve-karar-sorgulama": {
      "baslik": "Encümen / Meclis Gündem ve Karar Sorgulama",
@@ -22549,7 +22864,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sogutlu-belediyesi-ebelediye-9152",
-     "ilk_goruldu": "2026-11-24T19:35:01+00:00"
+     "ilk_goruldu": "2026-11-24T19:35:01+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -22579,7 +22895,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/salihli-belediyesi-eimar-8231",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -22609,7 +22926,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/samandag-belediyesi-ebelediye-7716",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -22694,7 +23012,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sancaktepe-belediyesi-ebelediye-8986",
-     "ilk_goruldu": "2026-11-20T10:45:19+00:00"
+     "ilk_goruldu": "2026-11-20T10:45:19+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -22704,7 +23023,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6435",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "egitim-kurs-sorgulama": {
      "baslik": "Eğitim / Kurs Sorgulama",
@@ -22954,12 +23274,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/saricam-belediyesi-ebelediye-7924",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/saricam-belediyesi-eimar-8838",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -22984,7 +23306,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/sarigol-belediyesi-eimar-9086",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -23014,7 +23337,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sarikamis-belediyesi-ebelediye-8312",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi": {
      "baslik": "Yeni Abonelik (Abonelik Devri / İsim Değişikliği) Başvurusu ve Takibi",
@@ -23034,7 +23358,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sarikaya-belediyesi-ebelediye-8738",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -23099,7 +23424,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sariveliler-belediyesi-ebelediye-7786",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -23134,7 +23460,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7463",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -23289,7 +23616,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sarkoy-belediyesi-ebelediye-8092",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -23324,7 +23652,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6551",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -23354,12 +23683,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/seferihisar-belediyesi-ebelediye-7645",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/seferihisar-belediyesi-eimar-7727",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -23399,7 +23730,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sehitkamil-belediyesi-ebelediye-8281",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -23454,7 +23786,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-6362",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -23539,12 +23872,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/selcuklu-belediyesi-ebelediye-8941",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/selcuklu-belediyesi-eimar-8942",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -23644,7 +23979,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/serdivan-belediyesi-ebelediye-8021",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -23654,7 +23990,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/serdivan-belediyesi-ebelediye-7940",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -23704,7 +24041,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/serik-belediyesi-ebelediye-9180",
-     "ilk_goruldu": "2026-10-24T02:01:58+00:00"
+     "ilk_goruldu": "2026-10-24T02:01:58+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -23719,7 +24057,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/seydikemer-belediyesi-eimar-8622",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -23784,7 +24123,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/seyhan-belediyesi-ebelediye-8245",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -23794,7 +24134,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/seyhan-belediyesi-e-imar-8746",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -23964,7 +24305,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sile-ebelediyesi-ebelediye-8628",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -23994,7 +24336,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/silifke-belediyesi-ebelediye-8835",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -24079,7 +24422,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/silivri-belediyesi-ebelediye-9006",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -24199,7 +24543,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/simav-belediyesi-e-hizmet-kapisi-6089",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -24234,12 +24579,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sincan-belediyesi-ebelediye-8969",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/sincan-belediyesi-eimar-8569",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -24489,7 +24836,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sisli-belediyesi-ebelediye-8593",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -24684,7 +25032,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sivas-belediyesi-ebelediye-8104",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -24789,7 +25138,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/soke-belediyesi-eimar-8626",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -24844,7 +25194,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7465",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
@@ -24884,12 +25235,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6280",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/sorgun-belediyesi-eimar-8982",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -24904,7 +25257,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/suduragi-belediyesi-ebelediye-7787",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -24959,7 +25313,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/suleymanpasa-belediyesi-eimar-8229",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -25019,7 +25374,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/sultanbeyli-belediyesi-kimlik-bilgisi-dogrulamasi-6117",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -25029,7 +25385,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7069",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -25089,7 +25446,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/belnet-6437",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -25114,7 +25472,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/sultanhisar-belediyesi-e-hizmet-kapisi-6115",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -25129,7 +25488,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6519",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -25179,7 +25539,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/susurluk-belediyesi-e-hizmet-kapisi-6098",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -25434,7 +25795,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yalova-tavsanli-belediyesi-ebelediye-8168",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -25649,7 +26011,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6392",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -25684,12 +26047,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6472",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/tepebasi-belediyesi-eimar-8985",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -25919,7 +26284,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/tire-belediyesi-ebelediye-8767",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -26204,12 +26570,14 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/torbali-belediyesi-e-hizmet-kapisi-6097",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/torbali-belediyesi-eimar-8815",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "ebys-genel-basvurusu-e-dilekce": {
      "baslik": "EBYS Genel Başvurusu (e-Dilekçe)",
@@ -26404,7 +26772,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6696",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -26479,7 +26848,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/trabzon-ortahisar-belediyesi-ebelediye-8265",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -26529,7 +26899,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/tufanbeyli-belediyesi-ebelediye-7749",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -26579,7 +26950,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/turgutlu-belediyesi-e-imar-7621",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "evrak-takibi": {
      "baslik": "Evrak Takibi",
@@ -26694,7 +27066,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7130",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -26799,7 +27172,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/tuzla-belediyesi-ebelediye-8068",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -26809,7 +27183,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/tuzla-belediyesi-eimar-8670",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -26889,7 +27264,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/ula-belediyesi-eimar-8379",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
@@ -27039,7 +27415,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7343",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -27094,7 +27471,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6550",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -27104,7 +27482,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/e-imar-7419",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama": {
      "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
@@ -27144,7 +27523,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/urgup-belediyesi-ebelediye-8940",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -27249,12 +27629,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/usak-beledyesi-ebelediye-9154",
-     "ilk_goruldu": "2026-11-05T10:06:04+00:00"
+     "ilk_goruldu": "2026-11-05T10:06:04+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/imar-yonetim-sistemi-6244",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -27334,12 +27716,14 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/uskudar-belediyesi-ebelediye-8188",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/uskudar-belediyesi-eimar-8621",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -27489,7 +27873,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/uzunkopru-belediyesi-ebelediye-8516",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -27584,7 +27969,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/vezirkopru-belediyesi-eimar-9085",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -27649,7 +28035,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yahsihan-belediyesi-ebelediye-9124",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -27794,7 +28181,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yakutiye-belediyesi-ebelediye-9142",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -27839,7 +28227,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/altinova-belediyesi-e-hizmet-kapisi-6116",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -27909,12 +28298,14 @@
     "cozum-merkezi": {
      "baslik": "Çözüm Merkezi",
      "url": "https://www.turkiye.gov.tr/yalova-belediyesi-crm-8901",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-6664",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -27924,7 +28315,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/yalova-belediyesi-eimar-8943",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "fatura-bilgileri-sorgulama": {
      "baslik": "Fatura Bilgileri Sorgulama",
@@ -27974,7 +28366,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yalova-kadikoy-belediyesi-ebelediye-8380",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -28034,7 +28427,8 @@
     "e-belediye-hizmetleri": {
      "baslik": "e-Belediye Hizmetleri",
      "url": "https://www.turkiye.gov.tr/taskopru-belediyesi-e-hizmet-kapisi-6101",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -28109,7 +28503,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yatagan-belediyesi-ebelediye-9000",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -28234,7 +28629,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yazihuyuk-belediyesi-ebelediye-7753",
-     "ilk_goruldu": "2026-12-07T08:00:19+00:00"
+     "ilk_goruldu": "2026-12-07T08:00:19+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -28384,7 +28780,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7021",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -28394,7 +28791,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/yenimahalle-belediyesi-e-imar-8750",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -28439,7 +28837,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yerkoy-belediyesi-ebelediye-8105",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -28464,7 +28863,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7049",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     }
    }
   },
@@ -28494,7 +28894,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/imar-yonetim-sistemi-6279",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "sicil-bilgileri-sorgulama": {
      "baslik": "Sicil Bilgileri Sorgulama",
@@ -28664,7 +29065,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-e-belediye-8748",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -29069,7 +29471,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-belediye-7341",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -29079,7 +29482,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/yunusemre-belediyesi-eimar-8766",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -29169,7 +29573,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/yuregir-belediyesi-ebelediye-7756",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -29179,7 +29584,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/yuregir-belediyesi-eimar-7872",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -29269,7 +29675,8 @@
     "e-belediye": {
      "baslik": "e-Belediye",
      "url": "https://www.turkiye.gov.tr/e-odeme-6514",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "e-bordro-sorgulama": {
      "baslik": "e-Bordro Sorgulama",
@@ -29279,7 +29686,8 @@
     "e-imar": {
      "baslik": "e-İmar",
      "url": "https://www.turkiye.gov.tr/zeytinburnu-belediyesi-eimar-9018",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "elektronik-belge-yonetim-sistemi-evrak-dogrulama": {
      "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
@@ -29304,12 +29712,14 @@
     "isyeri-ruhsati-basvuru-sorgulama": {
      "baslik": "İşyeri Ruhsatı Başvuru Sorgulama",
      "url": "https://www.turkiye.gov.tr/isyeri-ruhsati-basvuru-sorgulama-gercek-kisi-5409",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "isyeri-ruhsati-basvuru-sorgulama-tuzel-kisi": {
      "baslik": "İşyeri Ruhsatı Başvuru Sorgulama ( Tüzel Kişi )",
      "url": "https://www.turkiye.gov.tr/isyeri-ruhsati-basvuru-sorgulama-tuzel-kisi-5410",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "nikah-salonu-durum-sorgulama": {
      "baslik": "Nikâh Salonu Durum Sorgulama",
@@ -29319,7 +29729,8 @@
     "online-bilirkisi-dosya-inceleme-basvurusu": {
      "baslik": "Online Bilirkişi Dosya İnceleme Başvurusu",
      "url": "https://www.turkiye.gov.tr/online-bilirkisi-dosya-inceleme-basvurusu-5323",
-     "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+     "ilk_goruldu": "2026-10-12T10:30:31+00:00",
+     "grup": "kimlik"
     },
     "ruhsat-islemleri": {
      "baslik": "Ruhsat İşlemleri",

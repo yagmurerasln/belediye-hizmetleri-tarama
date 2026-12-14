@@ -5,7 +5,7 @@ Ağ erişimi yoktur; sadece veri yapıları üzerinde çalışır, bu yüzden ko
 
 from dataclasses import dataclass, field
 
-from .ayristir import AYRISTIRICI_SURUMU, Hizmet
+from .ayristir import AYRISTIRICI_SURUMU, Hizmet, hizmet_sayisi
 from .metin import sadelestir
 
 BELEDIYE_EKLENDI = "BELEDIYE_EKLENDI"
@@ -38,6 +38,16 @@ class TaramaSonucu:
 def _olay(tur, zaman, onceki, bel, **ek):
     return {"tur": tur, "tespit": zaman, "onceki": onceki,
             "belediye": bel["slug"], "belediye_adi": bel["ad"], "il": bel["il"], **ek}
+
+
+def _hizmet_kaydi(h: Hizmet, onceki: dict) -> dict:
+    """Hizmetin kaydı. Grup ('kimlik', 'kurum') yalnız gruplu hizmetlerde yazılır."""
+    kayit = {**onceki, "baslik": h.baslik, "url": h.url}
+    if h.grup:
+        kayit["grup"] = h.grup
+    else:
+        kayit.pop("grup", None)
+    return kayit
 
 
 def yazim_farki_mi(olay: dict) -> bool:
@@ -78,11 +88,10 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
             yeni[b.slug] = {
                 "ad": b.ad, "il": b.il, "tur": b.tur, "url": b.url, **b.ek,
                 "ilk_goruldu": z, "son_basarili_tarama": z,
-                "hizmetler": {h.anahtar: {"baslik": h.baslik, "url": h.url, "ilk_goruldu": z}
-                              for h in b.hizmetler},
+                "hizmetler": {h.anahtar: _hizmet_kaydi(h, {"ilk_goruldu": z}) for h in b.hizmetler},
             }
             if not ilk_tarama:
-                olaylar.append(_olay(BELEDIYE_EKLENDI, z, None, meta, hizmet_sayisi=len(b.hizmetler)))
+                olaylar.append(_olay(BELEDIYE_EKLENDI, z, None, meta, hizmet_sayisi=hizmet_sayisi(h.grup for h in b.hizmetler)))
             continue
 
         eski_hizmetler = onceki_kayit.get("hizmetler", {})
@@ -103,17 +112,17 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
             if e is not None:
                 # Anahtar aynıysa ad en fazla yazım olarak değişmiştir (boşluk, noktalama, büyük/küçük harf);
                 # bu bir değişiklik sayılmaz, ad sessizce güncellenir.
-                yeni_hizmetler[h.anahtar] = {**e, "baslik": h.baslik, "url": h.url}
+                yeni_hizmetler[h.anahtar] = _hizmet_kaydi(h, e)
             elif h.url in adresle:
                 eski_anahtar = adresle.pop(h.url)
                 tasinan.add(eski_anahtar)
                 e = eski_hizmetler[eski_anahtar]
-                yeni_hizmetler[h.anahtar] = {**e, "baslik": h.baslik, "url": h.url}
+                yeni_hizmetler[h.anahtar] = _hizmet_kaydi(h, e)
                 olaylar.append(_olay(HIZMET_ADI_DEGISTI, z, onceki_zaman, meta, anahtar=h.anahtar,
                                      eski_anahtar=eski_anahtar, eski=e["baslik"], yeni=h.baslik,
                                      baslik=h.baslik, url=h.url))
             else:
-                yeni_hizmetler[h.anahtar] = {"baslik": h.baslik, "url": h.url, "ilk_goruldu": z}
+                yeni_hizmetler[h.anahtar] = _hizmet_kaydi(h, {"ilk_goruldu": z})
                 olaylar.append(_olay(HIZMET_EKLENDI, z, onceki_zaman, meta,
                                      anahtar=h.anahtar, baslik=h.baslik, url=h.url))
         for anahtar, e in eski_hizmetler.items():
@@ -132,7 +141,7 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
         if slug not in gorulen and kayit["il"] in sonuc.taranan_iller:
             olaylar.append(_olay(BELEDIYE_CIKARILDI, z, kayit.get("son_basarili_tarama"),
                                  {"slug": slug, "ad": kayit["ad"], "il": kayit["il"]},
-                                 hizmet_sayisi=len(kayit.get("hizmetler", {}))))
+                                 hizmet_sayisi=hizmet_sayisi(h.get("grup") for h in kayit.get("hizmetler", {}).values())))
             del yeni[slug]
 
     if yeniden_baz:
