@@ -13,7 +13,8 @@
   const KOK = 24350161;                       // DETSİS'te belediyelerin listelendiği birim
   const TARIH = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
   const API = "https://yetkiliapi.detsis.gov.tr/api/backoffice/unauthorizedaccessdata";
-  const SAYFA = 500;
+  const SAYFA_BOYUTLARI = [100, 50, 20, 10, 5, 3];  // sunucu büyük sayfada 500 hatası veriyor; kabul edileni bulur
+  let sayfaBoyutu = null;
   const ESZAMAN = 6;                          // aynı anda en fazla bu kadar istek
   const ALT_BIRIMLERE_IN = true;              // belediyelerin altındaki belediyeleri de ara (ör. il → ilçe)
 
@@ -25,6 +26,7 @@
           headers: { accept: "application/json, text/plain, */*", "accept-version": "v1" },
           credentials: "omit",
         });
+        if (r.status >= 400 && r.status < 600 && r.status !== 429 && r.status !== 503 && deneme === 1) return null;
         if (!r.ok) throw new Error("HTTP " + r.status);
         const j = await r.json();
         const tur = yol.split("?")[0].split("/")[1];
@@ -54,10 +56,19 @@
   }
   const belediyeMi = (ad) => /belediye/i.test(ad) && !/^belediyeler$/i.test(ad.trim());
 
+  const katYolu = (id, boyut, sayfa) => `/kategorikbirimler/${TARIH}/${id}?pageSize=${boyut}&page=${sayfa}`;
+  async function sayfaBoyutuBul(id) {
+    for (const b of SAYFA_BOYUTLARI) {
+      const j = await al(katYolu(id, b, 1), 1);
+      if (j) { console.log("Kabul edilen sayfa boyutu:", b); return b; }
+      console.log("pageSize", b, "kabul edilmedi");
+    }
+    return null;
+  }
   async function altBirimler(id) {
     const bulunan = new Map();
-    for (let sayfa = 1; sayfa <= 100; sayfa++) {
-      const j = await al(`/kategorikbirimler/${TARIH}/${id}?pageSize=${SAYFA}&page=${sayfa}`);
+    for (let sayfa = 1; sayfa <= 2000; sayfa++) {
+      const j = await al(katYolu(id, sayfaBoyutu, sayfa));
       if (!j) break;
       const once = bulunan.size;
       birimleriBul(j).forEach((b) => { if (b.id !== String(id)) bulunan.set(b.id, b); });
@@ -74,6 +85,13 @@
   }
 
   console.log("Belediye listesi alınıyor…", TARIH);
+  sayfaBoyutu = await sayfaBoyutuBul(KOK);
+  if (!sayfaBoyutu) {
+    console.error("Sunucu hiçbir sayfa boyutunu kabul etmedi. Sayfadaki 'Belediyeler' bölümünün birim numarasını kontrol edin.");
+    return;
+  }
+  const ilk = await al(katYolu(KOK, sayfaBoyutu, 1));
+  console.log("İlk yanıt (yapıyı görmek için, bunu Claude'a gönderin):\n" + JSON.stringify(ilk).slice(0, 3000));
   const belediyeler = new Map();
   let kuyruk = (await altBirimler(KOK)).filter((b) => belediyeMi(b.ad));
   kuyruk.forEach((b) => belediyeler.set(b.id, b));
