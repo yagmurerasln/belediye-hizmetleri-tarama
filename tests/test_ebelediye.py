@@ -375,3 +375,38 @@ def test_ayristirici_surumu_degisince_veri_bastan_kurulur(tmp_path, monkeypatch)
     assert durum["ayristirici_surumu"] == ea.AYRISTIRICI_SURUMU
     assert "orhaneli-belediyesi" not in durum["belediyeler"]
     assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []
+
+
+def test_edevlet_giris_isterse_portal_alt_alan_adindan_bulunur(monkeypatch):
+    """e-Devlet'teki e-Belediye hizmeti kimlik doğrulama istiyor (giriş sayfasına düşüyor); portal adresi oradan
+    okunamaz. Portal 'e-islem.<alan>' / 'e-belediye.<il-ilce>.bel.tr' tahminiyle bulunur."""
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    giris = ("<html><body><h1>Kimlik Doğrulama</h1><p>e-Devlet Şifresi</p>"
+             "<a href='https://www.yildirim.bel.tr/'>Yıldırım Belediyesi</a></body></html>")
+    portal = "<p>{} Belediyesi Bursa</p><a href='/borc'>Borç Sorgulama</a><a href='/beyan'>Emlak Beyanları</a>"
+    sayfalar = {
+        "https://www.turkiye.gov.tr/nilufer-belediyesi-e-belediye": giris,
+        "https://www.nilufer.bel.tr": "<h1>Nilüfer Belediyesi</h1><a href='/haberler'>Haberler</a>",
+        "https://e-islem.nilufer.bel.tr": portal.format("Nilüfer"),
+        "https://www.bursa-yenisehir.bel.tr": "<h1>Yenişehir Belediyesi</h1>",
+        "https://e-belediye.bursa-yenisehir.bel.tr": portal.format("Yenişehir"),
+        # Mersin Yenişehir'in portalı: Bursa Yenişehir'e yazılmamalı (il adı geçmiyor).
+        "https://ebelediye.yenisehir.bel.tr": "<p>Yenişehir Belediyesi Mersin</p><a href='/borc'>Borç Sorgulama</a>",
+    }
+    nilufer = {"ad": "Nilüfer Belediyesi", "il": "Bursa", "tur": "ilce", "hizmetler": {"e-belediye": {
+        "baslik": "e-Belediye", "url": "https://www.turkiye.gov.tr/nilufer-belediyesi-e-belediye"}}}
+    p = asyncio.run(_bul("nilufer-belediyesi", nilufer, sayfalar))
+    assert p.portal == "https://e-islem.nilufer.bel.tr" and p.kaynak == "tahmin" and len(p.hizmetler) == 2
+    yenisehir = {"ad": "Bursa Yenişehir Belediyesi", "il": "Bursa", "tur": "ilce", "hizmetler": {}}
+    p = asyncio.run(_bul("bursa-yenisehir-belediyesi", yenisehir, sayfalar))
+    assert p.portal == "https://e-belediye.bursa-yenisehir.bel.tr" and p.hizmetler
+
+
+def test_edevlet_girisi_mi():
+    assert ebelediye.edevlet_girisi_mi("https://giris.turkiye.gov.tr/Giris/gir", "")
+    assert not ebelediye.edevlet_girisi_mi("https://www.turkiye.gov.tr/x-belediyesi-e-belediye", "<a>Hizmete Git</a>")
+
+
+def test_baslik_ekleri_temizlenir():
+    html = """<a href="/odeme">Online Ödeme ↗ (yeni sekmede açılır)</a><a href="/nikah">Nikâh Hizmetleri 2</a>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")] == ["Nikâh Hizmetleri", "Online Ödeme"]

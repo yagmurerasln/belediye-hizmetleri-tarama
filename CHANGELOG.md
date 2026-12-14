@@ -29,6 +29,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 - Belediye sitesinin içindeki e-Belediye sayfalarında üst menü, alt bilgi ve yan sütun okunmuyor; tarih/yıl içeren
   haber ve ilan başlıkları hizmet sayılmıyor.
 - `ebelediye.<ad>.bel.tr` tahmini, adres "zaten denendi" sayıldığı için hiç kullanılmıyordu.
+- e-Devlet'teki e-Belediye hizmeti kimlik doğrulama sayfasına düşünce bu sayfa portal aranmadan atlanıyor; portal
+  alt alan adı tahminine `e-islem.`, `eislem.`, `onlineislem.`, `e-hizmet.`, `ebys.` önekleri eklendi.
+- Hizmet adlarındaki "↗ (yeni sekmede açılır)" ve sondaki sayaç sayıları ("Nikâh Hizmetleri 2") temizleniyor.
+- Yıldırım, Nilüfer ve Bursa Yenişehir portalları `ebelediye_adresleri.json`'a eklendi.
 - e-Belediye ayrıştırıcı sürümü 2: önceki (yanlış adresli) veri ilk taramada baştan kuruluyor, sahte değişiklik
   olayı üretilmiyor.
 

@@ -26,12 +26,16 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
    kullanılır:
    1. `tarayici/ebelediye_adresleri.json` (elle girilen adres; doğrulanmaz)
    2. önceki taramada bulunan adres
-   3. e-Devlet'teki **e-Belediye** hizmetinin yönlendirdiği adres
+   3. e-Devlet'teki **e-Belediye** hizmetinin yönlendirdiği adres. Bu hizmetlerin çoğu kimlik doğrulama
+      (e-Devlet girişi) istediği için giriş sayfasına düşer ve portal adresi buradan okunamaz; o zaman sonraki
+      yollar denenir.
    4. belediyenin sitesindeki "e-Belediye" / "Online İşlemler" linki. Site adresi sırayla: elle girilen `site`,
       e-Devlet'te yazan adres, `<ad>.bel.tr` tahmini (tahmin edilen sitede belediyenin adı, aynı adlı başka
       belediye varsa il adı da geçmeli)
-   5. `ebelediye.`, `e-belediye.`, `online.` + sitenin alan adı / tahmin edilen alan adı — yalnız sayfada
-      belediyenin adı geçiyorsa
+   5. `ebelediye.`, `e-belediye.`, `e-islem.`, `eislem.`, `online.`, `onlineislem.`, `e-hizmet.`, `ebys.` + sitenin
+      alan adı / tahmin edilen alan adı — yalnız sayfada belediyenin adı geçiyorsa. Örnekler:
+      `ebelediye.yildirim.bel.tr`, `e-islem.nilufer.bel.tr`, `e-belediye.bursa-yenisehir.bel.tr`. Yeni bir önek
+      `tarayici/ebelediye_ayristir.py` içindeki `PORTAL_ONEKLERI` listesine eklenir.
 
 ### Adres doğrulama
 

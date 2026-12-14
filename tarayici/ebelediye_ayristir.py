@@ -107,14 +107,25 @@ def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
 _BASLIK_OGESI = "h1, h2, h3, h4, h5, h6, strong, b, [class*=title], [class*=baslik], [class*=header], [class*=name]"
 
 
+# Link metnine eklenen erişilebilirlik ve sayaç ekleri: 'Online Ödeme ↗ (yeni sekmede açılır)', 'Nikâh Hizmetleri 2'.
+_METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3})\s*$", re.I)
+
+
+def _baslik_temizle(metin: str) -> str:
+    onceki = None
+    while metin and metin != onceki:
+        onceki, metin = metin, _METIN_EKI.sub("", metin).strip()
+    return metin
+
+
 def _metin(dugum) -> str:
     tum = bosluk_temizle(dugum.text(separator=" "))
     if len(tum.split()) > 4 and (b := dugum.css_first(_BASLIK_OGESI)) is not None:
         if baslik := bosluk_temizle(b.text(separator=" ")):
-            return baslik
-    return (tum
-            or bosluk_temizle(dugum.attributes.get("title") or "")
-            or bosluk_temizle(dugum.attributes.get("aria-label") or ""))
+            return _baslik_temizle(baslik)
+    return _baslik_temizle(tum
+                           or bosluk_temizle(dugum.attributes.get("title") or "")
+                           or bosluk_temizle(dugum.attributes.get("aria-label") or ""))
 
 
 def _temiz_agac(html: str):
@@ -228,13 +239,14 @@ def js_ile_mi(html: str) -> bool:
     return bool(_SPA_IZI.search(html)) and len(HTMLParser(html).css("a[href]")) < 15
 
 
-def belediye_sayfasi_mi(html: str, ad: str, il: str, il_de_aransin: bool) -> bool:
+def belediye_sayfasi_mi(html: str, ad: str, il: str, il_de_aransin: bool, sayfa_url: str = "") -> bool:
     """Tahminle bulunan bir sitenin bu belediyeye ait olup olmadığı: sayfada belediyenin adı (ve gerekirse il) geçmeli."""
     metin = " " + sadelestir(_temiz_agac(html).text(separator=" ")) + " "
     cekirdek = ad_cekirdegi(ad, il)
     if f" {cekirdek} " not in metin:
         return False
-    return not il_de_aransin or f" {sadelestir(il)} " in metin
+    return not il_de_aransin or f" {sadelestir(il)} " in metin or (
+        bool(sayfa_url) and sadelestir(il).replace(" ", "") in _host(sayfa_url).replace("-", ""))
 
 
 def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
@@ -257,6 +269,10 @@ def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
 
 
 # --- Portal adresinin doğrulanması --------------------------------------------------------------------------------
+
+# Portal adresi tahmin edilirken sitenin alan adının önüne eklenen alt alan adları (sırayla denenir).
+# Örnekler: ebelediye.yildirim.bel.tr, e-islem.nilufer.bel.tr, e-belediye.bursa-yenisehir.bel.tr
+PORTAL_ONEKLERI = ("ebelediye", "e-belediye", "e-islem", "eislem", "online", "onlineislem", "e-hizmet", "ebys")
 
 # Ayrı bir e-Belediye portalının alt alan adı ('ebelediye.x.bel.tr', 'online.x.bel.tr', 'e-belediye.x.bel.tr').
 _PORTAL_ALT_ALAN = re.compile(r"^(e-?belediye\w*|ebel|e-?islem\w*|online\w*|e-?hizmet\w*|ebys|e-?odeme|odeme|"

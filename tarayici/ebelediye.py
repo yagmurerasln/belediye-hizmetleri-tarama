@@ -8,7 +8,7 @@ Portal adresi şu sırayla aranır (ilk hizmet okunabilen kullanılır):
   2. önceki taramada bulunan adres
   3. e-Devlet'teki "e-Belediye" hizmet sayfasının yönlendirdiği adres
   4. belediyenin sitesindeki "e-Belediye" linki (site: elle girilen > e-Devlet'te yazan > <ad>.bel.tr tahmini)
-  5. ebelediye.<alan> / e-belediye.<alan> / online.<alan> (sayfada belediyenin adı geçiyorsa)
+  5. ebelediye. / e-belediye. / e-islem. / online. ... + <alan> (ea.PORTAL_ONEKLERI; sayfada belediyenin adı geçmeli)
 
 Elle girilmeyen her adres doğrulanır: portala benzemeli, alan adı belediyenin olmalı, aynı adlı başka ilde belediye
 varsa il adı geçmeli. Aynı portal iki belediyede bulunursa hiçbirine yazılmaz.
@@ -134,6 +134,14 @@ def _il_adlari() -> tuple[str, ...]:
     return tuple(json.loads((Path(turler.__file__).parent / "ilceler.json").read_text("utf-8"))["iller"])
 
 
+def edevlet_girisi_mi(url: str, html: str) -> bool:
+    """e-Devlet sayfası kimlik doğrulama (giriş) sayfasına mı yönlendi?"""
+    yol = urlsplit(url).path.lower()
+    return ("turkiye.gov.tr" in (urlsplit(url).hostname or "") and ("giris" in yol or "/login" in yol)) or (
+        "turkiye.gov.tr" in (urlsplit(url).hostname or "") and "kimlik doğrulama" in html.lower()[:20000]
+        and "e-devlet şifresi" in html.lower())
+
+
 def _elle_kayit(deger) -> dict:
     """ebelediye_adresleri.json değeri: "https://..." | null | {"portal": ..., "site": ..., "ad": ..., "il": ...}."""
     if isinstance(deger, dict):
@@ -175,7 +183,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     if not site:
         for alan in ea.alan_adi_tahminleri(slug, il, kayit.get("tur", "")):
             s = await sayfa(f"https://www.{alan}")
-            if s and ea.belediye_sayfasi_mi(s[1], ad, il, ayni_adli):
+            if s and ea.belediye_sayfasi_mi(s[1], ad, il, ayni_adli, s[0]):
                 site, site_sayfa, site_guvenilir = s[0], s, True
                 break
 
@@ -214,10 +222,11 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     if s := await dene(onceki, "onceki"):
         return s
 
-    # e-Devlet'teki "e-Belediye" hizmeti kurumun portalına yönlendirir.
+    # e-Devlet'teki "e-Belediye" hizmeti kurumun portalına yönlendirir. Çoğu kimlik doğrulama (e-Devlet girişi)
+    # istediği için giriş sayfasına düşer; o zaman portal adresi buradan okunamaz, sonraki yollar denenir.
     for anahtar in EBELEDIYE_HIZMETLERI:
         h = kayit.get("hizmetler", {}).get(anahtar)
-        if h and (yon := await sayfa(h["url"])):
+        if h and (yon := await sayfa(h["url"])) and not edevlet_girisi_mi(yon[0], yon[1]):
             if s := await dene(ea.portal_linki(yon[1], yon[0], her_dis_link=True), "e-devlet"):
                 return s
 
@@ -228,7 +237,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     tahmin_denenen: set[str] = set()
     alanlar = ([ea.kayitli_alan(ea._host(site))] if site else []) + ea.alan_adi_tahminleri(slug, il, kayit.get("tur", ""))
     for alan in dict.fromkeys(alanlar):
-        for onek in ("ebelediye", "e-belediye", "online"):
+        for onek in ea.PORTAL_ONEKLERI:
             url = f"https://{onek}.{alan}"
             if url in denenen or url in tahmin_denenen:
                 continue
@@ -237,7 +246,8 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
                 son_url, html = await g.getir(url)
             except Exception:  # noqa: BLE001
                 continue
-            if ea.belediye_sayfasi_mi(html, ad, il, ayni_adli and alan != (site and ea.kayitli_alan(ea._host(site)))) \
+            if ea.belediye_sayfasi_mi(html, ad, il, ayni_adli and alan != (site and ea.kayitli_alan(ea._host(site))),
+                                      son_url) \
                     and (s := await dene(son_url, "tahmin")):
                 return s
 
