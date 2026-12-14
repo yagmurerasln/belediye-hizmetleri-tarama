@@ -179,6 +179,28 @@ def test_hizmet_sayisi_gruplu_hizmetleri_baslik_basina_bir_sayar(ortam):
     assert excel.Belediyeler(durum).hizmet_sayisi("yildirim-belediyesi") == 3
 
 
+def test_kuruma_ait_hizmete_x_verilmez_yalniz_renklendirilir(ortam):
+    dosya, durum, esleme = ortam
+    ana0 = openpyxl.load_workbook(dosya)[ANA]
+    r = _satir(ana0, "Bilgi Edinme Başvurusu ve Sorgulaması")
+    assert ana0[f"J{r}"].value is None
+    satir_sayisi = ana0.max_row
+    durum["yildirim-belediyesi"]["hizmetler"]["bilgi-edinme-basvurusu-ve-sorgulamasi"] = {
+        "baslik": "Bilgi Edinme Başvurusu ve Sorgulaması", "url": "https://www.cimer.gov.tr/", "grup": "kurum"}
+    # Excel'de satırı olmayan kuruma ait hizmet için satır eklenmez.
+    durum["yildirim-belediyesi"]["hizmetler"]["kurum-hizmeti"] = {"baslik": "Kurum Hizmeti", "url": "#", "grup": "kurum"}
+    olaylar = [_olay("HIZMET_EKLENDI", "yildirim-belediyesi", "bilgi-edinme-basvurusu-ve-sorgulamasi",
+                     "Bilgi Edinme Başvurusu ve Sorgulaması", grup="kurum"),
+               _olay("HIZMET_EKLENDI", "yildirim-belediyesi", "kurum-hizmeti", "Kurum Hizmeti", grup="kurum")]
+    sonuc = excel.guncelle(dosya, olaylar, durum, esleme)
+    ana = openpyxl.load_workbook(dosya)[ANA]
+    hucre = ana[f"J{r}"]
+    assert hucre.value is None and hucre.comment is None
+    assert hucre.fill.fgColor.rgb.endswith(excel.KURUM_RENGI)
+    assert ana.max_row == satir_sayisi
+    assert not [d for d in sonuc["degisiklikler"] if d.get("hizmet") in ("Bilgi Edinme Başvurusu ve Sorgulaması", "Kurum Hizmeti")]
+
+
 def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     dosya, durum, esleme = ortam
     bs0 = openpyxl.load_workbook(dosya)[BS]

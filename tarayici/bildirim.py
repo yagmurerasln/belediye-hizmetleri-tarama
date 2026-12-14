@@ -42,6 +42,11 @@ ETIKET = {
     "BELEDIYE_EKLENDI": ("Yeni belediye", "#18794e", "#e3f4ea"),
     "BELEDIYE_CIKARILDI": ("Belediye çıkarıldı", "#b42318", "#fde8e6"),
 }
+# Ayrı renkle gösterilen hizmet grupları (sitedeki renklerle aynı): satırın zemin rengi ve açıklaması.
+GRUP_RENKLERI = {
+    "kimlik": ("#ece6f6", "Kimlik Doğrulama Hizmetleri"),
+    "kurum": ("#e2f0da", "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler"),
+}
 
 
 def filtrele(olaylar: list[dict], filtre: str) -> list[dict]:
@@ -125,8 +130,10 @@ def html_metin(olaylar: list[dict], site: str | None) -> str:
             aciklama = e(_aciklama(o))
             if o.get("url") and o["tur"] in ("HIZMET_EKLENDI", "HIZMET_ADI_DEGISTI"):
                 aciklama = f'<a href="{e(o["url"])}" style="color:#1f5ea8">{aciklama}</a>'
+            grup = GRUP_RENKLERI.get(o.get("grup"))
+            tr = f'<tr style="background:{grup[0]}" title="{e(grup[1])}">' if grup else "<tr>"
             satirlar.append(
-                f'<tr><td style="padding:6px 8px;border-top:1px solid #e3e7ed;white-space:nowrap;vertical-align:top;width:120px">'
+                f'{tr}<td style="padding:6px 8px;border-top:1px solid #e3e7ed;white-space:nowrap;vertical-align:top;width:120px">'
                 f'<span style="background:{zemin};color:{renk};border-radius:10px;padding:2px 8px;font-size:12px;font-weight:600">{etiket}</span></td>'
                 f'<td style="padding:6px 8px;border-top:1px solid #e3e7ed">{aciklama}</td>'
                 f'<td style="padding:6px 8px;border-top:1px solid #e3e7ed;color:#5f6b7a;font-size:12px;white-space:nowrap;text-align:right">{_aralik(o)}</td></tr>')

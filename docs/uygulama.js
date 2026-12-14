@@ -444,8 +444,11 @@ function olayListesi(olaylar, { belediyeGoster = true, gunlu = true, q = "", bos
     else ne = hizLink(o.anahtar, o.baslik, q);
     const kim = belediyeGoster && !o.tur.startsWith("BELEDIYE")
       ? `<div class="kim">${belLink(o.belediye, o.belediye_adi, q)} · ${kacis(o.il)}</div>` : `<div class="kim">${kacis(o.il)}</div>`;
+    // Kimlik Doğrulama / Kuruma Ait başlıkları altındaki hizmetlerin değişiklikleri de ayrı renkte gösterilir.
+    const grup = o.tur.startsWith("HIZMET_")
+      ? o.grup ?? D.durum.belediyeler[o.belediye]?.hizmetler?.[o.anahtar]?.grup ?? "" : "";
     const ipucu = o.onceki ? `Değişiklik ${tarih(o.onceki, true)} ile ${tarih(o.tespit, true)} arasında oldu` : tarih(o.tespit, true);
-    return `<li><span><span class="rozet ${o.tur}">${OLAYLAR[o.tur] ?? o.tur}</span></span>
+    return `<li class="${grupSinifi(grup)}"><span><span class="rozet ${o.tur}">${OLAYLAR[o.tur] ?? o.tur}</span></span>
       <div><div class="ne">${ne}</div>${kim}</div>
       <a class="zaman" href="#/tarama/${encodeURIComponent(o.tespit)}" title="${ipucu}">${gunlu
         ? new Date(o.tespit).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) + " taraması" : tarih(o.tespit)}</a></li>`;
@@ -752,8 +755,8 @@ function sayfaHizmetler() {
   sonuc();
   $("#excel").addEventListener("click", () => {
     const s = suz();
-    excelIndir(`hizmetler-${KAYNAK}.xlsx`, [["Hizmet", "Belediye sayısı", "Not"],
-      ...s.map((h) => [h.baslik, h.sayi, h.grup ? HIZMET_GRUPLARI[h.grup].ad : ""])], { satirGruplari: s.map((h) => h.grup) });
+    excelIndir(`hizmetler-${KAYNAK}.xlsx`, [["Hizmet", "Belediye sayısı"], ...s.map((h) => [h.baslik, h.sayi])],
+      { satirGruplari: s.map((h) => h.grup) });
   });
 }
 

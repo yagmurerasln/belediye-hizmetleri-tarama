@@ -47,8 +47,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 
 ### Değişti
 - Hizmet sayısı e-Devlet'teki gibi hesaplanıyor: yukarıdaki iki başlığın altındaki hizmetler +1 eklemiyor, her
-  başlık toplamda 1 sayılıyor (site, Excel çalışması, tarama özeti ve bildirimler). e-Devlet ayrıştırıcı sürümü 3:
-  ilk tarama yeni başlangıç olarak kaydedilir, kuruma ait hizmetler için sahte "eklendi" bildirimi gitmez.
+  başlık toplamda 1 sayılıyor (site, Excel çalışması, tarama özeti ve bildirimler).
+- Kuruma ait sitelerdeki hizmetler bir sonraki taramada "eklendi" olarak bildirilir; bu değişiklikler sitede ve
+  e-postada ayrı renkte gösterilir. Excel çalışmasında bu hizmetlere X konmaz, satır eklenmez, not ve kayıt düşülmez;
+  yalnız belediyenin hücresi yeşile boyanır.
 - Excel çalışmasındaki hizmet sayıları her güncellemede yalnız değişiklik olan belediyeler için değil, tüm
   belediyeler için taramadaki duruma eşitleniyor. Çalışmadaki 89 sayı hücresi yeni kurala göre güncellendi.
 - e-Belediye taraması yalnız e-Devlet'teki belediyeleri değil, `ilceler.json`'daki tüm il ve ilçe belediyelerini

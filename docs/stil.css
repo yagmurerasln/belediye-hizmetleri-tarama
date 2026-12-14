@@ -471,6 +471,9 @@ tr.grup-su td { background: var(--su-zemin); }
 tr.grup-tahsilat td { background: var(--tahsilat-zemin); }
 tr.grup-kimlik td, .duz-liste li.grup-kimlik, .matris td.sabit.grup-kimlik { background: var(--kimlik-zemin); }
 tr.grup-kurum td, .duz-liste li.grup-kurum, .matris td.sabit.grup-kurum { background: var(--kurum-zemin); }
+.olaylar li.grup-kimlik { background: var(--kimlik-zemin); }
+.olaylar li.grup-kurum { background: var(--kurum-zemin); }
+.olaylar li.grup-kimlik, .olaylar li.grup-kurum { padding-left: 8px; padding-right: 8px; }
 .duz-liste li.grup-kimlik, .duz-liste li.grup-kurum { padding-left: 8px; padding-right: 8px; margin-bottom: 2px; border-radius: 4px; }
 .grup-aciklama { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; font-size: .875rem; }
 .grup-aciklama > span { display: inline-flex; align-items: center; gap: 6px; }

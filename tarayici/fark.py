@@ -123,8 +123,8 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
                                      baslik=h.baslik, url=h.url))
             else:
                 yeni_hizmetler[h.anahtar] = _hizmet_kaydi(h, {"ilk_goruldu": z})
-                olaylar.append(_olay(HIZMET_EKLENDI, z, onceki_zaman, meta,
-                                     anahtar=h.anahtar, baslik=h.baslik, url=h.url))
+                olaylar.append(_olay(HIZMET_EKLENDI, z, onceki_zaman, meta, anahtar=h.anahtar, baslik=h.baslik,
+                                     url=h.url, **({"grup": h.grup} if h.grup else {})))
         for anahtar, e in eski_hizmetler.items():
             if anahtar not in yeni_hizmetler and anahtar not in tasinan:
                 olaylar.append(_olay(HIZMET_KALDIRILDI, z, onceki_zaman, meta,

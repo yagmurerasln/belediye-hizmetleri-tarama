@@ -31,7 +31,8 @@ alanını yazar; belediyenin kendi hizmetlerinde bu alan yoktur.
 
 Bu başlıkların altındaki hizmetler belediyenin hizmet sayısına tek tek **+1 eklemez**; her başlık, altında kaç hizmet
 olursa olsun toplamda **1** sayılır (12 hizmet + 3 kimlik doğrulama + 1 kuruma ait = 14). Sitedeki ve Excel'deki
-hizmet sayıları bu kurala göre hesaplanır; sitede bu hizmetler ayrı renkte gösterilir.
+hizmet sayıları bu kurala göre hesaplanır; sitede bu hizmetler ve değişiklikleri ayrı renkte gösterilir. Kuruma ait
+bir hizmet eklendiğinde olayına da `grup: "kurum"` yazılır.
 
 ## Güvenlik önlemleri
 

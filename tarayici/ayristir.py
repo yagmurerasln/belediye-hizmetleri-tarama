@@ -19,8 +19,9 @@ from .metin import bosluk_temizle, sadelestir
 ALAN_ADLARI = {"www.turkiye.gov.tr", "turkiye.gov.tr", ""}
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır. Sürüm değişince ilk tarama, sahte "eklendi/kaldırıldı"
 # bildirimleri üretmemek için yeni başlangıç durumu olarak kaydedilir.
-# 2: selectolax 1.0 ile Modest yerine Lexbor motoru; 3: hizmet grupları ve kuruma ait sitelerdeki hizmetler
-AYRISTIRICI_SURUMU = 3
+# Kuruma ait sitelerdeki hizmetlerin okunmaya başlanması sürümü bilerek değiştirmez: ilk taramada bunlar
+# "eklendi" olarak bildirilir (sitede ayrı renkte gösterilir).
+AYRISTIRICI_SURUMU = 2  # 2: selectolax 1.0 ile Modest yerine Lexbor motoru
 IL_YOLU = re.compile(r"^/([a-z0-9-]+)-belediyeleri$")
 BELEDIYE_YOLU = re.compile(r"^/([a-z0-9-]+-belediyesi)$")
 

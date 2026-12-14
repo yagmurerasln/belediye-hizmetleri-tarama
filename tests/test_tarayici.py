@@ -139,6 +139,13 @@ def test_hizmet_grubu_kaydedilir_ve_belediye_sayisi_gruplari_bir_sayar():
     assert [(o["tur"], o["hizmet_sayisi"]) for o in olaylar] == [("BELEDIYE_EKLENDI", 3)]
 
 
+def test_kuruma_ait_hizmet_eklendi_olarak_bildirilir_ve_grubu_yazilir():
+    d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç")]}))
+    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç"), ("cimer", "Bilgi Edinme", "kurum")]}))
+    assert [(o["tur"], o["anahtar"], o.get("grup")) for o in olaylar] == [("HIZMET_EKLENDI", "cimer", "kurum")]
+    assert d2["belediyeler"]["a"]["hizmetler"]["cimer"]["grup"] == "kurum"
+
+
 def test_eklenen_kaldirilan_hizmetler_ve_yazim_farki():
     d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç(Tahsilat)"), ("imar", "İmar")], "b": []}))
     d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç (Tahsilat)"), ("nikah", "Nikah")],
