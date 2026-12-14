@@ -44,7 +44,8 @@ EBELEDIYE_HIZMETLERI = ("e-belediye", "e-belediye-hizmetleri", "e-belediye-islem
 @dataclass
 class PortalSonucu:
     portal: str | None = None          # hizmetleri okunan (ya da okunamayan) portal adresi
-    kaynak: str | None = None          # adresin nasıl bulunduğu: elle, onceki, e-devlet, web-sitesi, tahmin
+    kaynak: str | None = None          # adresin nasıl bulunduğu: elle, onceki, e-devlet, web-sitesi, tahmin,
+                                       # sertifika, e-devlet-hizmeti (yalnız e-Devlet üzerinden)
     hizmetler: list = field(default_factory=list)
     saglayici: str | None = None
     neden: str | None = None           # hizmet okunamadıysa nedeni
@@ -232,7 +233,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     site_guvenilir = bool(site)
     site_sayfa = await sayfa(site) if site else None
     if not site:
-        for alan in ea.alan_adi_tahminleri(slug, il, kayit.get("tur", "")):
+        for alan in ea.alan_adi_tahminleri(slug, il, kayit.get("tur", ""), genis=True):
             s = await sayfa(f"https://www.{alan}")
             if s and ea.belediye_sayfasi_mi(s[1], ad, il, ayni_adli, s[0]):
                 site, site_sayfa, site_guvenilir = s[0], s, True
@@ -289,10 +290,22 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         for u in ea.alt_sayfalar(site_sayfa[1], site_sayfa[0]):
             if ea._host(u) == ea._host(site_sayfa[0]) and (p := await sayfa(u)):
                 site_sayfalari.append(p)
+    # Sitenin içindeki e-Belediye sayfası ('/sayfalar/e-belediye-islemleri') çoğu zaman yalnız bir bilgi sayfasıdır
+    # ve asıl portala (ör. 'tahsilat.x.bel.tr') link verir: bu ara sayfalardaki linkler de bir adım izlenir.
+    ara_sayfalar: list[tuple[str, str]] = []
     for son, html in site_sayfalari:
         for link in ea.portal_linkleri(html, son)[:3]:
-            if s := await dene(link, "web-sitesi"):
+            onceden = None
+            if ea._host(link) == ea._host(son) and link.rstrip("/") not in denenen and ea.portal_adresi_mi(link):
+                if onceden := await sayfa(link):
+                    ara_sayfalar.append(onceden)
+            if s := await dene(link, "web-sitesi", onceden=onceden):
                 return s
+    for son, html in ara_sayfalar:
+        for link in ea.portal_linkleri(html, son, her_dis_link=True)[:4]:
+            if ea._host(link) != ea._host(son) and (s := await dene(link, "web-sitesi")):
+                return s
+    site_sayfalari += ara_sayfalar
 
     site_alan = ea.kayitli_alan(ea._host(site)) if site and site_guvenilir else None
 
@@ -343,6 +356,12 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
 
     if ilk_okunamayan:
         return ilk_okunamayan
+    # Ayrı portalı olmayan belediyelerin çoğu e-Belediye hizmetini yalnız e-Devlet üzerinden verir (giriş gerekir):
+    # bu durumda e-Belediye sayfası olarak e-Devlet'teki hizmet sayfası yazılır.
+    for anahtar in EBELEDIYE_HIZMETLERI:
+        if h := kayit.get("hizmetler", {}).get(anahtar):
+            return PortalSonucu(h["url"], "e-devlet-hizmeti", neden="ayrı portal bulunamadı; e-Belediye hizmeti "
+                                "e-Devlet üzerinden veriliyor (giriş gerekir)")
     if reddedilen:
         return PortalSonucu(neden="bulunan adres(ler) bu belediyeye ait görünmüyor: " + "; ".join(reddedilen[:3]))
     return PortalSonucu(neden="e-Belediye portalı bulunamadı")
@@ -435,7 +454,8 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
             # Okunamayan belediye: daha önce okunduysa fark.uygula önceki durumu korur ve hata yazar.
             bel_sonuclari.append(fark.BelediyeSonucu(slug, k["ad"], k["il"], tur, p.portal or "", None, p.neden))
             okunamayanlar.append({"belediye": slug, "ad": k["ad"], "il": k["il"], "tur": tur,
-                                  "portal": p.portal, "saglayici": p.saglayici, "neden": p.neden})
+                                  "portal": p.portal, "kaynak": p.kaynak if p.portal else None,
+                                  "saglayici": p.saglayici, "neden": p.neden})
     # Yalnız birkaç belediye tarandıysa listede olmayanlar "çıkarıldı" sayılmasın.
     iller = {k["il"] for k in belediyeler.values()} if il_tamami else set()
     return fark.TaramaSonucu(zaman, iller, bel_sonuclari), okunamayanlar
@@ -447,6 +467,54 @@ def _oku(yol: Path, varsayilan):
 
 def _yaz(yol: Path, veri):
     yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", "utf-8")
+
+
+def portal_listesi(durum: dict, okunamayanlar: list[dict]) -> list[dict]:
+    """Taranan bütün belediyeler ve e-Belediye sayfaları (bulunamayanlar dahil), il ve ada göre sıralı.
+
+    durum: 'hizmetler okundu' (hizmet listesi okunan portal), 'portal okunamadı' (portal bulundu, hizmetleri
+    okunamadı: JavaScript, giriş gerekli...), 'e-Devlet üzerinden' (ayrı portal yok, e-Devlet'teki e-Belediye
+    hizmeti), 'bulunamadı'."""
+    liste = []
+    for slug, b in durum.get("belediyeler", {}).items():
+        liste.append({"belediye": slug, "ad": b["ad"], "il": b["il"], "tur": b.get("tur"), "e_belediye": b.get("url"),
+                      "kaynak": b.get("kaynak"), "durum": "hizmetler okundu", "hizmet_sayisi": len(b["hizmetler"]),
+                      "saglayici": b.get("saglayici"), "not": None})
+    okunan = {x["belediye"] for x in liste}
+    for o in okunamayanlar:
+        if o["belediye"] in okunan:
+            continue
+        if not o["portal"]:
+            d = "bulunamadı"
+        elif o.get("kaynak") == "e-devlet-hizmeti":
+            d = "e-Devlet üzerinden"
+        else:
+            d = "portal okunamadı"
+        liste.append({"belediye": o["belediye"], "ad": o["ad"], "il": o["il"], "tur": o.get("tur"),
+                      "e_belediye": o["portal"], "kaynak": o.get("kaynak"), "durum": d, "hizmet_sayisi": 0,
+                      "saglayici": o.get("saglayici"), "not": o.get("neden")})
+    return sorted(liste, key=lambda x: (sadelestir(x["il"]), x["tur"] not in (turler.BUYUKSEHIR, turler.IL),
+                                        sadelestir(x["ad"])))
+
+
+def _csv_yaz(yol: Path, liste: list[dict]):
+    """Excel'de doğrudan açılabilsin diye UTF-8 BOM ve ';' ayırıcıyla."""
+    import csv
+    import io
+    alanlar = ["il", "ad", "tur", "e_belediye", "durum", "kaynak", "hizmet_sayisi", "saglayici", "not", "belediye"]
+    tampon = io.StringIO()
+    w = csv.DictWriter(tampon, fieldnames=alanlar, delimiter=";", extrasaction="ignore", lineterminator="\n")
+    w.writeheader()
+    w.writerows(liste)
+    yol.write_text("\ufeff" + tampon.getvalue(), "utf-8")
+
+
+def listeyi_yaz(veri_dizini: Path) -> list[dict]:
+    """portallar.json / portallar.csv: durum.json ve okunamayanlar.json'dan bütün belediyelerin e-Belediye sayfaları."""
+    liste = portal_listesi(_oku(veri_dizini / "durum.json", {}), _oku(veri_dizini / "okunamayanlar.json", []))
+    _yaz(veri_dizini / "portallar.json", liste)
+    _csv_yaz(veri_dizini / "portallar.csv", liste)
+    return liste
 
 
 def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict], baslangic: str) -> dict:
@@ -493,7 +561,13 @@ def main(argv: list[str] | None = None) -> int:
                    help="Bu taramada crt.sh'ten sorgulanacak en fazla alan adı (0: sorgulama). Yanıtlar "
                         "alt_alanlar.json'da 30 gün saklanır.")
     p.add_argument("--olay-dosyasi", type=Path, help="Bu taramada bulunan değişiklikleri bu dosyaya yaz")
+    p.add_argument("--sadece-liste", action="store_true",
+                   help="Tarama yapma; mevcut veriden portallar.json / portallar.csv listesini yeniden üret")
     a = p.parse_args(argv)
+    if a.sadece_liste:
+        liste = listeyi_yaz(a.veri_dizini)
+        print(f"{len(liste)} belediye listelendi; e-Belediye sayfası olan: {sum(1 for x in liste if x['e_belediye'])}")
+        return 0
 
     edevlet = _oku(a.belediye_listesi, {}).get("belediyeler", {})
     if not edevlet:
@@ -534,6 +608,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     ozet = kaydet(a.veri_dizini, sonuc, okunamayanlar, baslangic)
+    if not a.il and not a.belediye:  # kısmi taramada okunamayanlar listesi eksik olur; tam liste yazılmaz
+        listeyi_yaz(a.veri_dizini)
     _ozet_yazdir({**ozet, "haric_tutulan_belde_sayisi": 0})
     print(f"- Portalı bulunamayan: {ozet['portalsiz_sayisi']}, portalı olup hizmeti okunamayan: "
           f"{ozet['okunamayan_portal_sayisi']}")

@@ -6,6 +6,15 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- **Bütün belediyelerin e-Belediye sayfaları listesi:** her tam e-Belediye taraması `docs/veri/ebelediye/portallar.json`
+  ve `portallar.csv` (Excel) dosyalarını yazar: taranan her belediye (il, ilçe, belde) için e-Belediye adresi ve
+  durumu (`hizmetler okundu`, `portal okunamadı`, `e-Devlet üzerinden`, `bulunamadı`). Tarama yapmadan
+  `python -m tarayici.ebelediye --sadece-liste` ile yeniden üretilir; sitede okunamayanlar kartından indirilebilir.
+- e-Belediye portal araması genişletildi: sitenin e-Belediye bilgi sayfasındaki ('/sayfalar/e-belediye-islemleri')
+  portal linki bir adım izlenir; `tahsilat.`, `vatandas.` gibi alt alan adları ve `/online-odeme`, `/tahsilat`,
+  `/e-belediye-islemleri` gibi yollar portal sayılır; e-Devlet'te sitesi yazmayan belediyeler için daha çok alan adı
+  biçimi denenir (`x-bld.gov.tr`, `xbelediyesi.bel.tr`, il adıyla birleşik adlar). Ayrı portalı bulunamayan ama
+  e-Devlet'te e-Belediye hizmeti olan belediyeye e-Devlet'teki hizmet sayfası yazılır. `AYRISTIRICI_SURUMU` 3.
 - "Kimlik Doğrulama Hizmetleri" ve "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" başlıkları altındaki
   hizmetler sitede ayrı renkte gösteriliyor (belediye sayfası, Hizmetler, Karşılaştır ve bunların Excel'leri).
   Tarayıcı bu hizmetlere `grup` alanını (`kimlik`, `kurum`) yazıyor; kuruma ait sitelerdeki hizmetler (örn. CİMER'e

@@ -37,6 +37,13 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
    6. **sertifika kayıtları:** belediyenin alan adı için alınmış SSL sertifikalarındaki bütün alt alan adları
       ([crt.sh](https://crt.sh), herkese açık Certificate Transparency günlükleri). Önek ne olursa olsun
       (`vatandas.`, `ebelediyev2.`, `eislem2.`) burada görünür.
+   7. hiçbiri bulunamazsa ve e-Devlet'te belediyenin **e-Belediye hizmeti** varsa, e-Belediye sayfası olarak o hizmet
+      sayfası yazılır (`kaynak: e-devlet-hizmeti`; giriş gerektirdiği için hizmetleri okunmaz).
+
+   Sitenin içindeki e-Belediye sayfası (`/sayfalar/e-belediye-islemleri`) çoğu zaman yalnız bilgi verir ve asıl
+   portala (`tahsilat.x.bel.tr`) link verir; bu sayfalardaki linkler bir adım daha izlenir. e-Devlet'te sitesi
+   yazmayan belediyelerde `<ad>.bel.tr` dışında `<ad>-bld.gov.tr`, `<ad>belediyesi.bel.tr`, `<ad><il>.bel.tr` gibi
+   biçimler de denenir.
 
 ### Portal içerikten tanınır
 
@@ -94,6 +101,7 @@ yeni bir firma `SAGLAYICILAR` sözlüğüne eklenebilir.
 | `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi` |
 | `alt_alanlar.json` | crt.sh'ten öğrenilen alt alan adları (30 gün önbellek) |
 | `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
+| `portallar.json`, `portallar.csv` | **Bütün** taranan belediyeler ve e-Belediye adresleri: `e_belediye`, `durum` (`hizmetler okundu` / `portal okunamadı` / `e-Devlet üzerinden` / `bulunamadı`), `kaynak`, `hizmet_sayisi`, `not`. CSV Excel'de doğrudan açılır (`;` ayırıcı). Tarama yapmadan `python -m tarayici.ebelediye --sadece-liste` ile yeniden üretilir. |
 
 ## Elle adres girme
 

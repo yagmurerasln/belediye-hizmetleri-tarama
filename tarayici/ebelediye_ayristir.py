@@ -23,7 +23,7 @@ from .metin import bosluk_temizle, kucult, sadelestir
 _ASCII_HARF = str.maketrans("çğıöşüâîû", "cgiosuaiu")
 
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır (sahte "eklendi/kaldırıldı" olaylarını önler).
-AYRISTIRICI_SURUMU = 2
+AYRISTIRICI_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -255,11 +255,14 @@ def belediye_sayfasi_mi(html: str, ad: str, il: str, il_de_aransin: bool, sayfa_
         bool(sayfa_url) and sadelestir(il).replace(" ", "") in _host(sayfa_url).replace("-", ""))
 
 
-def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
+def alan_adi_tahminleri(slug: str, il: str, tur: str, genis: bool = False) -> list[str]:
     """Belediyenin olası alan adları: 'yildirim-belediyesi' -> ['yildirim.bel.tr'].
 
     Büyükşehirler il adını kullanır ('bursa.bel.tr'). e-Devlet bazı ilçeleri il önekiyle yazar
     ('bursa-yenisehir-belediyesi'): hem 'bursayenisehir' hem 'yenisehir' denenir.
+
+    genis=True: e-Devlet'te sitesi yazmayan belediyelerin sitesini bulmak için daha çok biçim de denenir
+    ('osmaniye-bld.gov.tr', 'yenisehirbelediyesi.bel.tr', il adıyla birleşik adlar).
     """
     il_s = sadelestir(il).replace(" ", "")
     ad = re.sub(r"-(buyuksehir-)?belediyesi$", "", slug)
@@ -271,6 +274,13 @@ def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
     for a in adaylar:
         if a and f"{a}.bel.tr" not in sonuc:
             sonuc.append(f"{a}.bel.tr")
+    if genis:
+        cekirdek = ad[len(il_s) + 1:] if ad.startswith(il_s + "-") else ad
+        c = cekirdek.replace("-", "")
+        ek = [f"{c}-bld.gov.tr", f"{c}belediyesi.bel.tr", f"{c}bld.gov.tr", f"{c}.gov.tr"]
+        if tur != "buyuksehir" and c != il_s:
+            ek += [f"{c}{il_s}.bel.tr", f"{c}-{il_s}.bel.tr", f"{il_s}{c}.bel.tr", f"{il_s}-{c}.bel.tr"]
+        sonuc += [a for a in ek if a not in sonuc]
     return sonuc
 
 
@@ -278,16 +288,20 @@ def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
 
 # Portal adresi tahmin edilirken sitenin alan adının önüne eklenen alt alan adları (sırayla denenir).
 # Örnekler: ebelediye.yildirim.bel.tr, e-islem.nilufer.bel.tr, e-belediye.bursa-yenisehir.bel.tr
-PORTAL_ONEKLERI = ("ebelediye", "e-belediye", "e-islem", "eislem", "online", "onlineislem", "e-hizmet", "ebys")
+PORTAL_ONEKLERI = ("ebelediye", "e-belediye", "e-islem", "eislem", "online", "onlineislem", "e-hizmet", "ebys",
+                   "tahsilat", "etahsilat", "vatandas", "ebelediye2")
 
 # Ayrı bir e-Belediye portalının alt alan adı ('ebelediye.x.bel.tr', 'online.x.bel.tr', 'e-belediye.x.bel.tr').
 _PORTAL_ALT_ALAN = re.compile(r"^(e-?belediye\w*|ebel|e-?islem\w*|online\w*|e-?hizmet\w*|ebys|e-?odeme|odeme|"
-                              r"hizliodeme|e-?portal|portal|vatandas\w*|webportal|kentrehberi)$")
-# Belediye sitesinin içindeki e-Belediye sayfası: yol parçalarından biri tam olarak bunlardan biri olmalı.
-# ('/e-belediye', '/online-islemler', '/e-hizmetler', '/ebelediye.php'). 'evlendirme-hizmetleri' gibi kelime içinde
-# geçen eşleşmeler sayılmaz.
-_PORTAL_YOL = re.compile(r"^(e-?belediye\w*|online-?islem\w*|e-?islem\w*|e-?hizmet\w*|online-?hizmet\w*|"
-                         r"hizli-?odeme\w*|e-?odeme\w*)$")
+                              r"hizliodeme|e-?portal|portal|vatandas\w*|webportal|kentrehberi|e-?tahsilat\w*|tahsilat\w*)$")
+# Belediye sitesinin içindeki e-Belediye sayfası: yol parçalarından biri bunlardan biriyle başlamalı
+# ('/e-belediye', '/online-islemler', '/e-hizmetler', '/ebelediye.php', '/sayfalar/e-belediye-islemleri',
+# '/online-odeme', '/tahsilat'); ardından en çok iki ek kelime (-islemleri, -hizmetleri, -odeme...) gelebilir.
+# 'evlendirme-hizmetleri' gibi kelime içinde geçen eşleşmeler ve 'e-hizmetler-icin-yeni-donem' gibi haber
+# başlıkları sayılmaz.
+_PORTAL_YOL = re.compile(r"^(e-?belediye|online-?islem|e-?islem|e-?hizmet|online-?hizmet|hizli-?odeme|e-?odeme|"
+                         r"online-?odeme|online-?tahsilat|e-?tahsilat|tahsilat|odeme-?islem)\w*"
+                         r"(-(islem|hizmet|odeme|tahsilat|sistem|portal|giris)\w*){0,2}$")
 
 
 def ayri_portal_mi(url: str) -> bool:

@@ -616,7 +616,7 @@ function sayfaBelediyeler() {
 /* ---------- e-Belediye'ye özgü bölümler ---------- */
 const KAYNAK_YOLU = { elle: "elle girilen adres", onceki: "önceki taramada bulunan adres",
   "e-devlet": "e-Devlet'teki e-Belediye yönlendirmesi", "web-sitesi": "belediyenin internet sitesindeki link", tahmin: "alan adı tahmini",
-  sertifika: "sertifika kayıtlarındaki alt alan adı" };
+  sertifika: "sertifika kayıtlarındaki alt alan adı", "e-devlet-hizmeti": "ayrı portal yok; e-Devlet'teki e-Belediye hizmeti" };
 
 /* Belediye sayfasında portal adresi, yazılımı ve adresin nasıl bulunduğu (yalnız e-Belediye). */
 function portalBilgisi(b) {
@@ -649,7 +649,9 @@ function okunamayanKarti() {
   const portalsiz = D.okunamayanlar.filter((o) => !o.portal).length;
   return `<details class="kart" id="okunamayan-karti"><summary><b>Hizmetleri okunamayan ${sayi(n)} belediye</b>
       <span class="soluk"> · ${sayi(portalsiz)} belediyenin portalı bulunamadı, ${sayi(n - portalsiz)} portalın hizmet listesi okunamadı</span></summary>
-    <div class="suzgec" style="margin-top:12px">
+    <p class="soluk kucuk-yazi" style="margin-top:12px">Bütün belediyelerin e-Belediye sayfaları (bulunamayanlar dahil):
+      <a href="${K().dizin}portallar.csv" download>portallar.csv</a> (Excel) · <a href="${K().dizin}portallar.json" target="_blank" rel="noopener">portallar.json</a></p>
+    <div class="suzgec">
       <input type="search" id="o-arama" placeholder="Belediye ara" aria-label="Okunamayan belediyelerde ara">
       <select id="o-neden" aria-label="Durum">${secenekler([["portalsiz", "Portalı bulunamayanlar"], ["okunamayan", "Portalı olup okunamayanlar"]], okuDurum.neden, "Tümü")}</select>
     </div>
