@@ -21,7 +21,29 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   hizmetleri, sunan belediye sayısı ve oranıyla listeler; tüm / aynı türdeki / aynı ildeki belediyelerle
   sınırlanabilir, Excel'e aktarılabilir.
 
+### Düzeltildi
+- e-Belediye taraması yanlış adresleri portal sayıyordu (haber sayfaları, "Evlendirme Hizmetleri" gibi genel
+  sayfalar, sitenin ana sayfası, `belediye.gov.tr`, `aski.gov.tr`, aynı adlı başka ildeki belediyenin portalı).
+  Artık otomatik bulunan her adres doğrulanıyor: portala benzemeli, alan adı belediyenin olmalı, aynı adlı başka
+  belediye varsa il adı geçmeli; aynı portal iki belediyede bulunursa hiçbirine yazılmıyor.
+- Belediye sitesinin içindeki e-Belediye sayfalarında üst menü, alt bilgi ve yan sütun okunmuyor; tarih/yıl içeren
+  haber ve ilan başlıkları hizmet sayılmıyor.
+- `ebelediye.<ad>.bel.tr` tahmini, adres "zaten denendi" sayıldığı için hiç kullanılmıyordu.
+- e-Devlet'teki e-Belediye hizmeti kimlik doğrulama sayfasına düşünce bu sayfa portal aranmadan atlanıyor; portal
+  alt alan adı tahminine `e-islem.`, `eislem.`, `onlineislem.`, `e-hizmet.`, `ebys.` önekleri eklendi.
+- Hizmet adlarındaki "↗ (yeni sekmede açılır)" ve sondaki sayaç sayıları ("Nikâh Hizmetleri 2") temizleniyor.
+- Yıldırım, Nilüfer ve Bursa Yenişehir portalları `ebelediye_adresleri.json`'a eklendi.
+- Portal adresi her belediyede farklı olabildiği için portal artık içerikten tanınıyor (`portal_puani`): sitedeki
+  bütün alt alan adı linkleri, menü sayfaları ve sertifika kayıtlarındaki (crt.sh) alt alan adları adres biçimine
+  bakılmadan puanlanıyor. crt.sh yanıtları `docs/veri/ebelediye/alt_alanlar.json`'da 30 gün saklanıyor;
+  `--sertifika-sinir` ile bir taramadaki sorgu sayısı sınırlanıyor.
+- e-Belediye ayrıştırıcı sürümü 2: önceki (yanlış adresli) veri ilk taramada baştan kuruluyor, sahte değişiklik
+  olayı üretilmiyor.
+
 ### Değişti
+- e-Belediye taraması yalnız e-Devlet'teki belediyeleri değil, `ilceler.json`'daki tüm il ve ilçe belediyelerini
+  tarıyor (ör. e-Devlet'te olmayan Diyarbakır Yenişehir). `ebelediye_adresleri.json` artık belediyenin sitesini
+  (`site`) ve e-Devlet'te olmayan belde belediyelerini (`ad`, `il`) de alabiliyor.
 - Belde belediyeleri artık varsayılan olarak taranıyor ve sitede "Belde" türüyle listeleniyor; böylece
   karşılaştırmalardaki "kaç belediyede var" sayıları beldeleri de kapsıyor. Eski davranış için `--belde-haric`.
   `adresler.json` dosyasına `belde_belediyeleri` grubu eklendi.

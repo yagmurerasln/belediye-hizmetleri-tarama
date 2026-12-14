@@ -14,20 +14,71 @@ python -m tarayici.ebelediye --belediye yildirim-belediyesi
 make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına yazar
 ```
 
-1. Belediye listesi e-Devlet taramasının sonucundan (`docs/veri/durum.json`) alınır. Bu yüzden iki kaynakta
-   belediyeler aynı kısa adla tutulur ve belediye sayfasından diğer kaynağa geçilebilir.
-2. Her belediyenin portal adresi şu sırayla aranır; hizmetleri okunabilen ilk adres kullanılır:
-   1. `tarayici/ebelediye_adresleri.json` (elle girilen adres)
+1. Belediye listesi üç kaynaktan kurulur:
+   - e-Devlet taramasındaki belediyeler (`docs/veri/durum.json`). Aynı kısa ad kullanıldığı için belediye
+     sayfasından diğer kaynağa geçilebilir.
+   - e-Devlet'te olmayan **il ve ilçe belediyeleri** (`tarayici/ilceler.json`). e-Devlet'te sayfası ya da
+     e-Belediye hizmeti olmayan belediyelerin de kendi portalı olabilir (ör. Diyarbakır Yenişehir). Adı başka
+     ilde de geçen ilçeler il önekiyle adlandırılır (`diyarbakir-yenisehir-belediyesi`).
+   - `ebelediye_adresleri.json`'a `ad` ve `il` ile elle eklenen belediyeler (belde belediyelerinin resmi bir
+     listesi olmadığı için e-Devlet'te olmayan beldeler bu yolla eklenir).
+2. Her belediyenin portal adresi şu sırayla aranır; hizmetleri okunabilen ve **doğrulamadan geçen** ilk adres
+   kullanılır:
+   1. `tarayici/ebelediye_adresleri.json` (elle girilen adres; doğrulanmaz)
    2. önceki taramada bulunan adres
-   3. e-Devlet'teki **e-Belediye** hizmetinin yönlendirdiği adres
-   4. belediyenin internet sitesindeki "e-Belediye" / "Online İşlemler" linki (site adresi e-Devlet'teki belediye
-      sayfasından alınır; yoksa `<ad>.bel.tr` denenir)
-   5. `ebelediye.<ad>.bel.tr` ve `e-belediye.<ad>.bel.tr` — yalnız sayfada belediyenin adı geçiyorsa
-      (aynı adlı ilçesi birden çok ilde olanlarda il adı da aranır)
+   3. e-Devlet'teki **e-Belediye** hizmetinin yönlendirdiği adres. Bu hizmetlerin çoğu kimlik doğrulama
+      (e-Devlet girişi) istediği için giriş sayfasına düşer ve portal adresi buradan okunamaz; o zaman sonraki
+      yollar denenir.
+   4. belediyenin sitesindeki "e-Belediye" / "Online İşlemler" linki — ana sayfada ve "Online İşlemler",
+      "e-Hizmetler" gibi menü sayfalarında. Site adresi sırayla: elle girilen `site`, e-Devlet'te yazan adres,
+      `<ad>.bel.tr` tahmini (tahmin edilen sitede belediyenin adı, aynı adlı başka belediye varsa il adı da geçmeli)
+   5. **alt alan adı adayları:** sitedeki başka alt alan adlarına giden bütün linkler (metni ne olursa olsun) ve
+      yaygın önekler (`ebelediye.`, `e-belediye.`, `e-islem.`, `online.`... — `PORTAL_ONEKLERI`)
+   6. **sertifika kayıtları:** belediyenin alan adı için alınmış SSL sertifikalarındaki bütün alt alan adları
+      ([crt.sh](https://crt.sh), herkese açık Certificate Transparency günlükleri). Önek ne olursa olsun
+      (`vatandas.`, `ebelediyev2.`, `eislem2.`) burada görünür.
+
+### Portal içerikten tanınır
+
+Her belediyenin portal adresi farklı olabildiği için 5. ve 6. adımlarda adres biçimine bakılmaz; aday sayfanın
+**içeriği** puanlanır (`ebelediye_ayristir.portal_puani`) ve puanı yüksek olandan başlanarak hizmetler okunur:
+
+| İz | Puan |
+|---|---|
+| Sayfa başlığında (title/h1) "e-Belediye", "Online İşlemler", "e-Hizmetler", "Vatandaş Portalı"... | +3 |
+| Her temel hizmet türü: borç, beyan, tahakkuk, tahsilat, emlak, sicil, rayiç, ödeme, makbuz, vergi | +1 (en çok 4) |
+| Bilinen portal yazılımının izi (`SAGLAYICILAR`) | +2 |
+| T.C. kimlik no / vergi no ile giriş alanı | +1 |
+
+En az **4** puan gerekir (`PORTAL_ESIGI`). Belediyenin genel sitesinde de "Online Ödeme" linki olduğu için birkaç
+hizmet linki tek başına yetmez. Sitenin alan adı dışındaki adaylarda ayrıca sayfada belediyenin adı geçmelidir.
+
+crt.sh yanıtları `docs/veri/ebelediye/alt_alanlar.json` dosyasında 30 gün saklanır; bir taramada en fazla
+`--sertifika-sinir` (varsayılan 150) yeni alan adı sorgulanır, kalanlar sonraki günlere kalır. crt.sh'e yalnız
+belediyenin alan adı (ör. `nilufer.bel.tr`) gönderilir. Portalı bir kez bulunan belediye sonraki taramalarda
+doğrudan önceki adresten okunur; bu adımlara inmez.
+
+### Adres doğrulama
+
+Belediye sitelerinin yapısı birbirinden çok farklı olduğu için "e-Belediye" linki aramak tek başına yanlış
+adresler buluyordu (haber sayfaları, "Evlendirme Hizmetleri" sayfası, sitenin ana sayfası, `belediye.gov.tr`,
+su idaresinin sitesi, aynı adlı başka ildeki belediyenin portalı). Elle girilmeyen her adres şu denetimlerden geçer:
+
+| Denetim | Geçen | Geçmeyen |
+|---|---|---|
+| Portala benziyor mu? Ayrı alan adı ya da yol parçası tam olarak `e-belediye`, `online-islemler`, `e-hizmet`... | `ebelediye.x.bel.tr`, `x.bel.tr/e-belediye` | `x.bel.tr/evlendirme-hizmetleri`, `x.bel.tr/manset/...`, `x.bel.tr` |
+| Alan adı belediyenin mi? Sitesiyle aynı alan adı ya da alan adında belediyenin adı | `e-belediye.bursa-yenisehir.bel.tr` | `belediye.gov.tr`, `onlineislem.aski.gov.tr` |
+| Aynı adda başka ilde belediye varsa portalda/sitede il adı geçiyor mu? | Antalya Kepez → `kepez.bel.tr` (sitede "Antalya") | Çanakkale Kepez → `kepez.bel.tr` |
+| Aynı portal başka bir belediyede de bulundu mu? | — | iki Hacılar aynı adrese çıkarsa ikisine de yazılmaz |
+
+Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres biliniyorsa elle girilir.
+
 3. Portalın ana sayfasındaki ve en fazla 3 alt sayfasındaki ("Online İşlemler", "Tüm Hizmetler"...) linkler ve
    düğmeler okunur. Metni bir belediye hizmetine benzeyenler (borç, ödeme, sorgulama, beyan, ruhsat, imar, nikah,
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
-   linkler atılır. Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
+   linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
+   alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
+   Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
 
@@ -41,6 +92,7 @@ yeni bir firma `SAGLAYICILAR` sözlüğüne eklenebilir.
 | `durum.json` | Portalı okunan belediyeler: portal adresi (`url`), bulunma yolu (`kaynak`), yazılım (`saglayici`), e-Devlet sayfası (`edevlet`), hizmetler |
 | `olaylar.json` | Değişiklikler (e-Devlet'tekiyle aynı biçim) |
 | `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi` |
+| `alt_alanlar.json` | crt.sh'ten öğrenilen alt alan adları (30 gün önbellek) |
 | `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
 
 ## Elle adres girme
@@ -50,11 +102,18 @@ Otomatik bulunamayan ya da yanlış bulunan portal için `tarayici/ebelediye_adr
 ```json
 {
  "yildirim-belediyesi": "https://ebelediye.yildirim.bel.tr/",
+ "bahcelievler-belediyesi": {"site": "https://www.bahcelievler.istanbul"},
+ "ornek-belde-belediyesi": {"ad": "Örnek Belediyesi", "il": "Bursa", "portal": "https://ebelediye.ornek.bel.tr/"},
  "ornek-belediyesi": null
 }
 ```
 
-`null` verilen belediye taranmaz. Anahtar, e-Devlet'teki kısa addır (sitede belediye sayfasının adresinde görünür).
+- Metin değer: portal adresi; doğrulanmadan kullanılır.
+- `site`: belediyenin resmi sitesi `.bel.tr` değilse ya da tahmin yanlış siteye gidiyorsa. Portal bu siteden aranır.
+- `ad` + `il`: e-Devlet'te ve `ilceler.json`'da olmayan (belde) belediyeyi listeye ekler.
+- `null`: belediye taranmaz.
+
+Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde görünür).
 
 ## Sınırlar
 
@@ -68,6 +127,9 @@ Otomatik bulunamayan ya da yanlış bulunan portal için `tarayici/ebelediye_adr
   bu belediyeler okunamayabilir; gerekirse tarama [kendi sunucunuzda](kurulum.md) çalıştırılabilir.
 
 ## Güvenlik önlemleri
+
+- Portal bulma/okuma kuralları değişince `AYRISTIRICI_SURUMU` artırılır; bir sonraki tarama eski portal
+  adreslerini ve hizmet listelerini taşımaz, veriyi baştan kurar (olay üretmez).
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
 - Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez.
