@@ -4,8 +4,8 @@
 [![Belediye taraması](../../actions/workflows/tarama.yml/badge.svg)](../../actions/workflows/tarama.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 
-Türkiye'deki il ve ilçe belediyelerinin **e-Devlet hizmetlerini** günde iki kez tarar, değişiklikleri kaydeder
-ve şu soruları cevaplar:
+Türkiye'deki il ve ilçe belediyelerinin **e-Devlet hizmetlerini** günde iki kez, belediyelerin kendi
+**e-Belediye portallarındaki hizmetleri** günde bir kez tarar, değişiklikleri kaydeder ve şu soruları cevaplar:
 
 - Hangi belediye **yeni bir hizmet ekledi**, hangisi **kaldırdı**, bu **ne zaman** oldu?
 - Bir belediyede olup bizde olmayan hizmetler neler?
@@ -28,6 +28,7 @@ Kaynak: <https://www.turkiye.gov.tr/belediyeler>
 |---|---|
 | **Otomatik tarama** | GitHub Actions ile günde iki tarama (~08:00 ve ~16:30), her biri için bir yedek deneme |
 | **Değişiklik takibi** | Hizmet eklendi / kaldırıldı / adı değişti, belediye eklendi / çıkarıldı |
+| **e-Belediye** | Belediyelerin kendi e-Belediye portalları bulunur ve hizmetleri okunur; sitede **e-Devlet / e-Belediye** düğmesiyle kaynak değişir ([ayrıntılar](belgeler/ebelediye.md)) |
 | **Web arayüzü** | GitHub Pages'te sunucusuz site: son değişiklikler, belediyeler, hizmetler, karşılaştırma, istatistik |
 | **E-posta bildirimi** | Değişiklik olunca SMTP veya n8n üzerinden e-posta; il / belediye filtresi |
 | **Excel entegrasyonu** | Çalışma dosyası (`.xlsm`) biçimi bozulmadan güncellenir ve e-postaya eklenir |
@@ -122,6 +123,7 @@ make site                # http://localhost:8000
 | [Excel çalışması](belgeler/excel.md) | Otomatik güncellenen `.xlsm` dosyası ve elle düzenleme |
 | ["Şimdi tara" butonu](belgeler/simdi-tara.md) | Siteden tarama başlatma |
 | [Veri dosyaları](belgeler/veri.md) | `docs/veri/` biçimi ve hizmet eşleştirme |
+| [e-Belediye taraması](belgeler/ebelediye.md) | Portal bulma, hizmet okuma, elle adres, sınırlar |
 | [Organizasyona taşıma](belgeler/tasima.md) | Veri kaybı olmadan başka bir hesaba/organizasyona taşıma |
 | [Kendi sunucunuz](sunucu/README.md) | Docker ile GitHub'sız kurulum |
 | [n8n](n8n/README.md) | n8n iş akışı kurulumu |

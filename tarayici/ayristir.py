@@ -99,6 +99,34 @@ def belediye_adi(html: str) -> str | None:
     return None
 
 
+# Belediyenin kendi sitesi sayılmayacak dış adresler (sosyal medya, başka kurumlar).
+_DIS_SITE_DEGIL = ("turkiye.gov.tr", "cimer.gov.tr", "facebook.com", "twitter.com", "x.com", "instagram.com",
+                   "youtube.com", "linkedin.com", "google.com", "apple.com", "whatsapp.com")
+
+
+def belediye_web_sitesi(html: str) -> str | None:
+    """Belediye sayfasındaki resmi internet sitesi adresi ('http://www.yildirim.bel.tr').
+
+    e-Devlet belediye sayfasının üst kısmında kurumun sitesine bir link verir; hizmet listesindeki
+    ('Kuruma ait sitede sunulan hizmet' gibi) derin linkler değil, sitenin kök adresi döndürülür.
+    Önce '.bel.tr' uzantılı adresler, sonra metni kendi adresi olan linkler tercih edilir.
+    """
+    adaylar: list[tuple[int, str]] = []
+    for sira, a in enumerate(HTMLParser(html).css("a[href]")):
+        href = (a.attributes.get("href") or "").strip()
+        parca = urlsplit(href)
+        host = (parca.hostname or "").lower()
+        if parca.scheme not in ("http", "https") or not host:
+            continue
+        if any(host == d or host.endswith("." + d) for d in _DIS_SITE_DEGIL):
+            continue
+        metin = bosluk_temizle(a.text()).lower().rstrip("/")
+        puan = (2 if host.endswith(".bel.tr") else 0) + (1 if host in metin else 0) + (1 if not parca.path.strip("/") else 0)
+        if puan:
+            adaylar.append((-puan * 1000 + sira, f"{parca.scheme}://{host}"))
+    return min(adaylar)[1] if adaylar else None
+
+
 def hizmet_anahtari(baslik: str) -> str:
     """'Borç İşlemleri (Tüzel Kişi)' -> 'borc-islemleri-tuzel-kisi'.
 

@@ -1,0 +1,3 @@
+{
+ "_aciklama": "e-Belediye portalı otomatik bulunamayan ya da yanlış bulunan belediyeler için elle adres. Anahtar: e-Devlet'teki kısa ad (örn. yildirim-belediyesi). Değer: portal adresi; null verilirse belediye e-Belediye taramasında atlanır. Ayrıntılar: belgeler/ebelediye.md"
+}
