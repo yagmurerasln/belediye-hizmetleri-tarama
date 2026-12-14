@@ -20,24 +20,36 @@
   const API = "https://yetkiliapi.detsis.gov.tr/api/backoffice/unauthorizedaccessdata";
   const SAYFA_BOYUTLARI = [100, 50, 20, 10, 5, 3];  // sunucu büyük sayfada 500 hatası veriyor
   const ESZAMAN = 6;                          // aynı anda en fazla bu kadar istek
-  const ALT_BIRIMLERE_IN = true;              // belediyelerin altında başka belediye var mı diye bak
+  // Belediyelerin altında başka belediye var mı diye bakar. İlk tam taramada (1407 belediye) alt birimlerden
+  // yeni belediye çıkmadı; süreyi yarıya indirmek için kapalı.
+  const ALT_BIRIMLERE_IN = false;
+  const ZAMAN_ASIMI = 20000;                  // ms; ağ değişince takılan isteği keser
+  const DENEME = 8;
+
+  // Başarılı yanıtlar sekmede saklanır: betik yarıda kalırsa aynı sekmede yeniden yapıştırınca kaldığı yerden sürer.
+  const onbellek = (window.__detsisOnbellek ||= new Map());
+  if (onbellek.size) console.log("Önceki çalıştırmadan", onbellek.size, "yanıt kullanılacak.");
 
   const ornekler = {};
-  async function al(yol, deneme = 4) {
+  async function al(yol, deneme = DENEME) {
+    if (onbellek.has(yol)) return structuredClone(onbellek.get(yol));
     for (let i = 1; ; i++) {
       try {
         const r = await fetch(API + yol, {
           headers: { accept: "application/json, text/plain, */*", "accept-version": "v1" },
           credentials: "omit",
+          signal: AbortSignal.timeout(ZAMAN_ASIMI),
         });
         if (!r.ok) throw new Error("HTTP " + r.status);
         const j = await r.json();
+        onbellek.set(yol, structuredClone(j));
         const tur = yol.split("?")[0].split("/")[1];
         (ornekler[tur] ||= []).length < 5 && ornekler[tur].push({ yol, yanit: structuredClone(j) });
         return j;
       } catch (e) {
         if (i >= deneme) { if (deneme > 1) console.warn("alınamadı:", yol, e.message); return null; }
-        await new Promise((s) => setTimeout(s, 800 * i));
+        if (deneme > 1 && i >= 2) console.log(`yeniden deneniyor (${i}/${deneme - 1}):`, yol, e.message);
+        await new Promise((s) => setTimeout(s, Math.min(1000 * 2 ** (i - 1), 15000)));
       }
     }
   }
