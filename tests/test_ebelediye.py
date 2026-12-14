@@ -542,3 +542,29 @@ def test_portal_listesi(tmp_path, monkeypatch):
     (veri / "portallar.json").unlink()
     assert ebelediye.main(["--veri-dizini", str(veri), "--sadece-liste"]) == 0
     assert len(json.loads((veri / "portallar.json").read_text("utf-8"))) == len(liste)
+
+
+def test_wikidata_siteleri_eslestirilir():
+    from tarayici import siteler
+    kayitlar = [
+        {"itemLabel": "Dazkırı", "site": "https://www.dazkiri.bel.tr/", "ustLabel": "Afyonkarahisar"},
+        {"itemLabel": "Patnos", "site": "https://www.patnos.gov.tr/", "ustLabel": "Ağrı"},          # kaymakamlık
+        {"itemLabel": "Gölbaşı", "site": "http://www.golbasi.bel.tr", "ustLabel": "Adıyaman"},
+        {"itemLabel": "Gölbaşı", "site": "https://www.golbasi-bld.gov.tr", "ustLabel": "Ankara"},
+        {"itemLabel": "Konya", "site": "https://www.konya.bel.tr", "ustLabel": "Konya", "ust2Label": "Türkiye"},
+        {"itemLabel": "Feke", "site": "https://www.baskayer.com/", "ustLabel": "Adana"},             # adı geçmiyor
+    ]
+    liste = {
+        "dazkiri-belediyesi": {"ad": "Dazkırı Belediyesi", "il": "Afyonkarahisar", "tur": "ilce"},
+        "patnos-belediyesi": {"ad": "Patnos Belediyesi", "il": "Ağrı", "tur": "ilce"},
+        "adiyaman-golbasi-belediyesi": {"ad": "Gölbaşı Belediyesi", "il": "Adıyaman", "tur": "ilce"},
+        "konya-buyuksehir-belediyesi": {"ad": "Konya Büyükşehir Belediyesi", "il": "Konya", "tur": "buyuksehir"},
+        "feke-belediyesi": {"ad": "Feke Belediyesi", "il": "Adana", "tur": "ilce"},
+        "bilinen-belediyesi": {"ad": "Bilinen Belediyesi", "il": "Adana", "tur": "ilce", "web": "https://x.bel.tr"},
+    }
+    iller = {"afyonkarahisar", "agri", "adiyaman", "ankara", "konya", "adana"}
+    assert siteler.eslestir(kayitlar, liste, iller) == {
+        "dazkiri-belediyesi": "https://www.dazkiri.bel.tr/",
+        "adiyaman-golbasi-belediyesi": "http://www.golbasi.bel.tr",
+        "konya-buyuksehir-belediyesi": "https://www.konya.bel.tr",
+    }

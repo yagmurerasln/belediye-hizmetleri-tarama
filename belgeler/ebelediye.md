@@ -40,6 +40,10 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
    7. hiçbiri bulunamazsa ve e-Devlet'te belediyenin **e-Belediye hizmeti** varsa, e-Belediye sayfası olarak o hizmet
       sayfası yazılır (`kaynak: e-devlet-hizmeti`; giriş gerektirdiği için hizmetleri okunmaz).
 
+   e-Devlet'te sitesi yazmayan belediyelerin resmi siteleri **Wikidata**'dan alınır (`tarayici/belediye_siteleri.json`;
+   yenilemek için `python -m tarayici.siteler`). Yalnız alan adında belediyenin adı geçen, kaymakamlık/valilik sitesi
+   olmayan adresler kabul edilir.
+
    Sitenin içindeki e-Belediye sayfası (`/sayfalar/e-belediye-islemleri`) çoğu zaman yalnız bilgi verir ve asıl
    portala (`tahsilat.x.bel.tr`) link verir; bu sayfalardaki linkler bir adım daha izlenir. e-Devlet'te sitesi
    yazmayan belediyelerde `<ad>.bel.tr` dışında `<ad>-bld.gov.tr`, `<ad>belediyesi.bel.tr`, `<ad><il>.bel.tr` gibi
@@ -101,7 +105,7 @@ yeni bir firma `SAGLAYICILAR` sözlüğüne eklenebilir.
 | `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi` |
 | `alt_alanlar.json` | crt.sh'ten öğrenilen alt alan adları (30 gün önbellek) |
 | `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
-| `portallar.json`, `portallar.csv` | **Bütün** taranan belediyeler ve e-Belediye adresleri: `e_belediye`, `durum` (`hizmetler okundu` / `portal okunamadı` / `e-Devlet üzerinden` / `bulunamadı`), `kaynak`, `hizmet_sayisi`, `not`. CSV Excel'de doğrudan açılır (`;` ayırıcı). Tarama yapmadan `python -m tarayici.ebelediye --sadece-liste` ile yeniden üretilir. |
+| `portallar.json`, `portallar.csv` | **Bütün** taranan belediyeler, internet siteleri (`site`) ve e-Belediye adresleri: `e_belediye`, `durum` (`hizmetler okundu` / `portal okunamadı` / `e-Devlet üzerinden` / `bulunamadı`), `kaynak`, `hizmet_sayisi`, `not`. CSV Excel'de doğrudan açılır (`;` ayırıcı). Tarama yapmadan `python -m tarayici.ebelediye --sadece-liste` ile yeniden üretilir. |
 
 ## Elle adres girme
 

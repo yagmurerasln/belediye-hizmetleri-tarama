@@ -37,6 +37,11 @@ from .calistir import KULLANICI_AJANI, _ozet_yazdir
 from .metin import sadelestir
 
 ELLE_ADRESLER = Path(__file__).parent / "ebelediye_adresleri.json"
+SITELER = Path(__file__).parent / "belediye_siteleri.json"   # e-Devlet'te sitesi yazmayanlar (Wikidata)
+
+
+def _ek_siteler() -> dict[str, str]:
+    return {s: u for s, u in _oku(SITELER, {}).items() if not s.startswith("_") and u}
 SAKLANACAK_TARAMA = 365
 EBELEDIYE_HIZMETLERI = ("e-belediye", "e-belediye-hizmetleri", "e-belediye-islemleri")
 
@@ -403,6 +408,9 @@ def belediye_listesi(edevlet: dict, elle: dict) -> dict:
             if (il_s, c) in bilinen or slug in liste or any(i == il_s and b.endswith(" " + c) for i, b in bilinen):
                 continue
             liste[slug] = {"ad": ad, "il": il, "tur": tur, "hizmetler": {}}
+    for slug, site in _ek_siteler().items():
+        if slug in liste and not liste[slug].get("web"):
+            liste[slug]["web"] = site
     for slug, deger in elle.items():
         k = _elle_kayit(deger)
         if slug not in liste and k.get("ad") and k.get("il"):
@@ -516,7 +524,7 @@ def listeyi_yaz(veri_dizini: Path, edevlet_durumu: Path | None = None) -> list[d
     """portallar.json / portallar.csv: durum.json ve okunamayanlar.json'dan bütün belediyelerin e-Belediye sayfaları.
     edevlet_durumu: belediyelerin internet sitesi adresleri (`web`) buradan alınır."""
     edevlet = _oku(edevlet_durumu, {}).get("belediyeler", {}) if edevlet_durumu else {}
-    siteler = {s: b["web"] for s, b in edevlet.items() if b.get("web")}
+    siteler = _ek_siteler() | {s: b["web"] for s, b in edevlet.items() if b.get("web")}
     elle = _oku(ELLE_ADRESLER, {})
     siteler |= {s: d["site"] for s, d in elle.items() if isinstance(d, dict) and d.get("site")}
     liste = portal_listesi(_oku(veri_dizini / "durum.json", {}), _oku(veri_dizini / "okunamayanlar.json", []), siteler)

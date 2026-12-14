@@ -1,38 +1,38 @@
 ﻿il;ad;tur;site;e_belediye;durum;kaynak;hizmet_sayisi;saglayici;not;belediye
 Adana;Adana Büyükşehir Belediyesi;buyuksehir;http://www.adana.bel.tr;https://ebelediye.adana.bel.tr/;hizmetler okundu;web-sitesi;11;;;adana-buyuksehir-belediyesi
-Adana;Aladağ Belediyesi;ilce;;https://ebelediye.aladag.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";aladag-belediyesi
+Adana;Aladağ Belediyesi;ilce;https://www.aladag.bel.tr/;https://ebelediye.aladag.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";aladag-belediyesi
 Adana;Ceyhan Belediyesi;ilce;https://ceyhan.bel.tr;https://ebelediye.ceyhan.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";ceyhan-belediyesi
 Adana;Çukurova Belediyesi;ilce;http://www.cukurova.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://cukurova.bel.tr/hizmet/cevre-hizmetleri.html: portal adresine benzemiyor; https://cukurova.bel.tr/hizmet/hizmet/cevre-hizmetleri.html: portal adresine benzemiyor";cukurova-belediyesi
-Adana;Feke Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.feke.bel.tr/icerik/feke-belediye-baskani-comert-ozen-ozgecmis.html: portal adresine benzemiyor; https://www.feke.bel.tr/haber/feke-belediyesi-adana-da-yatirim-incelemesi-ve-kalkinma-gorusmeleri-gerceklestirdi.html: portal adresine benzemiyor; https://www.feke.bel.tr/haber/feke-belediye-baskani-comet-ozen-in-talimatlariyla-pasali-merkez-futbol-sahasi-camisi-temizlendi.html: portal adresine benzemiyor";feke-belediyesi
-Adana;İmamoğlu Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;imamoglu-belediyesi
-Adana;Karaisalı Belediyesi;ilce;;https://ebelediye.karaisali.bel.tr/;hizmetler okundu;tahmin;2;;;karaisali-belediyesi
+Adana;Feke Belediyesi;ilce;http://www.feke.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.feke.bel.tr/icerik/feke-belediye-baskani-comert-ozen-ozgecmis.html: portal adresine benzemiyor; https://www.feke.bel.tr/haber/feke-belediyesi-adana-da-yatirim-incelemesi-ve-kalkinma-gorusmeleri-gerceklestirdi.html: portal adresine benzemiyor; https://www.feke.bel.tr/haber/feke-belediye-baskani-comet-ozen-in-talimatlariyla-pasali-merkez-futbol-sahasi-camisi-temizlendi.html: portal adresine benzemiyor";feke-belediyesi
+Adana;İmamoğlu Belediyesi;ilce;http://imamoglubelediyesi.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;imamoglu-belediyesi
+Adana;Karaisalı Belediyesi;ilce;https://www.karaisali.bel.tr/;https://ebelediye.karaisali.bel.tr/;hizmetler okundu;tahmin;2;;;karaisali-belediyesi
 Adana;Karataş Belediyesi;ilce;https://karatas.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karatas-belediyesi
 Adana;Kozan Belediyesi;ilce;https://detsis.gov.tr;https://ebelediye.kozan.bel.tr/page/AnaSayfa;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";kozan-belediyesi
 Adana;Pozantı Belediyesi;ilce;https://www.pozanti.bel.tr;https://e-hizmet.pozanti.bel.tr;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);pozanti-belediyesi
-Adana;Saimbeyli Belediyesi;ilce;;https://e-belediye.saimbeyli.bel.tr/;hizmetler okundu;tahmin;5;;;saimbeyli-belediyesi
+Adana;Saimbeyli Belediyesi;ilce;http://www.saimbeyli.bel.tr/;https://e-belediye.saimbeyli.bel.tr/;hizmetler okundu;tahmin;5;;;saimbeyli-belediyesi
 Adana;Sarıçam Belediyesi;ilce;http://www.saricam.bel.tr;https://ebelediye.saricam.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);saricam-belediyesi
 Adana;Seyhan Belediyesi;ilce;http://www.seyhan.bel.tr;https://ebelediye.seyhan.bel.tr/;hizmetler okundu;web-sitesi;13;;;seyhan-belediyesi
 Adana;Tufanbeyli Belediyesi;ilce;https://www.tufanbeyli.bel.tr;https://e-hizmet.tufanbeyli.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);tufanbeyli-belediyesi
-Adana;Yumurtalık Belediyesi;ilce;;https://ebelediye.yumurtalik.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";yumurtalik-belediyesi
+Adana;Yumurtalık Belediyesi;ilce;https://www.yumurtalik.bel.tr/;https://ebelediye.yumurtalik.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";yumurtalik-belediyesi
 Adana;Yüreğir Belediyesi;ilce;http://www.yuregir.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://yuregir.bel.tr/cenaze-islemleri/: portal adresine benzemiyor;yuregir-belediyesi
 Adıyaman;Adıyaman Belediyesi;il;http://www.adiyaman.bel.tr;https://adiyaman.bel.tr/EBELEDIYE;hizmetler okundu;web-sitesi;21;;;adiyaman-belediyesi
 Adıyaman;Besni Belediyesi;ilce;https://besni.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;besni-belediyesi
-Adıyaman;Çelikhan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;celikhan-belediyesi
-Adıyaman;Gerger Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;gerger-belediyesi
-Adıyaman;Gölbaşı Belediyesi;ilce;;https://ebelediye.golbasi.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;14;;;adiyaman-golbasi-belediyesi
+Adıyaman;Çelikhan Belediyesi;ilce;https://www.celikhan.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;celikhan-belediyesi
+Adıyaman;Gerger Belediyesi;ilce;https://www.gerger.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;gerger-belediyesi
+Adıyaman;Gölbaşı Belediyesi;ilce;http://www.golbasi.bel.tr;https://ebelediye.golbasi.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;14;;;adiyaman-golbasi-belediyesi
 Adıyaman;Kahta Belediyesi;ilce;https://www.kahta.bel.tr;https://online.kahta.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kahta-belediyesi
-Adıyaman;Samsat Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.samsat.bel.tr/evlilik-islemleri/: portal adresine benzemiyor;samsat-belediyesi
-Adıyaman;Sincik Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.sincik.bel.tr/haber/yeni-belediye-hizmet-binasi-insaati-tamamlandi: portal adresine benzemiyor;sincik-belediyesi
-Adıyaman;Tut Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tut-belediyesi
+Adıyaman;Samsat Belediyesi;ilce;http://www.samsatbelediyesi.com/;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.samsat.bel.tr/evlilik-islemleri/: portal adresine benzemiyor;samsat-belediyesi
+Adıyaman;Sincik Belediyesi;ilce;http://www.sincik.bel.tr/;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.sincik.bel.tr/haber/yeni-belediye-hizmet-binasi-insaati-tamamlandi: portal adresine benzemiyor;sincik-belediyesi
+Adıyaman;Tut Belediyesi;ilce;http://www.tut.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tut-belediyesi
 Afyonkarahisar;Afyonkarahisar Belediyesi;il;http://www.afyon.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;afyonkarahisar-belediyesi
-Afyonkarahisar;Başmakçı Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.basmakci.bel.tr/haber/turkiye-belediyeler-birligi-tarafindan-ilcemize-hibe-edilen-ekskavator-teslim-toreni.html: portal adresine benzemiyor; https://www.basmakci.bel.tr/haber/tema/belediye/uploads/haberler/turkiye-belediyeler-birligi-tarafindan-ilcemize-hibe-edilen-ekskavator-teslim-toreni_1.jpg: portal adresine benzemiyor";basmakci-belediyesi
-Afyonkarahisar;Bayat Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;afyonkarahisar-bayat-belediyesi
+Afyonkarahisar;Başmakçı Belediyesi;ilce;http://www.basmakci.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.basmakci.bel.tr/haber/turkiye-belediyeler-birligi-tarafindan-ilcemize-hibe-edilen-ekskavator-teslim-toreni.html: portal adresine benzemiyor; https://www.basmakci.bel.tr/haber/tema/belediye/uploads/haberler/turkiye-belediyeler-birligi-tarafindan-ilcemize-hibe-edilen-ekskavator-teslim-toreni_1.jpg: portal adresine benzemiyor";basmakci-belediyesi
+Afyonkarahisar;Bayat Belediyesi;ilce;https://www.bayat.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;afyonkarahisar-bayat-belediyesi
 Afyonkarahisar;Bolvadin Belediyesi;ilce;https://www.bolvadinbelediyesi.com;https://e-belediye.bolvadin.bel.tr/;hizmetler okundu;web-sitesi;11;;;bolvadin-belediyesi
 Afyonkarahisar;Çay Belediyesi;ilce;https://cay.bel.tr;https://online.cay.bel.tr/page/AnaSayfa;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";cay-belediyesi
 Afyonkarahisar;Çıkrık Belediyesi;belde;https://detsis.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;cikrik-belediyesi
 Afyonkarahisar;Çobanlar Belediyesi;ilce;;https://ebelediye.cobanlar.bel.tr:8543/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;9;;;cobanlar-belediyesi
 Afyonkarahisar;Dazkırı Belediyesi;ilce;;https://online.dazkiri.bel.tr/;hizmetler okundu;web-sitesi;10;;;dazkiri-belediyesi
-Afyonkarahisar;Dinar Belediyesi;ilce;;https://ebelediye.dinar.bel.tr:8543/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;13;;;dinar-belediyesi
+Afyonkarahisar;Dinar Belediyesi;ilce;https://www.dinar.bel.tr/;https://ebelediye.dinar.bel.tr:8543/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;13;;;dinar-belediyesi
 Afyonkarahisar;Emirdağ Belediyesi;ilce;http://www.emirdag.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=b4a8d52f-fffd-47ca-9fe2-dc48b3627a05: portal adresine benzemiyor;emirdag-belediyesi
 Afyonkarahisar;Evciler Belediyesi;ilce;;https://e-belediye.evciler.bel.tr/;hizmetler okundu;web-sitesi;13;;;evciler-belediyesi
 Afyonkarahisar;Haydarlı Belediyesi;belde;https://www.haydarli.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;haydarli-belediyesi
@@ -57,12 +57,12 @@ Ağrı;Taşlıçay Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunam
 Ağrı;Tutak Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tutak-belediyesi
 Aksaray;Aksaray Belediyesi;il;http://www.aksaray.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;aksaray-belediyesi
 Aksaray;Ağaçören Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;agacoren-belediyesi
-Aksaray;Eskil Belediyesi;ilce;;https://online.eskil.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;13;;;eskil-belediyesi
+Aksaray;Eskil Belediyesi;ilce;http://www.eskil.bel.tr/;https://online.eskil.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;13;;;eskil-belediyesi
 Aksaray;Gülağaç Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;gulagac-belediyesi
 Aksaray;Güzelyurt Belediyesi;ilce;;https://ebelediye.guzelyurt.bel.tr;hizmetler okundu;web-sitesi;5;;;guzelyurt-belediyesi
-Aksaray;Ortaköy Belediyesi;ilce;;https://ebelediye.ortakoy.bel.tr;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";aksaray-ortakoy-belediyesi
+Aksaray;Ortaköy Belediyesi;ilce;http://www.ortakoy.bel.tr/;https://ebelediye.ortakoy.bel.tr;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";aksaray-ortakoy-belediyesi
 Aksaray;Sarıyahşi Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.sariyahsi.bel.tr/haber/belediye-baskanimiz-sayin-dogan-mutlu-beraberinde-belediye-meclis-uyemiz-sayin-erhan-bozkurt-ile-birlikte-yeniden-aksaray-ticaret-ve-sanayi-odasi-baskanligi-na-secilen-sayin-ahmet-kocas-i-makaminda-ziyaret-ederek-hayirli-olsun-dileklerinde-bulundu: portal adresine benzemiyor;sariyahsi-belediyesi
-Aksaray;Sultanhanı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sultanhani-belediyesi
+Aksaray;Sultanhanı Belediyesi;ilce;http://www.sultanhani.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sultanhani-belediyesi
 Amasya;Amasya Belediyesi;il;https://amasya.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://amasya.bel.tr/hizmetler/cenaze-hizmetleri: portal adresine benzemiyor; https://amasya.bel.tr/hizmetler/evlendirme-hizmetleri: portal adresine benzemiyor; https://amasya.bel.tr/haberler/genel-haberler/baskan-sevindiden-cevre-hizmetlerine-yeni-yatirim: portal adresine benzemiyor";amasya-belediyesi
 Amasya;Göynücek Belediyesi;ilce;;https://ebelediye.goynucek.bel.tr/;hizmetler okundu;web-sitesi;7;;;goynucek-belediyesi
 Amasya;Gümüşhacıköy Belediyesi;ilce;;https://e-belediye.gumushacikoy.bel.tr/;hizmetler okundu;web-sitesi;11;;;gumushacikoy-belediyesi
@@ -75,7 +75,7 @@ Ankara;Ankara Büyükşehir Belediyesi;buyuksehir;http://www.ankara.bel.tr;;bulu
 Ankara;Akyurt Belediyesi;ilce;https://detsis.gov.tr;https://online.akyurt.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;akyurt-belediyesi
 Ankara;Altındağ Belediyesi;ilce;http://www.altindag.bel.tr;https://www.altindag.bel.tr/tr/e-belediye;hizmetler okundu;web-sitesi;6;;;altindag-belediyesi
 Ankara;Ankara Gölbaşı Belediyesi;ilce;http://www.ankaragolbasi.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ankara-golbasi-belediyesi
-Ankara;Ayaş Belediyesi;ilce;;https://e-belediye.ayas.bel.tr/;hizmetler okundu;web-sitesi;11;;;ayas-belediyesi
+Ankara;Ayaş Belediyesi;ilce;http://www.ayas.bel.tr/;https://e-belediye.ayas.bel.tr/;hizmetler okundu;web-sitesi;11;;;ayas-belediyesi
 Ankara;Bala Belediyesi;ilce;https://www.bala.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.bala.bel.tr/taziye-hizmetleri: portal adresine benzemiyor; https://www.belediye.gov.tr/: portal adresine benzemiyor";bala-belediyesi
 Ankara;Beypazarı Belediyesi;ilce;http://www.beypazari.bel.tr;https://e-belediye.beypazari.bel.tr/tr-tr/uyelik/oturum-ac?returnUrl=https%3A%2F%2Fe-belediye.beypazari.bel.tr%2Ftr-tr%2Fborc%2Fsorgula;hizmetler okundu;web-sitesi;12;;;beypazari-belediyesi
 Ankara;Çamlıdere Belediyesi;ilce;;https://online.camlidere.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;camlidere-belediyesi
@@ -104,13 +104,13 @@ Antalya;Antalya Aksu Belediyesi;ilce;https://www.aksu.bel.tr;;bulunamadı;;0;;e-
 Antalya;Antalya Kemer Belediyesi;ilce;http://www.kemer.bel.tr;http://www.kemer.bel.tr/tr/e-belediye.html;hizmetler okundu;web-sitesi;2;;;antalya-kemer-belediyesi
 Antalya;Antalya Kepez Belediyesi;ilce;http://www.kepez-bld.gov.tr;https://e-belediye.kepez.bel.tr/;portal okunamadı;;0;;"aynı portal başka belediyede de bulundu (canakkale-kepez-belediyesi); hangisinin olduğu ebelediye_adresleri.json'a elle yazılmalı";antalya-kepez-belediyesi
 Antalya;Antalya Kumluca Belediyesi;ilce;https://www.kumluca-bld.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;antalya-kumluca-belediyesi
-Antalya;Demre Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.demre.bel.tr/icerikler/147-demre-belediyesi-dolmus-saatleri.html: portal adresine benzemiyor;demre-belediyesi
+Antalya;Demre Belediyesi;ilce;http://www.demre.bel.tr/;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.demre.bel.tr/icerikler/147-demre-belediyesi-dolmus-saatleri.html: portal adresine benzemiyor;demre-belediyesi
 Antalya;Döşemealtı Belediyesi;ilce;http://www.dosemealti.bel.tr;https://ebelediye.dosemealti.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;13;;;dosemealti-belediyesi
-Antalya;Elmalı Belediyesi;ilce;;https://e-belediye.elmali.bel.tr;hizmetler okundu;web-sitesi;11;;;elmali-belediyesi
+Antalya;Elmalı Belediyesi;ilce;http://www.elmali.bel.tr;https://e-belediye.elmali.bel.tr;hizmetler okundu;web-sitesi;11;;;elmali-belediyesi
 Antalya;Finike Belediyesi;ilce;https://www.finike.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.finike.bel.tr/FinikeBelediyeTv: portal adresine benzemiyor; https://www.finike.bel.tr/Proje/finike-belediyesi-cittaslow-cocuk-senligi-ve-macera-parki-projesi: portal adresine benzemiyor; https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=a8d9649b-05d3-43a0-99c0-afa34067df60: portal adresine benzemiyor";finike-belediyesi
 Antalya;Gazipaşa Belediyesi;ilce;https://gazipasa.bel.tr;https://e-belediye.gazipasa.bel.tr/;hizmetler okundu;web-sitesi;10;;;gazipasa-belediyesi
 Antalya;Gündoğmuş Belediyesi;ilce;http://www.gundogmus.bel.tr;https://e-belediye.gundogmus.bel.tr/;hizmetler okundu;web-sitesi;11;;;gundogmus-belediyesi
-Antalya;İbradı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ibradi-belediyesi
+Antalya;İbradı Belediyesi;ilce;http://www.ibradi.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ibradi-belediyesi
 Antalya;Kaş Belediyesi;ilce;http://www.kas.bel.tr;https://e-belediye.kas.bel.tr/;hizmetler okundu;web-sitesi;11;;;kas-belediyesi
 Antalya;Konyaaltı Belediyesi;ilce;https://www.konyaalti.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.konyaalti.bel.tr/evlendirme-hizmetleri: portal adresine benzemiyor; https://tahsilat.konyaalti.bel.tr/webportal/index.php: portal adresine benzemiyor";konyaalti-belediyesi
 Antalya;Korkuteli Belediyesi;ilce;http://www.korkuteli.bel.tr;https://e-hizmet.korkuteli.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);korkuteli-belediyesi
@@ -124,13 +124,13 @@ Ardahan;Göle Belediyesi;ilce;;https://ebelediye.gole.bel.tr/;portal okunamadı;
 Ardahan;Hanak Belediyesi;ilce;;https://ebelediye.hanak.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";hanak-belediyesi
 Ardahan;Posof Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;posof-belediyesi
 Artvin;Artvin Belediyesi;il;https://artvin.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;artvin-belediyesi
-Artvin;Ardanuç Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ardanuc-belediyesi
+Artvin;Ardanuç Belediyesi;ilce;http://www.ardanuc.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ardanuc-belediyesi
 Artvin;Arhavi Belediyesi;ilce;https://arhavi.bel.tr;https://e-hizmet.arhavi.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);arhavi-belediyesi
 Artvin;Artvin Kemalpaşa Belediyesi;ilce;http://www.kemalpasa.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;artvin-kemalpasa-belediyesi
 Artvin;Borçka Belediyesi;ilce;;https://online.borcka.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;13;;;borcka-belediyesi
 Artvin;Hopa Belediyesi;ilce;https://hopa.bel.tr;https://e-hizmet.hopa.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);hopa-belediyesi
 Artvin;Murgul Belediyesi;ilce;;https://online.murgul.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;8;;;murgul-belediyesi
-Artvin;Şavşat Belediyesi;ilce;;https://online.savsat.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;10;;;savsat-belediyesi
+Artvin;Şavşat Belediyesi;ilce;https://www.savsat.com/;https://online.savsat.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;10;;;savsat-belediyesi
 Artvin;Yusufeli Belediyesi;ilce;;https://online.yusufeli.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;yusufeli-belediyesi
 Aydın;Aydın Büyükşehir Belediyesi;buyuksehir;http://aydin.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;aydin-buyuksehir-belediyesi
 Aydın;Bozdoğan Belediyesi;ilce;https://bozdogan.bel.tr;https://e-hizmet.bozdogan.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);bozdogan-belediyesi
@@ -140,7 +140,7 @@ Aydın;Didim Belediyesi;ilce;https://www.didim.bel.tr;https://ebelediye.didim.be
 Aydın;Efeler Belediyesi;ilce;http://www.efeler.bel.tr;https://ebelediye.efeler.bel.tr/anasayfa;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";efeler-belediyesi
 Aydın;Germencik Belediyesi;ilce;http://www.germencik.bel.tr;https://www.germencik.bel.tr/online-islemler;hizmetler okundu;web-sitesi;6;;;germencik-belediyesi
 Aydın;İncirliova Belediyesi;ilce;;https://ebelediye.incirliova.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);incirliova-belediyesi
-Aydın;Karacasu Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karacasu-belediyesi
+Aydın;Karacasu Belediyesi;ilce;http://www.aydinkaracasu.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karacasu-belediyesi
 Aydın;Karpuzlu Belediyesi;ilce;https://www.karpuzlu.bel.tr;https://e-hizmet.karpuzlu.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);karpuzlu-belediyesi
 Aydın;Koçarlı Belediyesi;ilce;https://www.kocarli.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kocarli.bel.tr/sayfa/cenaze-hizmetleri: portal adresine benzemiyor; https://www.kocarli.bel.tr/proje/emniyet-ve-belediye-hizmet-binasi/fa: portal adresine benzemiyor";kocarli-belediyesi
 Aydın;Köşk Belediyesi;ilce;;https://e-hizmet.kosk.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kosk-belediyesi
@@ -194,7 +194,7 @@ Bilecik;Osmaneli Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu beledi
 Bilecik;Pazaryeri Belediyesi;ilce;;https://ebelediye.pazaryeri.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;8;;;pazaryeri-belediyesi
 Bilecik;Yenipazar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;bilecik-yenipazar-belediyesi
 Bingöl;Bingöl Belediyesi;il;https://www.bingol.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.bingol.bel.tr/tr/cenaze-islemleri-2: portal adresine benzemiyor;bingol-belediyesi
-Bingöl;Adaklı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;adakli-belediyesi
+Bingöl;Adaklı Belediyesi;ilce;https://adakli.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;adakli-belediyesi
 Bingöl;Genç Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;genc-belediyesi
 Bingöl;Karlıova Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karliova-belediyesi
 Bingöl;Kiğı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kigi-belediyesi
@@ -220,7 +220,7 @@ Bolu;Yeniçağa Belediyesi;ilce;https://detsis.gov.tr;;bulunamadı;;0;;e-Belediy
 Burdur;Burdur Belediyesi;il;https://www.burdur.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;burdur-belediyesi
 Burdur;Ağlasun Belediyesi;ilce;https://www.aglasun.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.aglasun.bel.tr/su-abone-islemleri/: portal adresine benzemiyor;aglasun-belediyesi
 Burdur;Altınyayla Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.altinyayla.bel.tr/?&Syf=1&Id=399792&pt=Duyurular: portal adresine benzemiyor;burdur-altinyayla-belediyesi
-Burdur;Bucak Belediyesi;ilce;;https://online.bucak.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;13;;;bucak-belediyesi
+Burdur;Bucak Belediyesi;ilce;https://bucak.bel.tr/;https://online.bucak.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;13;;;bucak-belediyesi
 Burdur;Çavdır Belediyesi;ilce;;https://ebelediye.cavdir.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;10;;;cavdir-belediyesi
 Burdur;Çeltikçi Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;celtikci-belediyesi
 Burdur;Gölhisar Belediyesi;ilce;http://www.golhisar.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.golhisar.bel.tr/evlenme-hizmetleri.html: portal adresine benzemiyor; https://www.golhisar.bel.tr/cenaze-islemleri.html: portal adresine benzemiyor";golhisar-belediyesi
@@ -255,22 +255,22 @@ Bursa;Yıldırım Belediyesi;ilce;http://www.yildirim.bel.tr;https://ebelediye.y
 Çanakkale;Çan Belediyesi;ilce;https://www.can.bel.tr;https://e-belediye.can.bel.tr/page/AnaSayfa;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";can-belediyesi
 Çanakkale;Çanakkale Çardak Belediyesi;belde;https://www.canakkale-cardak.bel.tr;https://e-belediye.canakkale-cardak.bel.tr/;hizmetler okundu;web-sitesi;14;;;canakkale-cardak-belediyesi
 Çanakkale;Çanakkale Kepez Belediyesi;belde;https://www.kepez.bel.tr;https://e-belediye.kepez.bel.tr/;portal okunamadı;;0;;"aynı portal başka belediyede de bulundu (antalya-kepez-belediyesi); hangisinin olduğu ebelediye_adresleri.json'a elle yazılmalı";canakkale-kepez-belediyesi
-Çanakkale;Eceabat Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eceabat.bel.tr/evlendirme-islemleri: portal adresine benzemiyor; https://www.eceabat.bel.tr/cenaze-islemleri: portal adresine benzemiyor";eceabat-belediyesi
+Çanakkale;Eceabat Belediyesi;ilce;http://www.eceabat.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eceabat.bel.tr/evlendirme-islemleri: portal adresine benzemiyor; https://www.eceabat.bel.tr/cenaze-islemleri: portal adresine benzemiyor";eceabat-belediyesi
 Çanakkale;Evreşe Belediyesi;belde;https://evrese.bel.tr;https://e-belediye.evrese.bel.tr/;hizmetler okundu;web-sitesi;11;;;evrese-belediyesi
 Çanakkale;Ezine Belediyesi;ilce;http://www.ezine.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ezine.bel.tr/ezine-belediye-baskani: portal adresine benzemiyor;ezine-belediyesi
 Çanakkale;Gelibolu Belediyesi;ilce;https://www.gelibolu.bel.tr;https://e-belediye.gelibolu.bel.tr/;hizmetler okundu;web-sitesi;10;;;gelibolu-belediyesi
 Çanakkale;Geyikli Belediyesi;belde;http://www.canakkalegeyikli.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;geyikli-belediyesi
-Çanakkale;Gökçeada Belediyesi;ilce;;https://e-belediye.gokceada.bel.tr/;hizmetler okundu;web-sitesi;12;;;gokceada-belediyesi
+Çanakkale;Gökçeada Belediyesi;ilce;https://www.gokceada.bel.tr/;https://e-belediye.gokceada.bel.tr/;hizmetler okundu;web-sitesi;12;;;gokceada-belediyesi
 Çanakkale;Gümüşçay Belediyesi;belde;https://www.gumuscay.bel.tr;https://e-belediye.gumuscay.bel.tr/;hizmetler okundu;web-sitesi;11;;;gumuscay-belediyesi
 Çanakkale;Karabiga Belediyesi;belde;https://www.karabiga.bel.tr;https://e-belediye.karabiga.bel.tr;hizmetler okundu;web-sitesi;11;;;karabiga-belediyesi
 Çanakkale;Küçükkuyu Belediyesi;belde;https://www.kucukkuyu.bel.tr;https://e-belediye.kucukkuyu.bel.tr;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";kucukkuyu-belediyesi
 Çanakkale;Lapseki Belediyesi;ilce;;https://e-belediye.lapseki.bel.tr/;hizmetler okundu;web-sitesi;10;;;lapseki-belediyesi
-Çanakkale;Yenice Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;canakkale-yenice-belediyesi
+Çanakkale;Yenice Belediyesi;ilce;http://www.yenicebelediyesi.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;canakkale-yenice-belediyesi
 Çankırı;Çankırı Belediyesi;il;https://www.cankiri.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://cankiri.bel.tr/sayfa/e-belediye-hizmetleri: portal adresine benzemiyor; https://cankiri.bel.tr/duyurular/belediye-hizmetlerinde-gonullu-katilim-yonetmeligi: portal adresine benzemiyor; https://webserver.cankiri.bel.tr/anasayfa: portal adresine benzemiyor";cankiri-belediyesi
 Çankırı;Atkaracalar Belediyesi;ilce;;https://online.atkaracalar.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;5;;;atkaracalar-belediyesi
 Çankırı;Bayramören Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;bayramoren-belediyesi
-Çankırı;Çerkeş Belediyesi;ilce;;https://e-belediye.cerkes.bel.tr/tr-tr;hizmetler okundu;web-sitesi;11;;;cerkes-belediyesi
-Çankırı;Eldivan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;eldivan-belediyesi
+Çankırı;Çerkeş Belediyesi;ilce;http://www.cerkes.bel.tr/;https://e-belediye.cerkes.bel.tr/tr-tr;hizmetler okundu;web-sitesi;11;;;cerkes-belediyesi
+Çankırı;Eldivan Belediyesi;ilce;http://www.eldivan.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;eldivan-belediyesi
 Çankırı;Ilgaz Belediyesi;ilce;;https://online.ilgaz.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;ilgaz-belediyesi
 Çankırı;Kızılırmak Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kizilirmak-belediyesi
 Çankırı;Korgun Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.korgun.bel.tr/haber/belediye-hizmet-binamizin-yeni-tabelasi-ilcemize-hayirli-olsun: portal adresine benzemiyor;korgun-belediyesi
@@ -281,7 +281,7 @@ Bursa;Yıldırım Belediyesi;ilce;http://www.yildirim.bel.tr;https://ebelediye.y
 Çorum;Çorum Belediyesi;il;http://www.corum.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;corum-belediyesi
 Çorum;Alaca Belediyesi;ilce;https://www.alaca.bel.tr;https://e-belediye.alaca.bel.tr/tr-tr/uyelik/oturum-ac?returnUrl=https%3A%2F%2Fe-belediye.alaca.bel.tr%2Ftr-tr%2Fborc%2Fsorgula;hizmetler okundu;web-sitesi;11;;;alaca-belediyesi
 Çorum;Bayat Belediyesi;ilce;;https://online.corumbayat.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;12;;;corum-bayat-belediyesi
-Çorum;Boğazkale Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://bogazkale.bel.tr/haberler/16/bogazkale-belediyesi-nden-6-000-m2-parke-tasi-alimi: portal adresine benzemiyor; https://bogazkale.bel.tr/kurumsal/hizmetler: portal adresine benzemiyor; https://bogazkale.bel.tr/: portal adresine benzemiyor";bogazkale-belediyesi
+Çorum;Boğazkale Belediyesi;ilce;http://www.bogazkale.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://bogazkale.bel.tr/haberler/16/bogazkale-belediyesi-nden-6-000-m2-parke-tasi-alimi: portal adresine benzemiyor; https://bogazkale.bel.tr/kurumsal/hizmetler: portal adresine benzemiyor; https://bogazkale.bel.tr/: portal adresine benzemiyor";bogazkale-belediyesi
 Çorum;Dodurga Belediyesi;ilce;http://dodurga.bel.tr;https://online.dodurga.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;8;;;dodurga-belediyesi
 Çorum;İskilip Belediyesi;ilce;;https://online.iskilip.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;iskilip-belediyesi
 Çorum;Kargı Belediyesi;ilce;;https://online.kargi.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;10;;;kargi-belediyesi
@@ -293,7 +293,7 @@ Bursa;Yıldırım Belediyesi;ilce;http://www.yildirim.bel.tr;https://ebelediye.y
 Çorum;Sungurlu Belediyesi;ilce;https://sungurlu.bel.tr;https://online.sungurlu.bel.tr/ebelediye/login.xhtml;hizmetler okundu;web-sitesi;1;;;sungurlu-belediyesi
 Çorum;Uğurludağ Belediyesi;ilce;;https://online.ugurludag.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;tahmin;12;;;ugurludag-belediyesi
 Denizli;Denizli Büyükşehir Belediyesi;buyuksehir;http://www.denizli.bel.tr;https://www.denizli.bel.tr/e-belediye;hizmetler okundu;web-sitesi;19;;;denizli-buyuksehir-belediyesi
-Denizli;Acıpayam Belediyesi;ilce;;https://ebelediye.acipayam.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);acipayam-belediyesi
+Denizli;Acıpayam Belediyesi;ilce;http://www.acipayam.bel.tr/;https://ebelediye.acipayam.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);acipayam-belediyesi
 Denizli;Babadağ Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;babadag-belediyesi
 Denizli;Baklan Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.baklan.bel.tr/haber/bogazici-nde-hizmet-atagi: portal adresine benzemiyor; https://www.baklan.bel.tr/haber/baklan-bogazici-nde-hizmet-yagmuru-sicak-asfalt-tamam: portal adresine benzemiyor; https://www.baklan.bel.tr/proje/haber/bogazici-nde-hizmet-atagi: portal adresine benzemiyor";baklan-belediyesi
 Denizli;Bekilli Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;bekilli-belediyesi
@@ -321,13 +321,13 @@ Diyarbakır;Çüngüş Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bul
 Diyarbakır;Dicle Belediyesi;ilce;https://www.dicle.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;dicle-belediyesi
 Diyarbakır;Eğil Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;egil-belediyesi
 Diyarbakır;Ergani Belediyesi;ilce;;http://webportal.ergani.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);ergani-belediyesi
-Diyarbakır;Hani Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.hani.bel.tr/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor; https://www.hani.bel.tr/haber/e-belediye-ile-online-borc-sorgulama-online-odeme-online-arsa-arazi-rayic-bedellerinizi-sorgulayabilir-ve: portal adresine benzemiyor; https://www.hani.bel.tr/haber/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor";hani-belediyesi
+Diyarbakır;Hani Belediyesi;ilce;http://www.hani.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.hani.bel.tr/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor; https://www.hani.bel.tr/haber/e-belediye-ile-online-borc-sorgulama-online-odeme-online-arsa-arazi-rayic-bedellerinizi-sorgulayabilir-ve: portal adresine benzemiyor; https://www.hani.bel.tr/haber/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor";hani-belediyesi
 Diyarbakır;Hazro Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;hazro-belediyesi
 Diyarbakır;Kayapınar Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kayapinar.bel.tr/birim/kadin-ve-aile-hizmetleri-müdürlüğü.html: portal adresine benzemiyor; https://www.kayapinar.bel.tr/haber/kayapınar-belediyesi-nde-hizmet-i̇çi-eğitim-seminer-programı-düzenlendi.html: portal adresine benzemiyor; https://www.kayapinar.bel.tr/birim/birim/kadin-ve-aile-hizmetleri-müdürlüğü.html: portal adresine benzemiyor";kayapinar-belediyesi
 Diyarbakır;Kocaköy Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;kocakoy-belediyesi
 Diyarbakır;Kulp Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kulp.bel.tr/birim/kadin-ve-aile-hizmetleri-mudurlugu: portal adresine benzemiyor; https://www.kulp.bel.tr/haber/kulp-ilcesinin-ilk-otogari-torenle-hizmete-sunuldu: portal adresine benzemiyor";kulp-belediyesi
 Diyarbakır;Lice Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.lice.bel.tr/birim/kadin-ve-aile-hizmetleri-mudurlugu: portal adresine benzemiyor; https://www.lice.bel.tr/haber/lice-belediyesi-kadin-meclisi-ve-ses-ten-kadinlara-yonelik-meme-kanseri-farkindalik-egitimi: portal adresine benzemiyor; https://www.lice.bel.tr/duyuru/lice-belediyesi-logo-tasarim-yarismasi: portal adresine benzemiyor";lice-belediyesi
-Diyarbakır;Silvan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;silvan-belediyesi
+Diyarbakır;Silvan Belediyesi;ilce;https://www.silvan.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;silvan-belediyesi
 Diyarbakır;Sur Belediyesi;ilce;http://www.sur.bel.tr;http://ebelediye.sur.bel.tr;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);sur-belediyesi
 Diyarbakır;Yenişehir Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;diyarbakir-yenisehir-belediyesi
 Düzce;Düzce Belediyesi;il;http://www.duzce.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;duzce-belediyesi
@@ -353,7 +353,7 @@ Elazığ;Ağın Belediyesi;ilce;;https://online.agin.bel.tr/ebelediye/pages/main
 Elazığ;Alacakaya Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;alacakaya-belediyesi
 Elazığ;Arıcak Belediyesi;ilce;;https://aricak.bel.tr/e-belediye;hizmetler okundu;web-sitesi;10;;;aricak-belediyesi
 Elazığ;Baskil Belediyesi;ilce;https://detsis.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;baskil-belediyesi
-Elazığ;Karakoçan Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://ebld.karakocan.bel.tr: portal adresine benzemiyor;karakocan-belediyesi
+Elazığ;Karakoçan Belediyesi;ilce;https://www.karakocan.bel.tr/;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://ebld.karakocan.bel.tr: portal adresine benzemiyor;karakocan-belediyesi
 Elazığ;Keban Belediyesi;ilce;;https://keban.bel.tr/index.php/hizmetler/e-belediye/;hizmetler okundu;web-sitesi;2;;;keban-belediyesi
 Elazığ;Kovancılar Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://ebld.kovancilar.bel.tr/: portal adresine benzemiyor; https://ebld.kovancilar.bel.tr/beyaz/v2/: portal adresine benzemiyor";kovancilar-belediyesi
 Elazığ;Maden Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.maden.bel.tr/duyurular/e-belediyecilik-sistemine-gecis: portal adresine benzemiyor;maden-belediyesi
@@ -365,7 +365,7 @@ Erzincan;İliç Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamad�
 Erzincan;Kemah Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kemah-belediyesi
 Erzincan;Kemaliye Belediyesi;ilce;;https://online.kemaliye.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;8;;;kemaliye-belediyesi
 Erzincan;Otlukbeli Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://otlukbeli.bel.tr/haberler/belediye-hizmet-binamiz-tamamlandi: portal adresine benzemiyor;otlukbeli-belediyesi
-Erzincan;Refahiye Belediyesi;ilce;;https://online.refahiye.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;refahiye-belediyesi
+Erzincan;Refahiye Belediyesi;ilce;https://www.refahiye.bel.tr/;https://online.refahiye.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;refahiye-belediyesi
 Erzincan;Tercan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tercan-belediyesi
 Erzincan;Üzümlü Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://uzumlu.bel.tr/2025/06/17/uzumlu-belediyesi-ziraat-bankasindan-online-odeme-hizmeti-acildi/: portal adresine benzemiyor;uzumlu-belediyesi
 Erzurum;Erzurum Büyükşehir Belediyesi;buyuksehir;https://www.erzurum.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.erzurum.bel.tr/evlendirme-hizmetleri: portal adresine benzemiyor; https://www.erzurum.bel.tr/cenaze-hizmetleri: portal adresine benzemiyor; https://www.erzurum.bel.tr/ilce-belediyeleri: portal adresine benzemiyor";erzurum-buyuksehir-belediyesi
@@ -385,8 +385,8 @@ Erzurum;Palandöken Belediyesi;ilce;https://www.palandoken.bel.tr;https://ebeled
 Erzurum;Pasinler Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;pasinler-belediyesi
 Erzurum;Pazaryolu Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;pazaryolu-belediyesi
 Erzurum;Şenkaya Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://senkaya.bel.tr//haber/%C5%9Fenkaya-belediyesi-ve-hizmet-i%C5%9F-sendikas%C4%B1-enflasyonun-%C3%BCzerinde-anla%C5%9Fmaya-vard%C4%B1: portal adresine benzemiyor;senkaya-belediyesi
-Erzurum;Tekman Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tekman-belediyesi
-Erzurum;Tortum Belediyesi;ilce;;https://online.tortum.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;tortum-belediyesi
+Erzurum;Tekman Belediyesi;ilce;http://www.tekman.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tekman-belediyesi
+Erzurum;Tortum Belediyesi;ilce;https://tortum.bel.tr;https://online.tortum.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;tortum-belediyesi
 Erzurum;Uzundere Belediyesi;ilce;http://www.uzundere.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.uzundere.bel.tr/duyuru/aralik-ayi-uzundere-belediyesi-meclis-toplantisi-81: portal adresine benzemiyor; https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=e4a303b1-4fce-4bad-9bfc-be4c86f6e552: portal adresine benzemiyor; https://www.uzundere.bel.tr/duyuru/duyuru/kasim-ayi-uzundere-belediyesi-meclis-toplantisi-77: portal adresine benzemiyor";uzundere-belediyesi
 Erzurum;Yakutiye Belediyesi;ilce;http://www.yakutiye.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.yakutiye.bel.tr/icerik.php?Id=99: portal adresine benzemiyor;yakutiye-belediyesi
 Eskişehir;Eskişehir Büyükşehir Belediyesi;buyuksehir;http://www.eskisehir.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;eskisehir-buyuksehir-belediyesi
@@ -394,8 +394,8 @@ Eskişehir;Alpu Belediyesi;ilce;https://www.alpu.bel.tr;https://ebelediye.alpu.b
 Eskişehir;Beylikova Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.beylikova.bel.tr/gerekli-bilgiler/cenaze-islemleri: portal adresine benzemiyor;beylikova-belediyesi
 Eskişehir;Çifteler Belediyesi;ilce;https://cifteler.bel.tr;https://e-belediye.cifteler.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);cifteler-belediyesi
 Eskişehir;Günyüzü Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;gunyuzu-belediyesi
-Eskişehir;Han Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;han-belediyesi
-Eskişehir;İnönü Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;inonu-belediyesi
+Eskişehir;Han Belediyesi;ilce;http://www.han.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;han-belediyesi
+Eskişehir;İnönü Belediyesi;ilce;http://www.inonu.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;inonu-belediyesi
 Eskişehir;Mahmudiye Belediyesi;ilce;;https://mahmudiye.bel.tr/e-belediye;hizmetler okundu;web-sitesi;9;;;mahmudiye-belediyesi
 Eskişehir;Mihalgazi Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;mihalgazi-belediyesi
 Eskişehir;Mihalıççık Belediyesi;ilce;;https://www.mihaliccik.bel.tr/e-belediye/nikah-islemleri.html;hizmetler okundu;web-sitesi;7;;;mihaliccik-belediyesi
@@ -406,7 +406,7 @@ Eskişehir;Sivrihisar Belediyesi;ilce;;https://ebelediye.sivrihisar.bel.tr/;hizm
 Eskişehir;Tepebaşı Belediyesi;ilce;http://www.tepebasi.bel.tr;https://ebelediye.tepebasi.bel.tr/;hizmetler okundu;web-sitesi;11;;;tepebasi-belediyesi
 Gaziantep;Gaziantep Büyükşehir Belediyesi;buyuksehir;https://gaziantep.bel.tr;https://ebelediye.gaziantep.bel.tr/;hizmetler okundu;web-sitesi;24;;;gaziantep-buyuksehir-belediyesi
 Gaziantep;Araban Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;araban-belediyesi
-Gaziantep;İslahiye Belediyesi;ilce;;https://ebelediye.islahiye.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);islahiye-belediyesi
+Gaziantep;İslahiye Belediyesi;ilce;https://www.islahiye.bel.tr/;https://ebelediye.islahiye.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);islahiye-belediyesi
 Gaziantep;Karkamış Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karkamis-belediyesi
 Gaziantep;Nizip Belediyesi;ilce;https://www.nizip.bel.tr;https://ebelediye.nizip.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);nizip-belediyesi
 Gaziantep;Nurdağı Belediyesi;ilce;https://nurdagi.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;nurdagi-belediyesi
@@ -415,25 +415,25 @@ Gaziantep;Şahinbey Belediyesi;ilce;http://www.sahinbey.bel.tr;https://www.sahin
 Gaziantep;Şehitkamil Belediyesi;ilce;http://www.sehitkamil.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sehitkamil-belediyesi
 Gaziantep;Yavuzeli Belediyesi;ilce;http://www.yavuzeli.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;yavuzeli-belediyesi
 Giresun;Giresun Belediyesi;il;http://www.giresun.bel.tr;https://online.giresun.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;giresun-belediyesi
-Giresun;Alucra Belediyesi;ilce;;https://online.alucra.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;alucra-belediyesi
+Giresun;Alucra Belediyesi;ilce;http://www.alucra.bel.tr;https://online.alucra.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;alucra-belediyesi
 Giresun;Bulancak Belediyesi;ilce;http://www.bulancak.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.bulancak.bel.tr/icerik/belediye-tarihi-ve-belediye-baskanlari: portal adresine benzemiyor;bulancak-belediyesi
-Giresun;Çamoluk Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;camoluk-belediyesi
-Giresun;Çanakçı Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.canakci.bel.tr/ilce-merkezi-parke-tasi-doseme-islemi-bitti.html: portal adresine benzemiyor;canakci-belediyesi
+Giresun;Çamoluk Belediyesi;ilce;http://www.camoluk.net/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;camoluk-belediyesi
+Giresun;Çanakçı Belediyesi;ilce;http://www.canakci.bel.tr/;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.canakci.bel.tr/ilce-merkezi-parke-tasi-doseme-islemi-bitti.html: portal adresine benzemiyor;canakci-belediyesi
 Giresun;Dereli Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.dereli.bel.tr/hizmetler/itfaiye-hizmetleri: portal adresine benzemiyor; https://www.dereli.bel.tr/hizmetler/cenaze-islemleri: portal adresine benzemiyor";dereli-belediyesi
 Giresun;Doğankent Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://dogankent.bel.tr/Sayfa/60/evlendirme-islemleri: portal adresine benzemiyor; https://dogankent.bel.tr/Sayfa/60/evlendirme: portal adresine benzemiyor";dogankent-belediyesi
-Giresun;Espiye Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;espiye-belediyesi
+Giresun;Espiye Belediyesi;ilce;http://www.espiye.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;espiye-belediyesi
 Giresun;Eynesil Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;eynesil-belediyesi
 Giresun;Görele Belediyesi;ilce;https://www.gorele.bel.tr;https://online.gorele.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;gorele-belediyesi
 Giresun;Güce Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.guce.bel.tr/haber/guce-belediyesi-sosyal-tesisleri-kafe-restoranimiz-hizmete-acilmistir.html: portal adresine benzemiyor; https://www.guce.bel.tr/haber/guce-belediyesi-kar-ile-mucadele.html: portal adresine benzemiyor; https://www.belediye.gov.tr/belediyeler: portal adresine benzemiyor";guce-belediyesi
 Giresun;Keşap Belediyesi;ilce;http://www.kesap.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kesap-belediyesi
-Giresun;Piraziz Belediyesi;ilce;;https://online.piraziz.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;piraziz-belediyesi
-Giresun;Şebinkarahisar Belediyesi;ilce;;https://online.sebinkarahisar.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;sebinkarahisar-belediyesi
+Giresun;Piraziz Belediyesi;ilce;http://www.piraziz-bld.gov.tr/;https://online.piraziz.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;piraziz-belediyesi
+Giresun;Şebinkarahisar Belediyesi;ilce;http://www.sebinkarahisar.bel.tr/;https://online.sebinkarahisar.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;sebinkarahisar-belediyesi
 Giresun;Tirebolu Belediyesi;ilce;;https://online.tirebolu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;tirebolu-belediyesi
 Giresun;Yağlıdere Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yaglidere-belediyesi
 Gümüşhane;Gümüşhane Belediyesi;il;https://www.gumushane.bel.tr;https://online.gumushane.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;gumushane-belediyesi
 Gümüşhane;Arzularkabaköy Belediyesi;belde;https://arzularkabakoy.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;arzularkabakoy-belediyesi
 Gümüşhane;Kelkit Belediyesi;ilce;https://www.kelkit.bel.tr;https://online.kelkit.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;kelkit-belediyesi
-Gümüşhane;Köse Belediyesi;ilce;;https://online.kose.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;kose-belediyesi
+Gümüşhane;Köse Belediyesi;ilce;http://www.kose.bel.tr;https://online.kose.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;kose-belediyesi
 Gümüşhane;Kürtün Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kurtun.bel.tr/haberler/dijitale-belediyecilikte-hiz-kesmiyoruz: portal adresine benzemiyor;kurtun-belediyesi
 Gümüşhane;Şiran Belediyesi;ilce;https://detsis.gov.tr;https://online.siran.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;siran-belediyesi
 Gümüşhane;Tekke Belediyesi;belde;https://www.tekke.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.tekke.bel.tr/manset/arac-ve-makine-parkimizi-guclendirmeye-devam-ediyoruz/: portal adresine benzemiyor;tekke-belediyesi
@@ -442,7 +442,7 @@ Hakkari;Hakkari Belediyesi;il;http://www.hakkari.bel.tr;;bulunamadı;;0;;"buluna
 Hakkari;Çukurca Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;cukurca-belediyesi
 Hakkari;Derecik Belediyesi;ilce;;https://ebelediye.derecik.bel.tr/;hizmetler okundu;tahmin;2;;;derecik-belediyesi
 Hakkari;Şemdinli Belediyesi;ilce;;https://online.semdinli.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;tahmin;12;;;semdinli-belediyesi
-Hakkari;Yüksekova Belediyesi;ilce;;https://ebelediye.yuksekova.bel.tr/;hizmetler okundu;web-sitesi;2;;;yuksekova-belediyesi
+Hakkari;Yüksekova Belediyesi;ilce;http://www.yuksekova.bel.tr/;https://ebelediye.yuksekova.bel.tr/;hizmetler okundu;web-sitesi;2;;;yuksekova-belediyesi
 Hatay;Hatay Büyükşehir Belediyesi;buyuksehir;http://www.hatay.bel.tr;https://ebelediye.hatay.bel.tr/;hizmetler okundu;web-sitesi;16;Ulakbel;;hatay-buyuksehir-belediyesi
 Hatay;Altınözü Belediyesi;ilce;https://altinozu.bel.tr;https://e-hizmet.altinozu.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);altinozu-belediyesi
 Hatay;Antakya Belediyesi;ilce;https://www.antakya.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;antakya-belediyesi
@@ -450,7 +450,7 @@ Hatay;Arsuz Belediyesi;ilce;http://www.arsuz.bel.tr;;bulunamadı;;0;;e-Belediye 
 Hatay;Belen Belediyesi;ilce;http://belen.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;belen-belediyesi
 Hatay;Defne Belediyesi;ilce;http://www.defne.bel.tr;https://e-hizmet.defne.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);defne-belediyesi
 Hatay;Dörtyol Belediyesi;ilce;https://www.dortyol.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.dortyol.bel.tr/kutuphane-hizmetleri: portal adresine benzemiyor; https://www.dortyol.bel.tr/dortyol-belediye-baskanligi-istiraki-belde-hizmetleri-imar-ticaret-ve-taahhut-limited-sirketi-mudurlugu-bunyesinde-calistirilmak-uzere-kurum-disi-isci-alimi-yapilacaktir: portal adresine benzemiyor";dortyol-belediyesi
-Hatay;Erzin Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;erzin-belediyesi
+Hatay;Erzin Belediyesi;ilce;http://www.erzin.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;erzin-belediyesi
 Hatay;Hassa Belediyesi;ilce;http://hassa.bel.tr;https://ebelediye.hassa.bel.tr/;hizmetler okundu;tahmin;3;;;hassa-belediyesi
 Hatay;İskenderun Belediyesi;ilce;http://www.iskenderun.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;iskenderun-belediyesi
 Hatay;Kırıkhan Belediyesi;ilce;https://www.kirikhan.bel.tr;https://e-hizmet.kirikhan.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kirikhan-belediyesi
@@ -462,9 +462,9 @@ Hatay;Yayladağı Belediyesi;ilce;https://www.yayladagi.bel.tr;;bulunamadı;;0;;
 Iğdır;Iğdır Belediyesi;il;http://www.igdir.bel.tr;https://online.igdir.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;igdir-belediyesi
 Iğdır;Aralık Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;aralik-belediyesi
 Iğdır;Karakoyunlu Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;karakoyunlu-belediyesi
-Iğdır;Tuzluca Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tuzluca-belediyesi
+Iğdır;Tuzluca Belediyesi;ilce;http://www.tuzluca.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tuzluca-belediyesi
 Isparta;Isparta Belediyesi;il;https://www.isparta.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.isparta.bel.tr/cenaze-islemleri: portal adresine benzemiyor; https://www.isparta.bel.tr/su-abone-islemleri: portal adresine benzemiyor";isparta-belediyesi
-Isparta;Aksu Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;isparta-aksu-belediyesi
+Isparta;Aksu Belediyesi;ilce;http://isparta-aksu.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;isparta-aksu-belediyesi
 Isparta;Atabey Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;atabey-belediyesi
 Isparta;Çiçekpınar Belediyesi;belde;http://www.cicekpinar.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://cicekpinar.bel.tr/tr/duyurular/21-haziran-2026-pazar-gunu-saat-1100de-belediye-onu-6002: portal adresine benzemiyor;cicekpinar-belediyesi
 Isparta;Eğirdir Belediyesi;ilce;https://detsis.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;egirdir-belediyesi
@@ -479,7 +479,7 @@ Isparta;Uluborlu Belediyesi;ilce;;https://online.uluborlu.bel.tr/ebelediye/;hizm
 Isparta;Yalvaç Belediyesi;ilce;https://www.yalvac.bel.tr;https://ebelediye.yalvac.bel.tr;hizmetler okundu;web-sitesi;16;;;yalvac-belediyesi
 Isparta;Yenişarbademli Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://yenisarbademli.bel.tr: portal adresine benzemiyor; https://www.belediye.gov.tr/: portal adresine benzemiyor";yenisarbademli-belediyesi
 İstanbul;İstanbul Büyükşehir Belediyesi;buyuksehir;http://www.ibb.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;istanbul-buyuksehir-belediyesi
-İstanbul;Adalar Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://ebld.adalar.bel.tr/: portal adresine benzemiyor;adalar-belediyesi
+İstanbul;Adalar Belediyesi;ilce;http://www.adalar.bel.tr/;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://ebld.adalar.bel.tr/: portal adresine benzemiyor;adalar-belediyesi
 İstanbul;Arnavutköy Belediyesi;ilce;http://www.arnavutkoy.bel.tr;https://e-hizmetler.arnavutkoy.bel.tr/;hizmetler okundu;web-sitesi;38;;;arnavutkoy-belediyesi
 İstanbul;Ataşehir Belediyesi;ilce;https://www.atasehir.bel.tr;https://www.atasehir.bel.tr/onlinehizmetler;hizmetler okundu;web-sitesi;28;;;atasehir-belediyesi
 İstanbul;Avcılar Belediyesi;ilce;https://www.avcilar.bel.tr;https://ebelediye.avcilar.bel.tr/;hizmetler okundu;web-sitesi;11;;;avcilar-belediyesi
@@ -562,9 +562,9 @@ Kahramanmaraş;Onikişubat Belediyesi;ilce;http://www.onikisubat.bel.tr;;bulunam
 Kahramanmaraş;Pazarcık Belediyesi;ilce;https://www.pazarcik.bel.tr;https://e-hizmet.pazarcik.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);pazarcik-belediyesi
 Kahramanmaraş;Türkoğlu Belediyesi;ilce;https://www.turkoglu.bel.tr;https://ebelediye.turkoglu.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);turkoglu-belediyesi
 Karabük;Karabük Belediyesi;il;https://www.karabuk.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://karabuk.bel.tr/komisyonlar.asp?m=2&katid=34: portal adresine benzemiyor; https://www.karabuk.bel.tr/icerik.asp?i_id=54: portal adresine benzemiyor";karabuk-belediyesi
-Karabük;Eflani Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eflani.bel.tr/icerik/1949/17/2019-yili-belediye-hizmetleri-ve-yatirimlarimiz: portal adresine benzemiyor; https://www.eflani.bel.tr/icerik/1945/17/hikmet-yerlikaya-itfaiye-hizmetleri: portal adresine benzemiyor; https://www.eflani.bel.tr/icerik/1946/17/hasan-esen-itfaiye-hizmetleri: portal adresine benzemiyor";eflani-belediyesi
+Karabük;Eflani Belediyesi;ilce;http://www.eflani.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eflani.bel.tr/icerik/1949/17/2019-yili-belediye-hizmetleri-ve-yatirimlarimiz: portal adresine benzemiyor; https://www.eflani.bel.tr/icerik/1945/17/hikmet-yerlikaya-itfaiye-hizmetleri: portal adresine benzemiyor; https://www.eflani.bel.tr/icerik/1946/17/hasan-esen-itfaiye-hizmetleri: portal adresine benzemiyor";eflani-belediyesi
 Karabük;Eskipazar Belediyesi;ilce;http://www.eskipazar.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;eskipazar-belediyesi
-Karabük;Ovacık Belediyesi;ilce;;https://e-hizmet.ovacik.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);karabuk-ovacik-belediyesi
+Karabük;Ovacık Belediyesi;ilce;http://www.karabukovacik.bel.tr/;https://e-hizmet.ovacik.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);karabuk-ovacik-belediyesi
 Karabük;Safranbolu Belediyesi;ilce;http://safranbolu.bel.tr;https://ebelediye.safranbolu.bel.tr;hizmetler okundu;web-sitesi;13;Ulakbel;;safranbolu-belediyesi
 Karabük;Yenice Belediyesi;ilce;https://www.karabukyenice.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yenice-belediyesi
 Karaman;Karaman Belediyesi;il;http://www.karaman.bel.tr;https://ebelediyem.karaman.bel.tr;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";karaman-belediyesi
@@ -589,21 +589,21 @@ Kastamonu;Kastamonu Belediyesi;il;http://www.kastamonu.bel.tr;;bulunamadı;;0;;b
 Kastamonu;Abana Belediyesi;ilce;https://www.abana.bel.tr;https://e-hizmet.abana.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);abana-belediyesi
 Kastamonu;Ağlı Belediyesi;ilce;https://detsis.gov.tr;https://www.agli.bel.tr/e-belediye.php;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);agli-belediyesi
 Kastamonu;Araç Belediyesi;ilce;http://www.arac.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;arac-belediyesi
-Kastamonu;Azdavay Belediyesi;ilce;;https://online.azdavay.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;13;;;azdavay-belediyesi
-Kastamonu;Bozkurt Belediyesi;ilce;;https://e-hizmet.bozkurt.bel.tr;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kastamonu-bozkurt-belediyesi
-Kastamonu;Çatalzeytin Belediyesi;ilce;;https://e-hizmet.catalzeytin.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);catalzeytin-belediyesi
+Kastamonu;Azdavay Belediyesi;ilce;http://www.azdavay.com/;https://online.azdavay.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;13;;;azdavay-belediyesi
+Kastamonu;Bozkurt Belediyesi;ilce;https://www.bozkurt.bel.tr;https://e-hizmet.bozkurt.bel.tr;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kastamonu-bozkurt-belediyesi
+Kastamonu;Çatalzeytin Belediyesi;ilce;http://www.catalzeytin.bel.tr;https://e-hizmet.catalzeytin.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);catalzeytin-belediyesi
 Kastamonu;Cide Belediyesi;ilce;https://www.cide.bel.tr;https://e-hizmet.cide.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);cide-belediyesi
-Kastamonu;Daday Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;daday-belediyesi
-Kastamonu;Devrekani Belediyesi;ilce;;https://e-hizmet.devrekani.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);devrekani-belediyesi
-Kastamonu;Doğanyurt Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;doganyurt-belediyesi
-Kastamonu;Hanönü Belediyesi;ilce;;https://online.hanonu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;13;;;hanonu-belediyesi
-Kastamonu;İhsangazi Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ihsangazi-belediyesi
-Kastamonu;İnebolu Belediyesi;ilce;;https://online.inebolu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;inebolu-belediyesi
-Kastamonu;Küre Belediyesi;ilce;;https://e-hizmet.kure.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kure-belediyesi
-Kastamonu;Pınarbaşı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kastamonu-pinarbasi-belediyesi
-Kastamonu;Şenpazar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;senpazar-belediyesi
+Kastamonu;Daday Belediyesi;ilce;http://www.daday.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;daday-belediyesi
+Kastamonu;Devrekani Belediyesi;ilce;http://www.devrekani.bel.tr;https://e-hizmet.devrekani.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);devrekani-belediyesi
+Kastamonu;Doğanyurt Belediyesi;ilce;http://www.doganyurt.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;doganyurt-belediyesi
+Kastamonu;Hanönü Belediyesi;ilce;http://www.hanonu.bel.tr;https://online.hanonu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;13;;;hanonu-belediyesi
+Kastamonu;İhsangazi Belediyesi;ilce;http://www.ihsangazi.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ihsangazi-belediyesi
+Kastamonu;İnebolu Belediyesi;ilce;http://www.inebolu.bel.tr;https://online.inebolu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;inebolu-belediyesi
+Kastamonu;Küre Belediyesi;ilce;http://www.kure.bel.tr;https://e-hizmet.kure.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kure-belediyesi
+Kastamonu;Pınarbaşı Belediyesi;ilce;http://www.pinarbasi-bld.com;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kastamonu-pinarbasi-belediyesi
+Kastamonu;Şenpazar Belediyesi;ilce;http://www.senpazar.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;senpazar-belediyesi
 Kastamonu;Seydiler Belediyesi;ilce;;https://e-hizmet.seydiler.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);seydiler-belediyesi
-Kastamonu;Taşköprü Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;taskopru-belediyesi
+Kastamonu;Taşköprü Belediyesi;ilce;http://www.taskopru.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;taskopru-belediyesi
 Kastamonu;Tosya Belediyesi;ilce;https://tosya.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tosya-belediyesi
 Kayseri;Kayseri Büyükşehir Belediyesi;buyuksehir;http://www.kayseri.bel.tr;https://www.kayseri.bel.tr/online-hizmetler;hizmetler okundu;web-sitesi;10;;;kayseri-buyuksehir-belediyesi
 Kayseri;Akkışla Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://giris.belediye.gov.tr/Login.aspx?IsApplicationRequest=true: portal adresine benzemiyor;akkisla-belediyesi
@@ -637,20 +637,20 @@ Kırıkkale;Kırıkkale Hacılar Belediyesi;belde;http://www.kirikkalehacilar.be
 Kırıkkale;Sulakyurt Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sulakyurt-belediyesi
 Kırıkkale;Yahşihan Belediyesi;ilce;https://yahsihan.bel.tr;https://ebelediye.yahsihan.bel.tr;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";yahsihan-belediyesi
 Kırklareli;Kırklareli Belediyesi;il;http://www.kirklareli.bel.tr;https://e-belediye.kirklareli.bel.tr;hizmetler okundu;web-sitesi;14;;;kirklareli-belediyesi
-Kırklareli;Babaeski Belediyesi;ilce;;https://ebelediye.babaeski.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;14;;;babaeski-belediyesi
+Kırklareli;Babaeski Belediyesi;ilce;http://www.babaeski.bel.tr/;https://ebelediye.babaeski.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;14;;;babaeski-belediyesi
 Kırklareli;Büyükkarıştıran Belediyesi;belde;https://detsis.gov.tr;https://e-belediye.buyukkaristiran.bel.tr/;hizmetler okundu;web-sitesi;11;;;buyukkaristiran-belediyesi
 Kırklareli;Demirköy Belediyesi;ilce;;https://ebelediye.demirkoy.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;8;;;demirkoy-belediyesi
 Kırklareli;Kofçaz Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kofcaz-belediyesi
 Kırklareli;Lüleburgaz Belediyesi;ilce;https://luleburgaz.bel.tr;https://ebelediye.luleburgaz.bel.tr/;hizmetler okundu;tahmin;18;;;luleburgaz-belediyesi
 Kırklareli;Pehlivanköy Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.pehlivankoy.bel.tr/ilcemizin-kalbi-cumhuriyet-meydanimiz-yeni-yuzuyle-hizmetinizde/29/: portal adresine benzemiyor;pehlivankoy-belediyesi
 Kırklareli;Pınarhisar Belediyesi;ilce;;https://ebelediye.pinarhisar.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;11;;;pinarhisar-belediyesi
-Kırklareli;Vize Belediyesi;ilce;;https://ebelediye.vize.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;11;;;vize-belediyesi
+Kırklareli;Vize Belediyesi;ilce;http://www.vize.bel.tr;https://ebelediye.vize.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;11;;;vize-belediyesi
 Kırşehir;Kırşehir Belediyesi;il;http://www.kirsehir.bel.tr;https://e-belediye.kirsehir.bel.tr/;hizmetler okundu;web-sitesi;14;;;kirsehir-belediyesi
 Kırşehir;Akçakent Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;akcakent-belediyesi
 Kırşehir;Akpınar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;akpinar-belediyesi
-Kırşehir;Boztepe Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;boztepe-belediyesi
+Kırşehir;Boztepe Belediyesi;ilce;http://www.boztepe.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;boztepe-belediyesi
 Kırşehir;Çiçekdağı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;cicekdagi-belediyesi
-Kırşehir;Kaman Belediyesi;ilce;;https://ebelediye.kaman.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;14;;;kaman-belediyesi
+Kırşehir;Kaman Belediyesi;ilce;http://www.kaman.bel.tr;https://ebelediye.kaman.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;14;;;kaman-belediyesi
 Kırşehir;Mucur Belediyesi;ilce;https://www.mucur.bel.tr;https://e-hizmet.mucur.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);mucur-belediyesi
 Kocaeli;Kocaeli Büyükşehir Belediyesi;buyuksehir;http://www.kocaeli.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kocaeli-buyuksehir-belediyesi
 Kocaeli;Başiskele Belediyesi;ilce;https://www.basiskele.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.basiskele.bel.tr/haber/1/12930/basiskele-belediyesi-karla-mucadeleye-hazir.aspx: portal adresine benzemiyor; https://www.basiskele.bel.tr/haber/1/12929/bakan-yardimcisi-bulent-turandan-basiskele-belediyesine-ziyaret.aspx: portal adresine benzemiyor; https://www.basiskele.bel.tr/picture/17/12929/bakan-yardimcisi-bulent-turandan-basiskele-belediyesine-ziyaret.aspx: portal adresine benzemiyor";basiskele-belediyesi
@@ -695,7 +695,7 @@ Konya;Selçuklu Belediyesi;ilce;http://www.selcuklu.bel.tr;https://ebelediye.sel
 Konya;Seydişehir Belediyesi;ilce;http://www.seydisehir.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;seydisehir-belediyesi
 Konya;Taşkent Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;taskent-belediyesi
 Konya;Tuzlukçu Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tuzlukcu-belediyesi
-Konya;Yalıhüyük Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yalihuyuk-belediyesi
+Konya;Yalıhüyük Belediyesi;ilce;http://www.yalihuyuk.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yalihuyuk-belediyesi
 Konya;Yunak Belediyesi;ilce;;https://ebelediye.yunak.bel.tr/;hizmetler okundu;web-sitesi;5;;;yunak-belediyesi
 Kütahya;Kütahya Belediyesi;il;http://www.kutahya.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kutahya-belediyesi
 Kütahya;Altıntaş Belediyesi;ilce;https://www.altintas.bel.tr;https://e-hizmet.altintas.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);altintas-belediyesi
@@ -708,30 +708,30 @@ Kütahya;Gediz Belediyesi;ilce;https://gediz.bel.tr;https://e-hizmet.gediz.bel.t
 Kütahya;Hisarcık Belediyesi;ilce;;https://e-hizmet.hisarcik.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);hisarcik-belediyesi
 Kütahya;Kütahya Tavşanlı Belediyesi;ilce;https://www.tavsanli.bel.tr;https://e-hizmet.tavsanli.bel.tr;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);kutahya-tavsanli-belediyesi
 Kütahya;Pazarlar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;pazarlar-belediyesi
-Kütahya;Şaphane Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;saphane-belediyesi
+Kütahya;Şaphane Belediyesi;ilce;http://www.saphane.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;saphane-belediyesi
 Kütahya;Simav Belediyesi;ilce;http://www.simav.bel.tr;https://e-hizmet.simav.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);simav-belediyesi
 Malatya;Malatya Büyükşehir Belediyesi;buyuksehir;http://www.malatya.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;malatya-buyuksehir-belediyesi
-Malatya;Akçadağ Belediyesi;ilce;;https://ebelediye.akcadag.bel.tr/;hizmetler okundu;web-sitesi;3;;;akcadag-belediyesi
-Malatya;Arapgir Belediyesi;ilce;;https://online.arapgir.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;arapgir-belediyesi
+Malatya;Akçadağ Belediyesi;ilce;http://www.akcadag.bel.tr/;https://ebelediye.akcadag.bel.tr/;hizmetler okundu;web-sitesi;3;;;akcadag-belediyesi
+Malatya;Arapgir Belediyesi;ilce;http://www.arapgir.bel.tr/;https://online.arapgir.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;arapgir-belediyesi
 Malatya;Arguvan Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.arguvan.bel.tr/d/85/evlenme-dosyalarinda-bulunacak-belgeler: portal adresine benzemiyor;arguvan-belediyesi
 Malatya;Battalgazi Belediyesi;ilce;http://www.battalgazi.bel.tr;https://ebelediye.battalgazi.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";battalgazi-belediyesi
-Malatya;Darende Belediyesi;ilce;;https://ebelediye.darende.bel.tr/;hizmetler okundu;tahmin;3;;;darende-belediyesi
-Malatya;Doğanşehir Belediyesi;ilce;;https://online.dogansehir.bel.tr/ebelediye/login.xhtml;hizmetler okundu;web-sitesi;1;;;dogansehir-belediyesi
+Malatya;Darende Belediyesi;ilce;https://darende.bel.tr;https://ebelediye.darende.bel.tr/;hizmetler okundu;tahmin;3;;;darende-belediyesi
+Malatya;Doğanşehir Belediyesi;ilce;http://www.dogansehir.bel.tr/;https://online.dogansehir.bel.tr/ebelediye/login.xhtml;hizmetler okundu;web-sitesi;1;;;dogansehir-belediyesi
 Malatya;Doğanyol Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;doganyol-belediyesi
 Malatya;Hekimhan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;hekimhan-belediyesi
 Malatya;Kale Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.malatyakale.bel.tr/haber/aritma-tesisleri-daire-baskani-faik-dincer-erkan-aritma-sube-muduru-aziz-mahmut-ozcan-aritma-planlama-ve-yatirim-sefi-mustafa-firinci-ve-ilce-hizmetleri-sube-muduru-okan-orhan-i-belediyemizde-agirladik: portal adresine benzemiyor; https://www.malatyakale.bel.tr/proje-kategori/tamamlanan-belediye-hizmet-binasi: portal adresine benzemiyor; https://www.malatyakale.bel.tr/haber/kale-belediye-baskanimiz-sayin-ihsan-ozbay-ve-elazig-karayollari-8-bolge-muduru-sayin-yusuf-gunes-in-is-birligi-icerisinde-ilcemize-kazandirmasi-planlanan-yol-kenari-kaldirim-projesi-ve-calismasi-baslatilmistir-kale-ilcemize-hayirli-olsun: portal adresine benzemiyor";malatya-kale-belediyesi
 Malatya;Kuluncak Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kuluncak-belediyesi
 Malatya;Pütürge Belediyesi;ilce;;https://ebelediye.puturge.bel.tr/;hizmetler okundu;web-sitesi;3;;;puturge-belediyesi
-Malatya;Yazıhan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yazihan-belediyesi
+Malatya;Yazıhan Belediyesi;ilce;http://www.yazihan.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yazihan-belediyesi
 Malatya;Yeşilyurt Belediyesi;ilce;https://www.yesilyurt.bel.tr;https://ebelediye.yesilyurt.bel.tr/webportal/index.php?wwsayfa=25;hizmetler okundu;web-sitesi;16;;;yesilyurt-belediyesi
 Manisa;Manisa Büyükşehir Belediyesi;buyuksehir;http://www.manisa.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;manisa-buyuksehir-belediyesi
-Manisa;Ahmetli Belediyesi;ilce;;https://online.ahmetli.bel.tr/ebelediye;hizmetler okundu;web-sitesi;8;;;ahmetli-belediyesi
+Manisa;Ahmetli Belediyesi;ilce;http://www.ahmetlibelediyesi.com/TR/;https://online.ahmetli.bel.tr/ebelediye;hizmetler okundu;web-sitesi;8;;;ahmetli-belediyesi
 Manisa;Akhisar Belediyesi;ilce;https://www.akhisar.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;akhisar-belediyesi
 Manisa;Alaşehir Belediyesi;ilce;https://www.alasehir.bel.tr;https://e-hizmet.alasehir.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);alasehir-belediyesi
 Manisa;Gölmarmara Belediyesi;ilce;https://www.golmarmara.bel.tr;https://online.golmarmara.bel.tr/ebelediye;hizmetler okundu;web-sitesi;8;;;golmarmara-belediyesi
 Manisa;Gördes Belediyesi;ilce;https://www.gordes.bel.tr;https://www.gordes.bel.tr/icerik/e-belediye;hizmetler okundu;web-sitesi;8;;;gordes-belediyesi
-Manisa;Kırkağaç Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kirkagac-belediyesi
-Manisa;Köprübaşı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;manisa-koprubasi-belediyesi
+Manisa;Kırkağaç Belediyesi;ilce;http://www.kirkagac.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kirkagac-belediyesi
+Manisa;Köprübaşı Belediyesi;ilce;http://www.koprubasi.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;manisa-koprubasi-belediyesi
 Manisa;Kula Belediyesi;ilce;http://www.kula.bel.tr;https://ebelediye.kula.bel.tr;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";kula-belediyesi
 Manisa;Manisa Demirci Belediyesi;ilce;https://www.demirci-bld.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;manisa-demirci-belediyesi
 Manisa;Salihli Belediyesi;ilce;http://www.salihli.bel.tr;https://e-belediye.salihli.bel.tr/;hizmetler okundu;web-sitesi;11;;;salihli-belediyesi
@@ -743,13 +743,13 @@ Manisa;Soma Belediyesi;ilce;https://www.soma.bel.tr;;bulunamadı;;0;;bulunan adr
 Manisa;Turgutlu Belediyesi;ilce;http://www.turgutlu.bel.tr;https://ebelediye.turgutlu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;18;;;turgutlu-belediyesi
 Manisa;Yunusemre Belediyesi;ilce;http://www.yunusemre.bel.tr;https://ebelediye.yunusemre.bel.tr/;hizmetler okundu;web-sitesi;16;;;yunusemre-belediyesi
 Mardin;Mardin Büyükşehir Belediyesi;buyuksehir;http://www.mardin.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;mardin-buyuksehir-belediyesi
-Mardin;Artuklu Belediyesi;ilce;;https://ebelediye.artuklu.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);artuklu-belediyesi
-Mardin;Dargeçit Belediyesi;ilce;;https://ebelediye.dargecit.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);dargecit-belediyesi
+Mardin;Artuklu Belediyesi;ilce;https://www.artuklu.bel.tr/;https://ebelediye.artuklu.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);artuklu-belediyesi
+Mardin;Dargeçit Belediyesi;ilce;http://www.dargecit.bel.tr/;https://ebelediye.dargecit.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);dargecit-belediyesi
 Mardin;Derik Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;derik-belediyesi
 Mardin;Kızıltepe Belediyesi;ilce;http://www.kiziltepe.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kiziltepe-belediyesi
 Mardin;Mazıdağı Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://mazidagi.bel.tr/yks-sinavina-girecek-ogrencilere-belediyeden-ucretsiz-ulasim-destegi/: portal adresine benzemiyor;mazidagi-belediyesi
-Mardin;Midyat Belediyesi;ilce;;https://ebelediye.midyat.bel.tr/tahsilat;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";midyat-belediyesi
-Mardin;Nusaybin Belediyesi;ilce;;https://ebelediye.nusaybin.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);nusaybin-belediyesi
+Mardin;Midyat Belediyesi;ilce;https://www.midyat.bel.tr/;https://ebelediye.midyat.bel.tr/tahsilat;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";midyat-belediyesi
+Mardin;Nusaybin Belediyesi;ilce;http://www.nusaybin.bel.tr;https://ebelediye.nusaybin.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);nusaybin-belediyesi
 Mardin;Ömerli Belediyesi;ilce;https://www.omerli.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;omerli-belediyesi
 Mardin;Savur Belediyesi;ilce;;http://ebelediye.savur.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);savur-belediyesi
 Mardin;Yeşilli Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;yesilli-belediyesi
@@ -769,7 +769,7 @@ Mersin;Tarsus Belediyesi;ilce;http://www.tarsus.bel.tr;https://bilimp.tarsus.bel
 Mersin;Toroslar Belediyesi;ilce;http://www.toroslar-bld.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;toroslar-belediyesi
 Muğla;Muğla Büyükşehir Belediyesi;buyuksehir;http://www.mugla.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;mugla-buyuksehir-belediyesi
 Muğla;Bodrum Belediyesi;ilce;http://www.bodrum.bel.tr;https://webportal.bodrum.bel.tr/engine/index.php?param=hizli;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);bodrum-belediyesi
-Muğla;Dalaman Belediyesi;ilce;;https://ebelediye.dalaman.bel.tr/;hizmetler okundu;web-sitesi;2;;;dalaman-belediyesi
+Muğla;Dalaman Belediyesi;ilce;http://www.dalaman.bel.tr/;https://ebelediye.dalaman.bel.tr/;hizmetler okundu;web-sitesi;2;;;dalaman-belediyesi
 Muğla;Datça Belediyesi;ilce;http://www.datca.bel.tr;http://www.datca.bel.tr/;hizmetler okundu;web-sitesi;6;;;datca-belediyesi
 Muğla;Fethiye Belediyesi;ilce;http://www.fethiye.bel.tr;https://ebelediye.fethiye.bel.tr;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";fethiye-belediyesi
 Muğla;Kavaklıdere Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kavaklidere-belediyesi
@@ -808,24 +808,24 @@ Niğde;Konaklı Belediyesi;belde;https://www.nigdekonakli.bel.tr;;bulunamadı;;0
 Niğde;Orhanlı Belediyesi;belde;https://www.orhanli.bel.tr;https://e-hizmet.orhanli.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);orhanli-belediyesi
 Niğde;Ulukışla Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ulukisla-belediyesi
 Ordu;Ordu Büyükşehir Belediyesi;buyuksehir;https://www.ordu.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ordu.bel.tr/sayfalar/e-belediye-islemleri: portal adresine benzemiyor; https://tahsilat.ordu.bel.tr/: portal adresine benzemiyor; https://www.ordu.bel.tr/sayfalar/genel-islemler: portal adresine benzemiyor";ordu-buyuksehir-belediyesi
-Ordu;Akkuş Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;akkus-belediyesi
+Ordu;Akkuş Belediyesi;ilce;http://www.akkus.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;akkus-belediyesi
 Ordu;Altınordu Belediyesi;ilce;https://www.altinordu.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;altinordu-belediyesi
 Ordu;Aybastı Belediyesi;ilce;https://www.aybasti.bel.tr;https://online.aybasti.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;aybasti-belediyesi
-Ordu;Çamaş Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.camas.bel.tr/Detay/dogal-guzellikleriyle-ziyaretcilerini-buyuleyen-camas-kanyon-tesislerini-torenle-hizmete-actik.html: portal adresine benzemiyor;camas-belediyesi
-Ordu;Çatalpınar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;catalpinar-belediyesi
-Ordu;Çaybaşı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;caybasi-belediyesi
+Ordu;Çamaş Belediyesi;ilce;https://camas.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.camas.bel.tr/Detay/dogal-guzellikleriyle-ziyaretcilerini-buyuleyen-camas-kanyon-tesislerini-torenle-hizmete-actik.html: portal adresine benzemiyor;camas-belediyesi
+Ordu;Çatalpınar Belediyesi;ilce;http://www.catalpinar.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;catalpinar-belediyesi
+Ordu;Çaybaşı Belediyesi;ilce;http://www.caybasi.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;caybasi-belediyesi
 Ordu;Fatsa Belediyesi;ilce;https://www.fatsa.bel.tr;https://www.fatsa.bel.tr/sayfalar/e-belediye;hizmetler okundu;web-sitesi;11;;;fatsa-belediyesi
 Ordu;Gölköy Belediyesi;ilce;https://www.golkoy.bel.tr;https://ebelediye.golkoy.bel.tr;hizmetler okundu;web-sitesi;6;;;golkoy-belediyesi
-Ordu;Gülyalı Belediyesi;ilce;;https://online.gulyali.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;gulyali-belediyesi
-Ordu;Gürgentepe Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.gurgentepe.bel.tr/haber/gurgentepe-belediyesi-arsa-satis-ilani: portal adresine benzemiyor; https://www.gurgentepe.bel.tr/ilan/gurgentepe-belediyesi-arsa-satis-ilani: portal adresine benzemiyor; https://www.gurgentepe.bel.tr/haber/haber/gurgentepe-belediyesi-arsa-satis-ilani: portal adresine benzemiyor";gurgentepe-belediyesi
+Ordu;Gülyalı Belediyesi;ilce;http://www.gulyali-bld.gov.tr/;https://online.gulyali.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;gulyali-belediyesi
+Ordu;Gürgentepe Belediyesi;ilce;http://www.gurgentepe.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.gurgentepe.bel.tr/haber/gurgentepe-belediyesi-arsa-satis-ilani: portal adresine benzemiyor; https://www.gurgentepe.bel.tr/ilan/gurgentepe-belediyesi-arsa-satis-ilani: portal adresine benzemiyor; https://www.gurgentepe.bel.tr/haber/haber/gurgentepe-belediyesi-arsa-satis-ilani: portal adresine benzemiyor";gurgentepe-belediyesi
 Ordu;İkizce Belediyesi;ilce;https://www.ikizce.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.ikizce.bel.tr/ikizce-belediyespor-33763.aspx: portal adresine benzemiyor; http://www.ikizce.bel.tr/t-c-ikizce-belediye-baskanligi-banka-promosyonu-ihale-karari-ve-ilani-54433.aspx: portal adresine benzemiyor; http://www.ikizce.bel.tr/ikizcet-c-ikizce-belediye-baskanligi-banka-promosyonu-ihale-karari-ve-ilani-34333.aspx: portal adresine benzemiyor";ikizce-belediyesi
-Ordu;Kabadüz Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kabaduz-belediyesi
-Ordu;Kabataş Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kabatas-belediyesi
+Ordu;Kabadüz Belediyesi;ilce;http://www.kabaduz.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kabaduz-belediyesi
+Ordu;Kabataş Belediyesi;ilce;http://www.kabatas.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kabatas-belediyesi
 Ordu;Korgan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;korgan-belediyesi
-Ordu;Kumru Belediyesi;ilce;;https://ebelediye.kumru.bel.tr;hizmetler okundu;web-sitesi;7;;;kumru-belediyesi
-Ordu;Mesudiye Belediyesi;ilce;;https://ebelediye.mesudiye.bel.tr/;hizmetler okundu;web-sitesi;6;;;mesudiye-belediyesi
-Ordu;Perşembe Belediyesi;ilce;;https://online.persembe.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;persembe-belediyesi
-Ordu;Ulubey Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ordu-ulubey-belediyesi
+Ordu;Kumru Belediyesi;ilce;http://www.kumru.bel.tr/;https://ebelediye.kumru.bel.tr;hizmetler okundu;web-sitesi;7;;;kumru-belediyesi
+Ordu;Mesudiye Belediyesi;ilce;http://www.mesudiye.bel.tr/;https://ebelediye.mesudiye.bel.tr/;hizmetler okundu;web-sitesi;6;;;mesudiye-belediyesi
+Ordu;Perşembe Belediyesi;ilce;http://www.persembe.bel.tr/;https://online.persembe.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;persembe-belediyesi
+Ordu;Ulubey Belediyesi;ilce;http://www.ulubey.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ordu-ulubey-belediyesi
 Ordu;Ünye Belediyesi;ilce;http://www.unye.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.unye.bel.tr/haberler/guncel-haberler/unyede-hizmet-ve-yatirimlar-hiz-kesmeden-devam-ediyor/: portal adresine benzemiyor; https://www.unye.bel.tr/haberler/guncel-haberler/unye-belediyesinden-karla-mucadelede-kesintisiz-mesai/: portal adresine benzemiyor; https://www.unye.bel.tr/haberler/guncel-haberler/unye-belediyesinden-yogun-kar-mesaisi/: portal adresine benzemiyor";unye-belediyesi
 Osmaniye;Osmaniye Belediyesi;il;http://www.osmaniye-bld.gov.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://osmaniye-bld.gov.tr/frit-ii-belediye-hizmetleri-gelistirme-projesi-belgep-osmaniye-merkez-icmesuyu-ve-kanalizasyon-projesi: portal adresine benzemiyor; https://osmaniye-bld.gov.tr/osmaniye-belediyesinden-bakima-ihtiyac-duyan-vatandaslar-icin-evde-kisisel-bakim-ve-banyo-hizmeti.html: portal adresine benzemiyor; https://osmaniye-bld.gov.tr/osmaniye-belediyesi-millet-bahcesi-sosyal-tesisler.html: portal adresine benzemiyor";osmaniye-belediyesi
 Osmaniye;Bahçe Belediyesi;ilce;https://bahce.bel.tr;https://e-hizmet.bahce.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);bahce-belediyesi
@@ -839,12 +839,12 @@ Rize;Rize Belediyesi;il;http://www.rize.bel.tr;https://ebelediyem.rize.bel.tr/an
 Rize;Ardeşen Belediyesi;ilce;https://ardesen.bel.tr;https://ebelediye.ardesen.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);ardesen-belediyesi
 Rize;Çamlıhemşin Belediyesi;ilce;;https://online.camlihemsin.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;camlihemsin-belediyesi
 Rize;Çayeli Belediyesi;ilce;https://detsis.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;cayeli-belediyesi
-Rize;Derepazarı Belediyesi;ilce;;https://online.derepazari.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;derepazari-belediyesi
+Rize;Derepazarı Belediyesi;ilce;http://www.derepazari.bel.tr/;https://online.derepazari.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;derepazari-belediyesi
 Rize;Fındıklı Belediyesi;ilce;;https://online.findikli.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;findikli-belediyesi
-Rize;Güneysu Belediyesi;ilce;;https://online.guneysu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;guneysu-belediyesi
+Rize;Güneysu Belediyesi;ilce;http://www.guneysu.bel.tr/;https://online.guneysu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;guneysu-belediyesi
 Rize;Hemşin Belediyesi;ilce;;https://online.hemsin.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;hemsin-belediyesi
 Rize;İkizdere Belediyesi;ilce;https://detsis.gov.tr;https://online.ikizdere.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;ikizdere-belediyesi
-Rize;İyidere Belediyesi;ilce;;https://online.iyidere.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;13;;;iyidere-belediyesi
+Rize;İyidere Belediyesi;ilce;http://www.iyidere.bel.tr/;https://online.iyidere.bel.tr/ebelediye/pages/main/index.xhtml;hizmetler okundu;web-sitesi;13;;;iyidere-belediyesi
 Rize;Kalkandere Belediyesi;ilce;;https://online.kalkandere.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;10;;;kalkandere-belediyesi
 Rize;Pazar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;rize-pazar-belediyesi
 Sakarya;Sakarya Büyükşehir Belediyesi;buyuksehir;http://www.sakarya.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sakarya-buyuksehir-belediyesi
@@ -883,7 +883,7 @@ Samsun;Terme Belediyesi;ilce;http://www.terme.bel.tr;https://e-hizmet.terme.bel.
 Samsun;Vezirköprü Belediyesi;ilce;https://vezirkopru.bel.tr;https://online.vezirkopru.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;vezirkopru-belediyesi
 Samsun;Yakakent Belediyesi;ilce;http://yakakent.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yakakent-belediyesi
 Şanlıurfa;Şanlıurfa Büyükşehir Belediyesi;buyuksehir;http://www.sanliurfa.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sanliurfa-buyuksehir-belediyesi
-Şanlıurfa;Akçakale Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.akcakale.bel.tr/foto/belediye-hizmetleri: portal adresine benzemiyor; https://www.akcakale.bel.tr/proje/akcakale-belediyesi-konferans-salonu: portal adresine benzemiyor; https://www.akcakale.bel.tr/proje/akcakale-belediyesi-kres-ve-gunduz-bakimevi: portal adresine benzemiyor";akcakale-belediyesi
+Şanlıurfa;Akçakale Belediyesi;ilce;https://akcakale.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.akcakale.bel.tr/foto/belediye-hizmetleri: portal adresine benzemiyor; https://www.akcakale.bel.tr/proje/akcakale-belediyesi-konferans-salonu: portal adresine benzemiyor; https://www.akcakale.bel.tr/proje/akcakale-belediyesi-kres-ve-gunduz-bakimevi: portal adresine benzemiyor";akcakale-belediyesi
 Şanlıurfa;Birecik Belediyesi;ilce;;https://ebelediye.birecik.bel.tr/;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);birecik-belediyesi
 Şanlıurfa;Bozova Belediyesi;ilce;https://www.bozova.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.bozova.bel.tr/foto/kadin-ve-aile-hizmetleri-calismalari: portal adresine benzemiyor;bozova-belediyesi
 Şanlıurfa;Ceylanpınar Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/e-belediye-giris: portal adresine benzemiyor; https://www.ceylanpinar.bel.tr/proje/ceylanpınar-a-modern-ve-işlevsel-yeni-belediye-hizmet-binası-projesi: portal adresine benzemiyor; https://www.ceylanpinar.bel.tr/video/ulu-cami-mahallesi-taziye-kültür-evi-yenilenen-yüzüyle-hizmete-hazır: portal adresine benzemiyor";ceylanpinar-belediyesi
@@ -892,10 +892,10 @@ Samsun;Yakakent Belediyesi;ilce;http://yakakent.bel.tr;;bulunamadı;;0;;e-Beledi
 Şanlıurfa;Haliliye Belediyesi;ilce;http://www.haliliye.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.haliliye.bel.tr/icerik/8005/12/haliliye-belediyesinden-kultur-ve-sanata-guclu-destek: portal adresine benzemiyor; https://www.haliliye.bel.tr/icerik/8003/12/haliliye-belediyesi-uretiyor-onariyor-tasarruf-ediyor: portal adresine benzemiyor; https://www.haliliye.bel.tr/icerik/8000/12/haliliye-belediyesinden-engelli-ogrencilere-egitim-ve-etkinlik-destegi: portal adresine benzemiyor";haliliye-belediyesi
 Şanlıurfa;Harran Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;harran-belediyesi
 Şanlıurfa;Hilvan Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;hilvan-belediyesi
-Şanlıurfa;Karaköprü Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karakopru-belediyesi
-Şanlıurfa;Siverek Belediyesi;ilce;;https://www.siverek.bel.tr/e-islem;hizmetler okundu;web-sitesi;4;;;siverek-belediyesi
-Şanlıurfa;Suruç Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;suruc-belediyesi
-Şanlıurfa;Viranşehir Belediyesi;ilce;;https://ebelediye.viransehir.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;15;;;viransehir-belediyesi
+Şanlıurfa;Karaköprü Belediyesi;ilce;https://www.karakopru.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karakopru-belediyesi
+Şanlıurfa;Siverek Belediyesi;ilce;http://www.siverek.bel.tr/;https://www.siverek.bel.tr/e-islem;hizmetler okundu;web-sitesi;4;;;siverek-belediyesi
+Şanlıurfa;Suruç Belediyesi;ilce;http://suruc.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;suruc-belediyesi
+Şanlıurfa;Viranşehir Belediyesi;ilce;http://www.viransehir.bel.tr/;https://ebelediye.viransehir.bel.tr/ebelediye/genel/ebelediye.xhtml;hizmetler okundu;web-sitesi;15;;;viransehir-belediyesi
 Siirt;Siirt Belediyesi;il;https://www.siirt.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;siirt-belediyesi
 Siirt;Atabağı Belediyesi;belde;https://detsis.gov.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;atabagi-belediyesi
 Siirt;Baykan Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;baykan-belediyesi
@@ -915,7 +915,7 @@ Sinop;Saraydüzü Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu beledi
 Sinop;Türkeli Belediyesi;ilce;https://turkeli.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;turkeli-belediyesi
 Şırnak;Şırnak Belediyesi;il;http://www.sirnak.bel.tr;https://online.sirnak.bel.tr/;portal okunamadı;;0;;"portal JavaScript ile çalışıyor; hizmet listesi sayfada yok";sirnak-belediyesi
 Şırnak;Beytüşşebap Belediyesi;ilce;https://www.beytussebap.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;beytussebap-belediyesi
-Şırnak;Cizre Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.cizre.bel.tr/Detay/cizre-belediye-baskanligindan-ihale-iptal-ilani.html: portal adresine benzemiyor; https://www.cizre.bel.tr/Detay/cizre-belediyesi-cekme-belgeli-araclarin-satis-ihale-ilani.html: portal adresine benzemiyor; https://www.cizre.bel.tr/Detay/cizre-belediyesi-ulasim-hizmetleri-mudurlugu-ihale-ilani.html: portal adresine benzemiyor";cizre-belediyesi
+Şırnak;Cizre Belediyesi;ilce;https://www.cizre.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.cizre.bel.tr/Detay/cizre-belediye-baskanligindan-ihale-iptal-ilani.html: portal adresine benzemiyor; https://www.cizre.bel.tr/Detay/cizre-belediyesi-cekme-belgeli-araclarin-satis-ihale-ilani.html: portal adresine benzemiyor; https://www.cizre.bel.tr/Detay/cizre-belediyesi-ulasim-hizmetleri-mudurlugu-ihale-ilani.html: portal adresine benzemiyor";cizre-belediyesi
 Şırnak;Güçlükonak Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.guclukonak.bel.tr/haber/belediye-hizmet-araclari-filosuna-torenle-yeni-araclar-eklendi: portal adresine benzemiyor; https://www.guclukonak.bel.tr/foto/belediye-hizmet-araclari-filosuna-torenle-yeni-araclar-eklendi: portal adresine benzemiyor; https://www.guclukonak.bel.tr/haber/turkiye-belediyeler-birliginden-belediyemize-hibe-damperli-kamyonet: portal adresine benzemiyor";guclukonak-belediyesi
 Şırnak;İdil Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.idil.bel.tr/haber/idil-belediye-baskani-turkan-kayir-ve-belediye-baskan-vekili-ekrem-simsek-ilcemizde-devam-eden-ve-buyuk-onem-tasiyan-15-kilometrelik-dogalgaz-hatti-projesi-kapsaminda-hat-kapasitesinin-artirilmasina-yonelik-girisimlerde-bulunmak-amaciyla-istanbul-da-akmer: portal adresine benzemiyor; https://ebld.idil.bel.tr/: portal adresine benzemiyor; https://www.idil.bel.tr/haber/haber/idil-belediye-baskani-turkan-kayir-ve-belediye-baskan-vekili-ekrem-simsek-ilcemizde-devam-eden-ve-buyuk-onem-tasiyan-15-kilometrelik-dogalgaz-hatti-projesi-kapsaminda-hat-kapasitesinin-artirilmasina-yonelik-girisimlerde-bulunmak-amaciyla-istanbul-da-akmer: portal adresine benzemiyor";idil-belediyesi
 Şırnak;Silopi Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;silopi-belediyesi
@@ -923,7 +923,7 @@ Sinop;Türkeli Belediyesi;ilce;https://turkeli.bel.tr;;bulunamadı;;0;;e-Belediy
 Sivas;Sivas Belediyesi;il;http://www.sivas.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sivas-belediyesi
 Sivas;Akıncılar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;akincilar-belediyesi
 Sivas;Deliilyas Belediyesi;belde;https://www.deliilyas.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;deliilyas-belediyesi
-Sivas;Divriği Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;divrigi-belediyesi
+Sivas;Divriği Belediyesi;ilce;https://divrigi.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;divrigi-belediyesi
 Sivas;Doğanşar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;dogansar-belediyesi
 Sivas;Gemerek Belediyesi;ilce;https://www.gemerek.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://gemerek.bel.tr/duyurular/vatandaslarimiza-online-odeme-kolayligi: portal adresine benzemiyor;gemerek-belediyesi
 Sivas;Gölova Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;golova-belediyesi
@@ -935,7 +935,7 @@ Sivas;Kangal Belediyesi;ilce;https://www.kangal.bel.tr;https://e-hizmet.kangal.b
 Sivas;Koyulhisar Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;koyulhisar-belediyesi
 Sivas;Şarkışla Belediyesi;ilce;http://sarkisla.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sarkisla-belediyesi
 Sivas;Sivas Altınyayla Belediyesi;ilce;http://www.altinyayla.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.altinyayla.bel.tr/?&Syf=1&Id=399792&pt=Duyurular: portal adresine benzemiyor;sivas-altinyayla-belediyesi
-Sivas;Suşehri Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;susehri-belediyesi
+Sivas;Suşehri Belediyesi;ilce;http://www.susehri.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;susehri-belediyesi
 Sivas;Ulaş Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;ulas-belediyesi
 Sivas;Yıldızeli Belediyesi;ilce;http://www.yildizeli.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://yildizeli.bel.tr/hizmetler/e-belediye-odeme: portal adresine benzemiyor; https://yildizeli.bel.tr/hizmetler/itfaiye-hizmetleri: portal adresine benzemiyor; https://yildizeli.bel.tr/hizmetler: portal adresine benzemiyor";yildizeli-belediyesi
 Sivas;Zara Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.zara.bel.tr/./redirect.php?url=http://gateway.zara.bel.tr:9696: portal adresine benzemiyor; http://gateway.zara.bel.tr:9696: portal adresine benzemiyor";zara-belediyesi
@@ -962,19 +962,19 @@ Tokat;Reşadiye Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediy
 Tokat;Sulusaray Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;sulusaray-belediyesi
 Tokat;Turhal Belediyesi;ilce;https://detsis.gov.tr;https://ebelediye.turhal.bel.tr/;hizmetler okundu;web-sitesi;8;;;turhal-belediyesi
 Tokat;Yeşilyurt Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;tokat-yesilyurt-belediyesi
-Tokat;Zile Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;zile-belediyesi
+Tokat;Zile Belediyesi;ilce;http://www.zile.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;zile-belediyesi
 Trabzon;Trabzon Büyükşehir Belediyesi;buyuksehir;http://www.trabzon.bel.tr;https://www.trabzon.bel.tr/Ehizmetler;hizmetler okundu;web-sitesi;8;;;trabzon-buyuksehir-belediyesi
 Trabzon;Akçaabat Belediyesi;ilce;https://www.akcaabat.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://giris.belediye.gov.tr/Login.aspx?IsApplicationRequest=true: portal adresine benzemiyor; https://canli.belediye.gov.tr/login: portal adresine benzemiyor; https://www.akcaabat.bel.tr/fck-sayfalar.aspx?id=32: portal adresine benzemiyor";akcaabat-belediyesi
 Trabzon;Araklı Belediyesi;ilce;;https://online.arakli.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;arakli-belediyesi
 Trabzon;Arsin Belediyesi;ilce;http://arsin.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.arsin.bel.tr/fck-sayfalar.aspx?id=3044: portal adresine benzemiyor; https://giris.belediye.gov.tr/Login.aspx?IsApplicationRequest=true: portal adresine benzemiyor";arsin-belediyesi
 Trabzon;Beşikdüzü Belediyesi;ilce;;https://online.besikduzu.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;besikduzu-belediyesi
 Trabzon;Çarşıbaşı Belediyesi;ilce;;https://online.carsibasi.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;carsibasi-belediyesi
-Trabzon;Çaykara Belediyesi;ilce;;https://online.caykara.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;caykara-belediyesi
+Trabzon;Çaykara Belediyesi;ilce;http://www.caykara.bel.tr/;https://online.caykara.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;caykara-belediyesi
 Trabzon;Dernekpazarı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;dernekpazari-belediyesi
 Trabzon;Düzköy Belediyesi;ilce;;https://online.duzkoy.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;12;;;duzkoy-belediyesi
 Trabzon;Hayrat Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.hayrat.bel.tr/Sayfa/16/evlendirme-islemleri: portal adresine benzemiyor; https://www.hayrat.bel.tr/Sayfa/17/online-tahsilat: portal adresine benzemiyor; https://www.hayrat.bel.tr/Sayfa/16/evlendirme: portal adresine benzemiyor";hayrat-belediyesi
 Trabzon;Köprübaşı Belediyesi;ilce;;https://online.trabzonkoprubasi.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;trabzon-koprubasi-belediyesi
-Trabzon;Maçka Belediyesi;ilce;;https://online.macka.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;macka-belediyesi
+Trabzon;Maçka Belediyesi;ilce;http://www.macka.bel.tr/;https://online.macka.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;9;;;macka-belediyesi
 Trabzon;Of Belediyesi;ilce;http://www.of.bel.tr;https://online.of.bel.tr/ebelediye/pages/querying/cevreTemizlikVergisi.xhtml;hizmetler okundu;web-sitesi;12;;;of-belediyesi
 Trabzon;Şalpazarı Belediyesi;ilce;;https://online.salpazari.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;10;;;salpazari-belediyesi
 Trabzon;Sürmene Belediyesi;ilce;;https://online.surmene.bel.tr/ebelediye/;hizmetler okundu;web-sitesi;11;;;surmene-belediyesi
@@ -992,7 +992,7 @@ Tunceli;Pertek Belediyesi;ilce;;https://online.pertek.bel.tr/ebelediye/;hizmetle
 Tunceli;Pülümür Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.pulumur.bel.tr/haber/turkiye-belediyeler-birligi-baskan-vekilligi-secimini-kazanan: portal adresine benzemiyor; https://www.pulumur.bel.tr/haber/haber/turkiye-belediyeler-birligi-baskan-vekilligi-secimini-kazanan: portal adresine benzemiyor";pulumur-belediyesi
 Uşak;Uşak Belediyesi;il;http://www.usak.bel.tr;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.usak.bel.tr/hizmet/cenaze-hizmetleri: portal adresine benzemiyor; https://www.usak.bel.tr/hizmet/itfaiye-hizmetleri: portal adresine benzemiyor";usak-belediyesi
 Uşak;Banaz Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;banaz-belediyesi
-Uşak;Eşme Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://wa.me/esmebelediyesi: portal adresine benzemiyor; https://esme.bel.tr/gundem/duyurular/esme-belediyesi-et-satis-noktasi-hizmete-aciliyor: portal adresine benzemiyor; https://esme.bel.tr/kurumsal/basvuru-rehberi/su-abone-islemleri: portal adresine benzemiyor";esme-belediyesi
+Uşak;Eşme Belediyesi;ilce;http://www.esme.bel.tr/;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://wa.me/esmebelediyesi: portal adresine benzemiyor; https://esme.bel.tr/gundem/duyurular/esme-belediyesi-et-satis-noktasi-hizmete-aciliyor: portal adresine benzemiyor; https://esme.bel.tr/kurumsal/basvuru-rehberi/su-abone-islemleri: portal adresine benzemiyor";esme-belediyesi
 Uşak;Karahallı Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;karahalli-belediyesi
 Uşak;Sivaslı Belediyesi;ilce;https://sivasli.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;sivasli-belediyesi
 Uşak;Ulubey Belediyesi;ilce;;https://ebelediye.usakulubey.bel.tr/;hizmetler okundu;tahmin;2;;;usak-ulubey-belediyesi
@@ -1000,11 +1000,11 @@ Van;Van Büyükşehir Belediyesi;buyuksehir;https://van.bel.tr;;bulunamadı;;0;;
 Van;Bahçesaray Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;bahcesaray-belediyesi
 Van;Başkale Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;baskale-belediyesi
 Van;Çaldıran Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;caldiran-belediyesi
-Van;Çatak Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://catak.bel.tr/hizmet/e-belediye-islemleri/: portal adresine benzemiyor;catak-belediyesi
+Van;Çatak Belediyesi;ilce;https://catak.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://catak.bel.tr/hizmet/e-belediye-islemleri/: portal adresine benzemiyor;catak-belediyesi
 Van;Edremit Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;van-edremit-belediyesi
 Van;Erciş Belediyesi;ilce;https://www.ercis.bel.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ercis.bel.tr/mahalleler: portal adresine benzemiyor;ercis-belediyesi
-Van;Gevaş Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;gevas-belediyesi
-Van;Gürpınar Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.gurpinar.bel.tr/birim/kadin-ve-aile-hizmetleri-mudurlugu: portal adresine benzemiyor;gurpinar-belediyesi
+Van;Gevaş Belediyesi;ilce;https://www.gevas.bel.tr/;;bulunamadı;;0;;e-Belediye portalı bulunamadı;gevas-belediyesi
+Van;Gürpınar Belediyesi;ilce;http://www.van-gurpinar.bel.tr/;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.gurpinar.bel.tr/birim/kadin-ve-aile-hizmetleri-mudurlugu: portal adresine benzemiyor;gurpinar-belediyesi
 Van;İpekyolu Belediyesi;ilce;http://www.ipekyolu.bel.tr;https://ebelediye.ipekyolu.bel.tr/ebelediye/sorgulama/borcSorgulama.xhtml;hizmetler okundu;web-sitesi;13;;;ipekyolu-belediyesi
 Van;Muradiye Belediyesi;ilce;;;bulunamadı;;0;;"bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.muradiye.bel.tr/haber/30/esbaskanlarimiz-turkiye-belediyeler-birligitbb-meclis-toplantisina-katilim-sagladilar: portal adresine benzemiyor; https://www.muradiye.bel.tr/haber/67/muradiye-belediyesi-ogrencilere-kirtasiye-yardiminda-bulunuyor: portal adresine benzemiyor; https://www.muradiye.bel.tr/haber/71/muradiye-belediyesi-haziran-ayi-meclis-kararlari: portal adresine benzemiyor";muradiye-belediyesi
 Van;Özalp Belediyesi;ilce;;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor;ozalp-belediyesi
@@ -1026,7 +1026,7 @@ Yalova;Yalova Taşköprü Belediyesi;belde;https://www.yalovataskopru.bel.tr;htt
 Yozgat;Yozgat Belediyesi;il;http://www.yozgat.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;yozgat-belediyesi
 Yozgat;Akdağmadeni Belediyesi;ilce;https://detsis.gov.tr;;bulunamadı;;0;;bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.akdagmadeni.bel.tr/bilgi-edinme-s66.html: portal adresine benzemiyor;akdagmadeni-belediyesi
 Yozgat;Boğazlıyan Belediyesi;ilce;https://bogazliyan.bel.tr;https://e-hizmet.bogazliyan.bel.tr/#/home;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);bogazliyan-belediyesi
-Yozgat;Çandır Belediyesi;ilce;;https://candir.bel.tr/ebelediye;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);candir-belediyesi
+Yozgat;Çandır Belediyesi;ilce;http://www.candir.bel.tr/;https://candir.bel.tr/ebelediye;portal okunamadı;;0;;portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir);candir-belediyesi
 Yozgat;Çayıralan Belediyesi;ilce;https://www.cayiralan.bel.tr;;bulunamadı;;0;;e-Belediye portalı bulunamadı;cayiralan-belediyesi
 Yozgat;Çekerek Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;cekerek-belediyesi
 Yozgat;Kadışehri Belediyesi;ilce;;;bulunamadı;;0;;e-Belediye portalı bulunamadı;kadisehri-belediyesi

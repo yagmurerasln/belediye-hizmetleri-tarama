@@ -10,6 +10,8 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   ve `portallar.csv` (Excel) dosyalarını yazar: taranan her belediye (il, ilçe, belde) için e-Belediye adresi ve
   durumu (`hizmetler okundu`, `portal okunamadı`, `e-Devlet üzerinden`, `bulunamadı`). Tarama yapmadan
   `python -m tarayici.ebelediye --sadece-liste` ile yeniden üretilir; sitede okunamayanlar kartından indirilebilir.
+- `portallar.csv`'de belediyenin internet sitesi (`site`) sütunu. e-Devlet'te sitesi yazmayan belediyelerin siteleri
+  Wikidata'dan bulunur (`python -m tarayici.siteler` → `tarayici/belediye_siteleri.json`) ve e-Belediye taramasında kullanılır.
 - e-Belediye portal araması genişletildi: sitenin e-Belediye bilgi sayfasındaki ('/sayfalar/e-belediye-islemleri')
   portal linki bir adım izlenir; `tahsilat.`, `vatandas.` gibi alt alan adları ve `/online-odeme`, `/tahsilat`,
   `/e-belediye-islemleri` gibi yollar portal sayılır; e-Devlet'te sitesi yazmayan belediyeler için daha çok alan adı
