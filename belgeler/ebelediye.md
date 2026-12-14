@@ -29,13 +29,34 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
    3. e-Devlet'teki **e-Belediye** hizmetinin yönlendirdiği adres. Bu hizmetlerin çoğu kimlik doğrulama
       (e-Devlet girişi) istediği için giriş sayfasına düşer ve portal adresi buradan okunamaz; o zaman sonraki
       yollar denenir.
-   4. belediyenin sitesindeki "e-Belediye" / "Online İşlemler" linki. Site adresi sırayla: elle girilen `site`,
-      e-Devlet'te yazan adres, `<ad>.bel.tr` tahmini (tahmin edilen sitede belediyenin adı, aynı adlı başka
-      belediye varsa il adı da geçmeli)
-   5. `ebelediye.`, `e-belediye.`, `e-islem.`, `eislem.`, `online.`, `onlineislem.`, `e-hizmet.`, `ebys.` + sitenin
-      alan adı / tahmin edilen alan adı — yalnız sayfada belediyenin adı geçiyorsa. Örnekler:
-      `ebelediye.yildirim.bel.tr`, `e-islem.nilufer.bel.tr`, `e-belediye.bursa-yenisehir.bel.tr`. Yeni bir önek
-      `tarayici/ebelediye_ayristir.py` içindeki `PORTAL_ONEKLERI` listesine eklenir.
+   4. belediyenin sitesindeki "e-Belediye" / "Online İşlemler" linki — ana sayfada ve "Online İşlemler",
+      "e-Hizmetler" gibi menü sayfalarında. Site adresi sırayla: elle girilen `site`, e-Devlet'te yazan adres,
+      `<ad>.bel.tr` tahmini (tahmin edilen sitede belediyenin adı, aynı adlı başka belediye varsa il adı da geçmeli)
+   5. **alt alan adı adayları:** sitedeki başka alt alan adlarına giden bütün linkler (metni ne olursa olsun) ve
+      yaygın önekler (`ebelediye.`, `e-belediye.`, `e-islem.`, `online.`... — `PORTAL_ONEKLERI`)
+   6. **sertifika kayıtları:** belediyenin alan adı için alınmış SSL sertifikalarındaki bütün alt alan adları
+      ([crt.sh](https://crt.sh), herkese açık Certificate Transparency günlükleri). Önek ne olursa olsun
+      (`vatandas.`, `ebelediyev2.`, `eislem2.`) burada görünür.
+
+### Portal içerikten tanınır
+
+Her belediyenin portal adresi farklı olabildiği için 5. ve 6. adımlarda adres biçimine bakılmaz; aday sayfanın
+**içeriği** puanlanır (`ebelediye_ayristir.portal_puani`) ve puanı yüksek olandan başlanarak hizmetler okunur:
+
+| İz | Puan |
+|---|---|
+| Sayfa başlığında (title/h1) "e-Belediye", "Online İşlemler", "e-Hizmetler", "Vatandaş Portalı"... | +3 |
+| Her temel hizmet türü: borç, beyan, tahakkuk, tahsilat, emlak, sicil, rayiç, ödeme, makbuz, vergi | +1 (en çok 4) |
+| Bilinen portal yazılımının izi (`SAGLAYICILAR`) | +2 |
+| T.C. kimlik no / vergi no ile giriş alanı | +1 |
+
+En az **4** puan gerekir (`PORTAL_ESIGI`). Belediyenin genel sitesinde de "Online Ödeme" linki olduğu için birkaç
+hizmet linki tek başına yetmez. Sitenin alan adı dışındaki adaylarda ayrıca sayfada belediyenin adı geçmelidir.
+
+crt.sh yanıtları `docs/veri/ebelediye/alt_alanlar.json` dosyasında 30 gün saklanır; bir taramada en fazla
+`--sertifika-sinir` (varsayılan 150) yeni alan adı sorgulanır, kalanlar sonraki günlere kalır. crt.sh'e yalnız
+belediyenin alan adı (ör. `nilufer.bel.tr`) gönderilir. Portalı bir kez bulunan belediye sonraki taramalarda
+doğrudan önceki adresten okunur; bu adımlara inmez.
 
 ### Adres doğrulama
 
@@ -71,6 +92,7 @@ yeni bir firma `SAGLAYICILAR` sözlüğüne eklenebilir.
 | `durum.json` | Portalı okunan belediyeler: portal adresi (`url`), bulunma yolu (`kaynak`), yazılım (`saglayici`), e-Devlet sayfası (`edevlet`), hizmetler |
 | `olaylar.json` | Değişiklikler (e-Devlet'tekiyle aynı biçim) |
 | `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi` |
+| `alt_alanlar.json` | crt.sh'ten öğrenilen alt alan adları (30 gün önbellek) |
 | `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
 
 ## Elle adres girme

@@ -581,7 +581,8 @@ function sayfaBelediyeler() {
 
 /* ---------- e-Belediye'ye özgü bölümler ---------- */
 const KAYNAK_YOLU = { elle: "elle girilen adres", onceki: "önceki taramada bulunan adres",
-  "e-devlet": "e-Devlet'teki e-Belediye yönlendirmesi", "web-sitesi": "belediyenin internet sitesindeki link", tahmin: "alan adı tahmini" };
+  "e-devlet": "e-Devlet'teki e-Belediye yönlendirmesi", "web-sitesi": "belediyenin internet sitesindeki link", tahmin: "alan adı tahmini",
+  sertifika: "sertifika kayıtlarındaki alt alan adı" };
 
 /* Belediye sayfasında portal adresi, yazılımı ve adresin nasıl bulunduğu (yalnız e-Belediye). */
 function portalBilgisi(b) {

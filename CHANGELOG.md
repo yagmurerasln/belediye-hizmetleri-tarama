@@ -33,6 +33,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   alt alan adı tahminine `e-islem.`, `eislem.`, `onlineislem.`, `e-hizmet.`, `ebys.` önekleri eklendi.
 - Hizmet adlarındaki "↗ (yeni sekmede açılır)" ve sondaki sayaç sayıları ("Nikâh Hizmetleri 2") temizleniyor.
 - Yıldırım, Nilüfer ve Bursa Yenişehir portalları `ebelediye_adresleri.json`'a eklendi.
+- Portal adresi her belediyede farklı olabildiği için portal artık içerikten tanınıyor (`portal_puani`): sitedeki
+  bütün alt alan adı linkleri, menü sayfaları ve sertifika kayıtlarındaki (crt.sh) alt alan adları adres biçimine
+  bakılmadan puanlanıyor. crt.sh yanıtları `docs/veri/ebelediye/alt_alanlar.json`'da 30 gün saklanıyor;
+  `--sertifika-sinir` ile bir taramadaki sorgu sayısı sınırlanıyor.
 - e-Belediye ayrıştırıcı sürümü 2: önceki (yanlış adresli) veri ilk taramada baştan kuruluyor, sahte değişiklik
   olayı üretilmiyor.
 

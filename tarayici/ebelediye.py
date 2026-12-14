@@ -8,7 +8,10 @@ Portal adresi şu sırayla aranır (ilk hizmet okunabilen kullanılır):
   2. önceki taramada bulunan adres
   3. e-Devlet'teki "e-Belediye" hizmet sayfasının yönlendirdiği adres
   4. belediyenin sitesindeki "e-Belediye" linki (site: elle girilen > e-Devlet'te yazan > <ad>.bel.tr tahmini)
-  5. ebelediye. / e-belediye. / e-islem. / online. ... + <alan> (ea.PORTAL_ONEKLERI; sayfada belediyenin adı geçmeli)
+  5. alt alan adı adayları: sitedeki alt alan adı linkleri ve yaygın önekler (ebelediye., e-islem., online. ...)
+  6. sertifika kayıtlarındaki (crt.sh) tüm alt alan adları
+  5 ve 6'da adres biçimine değil sayfanın içeriğine bakılır (ea.portal_puani): başlıkta "e-Belediye" ya da
+  "Online İşlemler", borç/beyan/tahakkuk gibi temel hizmetler, portal yazılımı izi, T.C. kimlik no ile giriş.
 
 Elle girilmeyen her adres doğrulanır: portala benzemeli, alan adı belediyenin olmalı, aynı adlı başka ilde belediye
 varsa il adı geçmeli. Aynı portal iki belediyede bulunursa hiçbirine yazılmaz.
@@ -90,9 +93,52 @@ class Getirici:
         await self.http.aclose()
 
 
-async def _portali_oku(g: Getirici, url: str) -> tuple[PortalSonucu, str]:
-    """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner."""
-    son_url, html = await g.getir(url)
+class AltAlanBulucu:
+    """Bir alan adının alt alan adlarını sertifika kayıtlarından (crt.sh, herkese açık Certificate Transparency
+    günlükleri) bulur. Portal adresi her belediyede farklı olduğu için ('e-islem.', 'vatandas.', 'ebelediyev2.')
+    önek tahmini yetmez; sertifika alınmış her alt alan adı burada görünür.
+
+    Yanıtlar önbellek dosyasında ÖNBELLEK_GUN gün tutulur; bir taramada en fazla `sinir` yeni sorgu yapılır
+    (crt.sh yavaştır ve yükü azaltmak gerekir). Sorgulanamayan alan adı sonraki taramada denenir."""
+
+    ONBELLEK_GUN = 30
+
+    def __init__(self, g: "Getirici", onbellek: dict, sinir: int, zaman: str):
+        self.g, self.onbellek, self.sinir, self.zaman = g, onbellek, sinir, zaman
+        self.sorgu_sayisi = 0
+        self.kilit = asyncio.Semaphore(2)
+
+    def _taze(self, alan: str) -> bool:
+        k = self.onbellek.get(alan)
+        if not k:
+            return False
+        try:
+            yas = datetime.fromisoformat(self.zaman) - datetime.fromisoformat(k["tarih"])
+        except (KeyError, ValueError):
+            return False
+        return yas.days < self.ONBELLEK_GUN
+
+    async def __call__(self, alan: str) -> list[str]:
+        if self._taze(alan):
+            return self.onbellek[alan]["alt_alanlar"]
+        if self.sorgu_sayisi >= self.sinir:
+            return []
+        self.sorgu_sayisi += 1
+        async with self.kilit:
+            try:
+                y = await self.g.http.get("https://crt.sh/", params={"q": f"%.{alan}", "output": "json"},
+                                          timeout=httpx.Timeout(60, connect=10))
+                y.raise_for_status()
+                hostlar = ea.crt_alt_alanlari(y.json(), alan)
+            except Exception:  # noqa: BLE001 - crt.sh sık sık yanıt vermez; bir sonraki taramada denenir
+                return []
+        self.onbellek[alan] = {"tarih": self.zaman, "alt_alanlar": hostlar}
+        return hostlar
+
+
+async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = None) -> tuple[PortalSonucu, str]:
+    """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner. onceden: zaten indirilmiş ana sayfa."""
+    son_url, html = onceden or await g.getir(url)
     bulunan = {h.anahtar: h for h in ea.hizmetler(html, son_url)}
     for alt in ea.alt_sayfalar(html, son_url):
         try:
@@ -149,13 +195,18 @@ def _elle_kayit(deger) -> dict:
     return {"portal": deger}
 
 
-async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: str | None) -> PortalSonucu:
+async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: str | None,
+                     alt_alan_bul: AltAlanBulucu | None = None) -> PortalSonucu:
     """Belediyenin portalını bulur, gerçekten bu belediyeye ait olduğunu doğrular ve hizmetlerini okur.
 
     Elle girilmeyen her aday adres için:
       - adres bir portala benzemeli (ayrı alan adı ya da '/e-belediye' gibi bir yol; haber sayfası değil),
       - alan adı belediyenin olmalı (sitesiyle aynı alan adı ya da alan adında belediyenin adı),
       - aynı adda başka ilde de belediye varsa (Kepez, Hacılar) portalda ya da sitede il adı geçmeli.
+
+    Portal adresi her belediyede farklı olabildiği için adres biçimine değil içeriğe de bakılır: sitedeki alt alan
+    adı linkleri, yaygın önekler ve sertifika kayıtlarındaki alt alan adları içerik puanına (ea.portal_puani) göre
+    sıralanıp denenir.
     """
     ad, il = kayit["ad"], kayit["il"]
     ayni_adli = _ayni_adli_var_mi(ad, il)
@@ -187,16 +238,18 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
                 site, site_sayfa, site_guvenilir = s[0], s, True
                 break
 
-    async def dene(url: str | None, kaynak: str, dogrula: bool = True) -> PortalSonucu | None:
+    async def dene(url: str | None, kaynak: str, dogrula: bool = True, sekil: bool = True,
+                   onceden: tuple[str, str] | None = None) -> PortalSonucu | None:
+        """sekil=False: adres biçimi denetlenmez (içerik puanıyla portal olduğu zaten anlaşılmış adaylar)."""
         nonlocal ilk_okunamayan
         if not url or url.rstrip("/") in denenen:
             return None
         denenen.add(url.rstrip("/"))
-        if dogrula and not ea.portal_adresi_mi(url):
+        if dogrula and sekil and not ea.portal_adresi_mi(url):
             reddedilen.append(f"{url}: portal adresine benzemiyor")
             return None
         try:
-            s, html = await _portali_oku(g, url)
+            s, html = await _portali_oku(g, url, onceden)
         except Exception as e:  # noqa: BLE001
             hatalar.append(str(e))
             return None
@@ -230,26 +283,63 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             if s := await dene(ea.portal_linki(yon[1], yon[0], her_dis_link=True), "e-devlet"):
                 return s
 
-    if site_sayfa and (s := await dene(ea.portal_linki(site_sayfa[1], site_sayfa[0]), "web-sitesi")):
-        return s
+    # Belediye sitesinin ana sayfası ve "Online İşlemler", "e-Hizmetler" gibi menü sayfaları.
+    site_sayfalari = [site_sayfa] if site_sayfa else []
+    if site_sayfa:
+        for u in ea.alt_sayfalar(site_sayfa[1], site_sayfa[0]):
+            if ea._host(u) == ea._host(site_sayfa[0]) and (p := await sayfa(u)):
+                site_sayfalari.append(p)
+    for son, html in site_sayfalari:
+        for link in ea.portal_linkleri(html, son)[:3]:
+            if s := await dene(link, "web-sitesi"):
+                return s
 
-    # Alt alan adı tahmini: ebelediye.<alan>, e-belediye.<alan>, online.<alan>. Sayfada belediyenin adı geçmeli.
-    tahmin_denenen: set[str] = set()
-    alanlar = ([ea.kayitli_alan(ea._host(site))] if site else []) + ea.alan_adi_tahminleri(slug, il, kayit.get("tur", ""))
+    site_alan = ea.kayitli_alan(ea._host(site)) if site and site_guvenilir else None
+
+    async def adaylari_dene(adaylar: dict[str, str]) -> PortalSonucu | None:
+        """Aday adresleri indirir, içerik puanına göre sıralar, en yüksek puanlılardan hizmetleri okur."""
+        adaylar = {u: k for u, k in adaylar.items() if u.rstrip("/") not in denenen}
+
+        async def indir(u: str):
+            try:
+                return await g.getir(u)
+            except Exception:  # noqa: BLE001 - olmayan alt alan adları beklenir, hata sayılmaz
+                return None
+        indirilen = await asyncio.gather(*(indir(u) for u in adaylar))
+        puanli = []
+        for kaynak, r in zip(adaylar.values(), indirilen, strict=True):
+            if not r:
+                continue
+            son, html = r
+            # Sitenin (doğrulanmış) alan adı dışındaki adaylarda sayfada belediyenin adı geçmeli.
+            kendi_alani = site_alan and ea.kayitli_alan(ea._host(son)) == site_alan
+            if not kendi_alani and not ea.belediye_sayfasi_mi(html, ad, il, ayni_adli, son):
+                continue
+            puan = ea.portal_puani(html, son)
+            if puan >= ea.PORTAL_ESIGI or (puan >= 3 and ea.js_ile_mi(html)):
+                puanli.append((-puan, len(puanli), son, kaynak, html))
+        for _, _, son, kaynak, html in sorted(puanli)[:4]:
+            if s := await dene(son, kaynak, sekil=False, onceden=(son, html)):
+                return s
+        return None
+
+    # Alt alan adı adayları: sitedeki linkler ve yaygın önekler (ebelediye., e-islem., online. ...).
+    adaylar: dict[str, str] = {}
+    if site_alan:
+        for son, html in site_sayfalari:
+            for u in ea.alt_alan_linkleri(html, son):
+                adaylar.setdefault(u, "web-sitesi")
+    alanlar = ([site_alan] if site_alan else []) + ea.alan_adi_tahminleri(slug, il, kayit.get("tur", ""))
     for alan in dict.fromkeys(alanlar):
         for onek in ea.PORTAL_ONEKLERI:
-            url = f"https://{onek}.{alan}"
-            if url in denenen or url in tahmin_denenen:
-                continue
-            tahmin_denenen.add(url)   # 'denenen'e eklenmez: aşağıdaki dene() aynı adresi okuyabilmeli
-            try:
-                son_url, html = await g.getir(url)
-            except Exception:  # noqa: BLE001
-                continue
-            if ea.belediye_sayfasi_mi(html, ad, il, ayni_adli and alan != (site and ea.kayitli_alan(ea._host(site))),
-                                      son_url) \
-                    and (s := await dene(son_url, "tahmin")):
-                return s
+            adaylar.setdefault(f"https://{onek}.{alan}/", "tahmin")
+    if s := await adaylari_dene(adaylar):
+        return s
+
+    # Son çare: sertifika kayıtlarındaki tüm alt alan adları (yalnız doğrulanmış site alan adı için).
+    if site_alan and alt_alan_bul:
+        if s := await adaylari_dene({f"https://{h}/": "sertifika" for h in await alt_alan_bul(site_alan)}):
+            return s
 
     if ilk_okunamayan:
         return ilk_okunamayan
@@ -303,13 +393,16 @@ def belediye_listesi(edevlet: dict, elle: dict) -> dict:
 
 
 async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: int,
-               zaman: str, transport=None, il_tamami: bool = True) -> tuple[fark.TaramaSonucu, list[dict]]:
+               zaman: str, transport=None, il_tamami: bool = True, alt_alan_onbellegi: dict | None = None,
+               sertifika_sinir: int = 0) -> tuple[fark.TaramaSonucu, list[dict]]:
+    """alt_alan_onbellegi: crt.sh yanıtları (yerinde güncellenir); sertifika_sinir: bu taramadaki yeni sorgu sınırı."""
     g = Getirici(es_zamanli, transport)
+    bulucu = AltAlanBulucu(g, alt_alan_onbellegi if alt_alan_onbellegi is not None else {}, sertifika_sinir, zaman)
     onceki = onceki_durum.get("belediyeler", {})
     try:
         async def bir(slug: str, kayit: dict):
             try:
-                p = await portal_bul(g, slug, kayit, elle, onceki.get(slug, {}).get("url"))
+                p = await portal_bul(g, slug, kayit, elle, onceki.get(slug, {}).get("url"), bulucu)
             except Exception as e:  # noqa: BLE001 - beklenmedik hata tek belediyeyi etkilemeli
                 p = PortalSonucu(neden=f"beklenmedik hata: {e}")
             return slug, kayit, p
@@ -396,6 +489,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--il", action="append", help="Sadece bu il(ler)i tara, örn. --il bursa")
     p.add_argument("--belediye", action="append", help="Sadece bu belediyeyi tara, örn. --belediye yildirim-belediyesi")
     p.add_argument("--es-zamanli", type=int, default=12, help="Aynı anda taranan belediye sayısı")
+    p.add_argument("--sertifika-sinir", type=int, default=150,
+                   help="Bu taramada crt.sh'ten sorgulanacak en fazla alan adı (0: sorgulama). Yanıtlar "
+                        "alt_alanlar.json'da 30 gün saklanır.")
     p.add_argument("--olay-dosyasi", type=Path, help="Bu taramada bulunan değişiklikleri bu dosyaya yaz")
     a = p.parse_args(argv)
 
@@ -421,8 +517,13 @@ def main(argv: list[str] | None = None) -> int:
 
     baslangic = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     print(f"{len(liste)} belediyenin e-Belediye portalı taranıyor…", file=sys.stderr)
+    onbellek_yolu = a.veri_dizini / "alt_alanlar.json"
+    alt_alanlar = _oku(onbellek_yolu, {})
     sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum, a.es_zamanli, baslangic,
-                                             il_tamami=not a.belediye))
+                                             il_tamami=not a.belediye, alt_alan_onbellegi=alt_alanlar,
+                                             sertifika_sinir=a.sertifika_sinir))
+    a.veri_dizini.mkdir(parents=True, exist_ok=True)
+    _yaz(onbellek_yolu, dict(sorted(alt_alanlar.items())))
 
     # Toplu erişim sorununda (ör. yurt dışı IP engeli, ağ kesintisi) veri bozulmasın.
     onceki_okunan = len(durum.get("belediyeler", {}))

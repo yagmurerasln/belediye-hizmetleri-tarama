@@ -348,7 +348,8 @@ def test_ayni_adli_ilcede_il_adi_aranir(monkeypatch):
 
 def test_ayni_portal_iki_belediyede_bulunursa_ikisine_de_yazilmaz(monkeypatch):
     monkeypatch.setattr(asyncio, "sleep", _hemen)
-    portal = "<p>Hacılar Belediyesi Kayseri Kırıkkale</p><a href='/borc'>Borç Sorgulama</a>"
+    portal = ("<title>Hacılar Belediyesi e-Belediye</title><p>Kayseri Kırıkkale</p>"
+              "<a href='/borc'>Borç Sorgulama</a>")
     belediyeler = {**_tek("kayseri-hacilar-belediyesi", "Kayseri Hacılar Belediyesi", "Kayseri"),
                    **_tek("kirikkale-hacilar-belediyesi", "Kırıkkale Hacılar Belediyesi", "Kırıkkale")}
     sayfalar = {"https://ebelediye.hacilar.bel.tr": portal}
@@ -383,7 +384,8 @@ def test_edevlet_giris_isterse_portal_alt_alan_adindan_bulunur(monkeypatch):
     monkeypatch.setattr(asyncio, "sleep", _hemen)
     giris = ("<html><body><h1>Kimlik Doğrulama</h1><p>e-Devlet Şifresi</p>"
              "<a href='https://www.yildirim.bel.tr/'>Yıldırım Belediyesi</a></body></html>")
-    portal = "<p>{} Belediyesi Bursa</p><a href='/borc'>Borç Sorgulama</a><a href='/beyan'>Emlak Beyanları</a>"
+    portal = ("<title>{} Belediyesi e-Belediye</title><p>Bursa</p><a href='/borc'>Borç Sorgulama</a>"
+              "<a href='/beyan'>Emlak Beyanları</a>")
     sayfalar = {
         "https://www.turkiye.gov.tr/nilufer-belediyesi-e-belediye": giris,
         "https://www.nilufer.bel.tr": "<h1>Nilüfer Belediyesi</h1><a href='/haberler'>Haberler</a>",
@@ -391,15 +393,16 @@ def test_edevlet_giris_isterse_portal_alt_alan_adindan_bulunur(monkeypatch):
         "https://www.bursa-yenisehir.bel.tr": "<h1>Yenişehir Belediyesi</h1>",
         "https://e-belediye.bursa-yenisehir.bel.tr": portal.format("Yenişehir"),
         # Mersin Yenişehir'in portalı: Bursa Yenişehir'e yazılmamalı (il adı geçmiyor).
-        "https://ebelediye.yenisehir.bel.tr": "<p>Yenişehir Belediyesi Mersin</p><a href='/borc'>Borç Sorgulama</a>",
+        "https://ebelediye.yenisehir.bel.tr": ("<title>Yenişehir Belediyesi e-Belediye</title><p>Mersin</p>"
+                                               "<a href='/borc'>Borç Sorgulama</a>"),
     }
     nilufer = {"ad": "Nilüfer Belediyesi", "il": "Bursa", "tur": "ilce", "hizmetler": {"e-belediye": {
         "baslik": "e-Belediye", "url": "https://www.turkiye.gov.tr/nilufer-belediyesi-e-belediye"}}}
     p = asyncio.run(_bul("nilufer-belediyesi", nilufer, sayfalar))
-    assert p.portal == "https://e-islem.nilufer.bel.tr" and p.kaynak == "tahmin" and len(p.hizmetler) == 2
+    assert p.portal.rstrip("/") == "https://e-islem.nilufer.bel.tr" and p.kaynak == "tahmin" and len(p.hizmetler) == 2
     yenisehir = {"ad": "Bursa Yenişehir Belediyesi", "il": "Bursa", "tur": "ilce", "hizmetler": {}}
     p = asyncio.run(_bul("bursa-yenisehir-belediyesi", yenisehir, sayfalar))
-    assert p.portal == "https://e-belediye.bursa-yenisehir.bel.tr" and p.hizmetler
+    assert p.portal.rstrip("/") == "https://e-belediye.bursa-yenisehir.bel.tr" and p.hizmetler
 
 
 def test_edevlet_girisi_mi():
@@ -410,3 +413,73 @@ def test_edevlet_girisi_mi():
 def test_baslik_ekleri_temizlenir():
     html = """<a href="/odeme">Online Ödeme ↗ (yeni sekmede açılır)</a><a href="/nikah">Nikâh Hizmetleri 2</a>"""
     assert [h.baslik for h in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")] == ["Nikâh Hizmetleri", "Online Ödeme"]
+
+
+# --- Adres biçimine değil içeriğe göre portal bulma ----------------------------------------------------------
+
+GENEL_SITE = """<title>Örnek Belediyesi</title><h1>Örnek Belediyesi</h1><a href="/haberler">Haberler</a>
+  <a href="/online-odeme">Online Ödeme</a><a href="/duyurular">Duyurular</a>"""
+ORNEK_PORTAL = """<title>Örnek Belediyesi Vatandaş Hizmetleri</title><form><label>T.C. Kimlik No</label></form>
+  <a href="/borc">Borç Sorgulama</a><a href="/beyan">Emlak Beyanı</a><a href="/tahakkuk">Tahakkuk Bilgileri</a>
+  <a href="/sicil">Sicil Sorgulama</a>"""
+
+
+def test_portal_puani():
+    assert ea.portal_puani(ORNEK_PORTAL) >= ea.PORTAL_ESIGI
+    assert ea.portal_puani(PORTAL) >= ea.PORTAL_ESIGI
+    # Belediyenin genel sitesinde de 'Online Ödeme' linki vardır; bu onu portal yapmaz.
+    assert ea.portal_puani(GENEL_SITE) < ea.PORTAL_ESIGI
+
+
+def test_crt_alt_alanlari():
+    kayitlar = [{"name_value": "ebelediyev2.ornek.bel.tr\nmail.ornek.bel.tr"}, {"name_value": "*.ornek.bel.tr"},
+                {"name_value": "kutuphane.ornek.bel.tr"}, {"name_value": "baska.bel.tr"}, {"name_value": "www.ornek.bel.tr"}]
+    assert ea.crt_alt_alanlari(kayitlar, "ornek.bel.tr") == ["ebelediyev2.ornek.bel.tr", "kutuphane.ornek.bel.tr"]
+
+
+def _crt_transport(sayfalar: dict[str, str], crt: dict[str, list]):
+    html = _transport(sayfalar)
+
+    def yanit(istek: httpx.Request):
+        if istek.url.host == "crt.sh":
+            alan = istek.url.params["q"].removeprefix("%.")
+            if alan in crt:
+                return httpx.Response(200, json=crt[alan])
+            return httpx.Response(502)
+        return html.handle_request(istek)
+    return httpx.MockTransport(yanit)
+
+
+def test_sitede_linki_olan_farkli_adli_portal_icerikten_taninir(monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    # Sitede 'e-Belediye' yazan link yok; yalnız bir 'Vatandaş' düğmesi var ve adresi hiçbir önek kalıbına uymuyor.
+    site = GENEL_SITE + "<a href='https://vatandas2.ornek.bel.tr/giris'>Vatandaş</a>"
+    sayfalar = {"https://www.ornek.bel.tr": site, "https://vatandas2.ornek.bel.tr/": ORNEK_PORTAL}
+    kayit = {"ad": "Örnek Belediyesi", "il": "Bursa", "tur": "belde", "hizmetler": {}}
+    p = asyncio.run(_bul("ornek-belediyesi", kayit, sayfalar))
+    assert p.portal == "https://vatandas2.ornek.bel.tr/" and p.kaynak == "web-sitesi" and len(p.hizmetler) == 4
+
+
+def test_sertifika_kayitlarindan_alt_alan_adi_bulunur(tmp_path, monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    sayfalar = {"https://www.ornek.bel.tr": GENEL_SITE, "https://ebelediyev2.ornek.bel.tr/": ORNEK_PORTAL,
+                "https://kutuphane.ornek.bel.tr/": "<title>Kütüphane</title><a href='/katalog'>Katalog</a>"}
+    crt = {"ornek.bel.tr": [{"name_value": "ebelediyev2.ornek.bel.tr"}, {"name_value": "kutuphane.ornek.bel.tr"}]}
+    belediyeler = {"ornek-belediyesi": {"ad": "Örnek Belediyesi", "il": "Bursa", "tur": "belde", "hizmetler": {}}}
+    zaman = "2026-01-01T00:00:00+00:00"
+
+    onbellek: dict = {}
+    sonuc, _ = asyncio.run(ebelediye.tara(belediyeler, {}, {}, 4, zaman, transport=_crt_transport(sayfalar, crt),
+                                          alt_alan_onbellegi=onbellek, sertifika_sinir=10))
+    b = sonuc.belediyeler[0]
+    assert b.url == "https://ebelediyev2.ornek.bel.tr/" and b.ek["kaynak"] == "sertifika"
+    assert onbellek["ornek.bel.tr"]["alt_alanlar"] == ["ebelediyev2.ornek.bel.tr", "kutuphane.ornek.bel.tr"]
+
+    # Önbellek tazeyken crt.sh'e gidilmez (crt.sh yanıt vermese de önbellekten bulunur).
+    sonuc, _ = asyncio.run(ebelediye.tara(belediyeler, {}, {}, 4, zaman, transport=_crt_transport(sayfalar, {}),
+                                          alt_alan_onbellegi=onbellek, sertifika_sinir=10))
+    assert sonuc.belediyeler[0].hizmetler
+    # Sınır 0 ve önbellek yoksa sorgu yapılmaz, portal bulunamaz.
+    sonuc, okunamayan = asyncio.run(ebelediye.tara(belediyeler, {}, {}, 4, zaman,
+                                                   transport=_crt_transport(sayfalar, crt), sertifika_sinir=0))
+    assert sonuc.belediyeler[0].hizmetler is None and okunamayan[0]["portal"] is None

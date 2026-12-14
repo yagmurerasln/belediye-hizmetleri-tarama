@@ -136,6 +136,12 @@ def _temiz_agac(html: str):
 
 
 def portal_linki(html: str, sayfa_url: str, *, her_dis_link: bool = False) -> str | None:
+    """portal_linkleri()'nin en iyi adayı."""
+    adaylar = portal_linkleri(html, sayfa_url, her_dis_link=her_dis_link)
+    return adaylar[0] if adaylar else None
+
+
+def portal_linkleri(html: str, sayfa_url: str, *, her_dis_link: bool = False) -> list[str]:
     """Bir sayfadaki e-Belediye portalı linki.
 
     Belediye sitesinin ana sayfasında 'e-Belediye' / 'Online İşlemler' linki aranır. her_dis_link=True ise
@@ -162,7 +168,7 @@ def portal_linki(html: str, sayfa_url: str, *, her_dis_link: bool = False) -> st
             puan += 1
         if puan:
             adaylar.append((-puan, sira, url))
-    return min(adaylar)[2] if adaylar else None
+    return list(dict.fromkeys(u for _, _, u in sorted(adaylar)))
 
 
 def alt_sayfalar(html: str, sayfa_url: str, sinir: int = 3) -> list[str]:
@@ -341,3 +347,77 @@ def il_adi_geciyor_mu(html: str, url: str, il: str) -> bool:
     if il_s.replace(" ", "") in _host(url).replace("-", ""):
         return True
     return f" {il_s} " in " " + sadelestir(_temiz_agac(html).text(separator=" ")) + " "
+
+
+# --- İçeriğe göre portal tanıma -------------------------------------------------------------------------------
+# Her belediyenin portal adresi farklıdır (ebelediye., e-islem., vatandas., ebelediyev2., başka bir alan adı...);
+# adres biçimine güvenmek yerine sayfanın içeriğine bakılır.
+
+_PORTAL_BASLIGI = re.compile(r"\be ?belediye\b|\belektronik belediye|online (islem|hizmet|odeme)|"
+                             r"\be ?(islem|hizmet)(ler|leri)?\b|vatandas (portal|islem|hizmet)|\bebelediye")
+# e-Belediye portallarının neredeyse hepsinde bulunan temel hizmetler (kelime başı).
+_TEMEL_HIZMET = ("borc", "beyan", "tahakkuk", "tahsilat", "emlak", "sicil", "rayic", "odeme", "makbuz", "vergi")
+_GIRIS_IZI = re.compile(r"\b(tc|t c) kimlik\b|\bkimlik no|\bvergi no|\bsicil no|\be devlet ile giris")
+PORTAL_ESIGI = 4
+
+
+def portal_puani(html: str, url: str = "") -> int:
+    """Sayfanın bir e-Belediye portalı olma puanı. PORTAL_ESIGI ve üstü portal sayılır.
+
+    +3 başlıkta (title/h1) 'e-Belediye', 'Online İşlemler', 'e-Hizmetler' gibi bir ad;
+    +1 her temel hizmet türü için (borç, beyan, tahakkuk, emlak, sicil... en fazla 4);
+    +2 bilinen portal yazılımının izi; +1 T.C. kimlik / vergi no ile giriş alanı.
+    Belediyenin genel sitesinde de 'Online Ödeme' linki olur; bu yüzden tek başına birkaç hizmet linki yetmez.
+    """
+    agac = _temiz_agac(html)
+    baslik = sadelestir(" ".join(n.text(separator=" ") for n in agac.css("title, h1")))
+    puan = 3 if _PORTAL_BASLIGI.search(baslik) else 0
+    kelimeler = {k for d in agac.css("a, button, [role=menuitem]") for k in sadelestir(_metin(d)).split()}
+    puan += min(4, sum(1 for t in _TEMEL_HIZMET if any(k.startswith(t) for k in kelimeler)))
+    if saglayici(html, url):
+        puan += 2
+    govde = agac.body.text(separator=" ") if agac.body else ""
+    if _GIRIS_IZI.search(sadelestir(govde)):
+        puan += 1
+    return puan
+
+
+def alt_alan_linkleri(html: str, sayfa_url: str) -> list[str]:
+    """Sayfadaki, aynı kurumun başka bir alt alan adına giden linklerin kök adresleri
+    ('www.x.bel.tr' sayfasında 'https://vatandas.x.bel.tr/...' -> 'https://vatandas.x.bel.tr/')."""
+    host = _host(sayfa_url)
+    alan = kayitli_alan(host)
+    sonuc: list[str] = []
+    for a in _temiz_agac(html).css("a[href]"):
+        parca = urlsplit(urljoin(sayfa_url, (a.attributes.get("href") or "").strip()))
+        h = (parca.hostname or "").lower()
+        if parca.scheme not in ("http", "https") or not h or h == host or kayitli_alan(h) != alan:
+            continue
+        if h.removeprefix("www.") == host.removeprefix("www.") or _ALTYAPI.match(h.split(".")[0]):
+            continue
+        kok = f"{parca.scheme}://{h}/"
+        if kok not in sonuc:
+            sonuc.append(kok)
+    return sonuc
+
+
+# Portal olamayacak altyapı alt alan adları (e-posta, DNS, panel, test...).
+_ALTYAPI = re.compile(r"^(www\d*|mail\d*|webmail|e?posta|smtp|imap|pop3?|mx\d*|ns\d*|dns\d*|ftp|sftp|cpanel|whm|"
+                      r"webdisk|autodiscover|autoconfig|vpn|sslvpn|remote|owa|exchange|lync|sip|cdn|static|img|"
+                      r"images?|media|test\d*|dev|staging|demo|localhost|cloud|yedek|backup)$")
+
+
+def crt_alt_alanlari(kayitlar: list[dict], alan: str, sinir: int = 15) -> list[str]:
+    """crt.sh sertifika kayıtlarından alan adının alt alan adları ('%.nilufer.bel.tr' sorgusunun JSON yanıtı).
+
+    Adı portala benzeyenler (ebelediye., e-islem.) önce gelir; altyapı adları (mail., ftp.) atılır."""
+    hostlar: set[str] = set()
+    for kayit in kayitlar:
+        for ad in str(kayit.get("name_value", "")).lower().split():
+            ad = ad.strip().removeprefix("*.")
+            if not ad.endswith("." + alan) or not re.fullmatch(r"[a-z0-9.-]+", ad):
+                continue
+            if _ALTYAPI.match(ad.split(".")[0]):
+                continue
+            hostlar.add(ad)
+    return sorted(hostlar, key=lambda h: (not ayri_portal_mi("https://" + h), h.count("."), h))[:sinir]
