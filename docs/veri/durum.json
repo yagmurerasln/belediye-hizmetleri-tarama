@@ -1,5 +1,5 @@
 {
- "son_tarama": "2026-12-14T11:39:26+00:00",
+ "son_tarama": "2026-12-14T12:56:24+00:00",
  "ayristirici_surumu": 2,
  "belediyeler": {
   "abana-belediyesi": {
@@ -6666,7 +6666,7 @@
    "tur": "buyuksehir",
    "url": "https://www.turkiye.gov.tr/bursa-buyuksehir-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "beyan-bilgileri-sorgulama": {
      "baslik": "Beyan Bilgileri Sorgulama",
@@ -6728,7 +6728,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/bursa-yenisehir-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -12850,7 +12850,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/gemlik-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -14139,7 +14139,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/gursu-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -14977,7 +14977,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/inegol-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -15023,6 +15023,12 @@
      "baslik": "Beyan Bilgileri Sorgulama (Tüzel Kişi)",
      "url": "https://www.turkiye.gov.tr/inegol-belediyesi-tuzel-beyan-sorgulama",
      "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+    },
+    "bilgi-edinme-basvurusu-ve-sorgulamasi": {
+     "ilk_goruldu": "2026-12-14T12:56:24+00:00",
+     "baslik": "Bilgi Edinme Başvurusu ve Sorgulaması",
+     "url": "https://www.cimer.gov.tr/?bim=CfDJ8CLd_u-3vtlEmchj_bWBwBdbch0IbMd_DB4PGQbIi1cLFiHvboRY8PYMgYkZ6pJDeph2cPs8MZMWPTIlZCOn-CfV-WHWlmHPMXfFSGCUwfMsFP8hK4SXo9g70H_a7MRWKffoV0zDcGuOoyhYITCyJJoB2m4b91KEeZT4ZWdpNydqdsIwuENyBA9_U8Yi1wCG5Q",
+     "grup": "kurum"
     },
     "bilgilendirilme-istegi": {
      "baslik": "Bilgilendirilme İsteği",
@@ -15670,7 +15676,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/iznik-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -16593,7 +16599,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/karacabey-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -17985,7 +17991,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/kestel-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -21137,7 +21143,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/mudanya-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -21346,7 +21352,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/mustafakemalpasa-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -21736,7 +21742,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/nilufer-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -22214,7 +22220,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/orhangazi-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -22371,7 +22377,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/osmangazi-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -29557,7 +29563,7 @@
    "tur": "ilce",
    "url": "https://www.turkiye.gov.tr/yildirim-belediyesi",
    "ilk_goruldu": "2026-10-12T10:30:31+00:00",
-   "son_basarili_tarama": "2026-12-14T11:39:26+00:00",
+   "son_basarili_tarama": "2026-12-14T12:56:24+00:00",
    "hizmetler": {
     "arsa-metrekare-birim-degeri-sorgulama": {
      "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
@@ -29664,6 +29670,11 @@
      "baslik": "Günlük Faaliyet Planı Sorgulama",
      "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-gunluk-faaliyet-sorgulama",
      "ilk_goruldu": "2026-11-30T12:26:54+00:00"
+    },
+    "ilan-ve-reklam-vergisi-bildirimi": {
+     "ilk_goruldu": "2026-12-14T12:56:24+00:00",
+     "baslik": "İlan ve Reklam Vergisi Bildirimi",
+     "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-ilan-reklam-vergisi-bildirimi"
     },
     "ilan-ve-reklam-vergisi-bildirimi-tuzel-kisi": {
      "baslik": "İlan ve Reklam Vergisi Bildirimi (Tüzel Kişi)",

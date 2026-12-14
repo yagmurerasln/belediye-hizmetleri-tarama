@@ -1,6 +1,29 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-14T12:56:24+00:00",
+  "onceki": "2026-12-14T11:39:26+00:00",
+  "belediye": "inegol-belediyesi",
+  "belediye_adi": "İnegöl Belediyesi",
+  "il": "Bursa",
+  "anahtar": "bilgi-edinme-basvurusu-ve-sorgulamasi",
+  "baslik": "Bilgi Edinme Başvurusu ve Sorgulaması",
+  "url": "https://www.cimer.gov.tr/?bim=CfDJ8CLd_u-3vtlEmchj_bWBwBdbch0IbMd_DB4PGQbIi1cLFiHvboRY8PYMgYkZ6pJDeph2cPs8MZMWPTIlZCOn-CfV-WHWlmHPMXfFSGCUwfMsFP8hK4SXo9g70H_a7MRWKffoV0zDcGuOoyhYITCyJJoB2m4b91KEeZT4ZWdpNydqdsIwuENyBA9_U8Yi1wCG5Q",
+  "grup": "kurum"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-14T12:56:24+00:00",
+  "onceki": "2026-12-14T11:39:26+00:00",
+  "belediye": "yildirim-belediyesi",
+  "belediye_adi": "Yıldırım Belediyesi",
+  "il": "Bursa",
+  "anahtar": "ilan-ve-reklam-vergisi-bildirimi",
+  "baslik": "İlan ve Reklam Vergisi Bildirimi",
+  "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-ilan-reklam-vergisi-bildirimi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-14T11:39:26+00:00",
   "onceki": "2026-12-13T23:56:24+00:00",
   "belediye": "yildirim-belediyesi",
