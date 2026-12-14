@@ -79,6 +79,14 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
    alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
+
+   **Hizmet listeleri (kutular):** Ayrı bir portalda aynı biçimde tekrarlanan, her biri tek link içeren en az 6
+   öğelik bir liste ya da ızgara bulunur ve öğelerinin en az yarısının adı hizmete benzerse, listenin **bütün**
+   linkleri hizmet sayılır: adı kelime listesinde olmayanlar ("Vefat Edenler", "Ücret Tarifesi") ve başka
+   sitelere gidenler ("Spor Salonu Rezervasyonu", CİMER) de. Sosyal medya, e-Devlet, "Haberler", "Online İşlemler"
+   gibi linkler yine alınmaz. En büyük listedeki bir hizmetin menüde başka adla duran tek kopyası (aynı adres)
+   ayrıca sayılmaz; ortak bir giriş sayfasına giden birden çok farklı hizmet ise ayrı ayrı sayılır.
+   Örnek: İnegöl'ün ana sayfasındaki 48 hizmetlik ızgaranın tamamı ve yan menüdeki diğer hizmetler alınır.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
 

@@ -46,6 +46,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   olayı üretilmiyor.
 
 ### Değişti
+- e-Belediye ayrıştırıcısı (sürüm 3) portaldaki hizmet listelerini/ızgaralarını tanıyor: listedeki tüm hizmetler
+  alınıyor, adı kelime listesinde olmasa da (ör. İnegöl'de 39 yerine ızgaradaki 48 hizmet ve menüdeki diğerleri).
+  "Eğitim Yardımı" gibi adlar artık "Yardım" sayfası sanılıp atılmıyor; simge yazıları ("chevron_right") ve sıra
+  numaraları hizmet adından temizleniyor. Sürüm değiştiği için bir sonraki e-Belediye taramasında veri yeni
+  kurallarla baştan kurulur (sahte "eklendi" bildirimi gitmez; e-Belediye değişiklik geçmişi sıfırlanır).
 - Hizmet sayısı e-Devlet'teki gibi hesaplanıyor: yukarıdaki iki başlığın altındaki hizmetler +1 eklemiyor, her
   başlık toplamda 1 sayılıyor (site, Excel çalışması, tarama özeti ve bildirimler).
 - Kuruma ait sitelerdeki hizmetler bir sonraki taramada "eklendi" olarak bildirilir; bu değişiklikler sitede ve

@@ -23,7 +23,7 @@ from .metin import bosluk_temizle, kucult, sadelestir
 _ASCII_HARF = str.maketrans("çğıöşüâîû", "cgiosuaiu")
 
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır (sahte "eklendi/kaldırıldı" olaylarını önler).
-AYRISTIRICI_SURUMU = 2
+AYRISTIRICI_SURUMU = 3  # 3: hizmet listesi/ızgarası tanınıyor (kutudaki tüm hizmetler alınıyor)
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -37,8 +37,8 @@ HIZMET_KOKLERI = (
 HIZMET_KELIMELERI = {"su", "ada", "plan", "adres", "hal", "pazar", "harita"}
 # Hizmet kelimesi içerse de hizmet olmayan (hesap, gizlilik, gezinme) linkler.
 HIZMET_DEGIL = (
-    "kisisel veri", "kvkk", "aydinlatma metni", "gizlilik", "cerez", "sifre", "giris yap", "uye ol", "uyelik",
-    "kayit ol", "oturum", "cikis", "iletisim", "hakkimizda", "yardim", "sikca sorulan", "kullanim kosul",
+    "kisisel veri", "kvkk", "aydinlatma metni", "gizlilik", "cerez", "sifre", "giris yap", "uye ol",
+    "kayit ol", "oturum", "cikis", "iletisim", "hakkimizda", "sikca sorulan", "kullanim kosul",
     "facebook", "twitter", "instagram", "youtube", "whatsapp", "linkedin", "mobil uygulama", "app store",
     "google play", "tumunu gor", "devamini oku", "detay",
 )
@@ -90,14 +90,38 @@ def _dis_site_mi(host: str) -> bool:
     return any(host == d or host.endswith("." + d) for d in DIS_SITE)
 
 
-def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
-    """Link metni bir hizmet adına benziyor mu? site_ici: portal belediye sitesinin bir sayfasında (daha sıkı)."""
+# Yalnız tam kelime olarak eşleşenler: 'Yardım' sayfası hizmet değildir, 'Eğitim Yardımı Başvurusu' hizmettir.
+HIZMET_DEGIL_KELIME = {"yardim"}
+# Hizmet listesinin içinde de olsa hizmet olmayan gezinme düğmeleri (tam metin).
+GEZINME = {
+    "ana sayfa", "anasayfa", "onceki", "sonraki", "menu", "tumu", "tamam", "reddet", "kabul et", "kapat", "ara",
+    "geri", "ileri", "en", "tr", "giris", "yukari cik", "icerige gec", "e devlet ile giris", "yeni kullanici", "uyelik",
+    # Kullanıcı hesabı ve site bölümleri (bazı portal yazılımlarının hesap menüsü hizmet listesine benzer)
+    "gonderilerim", "yeni mesaj", "guvenlik bilgisi", "kurumsal", "hosgeldiniz", "uye girisi", "uyelik ve sicil",
+    "uyelik bilgileri", "uyelik islemleri", "uyelik basvurusu", "foto galeri", "video galeri",
+    "haberler", "haber", "duyurular", "duyuru", "etkinlikler", "projeler", "tamamlanan projeler",
+    "devam eden projeler", "mevzuat", "galeri",
+}
+
+
+def _hizmet_olabilir(metin: str) -> bool:
+    """Uzunluk, haber izi ve gezinme/hesap linkleri bakımından hizmet adı olabilir mi (kelime şartı olmadan)?"""
     s = sadelestir(metin)
-    if not 3 <= len(s) <= 90 or len(s.split()) > EN_COK_KELIME or s.isdigit():
+    if not 3 <= len(s) <= 90 or len(s.split()) > EN_COK_KELIME or s.isdigit() or s in GEZINME:
+        return False
+    if s.endswith(" belediyesi"):  # belediyenin kendi sitesine giden logo/ad linki
         return False
     if _HABER_IZI.search(kucult(metin).translate(_ASCII_HARF)) or _HABER_IZI.search(s):
         return False
-    if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
+    return not (any(d in s for d in HIZMET_DEGIL) or HIZMET_DEGIL_KELIME & set(s.split()))
+
+
+def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
+    """Link metni bir hizmet adına benziyor mu? site_ici: portal belediye sitesinin bir sayfasında (daha sıkı)."""
+    if not _hizmet_olabilir(metin):
+        return False
+    s = sadelestir(metin)
+    if site_ici and any(d in s for d in SITE_ICI_DEGIL):
         return False
     kelimeler = s.split()
     return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
@@ -108,18 +132,22 @@ _BASLIK_OGESI = "h1, h2, h3, h4, h5, h6, strong, b, [class*=title], [class*=basl
 
 
 # Link metnine eklenen erişilebilirlik ve sayaç ekleri: 'Online Ödeme ↗ (yeni sekmede açılır)', 'Nikâh Hizmetleri 2'.
+# Baştaki ayraç ve sıra numarası ('| Bilgi Merkezi', '04 Bildirim Görüntüleme'; '2 Boyutlu Kent Rehberi' değil).
+_METIN_ONEKI = re.compile(r"^\s*([|•·»›\-–]+|0\d(?=\s+\D))\s*")
+# Simge yazı tipi adları ('shopping_cart Satınalmalar chevron_right').
+_SIMGE_ADI = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b")
 _METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3})\s*$", re.I)
 
 
 def _baslik_temizle(metin: str) -> str:
     onceki = None
     while metin and metin != onceki:
-        onceki, metin = metin, _METIN_EKI.sub("", metin).strip()
+        onceki, metin = metin, _METIN_ONEKI.sub("", _METIN_EKI.sub("", metin)).strip()
     return metin
 
 
 def _metin(dugum) -> str:
-    tum = bosluk_temizle(dugum.text(separator=" "))
+    tum = bosluk_temizle(_SIMGE_ADI.sub(" ", dugum.text(separator=" ")).replace("/sup2;", "²"))
     if len(tum.split()) > 4 and (b := dugum.css_first(_BASLIK_OGESI)) is not None:
         if baslik := bosluk_temizle(b.text(separator=" ")):
             return _baslik_temizle(baslik)
@@ -130,7 +158,8 @@ def _metin(dugum) -> str:
 
 def _temiz_agac(html: str):
     agac = HTMLParser(html)
-    for gereksiz in agac.css("script, style, noscript, template"):
+    # Simge yazı tipleri ('<span class="material-icons">chevron_right</span>') link metnine karışmasın.
+    for gereksiz in agac.css("script, style, noscript, template, [class*=material-icons], [class*=material-symbols]"):
         gereksiz.decompose()
     return agac
 
@@ -189,40 +218,118 @@ def alt_sayfalar(html: str, sayfa_url: str, sinir: int = 3) -> list[str]:
     return sonuc
 
 
+_LINK = "a, button, [role=menuitem]"
+# Hizmet listesi (kutu) sayılması için: en az bu kadar öğe, öğelerin en az bu oranı aynı biçimde ve hizmet adlı.
+KUTU_EN_AZ = 6
+KUTU_BICIM_ORANI = 0.8
+KUTU_HIZMET_ORANI = 0.5
+# Hizmet listesindeki linkler başka kurumların sitelerine de gidebilir (CİMER, kültür merkezi, spor kulübü);
+# yalnız sosyal medya, uygulama mağazası ve e-Devlet linkleri alınmaz.
+_KUTU_DIS_SITE = tuple(d for d in DIS_SITE if d not in ("cimer.gov.tr", "gib.gov.tr"))
+
+
+def hizmet_kutulari(agac, site_ici: bool = False) -> list[list]:
+    """Sayfadaki hizmet listeleri (ızgara, kart listesi, açılır menü): her biri öğelerinin linkleri, büyükten küçüğe.
+
+    Bir kutu, aynı biçimde (aynı etiket ve sınıf) tekrarlanan, her biri tek link (en fazla 2: kart başlığı ve
+    'Git' düğmesi) içeren en az KUTU_EN_AZ öğeden oluşur ve öğelerinin en az yarısının adı hizmete benzer
+    (borç, beyan, sorgulama...). Böyle bir kutudaki diğer linkler de ('Vefat Edenler', 'Ücret Tarifesi',
+    'Spor Salonu Rezervasyonu') hizmettir: kelime listesinde olmasalar da alınır.
+    """
+    kutular = []
+    for e in agac.css("div, ul, ol, section, nav, tbody, dl"):
+        ogeler = []
+        for c in e.iter(include_text=False):
+            linkler = [d for d in ([c] if c.tag in ("a", "button") else c.css(_LINK)) if _metin(d)]
+            if linkler:
+                ogeler.append((c, linkler))
+        if len(ogeler) < KUTU_EN_AZ or any(len(ln) > 2 for _, ln in ogeler):
+            continue
+        bicim: dict[tuple, int] = {}
+        for c, _ in ogeler:
+            k = (c.tag, c.attributes.get("class") or "")
+            bicim[k] = bicim.get(k, 0) + 1
+        if max(bicim.values()) < KUTU_BICIM_ORANI * len(ogeler):
+            continue
+        hizmet = sum(any(hizmet_metni_mi(_metin(d), site_ici) for d in ln) for _, ln in ogeler)
+        if hizmet < KUTU_HIZMET_ORANI * len(ogeler):
+            continue
+        kutular.append([ln[0] for _, ln in ogeler])
+    return sorted(kutular, key=len, reverse=True)
+
+
+def _adres_anahtari(url: str) -> str:
+    p = urlsplit(url)
+    return f"{(p.hostname or '').lower()}{p.path.rstrip('/').lower()}?{p.query.lower()}"
+
+
 def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
     """Portal sayfasındaki hizmetler. Linkler ve düğmeler okunur; metni hizmete benzemeyenler atılır.
 
-    Başka kurumlara (e-Devlet, sosyal medya) giden linkler alınmaz. Adresi olmayan düğmelerin ve aynı adrese giden
-    birden çok hizmetin adresi, adı değişen hizmetin yanlış tanınmaması için '#anahtar' ile ayrılır.
+    Hizmet listesi kutularındaki (hizmet_kutulari) linkler, adları kelime listesinde olmasa da alınır. En büyük
+    kutudaki bir hizmetle aynı adrese giden başka yerdeki kopyası ('Vefat Edenler' / 'Vefat Edenler Listesi') ayrı
+    hizmet sayılmaz. Başka kurumlara (e-Devlet, sosyal medya) giden linkler alınmaz. Adresi olmayan düğmelerin ve
+    aynı adrese giden birden çok hizmetin adresi, adı değişen hizmetin yanlış tanınmaması için '#anahtar' ile ayrılır.
 
     Portal ayrı bir alan adında değil de belediye sitesinin bir sayfasındaysa ('www.x.bel.tr/e-belediye') sitenin
     üst menüsü, alt bilgisi ve yan sütunu (haberler, duyurular, tüm site menüsü) okunmaz; yalnız sayfa gövdesi okunur.
     """
     alan = kayitli_alan(_host(sayfa_url))
+    sayfa = sayfa_url.split("#")[0]
     agac = _temiz_agac(html)
     site_ici = not ayri_portal_mi(sayfa_url)
     if site_ici:
         for gereksiz in agac.css("header, footer, nav, aside, [role=navigation], [role=banner], [role=contentinfo]"):
             gereksiz.decompose()
-    bulunan: dict[str, Hizmet] = {}
-    for dugum in agac.css("a, button, [role=menuitem]"):
-        metin = _metin(dugum)
-        if not hizmet_metni_mi(metin, site_ici):
-            continue
+    # Belediye sitesinin sayfalarındaki listeler çoğunlukla bölüm/kategori menüsüdür ('Fen İşleri', 'Kültür'):
+    # kutudaki linkleri kelime şartı olmadan almak yalnız ayrı e-Belediye portallarında yapılır.
+    kutular = [] if site_ici else hizmet_kutulari(agac)
+    kutuda = {d.mem_id for kutu in kutular for d in kutu}
+    ana_kutu = {d.mem_id for d in kutular[0]} if kutular else set()
+
+    def adres(dugum, genis: bool) -> str | None:
         href = (dugum.attributes.get("href") or "").strip()
-        if href and not href.startswith(("#", "javascript:")):
-            url = urljoin(sayfa_url, href)
-            parca = urlsplit(url)
-            if parca.scheme not in ("http", "https"):
-                continue
-            host = (parca.hostname or "").lower()
-            if _dis_site_mi(host) or (kayitli_alan(host) != alan and not host.endswith(".bel.tr")):
-                continue
-        else:
-            url = sayfa_url.split("#")[0]
-        anahtar = hizmet_anahtari(metin)
-        if anahtar and anahtar not in bulunan:
-            bulunan[anahtar] = Hizmet(anahtar, metin, url)
+        if not href or href.startswith(("#", "javascript:")):
+            return sayfa
+        url = urljoin(sayfa_url, href)
+        parca = urlsplit(url)
+        if parca.scheme not in ("http", "https"):
+            return None
+        host = (parca.hostname or "").lower()
+        if genis:
+            if any(host == d or host.endswith("." + d) for d in _KUTU_DIS_SITE):
+                return None
+        elif _dis_site_mi(host) or (kayitli_alan(host) != alan and not host.endswith(".bel.tr")):
+            return None
+        return url
+
+    adaylar = []
+    for sira, dugum in enumerate(agac.css(_LINK)):
+        metin = _metin(dugum)
+        k = dugum.mem_id in kutuda
+        # Kutudaki 'Online İşlemler', 'Tüm Hizmetler' gibi linkler hizmet değil, başka listelerin sayfasıdır.
+        if not (_hizmet_olabilir(metin) and not ALT_SAYFA.search(sadelestir(metin)) if k
+                else hizmet_metni_mi(metin, site_ici)):
+            continue
+        url = adres(dugum, k)
+        if url is not None and (anahtar := hizmet_anahtari(metin)):
+            adaylar.append((dugum.mem_id not in ana_kutu, sira, anahtar, metin, url))
+
+    # En büyük kutudaki bir hizmetin başka yerde (menüde) başka adla tek kopyası ayrı sayılmaz. Aynı adrese
+    # giden birden çok farklı hizmet (ortak bir giriş sayfasına giden başvurular) ise kopya değildir.
+    ana_adresler = {_adres_anahtari(a[4]) for a in adaylar if not a[0] and a[4] != sayfa}
+    disarida: dict[str, set[str]] = {}
+    for ana_disi, _, anahtar, _, url in adaylar:
+        if ana_disi:
+            disarida.setdefault(_adres_anahtari(url), set()).add(anahtar)
+    bulunan: dict[str, Hizmet] = {}
+    for ana_disi, _, anahtar, metin, url in sorted(adaylar):
+        if anahtar in bulunan:
+            continue
+        a = _adres_anahtari(url)
+        if ana_disi and url != sayfa and a in ana_adresler and len(disarida[a]) == 1:
+            continue
+        bulunan[anahtar] = Hizmet(anahtar, metin, url)
 
     adres_sayisi: dict[str, int] = {}
     for h in bulunan.values():
