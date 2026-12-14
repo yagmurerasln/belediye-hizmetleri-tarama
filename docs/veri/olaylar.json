@@ -1,6 +1,39 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-14T11:39:26+00:00",
+  "onceki": "2026-12-13T23:56:24+00:00",
+  "belediye": "yildirim-belediyesi",
+  "belediye_adi": "Yıldırım Belediyesi",
+  "il": "Bursa",
+  "anahtar": "ilan-ve-reklam-vergisi-bildirimi-tuzel-kisi",
+  "baslik": "İlan ve Reklam Vergisi Bildirimi (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/yildirim-belediyesi-ilan-ve-reklam-vergisi-bildirimi-tuzel-kisi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-14T11:39:26+00:00",
+  "onceki": "2026-12-13T23:56:24+00:00",
+  "belediye": "aybasti-belediyesi",
+  "belediye_adi": "Aybastı Belediyesi",
+  "il": "Ordu",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/aybasti-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-14T11:39:26+00:00",
+  "onceki": "2026-12-13T23:56:24+00:00",
+  "belediye": "aybasti-belediyesi",
+  "belediye_adi": "Aybastı Belediyesi",
+  "il": "Ordu",
+  "anahtar": "borc-islemleri-tuzel-kisi",
+  "baslik": "Borç İşlemleri (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/aybasti-belediyesi-tuzel-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-10T11:37:18+00:00",
   "onceki": "2026-12-09T23:34:12+00:00",
   "belediye": "duzce-belediyesi",
