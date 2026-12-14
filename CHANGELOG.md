@@ -46,11 +46,18 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   olayı üretilmiyor.
 
 ### Değişti
+- e-Belediye ayrıştırıcısı (sürüm 3) portaldaki hizmet listelerini/ızgaralarını tanıyor: listedeki tüm hizmetler
+  alınıyor, adı kelime listesinde olmasa da (ör. İnegöl'de 39 yerine ızgaradaki 48 hizmet ve menüdeki diğerleri).
+  "Eğitim Yardımı" gibi adlar artık "Yardım" sayfası sanılıp atılmıyor; simge yazıları ("chevron_right") ve sıra
+  numaraları hizmet adından temizleniyor. Sürüm değiştiği için bir sonraki e-Belediye taramasında veri yeni
+  kurallarla baştan kurulur (sahte "eklendi" bildirimi gitmez; e-Belediye değişiklik geçmişi sıfırlanır).
 - Hizmet sayısı e-Devlet'teki gibi hesaplanıyor: yukarıdaki iki başlığın altındaki hizmetler +1 eklemiyor, her
   başlık toplamda 1 sayılıyor (site, Excel çalışması, tarama özeti ve bildirimler).
-- Kuruma ait sitelerdeki hizmetler bir sonraki taramada "eklendi" olarak bildirilir; bu değişiklikler sitede ve
-  e-postada ayrı renkte gösterilir. Excel çalışmasında bu hizmetlere X konmaz, satır eklenmez, not ve kayıt düşülmez;
-  yalnız belediyenin hücresi yeşile boyanır.
+- Kuruma ait sitelerdeki hizmetler bir belediyede ilk okunduklarında zaten var olan hizmetler olarak sessizce
+  kaydedilir: sitede ayrı renkte görünür, "eklendi" bildirimi ve e-posta gitmez (belediye kaydına `kurum_okundu`
+  yazılır). Sonra eklenen ya da kaldırılan kuruma ait hizmetler bildirilir; bu değişiklikler sitede ve e-postada ayrı
+  renkte gösterilir. Aynı taramadaki diğer gerçek değişiklikler her zamanki gibi bildirilir. Excel çalışmasında bu
+  hizmetlere X konmaz, satır eklenmez, not ve kayıt düşülmez; yalnız belediyenin hücresi yeşile boyanır.
 - Excel çalışmasındaki hizmet sayıları her güncellemede yalnız değişiklik olan belediyeler için değil, tüm
   belediyeler için taramadaki duruma eşitleniyor. Çalışmadaki 89 sayı hücresi yeni kurala göre güncellendi.
 - e-Belediye taraması yalnız e-Devlet'teki belediyeleri değil, `ilceler.json`'daki tüm il ve ilçe belediyelerini

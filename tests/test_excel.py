@@ -201,6 +201,18 @@ def test_kuruma_ait_hizmete_x_verilmez_yalniz_renklendirilir(ortam):
     assert not [d for d in sonuc["degisiklikler"] if d.get("hizmet") in ("Bilgi Edinme Başvurusu ve Sorgulaması", "Kurum Hizmeti")]
 
 
+def test_olaysiz_kaydedilen_kuruma_ait_hizmetin_hucresi_de_boyanir(ortam):
+    dosya, durum, esleme = ortam
+    r = _satir(openpyxl.load_workbook(dosya)[ANA], "Bilgi Edinme Başvurusu ve Sorgulaması")
+    durum["yildirim-belediyesi"]["hizmetler"]["bilgi-edinme-basvurusu-ve-sorgulamasi"] = {
+        "baslik": "Bilgi Edinme Başvurusu ve Sorgulaması", "url": "https://www.cimer.gov.tr/", "grup": "kurum"}
+    sonuc = excel.guncelle(dosya, [], durum, esleme)
+    hucre = openpyxl.load_workbook(dosya)[ANA][f"J{r}"]
+    assert hucre.value is None and hucre.fill.fgColor.rgb.endswith(excel.KURUM_RENGI)
+    # Hücre için kayıt düşülmez (yalnız hizmet sayıları güncellenir)
+    assert all(d["hizmet"] == "" for d in sonuc["degisiklikler"])
+
+
 def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     dosya, durum, esleme = ortam
     bs0 = openpyxl.load_workbook(dosya)[BS]

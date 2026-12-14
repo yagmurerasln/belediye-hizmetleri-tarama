@@ -327,6 +327,7 @@ class Guncelleyici:
                     self._kaldir(s, o)
                 elif "eski_anahtar" in o:
                     self._ad_degistir(s, o, adi_degisen)
+        self._kurum_hucrelerini_boya()
         # Sayılar tüm belediyeler için taramadaki duruma eşitlenir (yalnız farklı olan hücreler yazılır): olay üretmeyen
         # değişiklikler de (örn. ayrıştırıcı sürümü değişince sessizce eklenen kuruma ait hizmetler) sayıya yansır.
         self._sayilari_guncelle(etkilenen | set(self.bel.durum))
@@ -338,6 +339,15 @@ class Guncelleyici:
         if not (hucre.fill.fill_type == "solid" and str(hucre.fill.fgColor.rgb).endswith(KURUM_RENGI)):
             hucre.fill = PatternFill("solid", fgColor=KURUM_RENGI)
             self.renklendi = True
+
+    def _kurum_hucrelerini_boya(self):
+        """Kuruma ait sitedeki hizmetlerin hücreleri durumdan boyanır: bu hizmetler ilk okunduklarında olay
+        üretmeden kaydedildiği için olaylara bakmak yetmez. X'e, nota ve kayıtlara dokunulmaz."""
+        for s in self.sayfalar:
+            for slug in s.sutunlar:
+                for anahtar, h in self.bel.durum.get(slug, {}).get("hizmetler", {}).items():
+                    if h.get("grup") == KURUM and (r := s.satir(anahtar)) is not None:
+                        self._renklendir(s, r, slug)
 
     def _ekle(self, s: MatrisSayfasi, o: dict):
         r = s.satir(o["anahtar"])

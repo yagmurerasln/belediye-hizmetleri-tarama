@@ -139,11 +139,23 @@ def test_hizmet_grubu_kaydedilir_ve_belediye_sayisi_gruplari_bir_sayar():
     assert [(o["tur"], o["hizmet_sayisi"]) for o in olaylar] == [("BELEDIYE_EKLENDI", 3)]
 
 
-def test_kuruma_ait_hizmet_eklendi_olarak_bildirilir_ve_grubu_yazilir():
+def test_onceden_okunmayan_kuruma_ait_hizmetler_sessizce_kaydedilir():
+    # Kuruma ait hizmetler okunmadan önce kaydedilmiş durum
     d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç")]}))
-    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("borc", "Borç"), ("cimer", "Bilgi Edinme", "kurum")]}))
-    assert [(o["tur"], o["anahtar"], o.get("grup")) for o in olaylar] == [("HIZMET_EKLENDI", "cimer", "kurum")]
-    assert d2["belediyeler"]["a"]["hizmetler"]["cimer"]["grup"] == "kurum"
+    assert fark.KURUM_OKUNDU not in d1["belediyeler"]["a"]
+    # İlk okunduklarında zaten var olan hizmetlerdir: renk için grubu yazılır ama "eklendi" bildirimi gitmez.
+    # Aynı taramadaki gerçek değişiklikler bildirilir.
+    d2, olaylar, _ = fark.uygula(d1, sonuc("t2", {"a": [("cimer", "Bilgi Edinme", "kurum"), ("nikah", "Nikah")]}),
+                                 kurum=True)
+    assert sorted((o["tur"], o["anahtar"]) for o in olaylar) == [("HIZMET_EKLENDI", "nikah"),
+                                                                ("HIZMET_KALDIRILDI", "borc")]
+    a = d2["belediyeler"]["a"]
+    assert a["hizmetler"]["cimer"]["grup"] == "kurum" and a[fark.KURUM_OKUNDU] is True
+    # Sonra gerçekten eklenen ya da kaldırılan kuruma ait hizmetler bildirilir.
+    d3, olaylar, _ = fark.uygula(d2, sonuc("t3", {"a": [("nikah", "Nikah"), ("kurs", "Kurs Başvurusu", "kurum")]}),
+                                 kurum=True)
+    assert sorted((o["tur"], o["anahtar"], o.get("grup")) for o in olaylar) == [
+        ("HIZMET_EKLENDI", "kurs", "kurum"), ("HIZMET_KALDIRILDI", "cimer", None)]
 
 
 def test_eklenen_kaldirilan_hizmetler_ve_yazim_farki():

@@ -34,6 +34,58 @@ EDEVLET_YONLENDIRME = """<html><body><a href="/belediyeler">Belediyeler</a>
 <a class="hizmete-git" href="https://online.nilufer.bel.tr/">Hizmete Git</a></body></html>"""
 
 
+IZGARA = """<html><body>
+<ul class="menu"><li><a href="/vefat/index">Vefat Edenler Listesi</a></li><li><a href="/yardim">Yardım</a></li></ul>
+<div class="hizmetler">
+  <div class="kutu"><a href="/borc">Borç Sorgulama</a></div>
+  <div class="kutu"><a href="/beyan">Emlak Beyanı Oluştur</a></div>
+  <div class="kutu"><a href="/rayic">Rayiç Sorgulama</a></div>
+  <div class="kutu"><a href="/askida-imar">Askıda İmar Planı Sorgulama</a></div>
+  <div class="kutu"><a href="/ruhsat">İşyeri Ruhsat Sorgulama</a></div>
+  <div class="kutu"><a href="/nikah">Nikah Başvurusu</a></div>
+  <div class="kutu"><a href="/egitim">Eğitim Yardımı Başvurusu</a></div>
+  <div class="kutu"><a href="/vefat/index/">Vefat Edenler</a></div>
+  <div class="kutu"><a href="/tarife">Ücret Tarifesi</a></div>
+  <div class="kutu"><a href="https://www.inegolbelediyespor.com/rezervasyon">Spor Salonu Rezervasyonu</a></div>
+  <div class="kutu"><a href="https://www.cimer.gov.tr/">Bilgi Edinme (CİMER)</a></div>
+  <div class="kutu"><a href="https://www.facebook.com/x">Facebook</a></div>
+  <div class="kutu"><a href="/haberler">Haberler</a></div>
+</div></body></html>"""
+
+
+def test_hizmet_kutusundaki_tum_hizmetler_alinir():
+    h = {x.baslik: x.url for x in ea.hizmetler(IZGARA, "https://ebelediye.inegol.bel.tr/")}
+    # Kutudaki linkler adları kelime listesinde olmasa da ve başka sitelere gitse de hizmettir; sosyal medya ve
+    # 'Haberler' değildir. Kutudaki 'Vefat Edenler'in menüdeki başka adlı kopyası ayrı sayılmaz.
+    assert set(h) == {"Askıda İmar Planı Sorgulama", "Bilgi Edinme (CİMER)", "Borç Sorgulama",
+                      "Eğitim Yardımı Başvurusu", "Emlak Beyanı Oluştur", "İşyeri Ruhsat Sorgulama",
+                      "Nikah Başvurusu", "Rayiç Sorgulama", "Spor Salonu Rezervasyonu", "Ücret Tarifesi",
+                      "Vefat Edenler"}
+
+
+def test_ayni_adrese_giden_farkli_hizmetler_kopya_sayilmaz():
+    html = IZGARA.replace('<li><a href="/yardim">Yardım</a></li>',
+                          '<li><a href="/giris">Ruhsat Başvurusu</a></li><li><a href="/giris">İmar Başvurusu</a></li>')
+    html = html.replace('<a href="/nikah">', '<a href="/giris">')
+    basliklar = {x.baslik for x in ea.hizmetler(html, "https://ebelediye.inegol.bel.tr/")}
+    assert {"Ruhsat Başvurusu", "İmar Başvurusu", "Nikah Başvurusu"} <= basliklar
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Yardım", False), ("Eğitim Yardımı Başvurusu", True), ("Spor Salonu Rezervasyonu", False),
+])
+def test_hizmet_metni(metin, beklenen):
+    assert ea.hizmet_metni_mi(metin) is beklenen
+
+
+def test_link_metni_simge_ve_sira_numarasi_temizlenir():
+    html = ('<a href="/a"><span class="material-icons">credit_card</span> Hızlı Ödeme '
+            '<span class="material-icons">chevron_right</span></a><a href="/b">04 Borç Sorgulama</a>'
+            '<a href="/c">2 Boyutlu Kent Rehberi</a>')
+    assert [x.baslik for x in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")] == [
+        "2 Boyutlu Kent Rehberi", "Borç Sorgulama", "Hızlı Ödeme"]
+
+
 def test_hizmetler_gezinme_linklerini_atar():
     h = ea.hizmetler(PORTAL, "https://ebelediye.yildirim.bel.tr/")
     assert [x.baslik for x in h] == ["Borç Sorgulama", "Emlak Beyan Bilgileri", "İmar Durumu",

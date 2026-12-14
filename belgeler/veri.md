@@ -34,6 +34,10 @@ olursa olsun toplamda **1** sayılır (12 hizmet + 3 kimlik doğrulama + 1 kurum
 hizmet sayıları bu kurala göre hesaplanır; sitede bu hizmetler ve değişiklikleri ayrı renkte gösterilir. Kuruma ait
 bir hizmet eklendiğinde olayına da `grup: "kurum"` yazılır.
 
+Kuruma ait hizmetler önceden hiç okunmuyordu. Bir belediyede ilk okunduklarında zaten var olan hizmetlerdir; olay
+üretilmeden kaydedilir (bildirim ve e-posta gitmez) ve belediye kaydına `"kurum_okundu": true` yazılır. Bu işareti
+taşıyan belediyelerde sonradan eklenen ya da kaldırılan kuruma ait hizmetler normal olarak bildirilir.
+
 ## Güvenlik önlemleri
 
 - Bir belediyenin sayfası okunamazsa ya da birden boş gelirse önceki durumu korunur ve hata olarak kaydedilir.
