@@ -291,7 +291,9 @@ def test_site_icindeki_portal_sayfasinda_menu_ve_alt_bilgi_okunmaz():
 def test_belediye_listesi_edevlette_olmayanlari_ekler():
     edevlet = {"bursa-yenisehir-belediyesi": {"ad": "Bursa Yenişehir Belediyesi", "il": "Bursa", "tur": "ilce",
                                               "hizmetler": {}},
-               "kirikkale-belediyesi": {"ad": "Kırıkkale Belediyesi", "il": "Kırıkkale", "tur": "il", "hizmetler": {}}}
+               "kirikkale-belediyesi": {"ad": "Kırıkkale Belediyesi", "il": "Kırıkkale", "tur": "il", "hizmetler": {}},
+               "karadeniz-eregli-belediyesi": {"ad": "Karadeniz Ereğli Belediyesi", "il": "Zonguldak", "tur": "ilce",
+                                               "hizmetler": {}}}
     elle = {"ornek-belde-belediyesi": {"ad": "Örnek Belde Belediyesi", "il": "Bursa", "portal": "https://x.bel.tr"},
             "yildirim-belediyesi": "https://ebelediye.yildirim.bel.tr/"}
     liste = ebelediye.belediye_listesi(edevlet, elle)
@@ -304,6 +306,7 @@ def test_belediye_listesi_edevlette_olmayanlari_ekler():
     assert liste["bursa-buyuksehir-belediyesi"]["tur"] == "buyuksehir"
     assert liste["osmangazi-belediyesi"]["tur"] == "ilce"
     assert liste["ornek-belde-belediyesi"]["tur"] == "belde"
+    assert not any(k["il"] == "Zonguldak" and k["ad"] == "Ereğli Belediyesi" for k in liste.values())
     assert 1000 <= len(liste) <= 1100
 
 

@@ -279,7 +279,9 @@ def belediye_listesi(edevlet: dict, elle: dict) -> dict:
             adaylar.append((f"{ilce} Belediyesi", turler.ILCE, slug.replace(" ", "-")))
         for ad, tur, slug in adaylar:
             slug = slug.replace(" ", "-")
-            if (il_s, ea.ad_cekirdegi(ad, il)) in bilinen or slug in liste:
+            c = ea.ad_cekirdegi(ad, il)
+            # e-Devlet bazı ilçeleri ön ekle yazar: 'Karadeniz Ereğli' = Zonguldak'ın Ereğli ilçesi.
+            if (il_s, c) in bilinen or slug in liste or any(i == il_s and b.endswith(" " + c) for i, b in bilinen):
                 continue
             liste[slug] = {"ad": ad, "il": il, "tur": tur, "hizmetler": {}}
     for slug, deger in elle.items():
