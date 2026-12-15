@@ -95,8 +95,8 @@ def _yapi(html: str) -> dict:
         if t and (d.tag, t) not in ogeler:
             ogeler.append((d.tag, t))
     return {"boyut": len(html), "baslik": (agac.css_first("title").text(strip=True) if agac.css_first("title") else ""),
-            "ogeler": [f"{e}:{t}" for e, t in ogeler[:60]],
-            "govde": re.sub(r"\s+", " ", agac.body.text(separator=" ", strip=True) if agac.body else "")[:1500]}
+            "ogeler": [f"{e}:{t}" for e, t in ogeler[:150]],
+            "govde": re.sub(r"\s+", " ", agac.body.text(separator=" ", strip=True) if agac.body else "")[:6000]}
 
 
 def main(argv: list[str] | None = None) -> int:
