@@ -83,7 +83,8 @@ async def _belediye_tara(ist: Istemci, slug: str, ad: str, il: str) -> fark.Bele
     ad = ad or ayristir.belediye_adi(html) or slug.replace("-", " ").title()
     web = ayristir.belediye_web_sitesi(html)
     return fark.BelediyeSonucu(slug, ad, il, turler.tur_belirle(il, ad), url,
-                               ayristir.hizmetler(html, slug), ek={"web": web} if web else {})
+                               # web her taramada yazılır: bulunamazsa eski (yanlış olabilecek) değer kalmasın.
+                               ayristir.hizmetler(html, slug), ek={"web": web})
 
 
 async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, bekleme: float,

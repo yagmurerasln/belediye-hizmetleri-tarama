@@ -141,7 +141,8 @@ def belediye_adi(html: str) -> str | None:
 
 
 # Belediyenin kendi sitesi sayılmayacak dış adresler (sosyal medya, başka kurumlar).
-_DIS_SITE_DEGIL = ("turkiye.gov.tr", "cimer.gov.tr", "facebook.com", "twitter.com", "x.com", "instagram.com",
+# detsis.gov.tr: e-Devlet belediye sayfasındaki kurum künyesi linki (sitesi olmayan belediyelerde tek dış link odur).
+_DIS_SITE_DEGIL = ("turkiye.gov.tr", "cimer.gov.tr", "detsis.gov.tr", "kep.tr", "facebook.com", "twitter.com", "x.com", "instagram.com",
                    "youtube.com", "linkedin.com", "google.com", "apple.com", "whatsapp.com")
 
 

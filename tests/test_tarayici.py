@@ -543,3 +543,10 @@ def test_grup_hizmet_blogunun_basligindan_okunur():
     gruplar = {h.baslik: h.grup for h in ayristir.hizmetler(html, "zeytinburnu-belediyesi")}
     assert gruplar == {"e-İmar": ayristir.KIMLIK, "İşyeri Ruhsatı Başvuru Sorgulama": ayristir.KIMLIK,
                        "Bilgi Edinme": ayristir.KURUM, "Borç İşlemleri": None, "e-Belediye": ayristir.KIMLIK}
+
+
+def test_belediye_web_sitesi_detsis_linkini_almaz():
+    """Sitesi olmayan belediyenin e-Devlet sayfasındaki tek dış link DETSIS künyesidir; site sayılmaz."""
+    assert ayristir.belediye_web_sitesi('<a href="https://detsis.gov.tr">https://detsis.gov.tr</a>') is None
+    html = '<a href="https://detsis.gov.tr/">DETSIS</a><a href="http://www.akyurt.bel.tr">http://www.akyurt.bel.tr</a>'
+    assert ayristir.belediye_web_sitesi(html) == "http://www.akyurt.bel.tr"
