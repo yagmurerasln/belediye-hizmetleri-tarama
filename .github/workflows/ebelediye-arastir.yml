@@ -1,0 +1,48 @@
+name: e-Belediye portal araştırması
+
+# Portalı bulunamayan belediyeler için ayrıntılı aday listesi çıkarır; veri değiştirmez, commit yapmaz.
+# Sonuç iş kaydında ("ARASTIR" satırları) ve indirilebilir dosyada (artifact) bulunur. Ayrıntılar: belgeler/ebelediye.md
+on:
+  # Yeni iş akışı varsayılan dalda olmadan elle başlatılamadığı için geliştirme dallarında push ile de çalışır.
+  push:
+    branches-ignore: ["main"]
+    paths: ["tarayici/ebelediye_arastir.py", ".github/workflows/ebelediye-arastir.yml"]
+  workflow_dispatch:
+    inputs:
+      il:
+        description: "Sadece bu il(ler) (boşlukla ayırın). Boş = tümü"
+        required: false
+        default: ""
+      neden:
+        description: "Yalnız okunamama nedeninde bu metin geçenler (örn. bulunamadı). Boş = tümü"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  arastir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Araştır
+        env:
+          IL: ${{ github.event.inputs.il }}
+          NEDEN: ${{ github.event.inputs.neden }}
+        run: |
+          ARG=""
+          for i in $IL; do ARG="$ARG --il $i"; done
+          python -m tarayici.ebelediye_arastir $ARG ${NEDEN:+--neden "$NEDEN"} --cikti "$RUNNER_TEMP/arastirma.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ebelediye-arastirma
+          path: ${{ runner.temp }}/arastirma.json
+          if-no-files-found: ignore

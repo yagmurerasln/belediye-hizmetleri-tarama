@@ -586,3 +586,60 @@ def test_sertifika_kayitlarindan_alt_alan_adi_bulunur(tmp_path, monkeypatch):
     sonuc, _ = asyncio.run(ebelediye.tara(belediyeler, {}, {}, 4, zaman, transport=_crt_transport(sayfalar, crt),
                                           sertifika_sinir=10, sertifika_sure=0))
     assert sonuc.belediyeler[0].hizmetler is None
+
+
+def test_site_ici_sayfa_yerine_ayri_portal_tercih_edilir():
+    # Sitedeki e-Belediye sayfası yalnız tanıtım/link sayfası; ayrı portal (ebelediye.) varsa o alınır.
+    site_ici = """<html><body><h1>Adıyaman Belediyesi e-Belediye</h1>
+    <a href="https://www.adiyaman.bel.tr/imar">İmar Durum Sorgulama</a>
+    <a href="https://www.adiyaman.bel.tr/su">Online Su Tahsilatı</a></body></html>"""
+    sayfalar = {"https://www.adiyaman.bel.tr/": SITE.replace("https://ebelediye.yildirim.bel.tr/", "/EBELEDIYE")
+                .replace("Yıldırım", "Adıyaman"),
+                "https://www.adiyaman.bel.tr/EBELEDIYE": site_ici,
+                "https://ebelediye.adiyaman.bel.tr/": PORTAL.replace("yildirim", "adiyaman").replace("Yıldırım", "Adıyaman")}
+    kayit = {"ad": "Adıyaman Belediyesi", "il": "Adıyaman", "tur": "il", "hizmetler": {},
+             "web": "https://www.adiyaman.bel.tr/"}
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar))
+    assert p.portal == "https://ebelediye.adiyaman.bel.tr/"
+    # Ayrı portal yoksa site içi sayfa kullanılır.
+    del sayfalar["https://ebelediye.adiyaman.bel.tr/"]
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar))
+    assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "web-sitesi"
+    # Önceki taramada bulunan adres yeniden araştırılmadan kullanılır.
+    sayfalar["https://ebelediye.adiyaman.bel.tr/"] = PORTAL.replace("yildirim", "adiyaman")
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://www.adiyaman.bel.tr/EBELEDIYE"))
+    assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "onceki"
+
+
+def test_sitenin_ana_sayfasi_portal_sayilmaz():
+    # ebelediye. alt alan adı sitenin ana sayfasına yönleniyor (Tekirdağ): ana sayfa portal değildir.
+    ana = """<html><head><title>Tekirdağ Büyükşehir Belediyesi e-Belediye</title></head><body>
+    <a href="/borc">Hızlı Borç Ödeme</a><a href="/beyan">Emlak Beyan</a><a href="/sicil">Sicil Sorgulama</a>
+    <a href="/tahsilat">Tahsilat</a> T.C. Kimlik No</body></html>"""
+    sayfalar = {"https://www.tekirdag.bel.tr/": ana}
+    g_sayfalar = dict(sayfalar)
+
+    def yanit(istek: httpx.Request):
+        if istek.url.host == "ebelediye.tekirdag.bel.tr":
+            return httpx.Response(302, headers={"location": "https://www.tekirdag.bel.tr/"})
+        return _transport(g_sayfalar).handle_request(istek)
+    kayit = {"ad": "Tekirdağ Büyükşehir Belediyesi", "il": "Tekirdağ", "tur": "buyuksehir", "hizmetler": {},
+             "web": "https://www.tekirdag.bel.tr/"}
+
+    async def bul():
+        g = ebelediye.Getirici(4, httpx.MockTransport(yanit))
+        try:
+            return await ebelediye.portal_bul(g, "tekirdag-buyuksehir-belediyesi", kayit, {}, None)
+        finally:
+            await g.kapat()
+    p = asyncio.run(bul())
+    assert not p.hizmetler
+
+
+def test_arastirma_adaylari():
+    from tarayici import ebelediye_arastir
+    html = """<a href="/haberler">Haberler</a><a href="https://tahsilat.x.bel.tr/">Hızlı Ödeme</a>
+    <a href="https://kent.x.bel.tr/">Kent</a><a href="/online-islemler">Online İşlemler</a>
+    <a href="https://www.facebook.com/x">Facebook</a>"""
+    a = ebelediye_arastir.adaylar(html, "https://www.x.bel.tr/", "x.bel.tr")
+    assert set(a) == {"https://tahsilat.x.bel.tr/", "https://kent.x.bel.tr/", "https://www.x.bel.tr/online-islemler"}

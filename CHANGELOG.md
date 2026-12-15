@@ -31,6 +31,13 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: sitenin içindeki e-Belediye tanıtım sayfası portal seçiliyordu ve ayrı portal hiç aranmıyordu; o
+  sayfadaki haber başlıkları ve müdürlük adları hizmet sayılıyordu (ör. Adıyaman: `adiyaman.bel.tr/EBELEDIYE`,
+  doğrusu `ebelediye.adiyaman.bel.tr`). Artık ayrı portal önceliklidir, site içi sayfa yalnız ayrı portal yoksa
+  kullanılır; sitenin ana sayfası portal sayılmaz (Tekirdağ, Datça, Diyadin). Denenen alt alan adlarına
+  `tahsilat.`, `e-tahsilat.`, `eodeme.`, `vatandas.`, `webportal.`, `ebld.`, `ebelediyem.` eklendi. Adıyaman portalı
+  `ebelediye_adresleri.json`'a eklendi. e-Belediye ayrıştırıcı sürümü 3: veri ilk taramada yeni kurallarla
+  baştan kuruluyor (olay üretilmez).
 - Hizmet sayısı e-Devlet'tekiyle aynı hesaplanıyor: Kimlik Doğrulama hizmetleri tek tek sayılıyor, Kuruma Ait
   İnternet Sitesi hizmetleri hiç sayılmıyor (önceki "başlık başına 1" kuralı yanlıştı; örn. Bağcılar sitede 43,
   e-Devlet'te 42 görünüyordu). Kural e-Devlet il sayfalarındaki sayılarla doğrulandı (İstanbul'da 42 belediyenin

@@ -78,6 +78,13 @@ su idaresinin sitesi, aynı adlı başka ildeki belediyenin portalı). Elle giri
 | Aynı adda başka ilde belediye varsa portalda/sitede il adı geçiyor mu? | Antalya Kepez → `kepez.bel.tr` (sitede "Antalya") | Çanakkale Kepez → `kepez.bel.tr` |
 | Aynı portal başka bir belediyede de bulundu mu? | — | iki Hacılar aynı adrese çıkarsa ikisine de yazılmaz |
 
+| Adres sitenin ana sayfası mı? (ör. `ebelediye.x.bel.tr` ana sayfaya yönleniyorsa) | — | `www.tekirdag.bel.tr` |
+
+**Ayrı portal önceliklidir.** Portallar çoğunlukla ayrı bir alt alan adındadır (`ebelediye.adiyaman.bel.tr`).
+Sitenin içindeki e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) genellikle portala link veren bir tanıtım
+sayfasıdır; hizmet yerine haber ve müdürlük adları okunur. Bu yüzden site içi sayfa yalnız ayrı portal bulunamazsa
+kullanılır. Bir kez bulunan adres sonraki taramalarda yeniden araştırılmaz.
+
 Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres biliniyorsa elle girilir.
 
 3. Portalın ana sayfasındaki ve en fazla 3 alt sayfasındaki ("Online İşlemler", "Tüm Hizmetler"...) linkler ve

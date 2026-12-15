@@ -23,7 +23,7 @@ from .metin import bosluk_temizle, kucult, sadelestir
 _ASCII_HARF = str.maketrans("çğıöşüâîû", "cgiosuaiu")
 
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır (sahte "eklendi/kaldırıldı" olaylarını önler).
-AYRISTIRICI_SURUMU = 2
+AYRISTIRICI_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -72,7 +72,9 @@ SAGLAYICILAR = {
 }
 
 # JavaScript ile çizilen (tek sayfa uygulaması) portalların izleri: bunlarda hizmet linkleri HTML'de yoktur.
-_SPA_IZI = re.compile(r'<div id="(root|app)">\s*</div>|ng-app|<app-root|__NEXT_DATA__|data-reactroot', re.I)
+# 'require.js': e-hizmet.<ad>.bel.tr portallarının (70'ten fazla belediye) hizmetleri bununla yüklenir.
+_SPA_IZI = re.compile(r'<div id="(root|app)">\s*</div>|ng-app|<app-root|__NEXT_DATA__|data-reactroot|'
+                      r'/require\.js|type="module"', re.I)
 
 
 def sunucu_adi(url: str) -> str:
@@ -278,11 +280,12 @@ def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
 
 # Portal adresi tahmin edilirken sitenin alan adının önüne eklenen alt alan adları (sırayla denenir).
 # Örnekler: ebelediye.yildirim.bel.tr, e-islem.nilufer.bel.tr, e-belediye.bursa-yenisehir.bel.tr
-PORTAL_ONEKLERI = ("ebelediye", "e-belediye", "e-islem", "eislem", "online", "onlineislem", "e-hizmet", "ebys")
+PORTAL_ONEKLERI = ("ebelediye", "e-belediye", "e-islem", "eislem", "online", "onlineislem", "e-hizmet", "ebys",
+                   "etahsilat", "e-tahsilat", "tahsilat", "eodeme", "vatandas", "webportal", "ebld", "ebelediyem")
 
 # Ayrı bir e-Belediye portalının alt alan adı ('ebelediye.x.bel.tr', 'online.x.bel.tr', 'e-belediye.x.bel.tr').
-_PORTAL_ALT_ALAN = re.compile(r"^(e-?belediye\w*|ebel|e-?islem\w*|online\w*|e-?hizmet\w*|ebys|e-?odeme|odeme|"
-                              r"hizliodeme|e-?portal|portal|vatandas\w*|webportal|kentrehberi)$")
+_PORTAL_ALT_ALAN = re.compile(r"^(e-?belediye\w*|ebel|ebld|e-?islem\w*|online\w*|e-?hizmet\w*|ebys|e-?odeme|odeme|"
+                              r"e-?tahsilat|tahsilat|hizliodeme|e-?portal|portal|vatandas\w*|webportal|kentrehberi)$")
 # Belediye sitesinin içindeki e-Belediye sayfası: yol parçalarından biri tam olarak bunlardan biri olmalı.
 # ('/e-belediye', '/online-islemler', '/e-hizmetler', '/ebelediye.php'). 'evlendirme-hizmetleri' gibi kelime içinde
 # geçen eşleşmeler sayılmaz.
