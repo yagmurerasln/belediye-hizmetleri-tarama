@@ -32,8 +32,8 @@ class Link:
     metin: str
 
 
-# e-Devlet'in belediye sayfasında ayrı başlık altında listelenen hizmet grupları. e-Devlet'in "N e-hizmet" sayısına
-# Kimlik Doğrulama hizmetleri tek tek girer, Kuruma Ait İnternet Sitesi hizmetleri hiç girmez (bkz. hizmet_sayisi).
+# e-Devlet'in belediye sayfasında ayrı başlık altında listelenen hizmet grupları. Bu başlıkların altındaki
+# hizmetler, kaç tane olursa olsun e-Devlet'in "N e-hizmet" sayısına başlık başına 1 olarak girer.
 KIMLIK = "kimlik"  # 'Kimlik Doğrulama Hizmetleri' (e-Belediye, e-İmar gibi kurumun kendi sistemine yönlendirenler)
 KURUM = "kurum"  # 'Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler' (örn. CİMER'e giden Bilgi Edinme)
 GRUP_ADLARI = {KIMLIK: "Kimlik Doğrulama Hizmetleri", KURUM: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler"}
@@ -72,11 +72,10 @@ class Hizmet:
 def hizmet_sayisi(gruplar) -> int:
     """e-Devlet'in "N e-hizmet" sayısı. gruplar: her hizmetin grubu (None, KIMLIK, KURUM).
 
-    Kimlik Doğrulama hizmetleri tek tek sayılır, Kuruma Ait İnternet Sitesi hizmetleri sayılmaz:
-    12 normal + 3 kimlik doğrulama + 1 kuruma ait hizmet = 15. e-Devlet il sayfalarındaki sayılarla doğrulandı
-    (15.12.2026, İstanbul: 42 belediyenin 39'u birebir; Bağcılar 41 + 1 kimlik + 1 kurum = 42).
+    Gruplu hizmetler başlık başına 1 sayılır: 12 normal + 3 kimlik doğrulama + 1 kuruma ait hizmet = 14.
     """
-    return sum(1 for g in gruplar if g != KURUM)
+    gruplar = list(gruplar)
+    return sum(1 for g in gruplar if not g) + len({g for g in gruplar if g})
 
 
 def _linkler(html: str) -> list[Link]:

@@ -24,8 +24,8 @@ Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değiş
 - Değişen her hücreye **tarihli not** eklenir. Tüm değişikliklerin listesi dosyanın sonundaki
   **"Otomatik Güncellemeler"** sayfasında tutulur.
 - Hizmet sayılarında **"Kimlik Doğrulama Hizmetleri"** ve **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan
-  Hizmetler"** (örn. CİMER'e giden Bilgi Edinme) e-Devlet'teki gibi sayılır: Kimlik Doğrulama hizmetleri tek tek,
-  Kuruma Ait hizmetler hiç sayılmaz ([ayrıntılar](veri.md#hizmet-grupları-ve-hizmet-sayısı)).
+  Hizmetler"** (örn. CİMER'e giden Bilgi Edinme) başlıklarının altındaki hizmetler tek tek sayılmaz; her başlık
+  toplamda 1 sayılır ([ayrıntılar](veri.md#hizmet-grupları-ve-hizmet-sayısı)).
 - **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler"** e-Devlet'in kendi hizmetleri olmadığı için X verilmez;
   belediyenin o hizmetin satırındaki hücresi yalnız **açık yeşile boyanır** (not, kayıt ve yeni satır eklenmez).
   Hizmet e-Devlet'ten kalkarsa renk de kaldırılır (not ve kayıt düşülür). Yalnız otomatik boyanan hücrelerin rengi

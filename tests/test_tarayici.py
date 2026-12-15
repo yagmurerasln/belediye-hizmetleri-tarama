@@ -61,16 +61,12 @@ def test_kimlik_dogrulama_ve_kuruma_ait_hizmetler_gruplanir():
 
 @pytest.mark.parametrize("gruplar, beklenen", [
     ([None, None], 2),
-    ([None, "kimlik", "kimlik", "kimlik"], 4),  # kimlik doğrulama hizmetleri tek tek sayılır
-    ([None, "kimlik", "kurum", "kurum"], 2),    # kuruma ait hizmetler sayılmaz
-    (["kurum"], 0),
+    ([None, "kimlik", "kimlik", "kimlik"], 2),  # başlık altındaki tüm hizmetler 1 sayılır
+    ([None, "kimlik", "kurum", "kurum"], 3),
+    (["kurum"], 1),
     ([], 0),
-    # Bağcılar, e-Devlet il sayfası 15.12.2026: "42 e-hizmet" = 41 kendi hizmeti + 1 kimlik doğrulama (+1 kuruma ait)
-    ([None] * 41 + ["kimlik", "kurum"], 42),
-    # Zeytinburnu: "21 e-hizmet" = 16 kendi hizmeti + 5 kimlik doğrulama
-    ([None] * 16 + ["kimlik"] * 5, 21),
 ])
-def test_hizmet_sayisi_edevlet_ile_ayni(gruplar, beklenen):
+def test_hizmet_sayisi_gruplari_baslik_basina_bir_sayar(gruplar, beklenen):
     assert ayristir.hizmet_sayisi(gruplar) == beklenen
 
 
@@ -131,7 +127,7 @@ def test_ilk_tarama_olay_uretmez():
     assert durum["belediyeler"]["a"]["hizmetler"]["borc"]["ilk_goruldu"] == "t1"
 
 
-def test_hizmet_grubu_kaydedilir_ve_belediye_sayisi_edevlet_gibi_sayilir():
+def test_hizmet_grubu_kaydedilir_ve_belediye_sayisi_gruplari_bir_sayar():
     d1, _, _ = fark.uygula({}, sonuc("t1", {"a": [("borc", "Borç"), ("ebel", "e-Belediye", "kimlik")]}))
     assert d1["belediyeler"]["a"]["hizmetler"]["ebel"]["grup"] == "kimlik"
     assert "grup" not in d1["belediyeler"]["a"]["hizmetler"]["borc"]

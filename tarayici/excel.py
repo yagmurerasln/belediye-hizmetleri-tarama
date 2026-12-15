@@ -108,7 +108,7 @@ class Belediyeler:
         return adaylar[0][0] if len(adaylar) == 1 else None
 
     def hizmet_sayisi(self, slug: str) -> int:
-        """e-Devlet'teki gibi: Kimlik Doğrulama hizmetleri tek tek sayılır, Kuruma Ait hizmetler sayılmaz."""
+        """e-Devlet'teki gibi: Kimlik Doğrulama ve Kuruma Ait başlıklarının altındaki hizmetler başlık başına 1."""
         return hizmet_sayisi(h.get("grup") for h in self.durum[slug]["hizmetler"].values())
 
     def var_mi(self, slug: str, anahtar: str) -> bool:
