@@ -27,6 +27,7 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Devlet: 33 belediyede internet sitesi olarak `detsis.gov.tr` kaydediliyordu (sayfadaki DETSIS künyesi linki).
 - e-Belediye: ayrıştırıcı sürümü değişince toplu erişim denetimi atlanıyor ve `durum.json` / `olaylar.json`
   tarama başlamadan siliniyordu; erişim sorunu olan bir günde veri sessizce küçülebilirdi. Denetim artık sürüm
   değişince de yapılıyor, eski dosyalar yalnız kayıt sırasında değiştiriliyor. Sürüm değişmişken `--il` /
