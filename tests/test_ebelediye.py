@@ -704,6 +704,9 @@ def test_sampas_menu_servisinden_okunur():
         {"sqId": 550, "parentId": 0, "menuAdi": "Sicil Arama Ekranı", "uyeTipi": 2, "aktifPasif": "A",
          "sayfaLink": "/sicil-arama"},
         {"sqId": 571, "parentId": 0, "menuAdi": "Eski Hizmet", "uyeTipi": 2, "aktifPasif": "P", "sayfaLink": "/x"},
+        # Üst menüsü (31: E-Abonelik İşlemleri) listede yok: bu belediyede açık değil, sayfada görünmez.
+        {"sqId": 39, "parentId": 31, "menuAdi": "Kaçak Su İhbar", "uyeTipi": 2, "aktifPasif": "A",
+         "sayfaLink": "/e-abonelik-islemleri/kacak-su-ihbar"},
     ]})
     sayfalar = {"https://ebelediye.selcuk.bel.tr/": sayfa, "https://ebelediye.selcuk.bel.tr/api/MenuListe": menu}
     kayit = {"ad": "Selçuk Belediyesi", "il": "İzmir", "tur": "ilce", "hizmetler": {}}

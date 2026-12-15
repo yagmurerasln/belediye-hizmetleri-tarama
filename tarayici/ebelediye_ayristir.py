@@ -246,12 +246,22 @@ _MENU_DEGIL = ("guvenlik metni", "kvkk", "aydinlatma", "gizlilik", "cerez")
 
 
 def menu_hizmetleri(veri, portal_url: str) -> list[Hizmet]:
-    """MENU_SERVISI yanıtındaki vatandaş hizmetleri (alt menüsü olmayan, yayında olan öğeler)."""
+    """MENU_SERVISI yanıtındaki vatandaş hizmetleri: sayfada görünen (üst menüleri de listede olan), yayında olan,
+    alt menüsü olmayan öğeler."""
     ogeler = veri.get("data") if isinstance(veri, dict) else veri
     if not isinstance(ogeler, list):
         return []
     ogeler = [o for o in ogeler if isinstance(o, dict) and o.get("menuAdi") and o.get("aktifPasif", "A") == "A"
               and o.get("uyeTipi", 2) == 2]
+    # Servis yazılımın bütün kataloğunu döndürür; belediyede açık olmayan bölümlerin öğeleri de gelir (ör. Efeler'de
+    # 'E-Abonelik İşlemleri' altındaki 'Kaçak Su İhbar'). Bu öğelerin üst menüsü listede yoktur: bir öğe ancak üst
+    # menü zincirinin tamamı listedeyse sayfada görünür.
+    kimlik = {o.get("sqId"): o for o in ogeler}
+
+    def gorunur(o, derinlik: int = 0) -> bool:
+        ust = o.get("parentId") or 0
+        return ust == 0 or (derinlik < 10 and ust in kimlik and gorunur(kimlik[ust], derinlik + 1))
+    ogeler = [o for o in ogeler if gorunur(o)]
     ust_menuler = {o.get("parentId") for o in ogeler}
     bulunan: dict[str, Hizmet] = {}
     for o in sorted(ogeler, key=lambda o: (o.get("parentId") or 0, o.get("menuSirasi") or 0)):
