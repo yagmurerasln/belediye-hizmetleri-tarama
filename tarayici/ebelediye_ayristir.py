@@ -72,7 +72,9 @@ SAGLAYICILAR = {
 }
 
 # JavaScript ile çizilen (tek sayfa uygulaması) portalların izleri: bunlarda hizmet linkleri HTML'de yoktur.
-_SPA_IZI = re.compile(r'<div id="(root|app)">\s*</div>|ng-app|<app-root|__NEXT_DATA__|data-reactroot', re.I)
+# 'require.js': e-hizmet.<ad>.bel.tr portallarının (70'ten fazla belediye) hizmetleri bununla yüklenir.
+_SPA_IZI = re.compile(r'<div id="(root|app)">\s*</div>|ng-app|<app-root|__NEXT_DATA__|data-reactroot|'
+                      r'/require\.js|type="module"', re.I)
 
 
 def sunucu_adi(url: str) -> str:
