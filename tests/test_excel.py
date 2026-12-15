@@ -136,7 +136,7 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
     assert _satir(iki, "Kreş Ön Başvurusu") == ikinci_son + 1
     assert iki.auto_filter.ref == filtre_once.replace(str(ikinci_son), str(ikinci_son + 1))
 
-    # Hizmet sayıları (Kimlik Doğrulama / Kuruma Ait başlıkları başlık başına 1)
+    # Hizmet sayıları (e-Devlet'teki gibi: kimlik doğrulama tek tek, kuruma ait hiç sayılmaz)
     n = excel.Belediyeler(durum).hizmet_sayisi
     assert ana[f"{yildirim}4"].value == n("yildirim-belediyesi")
     assert ana[f"{inegol}4"].value == n("inegol-belediyesi") < len(durum["inegol-belediyesi"]["hizmetler"])
@@ -169,15 +169,16 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
     assert diger == set()
 
 
-def test_hizmet_sayisi_gruplu_hizmetleri_baslik_basina_bir_sayar(ortam):
+def test_hizmet_sayisi_kuruma_ait_hizmetleri_saymaz(ortam):
     _, durum, _ = ortam
     durum["yildirim-belediyesi"]["hizmetler"] = {
         "borc": {"baslik": "Borç İşlemleri", "url": "#"},
         "e-belediye": {"baslik": "e-Belediye", "url": "#", "grup": "kimlik"},
         "e-imar": {"baslik": "e-İmar", "url": "#", "grup": "kimlik"},
         "bilgi-edinme": {"baslik": "Bilgi Edinme", "url": "#", "grup": "kurum"},
+        "kurs": {"baslik": "Kurs", "url": "#", "grup": "kurum"},
     }
-    assert excel.Belediyeler(durum).hizmet_sayisi("yildirim-belediyesi") == 3
+    assert excel.Belediyeler(durum).hizmet_sayisi("yildirim-belediyesi") == 3  # 1 + 2 kimlik, kurum sayılmaz
 
 
 def test_kuruma_ait_hizmete_x_verilmez_yalniz_renklendirilir(ortam):
