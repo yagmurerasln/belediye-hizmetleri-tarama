@@ -28,6 +28,9 @@ Taramada bir değişiklik bulunduğunda dosya otomatik güncellenir ve **değiş
   toplamda 1 sayılır ([ayrıntılar](veri.md#hizmet-grupları-ve-hizmet-sayısı)).
 - **"Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler"** e-Devlet'in kendi hizmetleri olmadığı için X verilmez;
   belediyenin o hizmetin satırındaki hücresi yalnız **açık yeşile boyanır** (not, kayıt ve yeni satır eklenmez).
+  Hizmet e-Devlet'ten kalkarsa renk de kaldırılır (not ve kayıt düşülür). Yalnız otomatik boyanan hücrelerin rengi
+  kaldırılır; bunlar gizli `_Kurum Hücreleri` sayfasında tutulur, aynı renkle elle boyanmış hücrelere dokunulmaz.
+  Belediyenin kendi hizmetiyken kuruma ait siteye taşınan hizmetin X'i eşitlemede kaldırılır, hücre boyanır.
 - **"EKLENECEK HİZMETLER"** bölümü ve "e-belediye" sayfaları hiç değiştirilmez. "Sorumlu Müdürlük" ve "MİS"
   sütunları da değiştirilmez; yeni eklenen satırlarda bu sütunlar boş kalır.
 - Excel'deki kısaltılmış hizmet adları (örn. "Emlak Ver. Bild. Sureti…") `excel/eslesme.json` ile e-Devlet'teki

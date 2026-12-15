@@ -54,7 +54,10 @@ En az **4** puan gerekir (`PORTAL_ESIGI`). Belediyenin genel sitesinde de "Onlin
 hizmet linki tek başına yetmez. Sitenin alan adı dışındaki adaylarda ayrıca sayfada belediyenin adı geçmelidir.
 
 crt.sh yanıtları `docs/veri/ebelediye/alt_alanlar.json` dosyasında 30 gün saklanır; bir taramada en fazla
-`--sertifika-sinir` (varsayılan 150) yeni alan adı sorgulanır, kalanlar sonraki günlere kalır. crt.sh'e yalnız
+`--sertifika-sinir` (varsayılan 40) yeni alan adı sorgulanır, kalanlar sonraki günlere kalır. crt.sh askıda
+kalırsa günlük iş süre sınırını aşmasın diye sorgular toplam `--sertifika-sure` dakikayla (varsayılan 15) sınırlıdır.
+Her taramanın özetinde (`taramalar.json` → `bulunma_yollari`) portalların hangi yoldan bulunduğu yazılır; sertifika
+kayıtları işe yaramıyorsa sınır düşürülebilir ya da `0` yapılabilir. crt.sh'e yalnız
 belediyenin alan adı (ör. `nilufer.bel.tr`) gönderilir. Portalı bir kez bulunan belediye sonraki taramalarda
 doğrudan önceki adresten okunur; bu adımlara inmez.
 
@@ -111,7 +114,8 @@ Otomatik bulunamayan ya da yanlış bulunan portal için `tarayici/ebelediye_adr
 - Metin değer: portal adresi; doğrulanmadan kullanılır.
 - `site`: belediyenin resmi sitesi `.bel.tr` değilse ya da tahmin yanlış siteye gidiyorsa. Portal bu siteden aranır.
 - `ad` + `il`: e-Devlet'te ve `ilceler.json`'da olmayan (belde) belediyeyi listeye ekler.
-- `null`: belediye taranmaz.
+- `null`: belediye taranmaz. Daha önce otomatik bulunmuş (yanlış) bir portal varsa bir sonraki taramada verisi de
+  silinir; bunun için "Belediye çıkarıldı" bildirimi gönderilmez.
 
 Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde görünür).
 
@@ -129,10 +133,14 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 ## Güvenlik önlemleri
 
 - Portal bulma/okuma kuralları değişince `AYRISTIRICI_SURUMU` artırılır; bir sonraki tarama eski portal
-  adreslerini ve hizmet listelerini taşımaz, veriyi baştan kurar (olay üretmez).
+  adreslerini ve hizmet listelerini taşımaz, veriyi baştan kurar (olay üretmez). Eski dosyalar ancak tarama bitip
+  aşağıdaki toplu erişim denetiminden geçince değiştirilir. Sürüm değişmişken `--il` / `--belediye` ile kısmi tarama
+  yapılmaz (diğer illerin verisi silinmesin diye); önce tam tarama gerekir.
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
-- Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez.
+- Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez. Bu
+  denetim ayrıştırıcı sürümü değiştiğinde de yapılır.
+- Aynı portal iki belediyede bulunursa ikisine de yazılmaz; önceki taramalardan kalan kayıtları da silinir.
 - `--belediye` ile yapılan kısmi taramada listede olmayan belediyeler silinmez.
 
 ## Zamanlama

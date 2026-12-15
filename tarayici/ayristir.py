@@ -37,9 +37,28 @@ class Link:
 KIMLIK = "kimlik"  # 'Kimlik Doğrulama Hizmetleri' (e-Belediye, e-İmar gibi kurumun kendi sistemine yönlendirenler)
 KURUM = "kurum"  # 'Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler' (örn. CİMER'e giden Bilgi Edinme)
 GRUP_ADLARI = {KIMLIK: "Kimlik Doğrulama Hizmetleri", KURUM: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler"}
-# Kimlik doğrulama hizmetlerinin adresi sayısal bir hizmet numarasıyla biter: 'e-imar-6403',
-# 'yildirim-belediyesi-e-belediye-8748'. Belediyenin kendi hizmetleri ise '-v2', '-sorgulama' gibi biter.
+# e-Devlet hizmetleri başlık bloklarında listeler: <li class="agencyServiceBlock"><h4 class="contentHeader">
+# Kimlik Doğrulama Hizmetleri</h4> ... <a class="integratedService"> (teşhis çıktısı, Zeytinburnu, 15.12.2026).
+# Grup öncelikle bu başlıktan okunur.
+_BASLIK_GRUPLARI = (("kimlik dogrulama", KIMLIK), ("kuruma ait", KURUM))
+# Başlık bulunamazsa yedek kural: kimlik doğrulama hizmetlerinin adresi sayısal bir hizmet numarasıyla biter
+# ('e-imar-6403', 'isyeri-ruhsati-basvuru-sorgulama-gercek-kisi-5409'). Belediyenin kendi hizmetleri ise '-v2',
+# '-sorgulama' gibi biter.
 _KIMLIK_YOLU = re.compile(r"-\d{4,}$")
+
+
+def _baslik_grubu(a) -> str | None:
+    """Linkin içinde bulunduğu hizmet bloğunun başlığı 'Kimlik Doğrulama' ya da 'Kuruma Ait' ise o grup."""
+    d = a.parent
+    for _ in range(8):
+        if d is None or d.tag in ("body", "html"):
+            return None
+        if "agencyServiceBlock" in (d.attributes.get("class") or "").split():
+            h = d.css_first("h4.contentHeader, .contentHeader, h4")
+            metin = sadelestir(h.text(separator=" ")) if h else ""
+            return next((g for anahtar, g in _BASLIK_GRUPLARI if anahtar in metin), None)
+        d = d.parent
+    return None
 
 
 @dataclass(frozen=True)
@@ -181,7 +200,7 @@ def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
             # sosyal medya) hizmet değildir.
             if not entegre or parca.scheme not in ("http", "https"):
                 continue
-            url, grup = href, KURUM
+            url, grup = href, _baslik_grubu(a) or KURUM
         else:
             if parca.query or not parca.path.strip("/"):
                 continue
@@ -189,7 +208,7 @@ def hizmetler(html: str, belediye_slug: str) -> list[Hizmet]:
             if not entegre and not yol.startswith(onek):
                 continue
             url = f"https://www.turkiye.gov.tr{yol}"
-            grup = KIMLIK if _KIMLIK_YOLU.search(yol) else None
+            grup = _baslik_grubu(a) or (KIMLIK if _KIMLIK_YOLU.search(yol) else None)
         baslik = bosluk_temizle(a.text(separator=" ")) or bosluk_temizle(a.attributes.get("title") or "")
         if not baslik:
             continue

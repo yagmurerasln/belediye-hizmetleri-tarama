@@ -526,3 +526,20 @@ def test_adres_sozlugu_il_ve_ilce_belediyelerini_ayirir():
         "Bilecik Belediyesi": "https://www.turkiye.gov.tr/bilecik-belediyesi?belediye=TumHizmetler"}
     assert s["Bursa"]["ilce_belediyeleri"] == {
         "Yıldırım Belediyesi": "https://www.turkiye.gov.tr/yildirim-belediyesi?belediye=TumHizmetler"}
+
+
+def test_grup_hizmet_blogunun_basligindan_okunur():
+    """e-Devlet'in gerçek yapısı (teşhis çıktısı, Zeytinburnu): başlık bloğundaki hizmetler adresinden bağımsız
+    olarak gruplanır; blok dışındaki linklerde adres kuralı geçerlidir."""
+    html = """<ul>
+      <li class="agencyServiceBlock"><h4 class="contentHeader d-inline-block">Kimlik Doğrulama Hizmetleri</h4>
+        <ul><li><a class="integratedService" href="zeytinburnu-belediyesi-eimar">e-İmar</a></li>
+            <li><a class="integratedService" href="isyeri-ruhsati-basvuru-sorgulama-gercek-kisi-5409">İşyeri Ruhsatı Başvuru Sorgulama</a></li></ul></li>
+      <li class="agencyServiceBlock"><h4 class="contentHeader">Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler</h4>
+        <ul><li><a class="integratedService" href="https://www.cimer.gov.tr/">Bilgi Edinme</a></li></ul></li>
+      <li class="agencyServiceBlock"><h4 class="contentHeader">Sicil, Ruhsat, Vergi ve Ödeme</h4>
+        <ul><li><a class="integratedService" href="zeytinburnu-belediyesi-borc-islemleri-v3">Borç İşlemleri</a></li></ul></li>
+    </ul><a class="integratedService" href="e-odeme-6514">e-Belediye</a>"""
+    gruplar = {h.baslik: h.grup for h in ayristir.hizmetler(html, "zeytinburnu-belediyesi")}
+    assert gruplar == {"e-İmar": ayristir.KIMLIK, "İşyeri Ruhsatı Başvuru Sorgulama": ayristir.KIMLIK,
+                       "Bilgi Edinme": ayristir.KURUM, "Borç İşlemleri": None, "e-Belediye": ayristir.KIMLIK}

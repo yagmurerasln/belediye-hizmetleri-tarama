@@ -25,6 +25,9 @@ class BelediyeSonucu:
     hizmetler: list[Hizmet] | None  # None: sayfa okunamadı
     hata: str | None = None
     ek: dict = field(default_factory=dict)  # kayda olduğu gibi yazılan ek alanlar (örn. web sitesi, portal yazılımı)
+    # True: önceki kayıt yanlış olduğu bilindiği için silinir (elle devre dışı bırakılan ya da iki belediyede
+    # birden bulunan portal). Okunamama gibi önceki durumu korumaz; olay ve hata üretmez.
+    kaldir: bool = False
 
 
 @dataclass
@@ -76,6 +79,10 @@ def uygula(durum: dict, sonuc: TaramaSonucu, surum: int = AYRISTIRICI_SURUMU) ->
         gorulen.add(b.slug)
         onceki_kayit = eski.get(b.slug)
         meta = {"slug": b.slug, "ad": b.ad, "il": b.il}
+
+        if b.kaldir:
+            yeni.pop(b.slug, None)
+            continue
 
         if b.hizmetler is None:
             hatalar.append({"belediye": b.slug, "hata": b.hata or "sayfa okunamadı"})

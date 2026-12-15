@@ -16,9 +16,11 @@ permissions:
   contents: write
   pages: write
 
-# e-Devlet taramasıyla aynı grup: iki iş aynı anda commit/push yapmasın.
+# e-Devlet taramasından ayrı grup. Aynı grupta GitHub yalnız bir bekleyen iş tutar ve yenisi gelince bekleyeni
+# iptal eder; uzun süren bir tarama diğerinin günlük işini düşürebiliyordu. İki iş farklı dizinlere yazar
+# (docs/veri/ ve docs/veri/ebelediye/); aynı anda push ederlerse "git pull --rebase" ile yeniden denenir.
 concurrency:
-  group: tarama
+  group: ebelediye
   cancel-in-progress: false
 
 jobs:

@@ -163,7 +163,8 @@ def test_ekleme_kaldirma_yeni_satir_ve_sayilar(ortam):
                 (ANA, f"{inegol}{vefat}"), (ANA, f"{yildirim}{nikah}")}
     assert degisen <= beklenen
     diger = {k for k in once if k[0] not in (ANA, IKI, "bölgeler yatay tablo", "bölgeler dikey tablo",
-                                                "il belediyeleri e devlet", excel.VURGU_SAYFASI)
+                                                "il belediyeleri e devlet", excel.VURGU_SAYFASI,
+                                                excel.KURUM_SAYFASI)
              and once[k] != sonra.get(k)}  # gizli vurgu sayfası her güncellemede yeniden yazılır
     assert diger == set()
 
@@ -200,6 +201,69 @@ def test_kuruma_ait_hizmete_x_verilmez_yalniz_renklendirilir(ortam):
     assert ana.max_row == satir_sayisi
     assert not [d for d in sonuc["degisiklikler"] if d.get("hizmet") in ("Bilgi Edinme Başvurusu ve Sorgulaması", "Kurum Hizmeti")]
 
+
+
+def _alttaki_dolgu(wb, sayfa: str, adres: str) -> str:
+    """Hücrenin vurgu altındaki rengi: vurgulanmışsa gizli vurgu sayfasında saklanan önceki dolgu."""
+    if excel.VURGU_SAYFASI in wb.sheetnames:
+        v = wb[excel.VURGU_SAYFASI]
+        for i in range(2, v.max_row + 1):
+            if (v.cell(i, 1).value, v.cell(i, 2).value) == (sayfa, adres):
+                d = v.cell(i, 3).fill
+                return str(d.fgColor.rgb) if d.fill_type == "solid" else ""
+    d = wb[sayfa][adres].fill
+    return str(d.fgColor.rgb) if d.fill_type == "solid" else ""
+
+
+def _kurum_hizmeti_boya(dosya, durum, esleme):
+    ana0 = openpyxl.load_workbook(dosya)[ANA]
+    r = _satir(ana0, "Bilgi Edinme Başvurusu ve Sorgulaması")
+    anahtar = "bilgi-edinme-basvurusu-ve-sorgulamasi"
+    durum["yildirim-belediyesi"]["hizmetler"][anahtar] = {
+        "baslik": "Bilgi Edinme Başvurusu ve Sorgulaması", "url": "https://www.cimer.gov.tr/", "grup": "kurum"}
+    excel.guncelle(dosya, [_olay("HIZMET_EKLENDI", "yildirim-belediyesi", anahtar,
+                                 "Bilgi Edinme Başvurusu ve Sorgulaması", grup="kurum")], durum, esleme)
+    assert openpyxl.load_workbook(dosya)[ANA][f"J{r}"].fill.fgColor.rgb.endswith(excel.KURUM_RENGI)
+    return r, anahtar
+
+
+def test_kuruma_ait_hizmet_kaldirilinca_rengi_de_kaldirilir(ortam):
+    dosya, durum, esleme = ortam
+    r, anahtar = _kurum_hizmeti_boya(dosya, durum, esleme)
+    del durum["yildirim-belediyesi"]["hizmetler"][anahtar]
+    sonuc = excel.guncelle(dosya, [_olay("HIZMET_KALDIRILDI", "yildirim-belediyesi", anahtar,
+                                         "Bilgi Edinme Başvurusu ve Sorgulaması")], durum, esleme)
+    wb = openpyxl.load_workbook(dosya)
+    assert [d["islem"] for d in sonuc["degisiklikler"] if d["hucre"] == f"J{r}"] == ["Kaldırıldı (kuruma ait site)"]
+    # Hücre bu güncellemede kırmızıyla vurgulanır; vurgu kalkınca altında kurum rengi kalmamalı.
+    assert wb[ANA][f"J{r}"].fill.fgColor.rgb.endswith(excel.VURGU_RENKLERI["kaldirildi"])
+    assert not _alttaki_dolgu(wb, ANA, f"J{r}").endswith(excel.KURUM_RENGI)
+    assert excel.KURUM_SAYFASI not in wb.sheetnames or not [
+        x for x in wb[excel.KURUM_SAYFASI].iter_rows(min_row=2, values_only=True) if x[1] == "yildirim-belediyesi"]
+
+
+def test_elle_ayni_renkle_boyanan_hucreye_dokunulmaz(ortam):
+    dosya, durum, esleme = ortam
+    wb = openpyxl.load_workbook(dosya)
+    r = _satir(wb[ANA], "Bilgi Edinme Başvurusu ve Sorgulaması")
+    wb[ANA][f"J{r}"].fill = openpyxl.styles.PatternFill("solid", fgColor=excel.KURUM_RENGI)
+    wb.save(dosya)
+    excel.guncelle(dosya, [], durum, esleme, esitle=True)
+    assert openpyxl.load_workbook(dosya)[ANA][f"J{r}"].fill.fgColor.rgb.endswith(excel.KURUM_RENGI)
+
+
+def test_kuruma_ait_siteye_tasinan_hizmetin_x_i_kaldirilir(ortam):
+    dosya, durum, esleme = ortam
+    wb = openpyxl.load_workbook(dosya)
+    r = _satir(wb[ANA], "Bilgi Edinme Başvurusu ve Sorgulaması")
+    wb[ANA][f"J{r}"].value = "X"
+    wb.save(dosya)
+    durum["yildirim-belediyesi"]["hizmetler"]["bilgi-edinme-basvurusu-ve-sorgulamasi"] = {
+        "baslik": "Bilgi Edinme Başvurusu ve Sorgulaması", "url": "https://www.cimer.gov.tr/", "grup": "kurum"}
+    excel.guncelle(dosya, [], durum, esleme, esitle=True)
+    wb = openpyxl.load_workbook(dosya)
+    assert wb[ANA][f"J{r}"].value is None
+    assert _alttaki_dolgu(wb, ANA, f"J{r}").endswith(excel.KURUM_RENGI)
 
 def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     dosya, durum, esleme = ortam

@@ -75,7 +75,7 @@ SAGLAYICILAR = {
 _SPA_IZI = re.compile(r'<div id="(root|app)">\s*</div>|ng-app|<app-root|__NEXT_DATA__|data-reactroot', re.I)
 
 
-def _host(url: str) -> str:
+def sunucu_adi(url: str) -> str:
     return (urlsplit(url).hostname or "").lower()
 
 
@@ -173,14 +173,14 @@ def portal_linkleri(html: str, sayfa_url: str, *, her_dis_link: bool = False) ->
 
 def alt_sayfalar(html: str, sayfa_url: str, sinir: int = 3) -> list[str]:
     """Portal içinde hizmet listesini taşıyabilecek alt sayfalar ('Online İşlemler', 'Tüm Hizmetler'...)."""
-    alan = kayitli_alan(_host(sayfa_url))
+    alan = kayitli_alan(sunucu_adi(sayfa_url))
     sonuc: list[str] = []
     for a in _temiz_agac(html).css("a[href]"):
         href = (a.attributes.get("href") or "").strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
         url = urljoin(sayfa_url, href).split("#")[0]
-        if kayitli_alan(_host(url)) != alan or url.rstrip("/") == sayfa_url.split("#")[0].rstrip("/"):
+        if kayitli_alan(sunucu_adi(url)) != alan or url.rstrip("/") == sayfa_url.split("#")[0].rstrip("/"):
             continue
         if ALT_SAYFA.search(sadelestir(_metin(a))) and url not in sonuc:
             sonuc.append(url)
@@ -198,7 +198,7 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
     Portal ayrı bir alan adında değil de belediye sitesinin bir sayfasındaysa ('www.x.bel.tr/e-belediye') sitenin
     üst menüsü, alt bilgisi ve yan sütunu (haberler, duyurular, tüm site menüsü) okunmaz; yalnız sayfa gövdesi okunur.
     """
-    alan = kayitli_alan(_host(sayfa_url))
+    alan = kayitli_alan(sunucu_adi(sayfa_url))
     agac = _temiz_agac(html)
     site_ici = not ayri_portal_mi(sayfa_url)
     if site_ici:
@@ -252,7 +252,7 @@ def belediye_sayfasi_mi(html: str, ad: str, il: str, il_de_aransin: bool, sayfa_
     if f" {cekirdek} " not in metin:
         return False
     return not il_de_aransin or f" {sadelestir(il)} " in metin or (
-        bool(sayfa_url) and sadelestir(il).replace(" ", "") in _host(sayfa_url).replace("-", ""))
+        bool(sayfa_url) and sadelestir(il).replace(" ", "") in sunucu_adi(sayfa_url).replace("-", ""))
 
 
 def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
@@ -292,7 +292,7 @@ _PORTAL_YOL = re.compile(r"^(e-?belediye\w*|online-?islem\w*|e-?islem\w*|e-?hizm
 
 def ayri_portal_mi(url: str) -> bool:
     """Adres ayrı bir portal alan adında mı ('ebelediye.x.bel.tr' evet, 'www.x.bel.tr/e-belediye' hayır)?"""
-    host = _host(url).removeprefix("www.")
+    host = sunucu_adi(url).removeprefix("www.")
     etiketler = host.split(".")
     alt = etiketler[: -len(kayitli_alan(host).split("."))]
     return any(_PORTAL_ALT_ALAN.match(e) for e in alt) or "ebelediye" in host.replace("-", "")
@@ -326,11 +326,11 @@ def alan_adi_belediyenin_mi(url: str, ad: str, il: str, site: str | None = None)
     ('kepez.bel.tr' ve 'muratpasa-bld.gov.tr' olabilir; 'aski.gov.tr', 'belediye.gov.tr' olamaz).
     Aynı adlı başka belediye olabileceği için bu tek başına yeterli değildir; çağıran sayfada il adını da arar.
     """
-    host = _host(url)
+    host = sunucu_adi(url)
     if not host or _dis_site_mi(host):
         return False
     alan = kayitli_alan(host)
-    if site and alan == kayitli_alan(_host(site)):
+    if site and alan == kayitli_alan(sunucu_adi(site)):
         return True
     etiket = alan.split(".")[0].replace("-", "")
     cekirdek = ad_cekirdegi(ad, il)
@@ -344,7 +344,7 @@ def alan_adi_belediyenin_mi(url: str, ad: str, il: str, site: str | None = None)
 def il_adi_geciyor_mu(html: str, url: str, il: str) -> bool:
     """Sayfada (ya da adreste) il adı geçiyor mu? Aynı adlı ilçeleri (Kepez, Hacılar, Yenişehir) ayırmak için."""
     il_s = sadelestir(il)
-    if il_s.replace(" ", "") in _host(url).replace("-", ""):
+    if il_s.replace(" ", "") in sunucu_adi(url).replace("-", ""):
         return True
     return f" {il_s} " in " " + sadelestir(_temiz_agac(html).text(separator=" ")) + " "
 
@@ -385,7 +385,7 @@ def portal_puani(html: str, url: str = "") -> int:
 def alt_alan_linkleri(html: str, sayfa_url: str) -> list[str]:
     """Sayfadaki, aynı kurumun başka bir alt alan adına giden linklerin kök adresleri
     ('www.x.bel.tr' sayfasında 'https://vatandas.x.bel.tr/...' -> 'https://vatandas.x.bel.tr/')."""
-    host = _host(sayfa_url)
+    host = sunucu_adi(sayfa_url)
     alan = kayitli_alan(host)
     sonuc: list[str] = []
     for a in _temiz_agac(html).css("a[href]"):

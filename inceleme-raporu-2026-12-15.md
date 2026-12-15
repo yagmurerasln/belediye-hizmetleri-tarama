@@ -15,11 +15,16 @@ httpx 0.28.1 → 0.29.0.
   bilerek seçilen davranış.
 - `gopro-algilama` deposunda 23 Ekim'den beri değişiklik yok; orada yalnız klasör iskeleti var, incelenecek kod yok.
 
+> **Düzeltme durumu (15.12.2026):** 7 bulgunun hepsi `claude/exciting-bardeen-j0fmtl` dalında düzeltildi ve
+> regresyon testleri eklendi (bkz. sondaki "Düzeltmeler" bölümü). **Bulgu 3'teki şüphe doğrulanmadı:** e-Devlet teşhis
+> çıktısına göre Zeytinburnu'nun 3 hizmeti gerçekten "Kimlik Doğrulama Hizmetleri" başlığı altında, mevcut
+> sınıflandırma doğru. Kural yine de başlık öncelikli olacak şekilde sağlamlaştırıldı.
+
 | # | Bulgu | Önem |
 |---|-------|------|
 | 1 | Ayrıştırıcı sürümü değişince toplu erişim hatası kontrolü devre dışı kalıyor | 7/10 |
 | 2 | Elle `null` verilen ya da iki belediyede çıkan portalın eski verisi silinmiyor | 6/10 |
-| 3 | "Kimlik Doğrulama" grubu başlıktan değil adres sonundaki sayıdan tahmin ediliyor | 5/10 |
+| 3 | "Kimlik Doğrulama" grubu başlıktan değil adres sonundaki sayıdan tahmin ediliyor (şüphe doğrulanmadı) | 5/10 → 2/10 |
 | 4 | İki tarama iş akışının aynı `concurrency` grubunda olması bekleyen işleri iptal ettirebilir | 4/10 |
 | 5 | Excel: kuruma ait hizmetin rengi hizmet kalkınca silinmiyor | 4/10 |
 | 6 | crt.sh sorguları sonuç vermiyor ama tarama süresini 120 dk sınırına yaklaştırabilir | 3/10 |
@@ -208,3 +213,19 @@ olarak bildirildi" notu eklenirse 14.12'deki 42 "kurum eklendi" olayının neden
   üretildi. Geçici test silindi, depoda değişiklik bırakılmadı.
 - Bulgu 3, 5 ve 6 `docs/veri/` altındaki güncel veri üzerinde sayım yapılarak, bulgu 4 ise iş akışı dosyaları ve
   Actions çalışma geçmişi (`gh api .../actions/runs`) ile kontrol edildi.
+
+---
+
+## Düzeltmeler (15.12.2026)
+
+| # | Ne yapıldı | Test |
+|---|------------|------|
+| 1 | `onceki_okunan` sürüm sıfırlamasından önce alınıyor. Eski dosyalar yalnız `kaydet(bastan=True)` içinde değiştiriliyor. Sürüm değişmişken `--il` / `--belediye` reddediliyor. | `test_toplu_erisim_sorununda_veri_degismez_surum_degisse_de`, `test_surum_degisince_kismi_tarama_yapilmaz` |
+| 2 | `BelediyeSonucu.kaldir` eklendi. `null` verilen ve iki belediyede çıkan portalların önceki kaydı olay üretmeden siliniyor. | `test_sonradan_elle_devre_disi_birakilan_portal_silinir`, `test_fark_kaldir_onceki_kaydi_olaysiz_siler` |
+| 3 | Teşhis iş akışıyla gerçek yapı alındı (`li.agencyServiceBlock > h4.contentHeader`). Grup önce başlıktan okunuyor, başlık yoksa adres kuralı kullanılıyor. Zeytinburnu örneklerinin doğru gruplandığı doğrulandı. | `test_grup_hizmet_blogunun_basligindan_okunur` |
+| 4 | `ebelediye.yml` artık ayrı `concurrency: ebelediye` grubunda. | (iş akışı ayarı) |
+| 5 | Otomatik boyanan kurum hücreleri gizli `_Kurum Hücreleri` sayfasında tutuluyor. Hizmet kalkınca renk kaldırılıyor (not ve kayıt düşülüyor). Elle boyanmış hücrelere dokunulmuyor. Kuruma taşınan hizmetin X'i siliniyor. Mevcut 14 boyalı hücre ilk açılışta kayda alınıyor. | `test_kuruma_ait_hizmet_kaldirilinca_rengi_de_kaldirilir`, `test_elle_ayni_renkle_boyanan_hucreye_dokunulmaz`, `test_kuruma_ait_siteye_tasinan_hizmetin_x_i_kaldirilir` |
+| 6 | `--sertifika-sinir` 150 → 40 oldu. `--sertifika-sure` (15 dk toplam bütçe) eklendi. Özette `bulunma_yollari` var. | `test_sertifika_kayitlarindan_alt_alan_adi_bulunur` (bütçe durumu eklendi) |
+| 7 | `_ozet_yazdir` → `ozet_yazdir`, `ea._host` → `ea.sunucu_adi` yapıldı. CHANGELOG'a sürüm notu eklendi. | `ruff`, tüm testler |
+
+Tüm test takımı geçiyor. Yeni testlerden 1. ve 2. bulgununkiler eski kodda başarısız oluyordu.

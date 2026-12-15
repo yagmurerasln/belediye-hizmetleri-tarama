@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from tarayici import ayristir, ebelediye
+from tarayici import ayristir, ebelediye, fark
 from tarayici import ebelediye_ayristir as ea
 
 PORTAL = """<html><head><title>Yıldırım Belediyesi e-Belediye</title></head><body>
@@ -378,6 +378,58 @@ def test_ayristirici_surumu_degisince_veri_bastan_kurulur(tmp_path, monkeypatch)
     assert json.loads((veri / "olaylar.json").read_text("utf-8")) == []
 
 
+
+def _sahte_okunmus(veri, surum, n=25):
+    """Önceki taramada n belediyenin portalı okunmuş gibi bir durum dosyası yazar."""
+    belediyeler = {f"sahte-{i}-belediyesi": {
+        "ad": f"Sahte {i} Belediyesi", "il": "Bursa", "tur": "ilce", "url": f"https://e.sahte{i}.bel.tr/",
+        "hizmetler": {"borc": {"baslik": "Borç", "url": "https://e.sahte.bel.tr/borc", "ilk_goruldu": "x"}}}
+        for i in range(n)}
+    veri.mkdir(exist_ok=True)
+    eski = {"son_tarama": "x", "ayristirici_surumu": surum, "belediyeler": belediyeler}
+    (veri / "durum.json").write_text(json.dumps(eski), "utf-8")
+    (veri / "olaylar.json").write_text(json.dumps([{"tur": "HIZMET_EKLENDI", "eski": True}]), "utf-8")
+    return eski
+
+
+@pytest.mark.parametrize("surum_farki", [0, 1])
+def test_toplu_erisim_sorununda_veri_degismez_surum_degisse_de(tmp_path, monkeypatch, surum_farki):
+    """25 portal okunmuşken bu kez 2 okunabildi: sürüm aynı da olsa farklı da olsa veri değiştirilmez ve
+    eski dosyalar silinmez (önceden sürüm değişince denetim atlanıyor, dosyalar taramadan önce siliniyordu)."""
+    veri = tmp_path / "veri"
+    eski = _sahte_okunmus(veri, ea.AYRISTIRICI_SURUMU - surum_farki)
+    assert _calistir(tmp_path, _sayfalar(), monkeypatch) == 1
+    assert json.loads((veri / "durum.json").read_text("utf-8")) == eski
+    assert json.loads((veri / "olaylar.json").read_text("utf-8")) == [{"tur": "HIZMET_EKLENDI", "eski": True}]
+
+
+def test_surum_degisince_kismi_tarama_yapilmaz(tmp_path, monkeypatch):
+    veri = tmp_path / "veri"
+    eski = _sahte_okunmus(veri, ea.AYRISTIRICI_SURUMU - 1, n=1)
+    assert _calistir(tmp_path, _sayfalar(), monkeypatch, "--il", "bursa") == 1
+    assert json.loads((veri / "durum.json").read_text("utf-8")) == eski
+
+
+def test_sonradan_elle_devre_disi_birakilan_portal_silinir(tmp_path, monkeypatch):
+    sayfalar = _sayfalar()
+    assert _calistir(tmp_path, sayfalar, monkeypatch) == 0
+    durum_yolu = tmp_path / "veri" / "durum.json"
+    assert "yildirim-belediyesi" in json.loads(durum_yolu.read_text("utf-8"))["belediyeler"]
+    (tmp_path / "elle.json").write_text(json.dumps({"yildirim-belediyesi": None}), "utf-8")
+    assert _calistir(tmp_path, sayfalar, monkeypatch) == 0
+    assert "yildirim-belediyesi" not in json.loads(durum_yolu.read_text("utf-8"))["belediyeler"]
+    # Yanlış portalın kaldırılması "belediye çıkarıldı" bildirimi üretmez.
+    assert json.loads((tmp_path / "veri" / "olaylar.json").read_text("utf-8")) == []
+
+
+def test_fark_kaldir_onceki_kaydi_olaysiz_siler():
+    durum = {"belediyeler": {"a-belediyesi": {"ad": "A", "il": "Bursa", "tur": "ilce", "url": "u",
+                                              "hizmetler": {"x": {"baslik": "X", "url": "u"}}}}}
+    sonuc = fark.TaramaSonucu("z", {"Bursa"}, [fark.BelediyeSonucu("a-belediyesi", "A", "Bursa", "ilce", "", None,
+                                                                   "elle devre dışı", kaldir=True)])
+    yeni, olaylar, hatalar = fark.uygula(durum, sonuc, 1)
+    assert yeni["belediyeler"] == {} and olaylar == [] and hatalar == []
+
 def test_edevlet_giris_isterse_portal_alt_alan_adindan_bulunur(monkeypatch):
     """e-Devlet'teki e-Belediye hizmeti kimlik doğrulama istiyor (giriş sayfasına düşüyor); portal adresi oradan
     okunamaz. Portal 'e-islem.<alan>' / 'e-belediye.<il-ilce>.bel.tr' tahminiyle bulunur."""
@@ -483,3 +535,7 @@ def test_sertifika_kayitlarindan_alt_alan_adi_bulunur(tmp_path, monkeypatch):
     sonuc, okunamayan = asyncio.run(ebelediye.tara(belediyeler, {}, {}, 4, zaman,
                                                    transport=_crt_transport(sayfalar, crt), sertifika_sinir=0))
     assert sonuc.belediyeler[0].hizmetler is None and okunamayan[0]["portal"] is None
+    # Süre bütçesi dolmuşsa (crt.sh askıda kalmış gibi) sorgu yapılmaz; tarama süre sınırını aşmaz.
+    sonuc, _ = asyncio.run(ebelediye.tara(belediyeler, {}, {}, 4, zaman, transport=_crt_transport(sayfalar, crt),
+                                          sertifika_sinir=10, sertifika_sure=0))
+    assert sonuc.belediyeler[0].hizmetler is None

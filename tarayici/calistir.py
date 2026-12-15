@@ -208,7 +208,7 @@ def adres_sozlugu(durum: dict) -> dict:
     return dict(sorted(sozluk.items(), key=lambda x: sadelestir(x[0])))
 
 
-def _ozet_yazdir(ozet: dict):
+def ozet_yazdir(ozet: dict):
     satirlar = [
         "## Tarama özeti", "",
         f"- İl: **{ozet['il_sayisi']}**, belediye: **{ozet['belediye_sayisi']}**, "
@@ -293,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     ozet = kaydet(a.veri_dizini, sonuc, haric, baslangic)
-    _ozet_yazdir(ozet)
+    ozet_yazdir(ozet)
     if a.olay_dosyasi:
         _yaz(a.olay_dosyasi, ozet["olaylar"])
     return 0

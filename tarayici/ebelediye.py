@@ -23,6 +23,8 @@ import argparse
 import asyncio
 import json
 import sys
+import time
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -33,7 +35,7 @@ import httpx
 
 from . import ebelediye_ayristir as ea
 from . import fark, turler
-from .calistir import KULLANICI_AJANI, _ozet_yazdir
+from .calistir import KULLANICI_AJANI, ozet_yazdir
 from .metin import sadelestir
 
 ELLE_ADRESLER = Path(__file__).parent / "ebelediye_adresleri.json"
@@ -48,6 +50,7 @@ class PortalSonucu:
     hizmetler: list = field(default_factory=list)
     saglayici: str | None = None
     neden: str | None = None           # hizmet okunamadıysa nedeni
+    kaldir: bool = False               # önceki kayıt da silinsin (elle devre dışı ya da iki belediyede bulundu)
 
 
 class Getirici:
@@ -99,14 +102,18 @@ class AltAlanBulucu:
     önek tahmini yetmez; sertifika alınmış her alt alan adı burada görünür.
 
     Yanıtlar önbellek dosyasında ÖNBELLEK_GUN gün tutulur; bir taramada en fazla `sinir` yeni sorgu yapılır
-    (crt.sh yavaştır ve yükü azaltmak gerekir). Sorgulanamayan alan adı sonraki taramada denenir."""
+    (crt.sh yavaştır ve yükü azaltmak gerekir). Sorgulanamayan alan adı sonraki taramada denenir.
+    crt.sh askıda kalırsa günlük tarama iş akışının süre sınırını aşmasın diye sorgular toplam `sure_butcesi`
+    saniyeyle sınırlıdır; bütçe dolunca yeni sorgu yapılmaz."""
 
     ONBELLEK_GUN = 30
+    SORGU_ZAMAN_ASIMI = 60
 
-    def __init__(self, g: "Getirici", onbellek: dict, sinir: int, zaman: str):
+    def __init__(self, g: "Getirici", onbellek: dict, sinir: int, zaman: str, sure_butcesi: float = 15 * 60):
         self.g, self.onbellek, self.sinir, self.zaman = g, onbellek, sinir, zaman
         self.sorgu_sayisi = 0
         self.kilit = asyncio.Semaphore(2)
+        self.bitis = time.monotonic() + sure_butcesi
 
     def _taze(self, alan: str) -> bool:
         k = self.onbellek.get(alan)
@@ -121,13 +128,16 @@ class AltAlanBulucu:
     async def __call__(self, alan: str) -> list[str]:
         if self._taze(alan):
             return self.onbellek[alan]["alt_alanlar"]
-        if self.sorgu_sayisi >= self.sinir:
+        if self.sorgu_sayisi >= self.sinir or time.monotonic() >= self.bitis:
             return []
         self.sorgu_sayisi += 1
         async with self.kilit:
+            kalan = self.bitis - time.monotonic()
+            if kalan < 5:
+                return []
             try:
                 y = await self.g.http.get("https://crt.sh/", params={"q": f"%.{alan}", "output": "json"},
-                                          timeout=httpx.Timeout(60, connect=10))
+                                          timeout=httpx.Timeout(min(self.SORGU_ZAMAN_ASIMI, kalan), connect=10))
                 y.raise_for_status()
                 hostlar = ea.crt_alt_alanlari(y.json(), alan)
             except Exception:  # noqa: BLE001 - crt.sh sık sık yanıt vermez; bir sonraki taramada denenir
@@ -217,7 +227,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     reddedilen: list[str] = []
 
     if "portal" in ek and not ek["portal"]:
-        return PortalSonucu(neden="elle devre dışı bırakıldı (ebelediye_adresleri.json)")
+        return PortalSonucu(neden="elle devre dışı bırakıldı (ebelediye_adresleri.json)", kaldir=True)
 
     async def sayfa(url: str) -> tuple[str, str] | None:
         try:
@@ -258,7 +268,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             if not ea.alan_adi_belediyenin_mi(s.portal, ad, il, site if site_guvenilir else None):
                 reddedilen.append(f"{s.portal}: alan adı bu belediyenin değil")
                 return None
-            ayni_alan = site_guvenilir and ea.kayitli_alan(ea._host(s.portal)) == ea.kayitli_alan(ea._host(site))
+            ayni_alan = site_guvenilir and ea.kayitli_alan(ea.sunucu_adi(s.portal)) == ea.kayitli_alan(ea.sunucu_adi(site))
             if ayni_adli and not ayni_alan and not ea.il_adi_geciyor_mu(html, s.portal, il):
                 reddedilen.append(f"{s.portal}: aynı adlı başka belediyenin portalı olabilir ({il} adı geçmiyor)")
                 return None
@@ -287,14 +297,14 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     site_sayfalari = [site_sayfa] if site_sayfa else []
     if site_sayfa:
         for u in ea.alt_sayfalar(site_sayfa[1], site_sayfa[0]):
-            if ea._host(u) == ea._host(site_sayfa[0]) and (p := await sayfa(u)):
+            if ea.sunucu_adi(u) == ea.sunucu_adi(site_sayfa[0]) and (p := await sayfa(u)):
                 site_sayfalari.append(p)
     for son, html in site_sayfalari:
         for link in ea.portal_linkleri(html, son)[:3]:
             if s := await dene(link, "web-sitesi"):
                 return s
 
-    site_alan = ea.kayitli_alan(ea._host(site)) if site and site_guvenilir else None
+    site_alan = ea.kayitli_alan(ea.sunucu_adi(site)) if site and site_guvenilir else None
 
     async def adaylari_dene(adaylar: dict[str, str]) -> PortalSonucu | None:
         """Aday adresleri indirir, içerik puanına göre sıralar, en yüksek puanlılardan hizmetleri okur."""
@@ -312,7 +322,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
                 continue
             son, html = r
             # Sitenin (doğrulanmış) alan adı dışındaki adaylarda sayfada belediyenin adı geçmeli.
-            kendi_alani = site_alan and ea.kayitli_alan(ea._host(son)) == site_alan
+            kendi_alani = site_alan and ea.kayitli_alan(ea.sunucu_adi(son)) == site_alan
             if not kendi_alani and not ea.belediye_sayfasi_mi(html, ad, il, ayni_adli, son):
                 continue
             puan = ea.portal_puani(html, son)
@@ -394,10 +404,12 @@ def belediye_listesi(edevlet: dict, elle: dict) -> dict:
 
 async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: int,
                zaman: str, transport=None, il_tamami: bool = True, alt_alan_onbellegi: dict | None = None,
-               sertifika_sinir: int = 0) -> tuple[fark.TaramaSonucu, list[dict]]:
-    """alt_alan_onbellegi: crt.sh yanıtları (yerinde güncellenir); sertifika_sinir: bu taramadaki yeni sorgu sınırı."""
+               sertifika_sinir: int = 0, sertifika_sure: float = 15 * 60) -> tuple[fark.TaramaSonucu, list[dict]]:
+    """alt_alan_onbellegi: crt.sh yanıtları (yerinde güncellenir); sertifika_sinir: bu taramadaki yeni sorgu sınırı;
+    sertifika_sure: crt.sh sorgularının toplam süre bütçesi (saniye)."""
     g = Getirici(es_zamanli, transport)
-    bulucu = AltAlanBulucu(g, alt_alan_onbellegi if alt_alan_onbellegi is not None else {}, sertifika_sinir, zaman)
+    bulucu = AltAlanBulucu(g, alt_alan_onbellegi if alt_alan_onbellegi is not None else {}, sertifika_sinir, zaman,
+                           sertifika_sure)
     onceki = onceki_durum.get("belediyeler", {})
     try:
         async def bir(slug: str, kayit: dict):
@@ -421,6 +433,7 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
         diger = [x for x in sahipler.get(_portal_anahtari(p.portal or ""), []) if x != slug] if p.hizmetler else []
         if diger and p.kaynak != "elle":
             p.hizmetler = []
+            p.kaldir = True
             p.neden = (f"aynı portal başka belediyede de bulundu ({', '.join(diger)}); hangisinin olduğu "
                        "ebelediye_adresleri.json'a elle yazılmalı")
 
@@ -433,7 +446,9 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
                                                      ek={a: d for a, d in ek.items() if d}))
         else:
             # Okunamayan belediye: daha önce okunduysa fark.uygula önceki durumu korur ve hata yazar.
-            bel_sonuclari.append(fark.BelediyeSonucu(slug, k["ad"], k["il"], tur, p.portal or "", None, p.neden))
+            # Elle devre dışı bırakılan ya da iki belediyede bulunan portalın önceki kaydı da silinir.
+            bel_sonuclari.append(fark.BelediyeSonucu(slug, k["ad"], k["il"], tur, p.portal or "", None, p.neden,
+                                                     kaldir=p.kaldir))
             okunamayanlar.append({"belediye": slug, "ad": k["ad"], "il": k["il"], "tur": tur,
                                   "portal": p.portal, "saglayici": p.saglayici, "neden": p.neden})
     # Yalnız birkaç belediye tarandıysa listede olmayanlar "çıkarıldı" sayılmasın.
@@ -449,15 +464,18 @@ def _yaz(yol: Path, veri):
     yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", "utf-8")
 
 
-def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict], baslangic: str) -> dict:
+def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict], baslangic: str,
+           bastan: bool = False) -> dict:
+    """bastan: ayrıştırıcı sürümü değişti; önceki durum ve olaylar taşınmaz, veri ilk tarama gibi baştan kurulur.
+    Eski dosyalar ancak burada, tarama başarıyla bitip güvenlik denetiminden geçtikten sonra değiştirilir."""
     veri_dizini.mkdir(parents=True, exist_ok=True)
-    durum = _oku(veri_dizini / "durum.json", {})
+    durum = {} if bastan else _oku(veri_dizini / "durum.json", {})
     ilk = not durum.get("belediyeler")
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc, ea.AYRISTIRICI_SURUMU)
     # Portalı hiç bulunamayan belediye her taramada "okunamadı" sayılmasın: hata yalnız daha önce okunmuş
     # (durumu korunan) belediyeler içindir. Diğerleri okunamayanlar.json'da listelenir.
     hatalar = [h for h in hatalar if h["belediye"] in yeni_durum["belediyeler"]]
-    tum_olaylar = olaylar + _oku(veri_dizini / "olaylar.json", [])
+    tum_olaylar = olaylar + ([] if bastan else _oku(veri_dizini / "olaylar.json", []))
     ozet = {
         "baslangic": baslangic,
         "bitis": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -471,6 +489,8 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
         "taranan_belediye_sayisi": len(sonuc.belediyeler),
         "portalsiz_sayisi": sum(1 for o in okunamayanlar if not o["portal"]),
         "okunamayan_portal_sayisi": sum(1 for o in okunamayanlar if o["portal"]),
+        # Bu taramada portalların nasıl bulunduğu (ör. sertifika kayıtları işe yarıyor mu?)
+        "bulunma_yollari": dict(Counter(b.ek.get("kaynak") for b in sonuc.belediyeler if b.hizmetler)),
     }
     _yaz(veri_dizini / "durum.json", yeni_durum)
     _yaz(veri_dizini / "olaylar.json", tum_olaylar)
@@ -489,9 +509,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--il", action="append", help="Sadece bu il(ler)i tara, örn. --il bursa")
     p.add_argument("--belediye", action="append", help="Sadece bu belediyeyi tara, örn. --belediye yildirim-belediyesi")
     p.add_argument("--es-zamanli", type=int, default=12, help="Aynı anda taranan belediye sayısı")
-    p.add_argument("--sertifika-sinir", type=int, default=150,
+    # crt.sh şimdiye kadar hiç portal bulmadı (bkz. taramalar.json "bulunma_yollari"); sınır düşük tutulur.
+    p.add_argument("--sertifika-sinir", type=int, default=40,
                    help="Bu taramada crt.sh'ten sorgulanacak en fazla alan adı (0: sorgulama). Yanıtlar "
                         "alt_alanlar.json'da 30 gün saklanır.")
+    p.add_argument("--sertifika-sure", type=int, default=15,
+                   help="crt.sh sorgularının bu taramadaki toplam süre bütçesi (dakika)")
     p.add_argument("--olay-dosyasi", type=Path, help="Bu taramada bulunan değişiklikleri bu dosyaya yaz")
     a = p.parse_args(argv)
 
@@ -507,13 +530,19 @@ def main(argv: list[str] | None = None) -> int:
     if a.belediye:
         liste = {s: k for s, k in liste.items() if s in set(a.belediye)}
     durum = _oku(a.veri_dizini / "durum.json", {})
-    if durum.get("belediyeler") and durum.get("ayristirici_surumu") != ea.AYRISTIRICI_SURUMU:
+    # Toplu erişim denetimi için önceki okunan sayısı, sürüm değişse de eski durumdan alınır.
+    onceki_okunan = len(durum.get("belediyeler", {}))
+    bastan = bool(durum.get("belediyeler")) and durum.get("ayristirici_surumu") != ea.AYRISTIRICI_SURUMU
+    if bastan and (a.il or a.belediye):
+        print("Ayrıştırıcı sürümü değişti; veri baştan kurulacağı için önce tüm belediyeler taranmalı "
+              "(--il / --belediye olmadan).", file=sys.stderr)
+        return 1
+    if bastan:
         # Portal bulma/okuma kuralları değişti: önceki sürümün (yanlış olabilecek) portal adresleri ve hizmet
-        # listeleri taşınmaz; veri yeni kurallarla baştan kurulur (ilk tarama gibi, olay üretilmez).
+        # listeleri taşınmaz; veri yeni kurallarla baştan kurulur (ilk tarama gibi, olay üretilmez). Eski dosyalar
+        # tarama bitip güvenlik denetiminden geçince kaydet() içinde değiştirilir.
         print("Ayrıştırıcı sürümü değişti; e-Belediye verisi yeni kurallarla baştan kuruluyor.", file=sys.stderr)
         durum = {}
-        for dosya in ("durum.json", "olaylar.json"):
-            (a.veri_dizini / dosya).unlink(missing_ok=True)
 
     baslangic = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     print(f"{len(liste)} belediyenin e-Belediye portalı taranıyor…", file=sys.stderr)
@@ -521,22 +550,23 @@ def main(argv: list[str] | None = None) -> int:
     alt_alanlar = _oku(onbellek_yolu, {})
     sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum, a.es_zamanli, baslangic,
                                              il_tamami=not a.belediye, alt_alan_onbellegi=alt_alanlar,
-                                             sertifika_sinir=a.sertifika_sinir))
+                                             sertifika_sinir=a.sertifika_sinir,
+                                             sertifika_sure=a.sertifika_sure * 60))
     a.veri_dizini.mkdir(parents=True, exist_ok=True)
     _yaz(onbellek_yolu, dict(sorted(alt_alanlar.items())))
 
     # Toplu erişim sorununda (ör. yurt dışı IP engeli, ağ kesintisi) veri bozulmasın.
-    onceki_okunan = len(durum.get("belediyeler", {}))
     okunan = sum(1 for b in sonuc.belediyeler if b.hizmetler)
     if not a.il and not a.belediye and onceki_okunan >= 20 and okunan < onceki_okunan / 2:
         print(f"Daha önce {onceki_okunan} portal okunurken bu kez {okunan} okunabildi; erişim sorunu olabilir. "
               "Veri değiştirilmedi.", file=sys.stderr)
         return 1
 
-    ozet = kaydet(a.veri_dizini, sonuc, okunamayanlar, baslangic)
-    _ozet_yazdir({**ozet, "haric_tutulan_belde_sayisi": 0})
+    ozet = kaydet(a.veri_dizini, sonuc, okunamayanlar, baslangic, bastan=bastan)
+    ozet_yazdir({**ozet, "haric_tutulan_belde_sayisi": 0})
     print(f"- Portalı bulunamayan: {ozet['portalsiz_sayisi']}, portalı olup hizmeti okunamayan: "
           f"{ozet['okunamayan_portal_sayisi']}")
+    print("- Bulunma yolları: " + ", ".join(f"{k}: {v}" for k, v in sorted(ozet["bulunma_yollari"].items())))
     if a.olay_dosyasi:
         _yaz(a.olay_dosyasi, ozet["olaylar"])
     return 0

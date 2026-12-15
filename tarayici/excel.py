@@ -5,6 +5,7 @@ Dosyanın biçimine dokunmadan yalnızca ilgili hücreler değiştirilir:
   * Hizmet kaldırıldı -> "X" silinir
   * Hizmet adı değişti -> satırdaki ad güncellenir
   * Kuruma ait sitedeki hizmet eklendi -> X konmaz, satır eklenmez; hücre yalnız renklendirilir
+  * Kuruma ait sitedeki hizmet kaldırıldı -> hücrenin rengi kaldırılır (yalnız otomatik boyanmış hücrelerde)
   * Belediyenin hizmet sayısı (4. satır, büyükşehir başlıkları, bölge ve il tabloları) güncellenir
 Değişen her hücreye tarihli bir not eklenir ve 'Otomatik Güncellemeler' sayfasına kayıt düşülür.
 Son güncellemede değişen hücreler renkli dolguyla işaretlenir (yeşil: eklendi, kırmızı: kaldırıldı,
@@ -38,8 +39,12 @@ KAYIT_SAYFASI = "Otomatik Güncellemeler"
 VURGU_SAYFASI = "_Son Vurgular"  # gizli: son vurgulanan hücreler ve önceki dolguları
 VURGU_RENKLERI = {"eklendi": "C6EFCE", "kaldirildi": "FFC7CE", "degisti": "FFEB9C"}
 # 'Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler' (örn. CİMER'e giden Bilgi Edinme): X verilmez, hücre bu
-# renkle boyanır (sitedeki renkle aynı). Not ve kayıt eklenmez; renk sonraki güncellemelerde silinmez.
+# renkle boyanır (sitedeki renkle aynı). Boyanırken not ve kayıt eklenmez; hizmet kaldırılınca renk de kaldırılır.
 KURUM_RENGI = "E2EFDA"
+# Gizli sayfa: otomatik boyanan kuruma ait hizmet hücreleri (sayfa, belediye, hizmet anahtarı). Yalnız bu
+# hücrelerin rengi kaldırılır; aynı renkle elle boyanmış hücrelere dokunulmaz. Satır eklense de geçerli kalması
+# için adres yerine belediye ve hizmet anahtarı tutulur.
+KURUM_SAYFASI = "_Kurum Hücreleri"
 ESLESME_DOSYASI = Path(__file__).resolve().parent.parent / "excel" / "eslesme.json"
 
 # X matrisi içeren sayfalar. Bulunmayan sayfa atlanır.
@@ -270,6 +275,7 @@ class Guncelleyici:
                          for a in MATRIS_SAYFALARI if a["ad"] in wb.sheetnames]
         for s in self.sayfalar:
             self.uyarilar += s.uyarilar
+        self.kurum_hucreleri = self._kurum_hucrelerini_oku()
 
     def _haric_adlari(self) -> set[str]:
         """'EKLENECEK HİZMETLER' gibi bölümlerdeki satır adları; diğer sayfalarda da dokunulmaz."""
@@ -332,12 +338,56 @@ class Guncelleyici:
         self._sayilari_guncelle(etkilenen | set(self.bel.durum))
         return self.kayitlar
 
+    def _kurum_hucrelerini_oku(self) -> set[tuple[str, str, str]]:
+        if KURUM_SAYFASI not in self.wb.sheetnames:
+            # Gizli sayfa eklenmeden önce boyanmış hücreler: renkli ve durumda kuruma ait olanlar kayda alınır.
+            bulunan = set()
+            for s in self.sayfalar:
+                for slug, sutun in s.sutunlar.items():
+                    for r, anahtar in s.satir_anahtari.items():
+                        dolgu = s.ws.cell(r, sutun).fill
+                        if (dolgu.fill_type == "solid" and str(dolgu.fgColor.rgb).endswith(KURUM_RENGI)
+                                and self.bel.kurum_mu(slug, anahtar)):
+                            bulunan.add((s.ws.title, slug, anahtar))
+            return bulunan
+        return {(str(a), str(b), str(c)) for a, b, c, *_ in self.wb[KURUM_SAYFASI].iter_rows(min_row=2, values_only=True)
+                if a and b and c}
+
+    def kurum_sayfasini_yaz(self):
+        if KURUM_SAYFASI in self.wb.sheetnames:
+            self.wb.remove(self.wb[KURUM_SAYFASI])
+        if not self.kurum_hucreleri:
+            return
+        ws = self.wb.create_sheet(KURUM_SAYFASI)
+        ws.sheet_state = "hidden"
+        ws.append(["Sayfa", "Belediye", "Hizmet anahtarı"])
+        for satir in sorted(self.kurum_hucreleri):
+            ws.append(list(satir))
+
     def _renklendir(self, s: MatrisSayfasi, r: int, slug: str):
-        """Kuruma ait sitedeki hizmet: X konmaz, hücre yalnız boyanır."""
+        """Kuruma ait sitedeki hizmet: X konmaz, hücre yalnız boyanır ve boyandığı kaydedilir."""
         hucre = s.ws.cell(r, s.sutunlar[slug])
         if not (hucre.fill.fill_type == "solid" and str(hucre.fill.fgColor.rgb).endswith(KURUM_RENGI)):
             hucre.fill = PatternFill("solid", fgColor=KURUM_RENGI)
             self.renklendi = True
+        anahtar = (s.ws.title, slug, s.satir_anahtari.get(r, ""))
+        if anahtar[2] and anahtar not in self.kurum_hucreleri:
+            self.kurum_hucreleri.add(anahtar)
+            self.renklendi = True
+
+    def _kurum_rengini_kaldir(self, s: MatrisSayfasi, r: int, slug: str, baslik: str, islem: str) -> bool:
+        """Otomatik boyanmış kuruma ait hizmet hücresinin rengini kaldırır (hizmet artık kuruma ait değil ya da yok)."""
+        anahtar = (s.ws.title, slug, s.satir_anahtari.get(r, ""))
+        if anahtar not in self.kurum_hucreleri:
+            return False
+        self.kurum_hucreleri.discard(anahtar)
+        self.renklendi = True
+        hucre = s.ws.cell(r, s.sutunlar[slug])
+        if hucre.fill.fill_type == "solid" and str(hucre.fill.fgColor.rgb).endswith(KURUM_RENGI):
+            hucre.fill = PatternFill(fill_type=None)
+            self._not(hucre, "Kuruma ait sitedeki hizmet e-Devlet'ten kaldırıldı, renk kaldırıldı")
+            self._kaydet(s.ws, hucre, slug, baslik, islem)
+        return True
 
     def _ekle(self, s: MatrisSayfasi, o: dict):
         r = s.satir(o["anahtar"])
@@ -363,6 +413,8 @@ class Guncelleyici:
             hucre.value = None
             self._not(hucre, "e-Devlet'ten kaldırıldı")
             self._kaydet(s.ws, hucre, o["belediye"], o["baslik"], "Kaldırıldı")
+        elif not self.bel.kurum_mu(o["belediye"], o["anahtar"]):
+            self._kurum_rengini_kaldir(s, r, o["belediye"], o["baslik"], "Kaldırıldı (kuruma ait site)")
 
     def _ad_degistir(self, s: MatrisSayfasi, o: dict, yapilan: set):
         r = s.satir(o["eski_anahtar"])
@@ -466,9 +518,17 @@ class Guncelleyici:
                 for r, anahtar in s.satir_anahtari.items():
                     hucre = s.ws.cell(r, sutun)
                     var = anahtar in varolan or esdeger_anahtar(anahtar) in varolan
+                    ad = str(s.ws.cell(r, 1).value).strip()
                     if not var and anahtar in kurum:
-                        self._renklendir(s, r, slug)  # X'e dokunulmaz
+                        if _x_mi(hucre.value):
+                            # Hizmet belediyenin kendi hizmetiyken kuruma ait siteye taşınmış: X yerine renk.
+                            hucre.value = None
+                            self._not(hucre, "e-Devlet ile karşılaştırıldı: hizmet kuruma ait sitede, X kaldırıldı")
+                            self._kaydet(s.ws, hucre, slug, ad, f"{islem_eki}: kuruma ait siteye taşındı")
+                        self._renklendir(s, r, slug)
                         continue
+                    if not var:
+                        self._kurum_rengini_kaldir(s, r, slug, ad, f"{islem_eki}: kaldırıldı (kuruma ait site)")
                     if var and not _x_mi(hucre.value):
                         hucre.value = "X"
                         self._not(hucre, "e-Devlet ile karşılaştırıldı: hizmet e-Devlet'te var, X eklendi")
@@ -568,6 +628,7 @@ def guncelle(dosya: Path, olaylar: list[dict], durum: dict, esleme: dict, katego
         g.vurgula()
         g.kayit_sayfasini_yaz()
     if kayitlar or g.renklendi:
+        g.kurum_sayfasini_yaz()
         wb.save(dosya)
     return {"degisiklikler": kayitlar, "uyarilar": g.uyarilar, "esleme": g.esleme}
 

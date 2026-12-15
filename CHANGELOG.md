@@ -27,6 +27,21 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: ayrıştırıcı sürümü değişince toplu erişim denetimi atlanıyor ve `durum.json` / `olaylar.json`
+  tarama başlamadan siliniyordu; erişim sorunu olan bir günde veri sessizce küçülebilirdi. Denetim artık sürüm
+  değişince de yapılıyor, eski dosyalar yalnız kayıt sırasında değiştiriliyor. Sürüm değişmişken `--il` /
+  `--belediye` ile kısmi tarama reddediliyor.
+- e-Belediye: `ebelediye_adresleri.json`'da sonradan `null` verilen ya da iki belediyede birden bulunan portalın
+  önceki verisi siliniyor (önceden "okunamadı" sayılıp eski liste gösterilmeye devam ediyordu).
+- e-Belediye taraması e-Devlet taramasından ayrı `concurrency` grubunda: aynı grupta bekleyen iş, yenisi gelince
+  GitHub tarafından iptal ediliyordu.
+- e-Belediye: crt.sh sorgularına toplam süre bütçesi (`--sertifika-sure`, 15 dk) eklendi, varsayılan sorgu sınırı
+  150'den 40'a indi; tarama özetine portalların bulunma yolları (`bulunma_yollari`) yazılıyor.
+- Excel: kuruma ait sitedeki hizmet kaldırılınca hücrenin rengi de kaldırılıyor (yalnız otomatik boyanan hücreler,
+  gizli `_Kurum Hücreleri` sayfasında tutulur); kuruma ait siteye taşınan hizmetin X'i eşitlemede siliniyor.
+- e-Devlet: hizmet grubu (Kimlik Doğrulama / Kuruma Ait) öncelikle hizmet bloğunun başlığından okunuyor; başlık
+  yoksa adres kuralı (`-1234` ile biten adres) kullanılıyor. e-Devlet ayrıştırıcı sürümü 2'de kaldı: kuruma ait
+  hizmetler 14.12.2026 taramasında bilerek "eklendi" olarak bildirildi.
 - e-Belediye taraması yanlış adresleri portal sayıyordu (haber sayfaları, "Evlendirme Hizmetleri" gibi genel
   sayfalar, sitenin ana sayfası, `belediye.gov.tr`, `aski.gov.tr`, aynı adlı başka ildeki belediyenin portalı).
   Artık otomatik bulunan her adres doğrulanıyor: portala benzemeli, alan adı belediyenin olmalı, aynı adlı başka
