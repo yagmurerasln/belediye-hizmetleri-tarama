@@ -20,8 +20,12 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
    - e-Devlet'te olmayan **il ve ilçe belediyeleri** (`tarayici/ilceler.json`). e-Devlet'te sayfası ya da
      e-Belediye hizmeti olmayan belediyelerin de kendi portalı olabilir (ör. Diyarbakır Yenişehir). Adı başka
      ilde de geçen ilçeler il önekiyle adlandırılır (`diyarbakir-yenisehir-belediyesi`).
-   - `ebelediye_adresleri.json`'a `ad` ve `il` ile elle eklenen belediyeler (belde belediyelerinin resmi bir
-     listesi olmadığı için e-Devlet'te olmayan beldeler bu yolla eklenir).
+   - **DETSİS** (Devlet Teşkilatı Merkezi Kayıt Sistemi) belediye listesi (`tarayici/detsis_belediyeler.json`,
+     1407 belediye). Listede olmayan belediyeler (çoğu belde) eklenir; diğerlerine DETSİS'teki resmi internet sitesi
+     (`detsis_web`) yazılır. Eşleştirme il + ad iledir; boşluklar yok sayılır, e-Devlet'te ön ekle yazılan ilçeler
+     ("Karadeniz Ereğli") ve farklı yazılan adlar (`_AD_ESLERI`: "19 Mayıs" = "Ondokuzmayıs") tanınır. Aynı adlı
+     belde başka ilde de varsa il önekiyle adlandırılır (`afyonkarahisar-akoren-belediyesi`).
+   - `ebelediye_adresleri.json`'a `ad` ve `il` ile elle eklenen belediyeler (DETSİS'te de olmayanlar için).
 2. Her belediyenin portal adresi şu sırayla aranır; hizmetleri okunabilen ve **doğrulamadan geçen** ilk adres
    kullanılır:
    1. `tarayici/ebelediye_adresleri.json` (elle girilen adres; doğrulanmaz)
@@ -31,7 +35,7 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
       yollar denenir.
    4. belediyenin sitesindeki "e-Belediye" / "Online İşlemler" linki — ana sayfada ve "Online İşlemler",
       "e-Hizmetler" gibi menü sayfalarında. Site adresi sırayla: elle girilen `site`, e-Devlet'te yazan adres,
-      `<ad>.bel.tr` tahmini (tahmin edilen sitede belediyenin adı, aynı adlı başka belediye varsa il adı da geçmeli)
+      DETSİS'te yazan adres (açılan ilk adres kullanılır), `<ad>.bel.tr` tahmini (tahmin edilen sitede belediyenin adı, aynı adlı başka belediye varsa il adı da geçmeli)
    5. **alt alan adı adayları:** sitedeki başka alt alan adlarına giden bütün linkler (metni ne olursa olsun) ve
       yaygın önekler (`ebelediye.`, `e-belediye.`, `e-islem.`, `online.`... — `PORTAL_ONEKLERI`)
    6. **sertifika kayıtları:** belediyenin alan adı için alınmış SSL sertifikalarındaki bütün alt alan adları
@@ -87,6 +91,19 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
 
 Portal yazılımı (Ulakbel, Sampaş, Univera, Netcad, İnnova) sayfada firma adı geçiyorsa **tahmini** olarak yazılır;
 yeni bir firma `SAGLAYICILAR` sözlüğüne eklenebilir.
+
+## DETSİS listesini güncelleme
+
+DETSİS'ten alınan belediye listesi (CSV, `;` ile ayrılmış: `birim_id`, `ad`, `web`, `il`, `ilce`, ...) şu komutla
+çevrilir:
+
+```
+python -m tarayici.detsis detsis_belediyeler.csv
+```
+
+Dosyaya yalnız DETSİS no, ad, il, ilçe ve internet sitesi yazılır; CSV'deki e-posta, telefon ve adres alanları
+alınmaz (bazı belde belediyeleri kişisel e-posta adresi kullanır). CSV'nin kendisi depoya eklenmez. Adresler `https`
+ile yazılır (açılmazsa tarayıcı `http`'yi dener); `www@mut.bel.tr` gibi yanlış girilmiş adresler alan adına indirgenir.
 
 ## Veri dosyaları (`docs/veri/ebelediye/`)
 

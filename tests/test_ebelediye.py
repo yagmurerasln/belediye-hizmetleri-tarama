@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from tarayici import ayristir, ebelediye, fark
+from tarayici import ayristir, detsis, ebelediye, fark
 from tarayici import ebelediye_ayristir as ea
 
 PORTAL = """<html><head><title>Yıldırım Belediyesi e-Belediye</title></head><body>
@@ -296,7 +296,7 @@ def test_belediye_listesi_edevlette_olmayanlari_ekler():
                                                "hizmetler": {}}}
     elle = {"ornek-belde-belediyesi": {"ad": "Örnek Belde Belediyesi", "il": "Bursa", "portal": "https://x.bel.tr"},
             "yildirim-belediyesi": "https://ebelediye.yildirim.bel.tr/"}
-    liste = ebelediye.belediye_listesi(edevlet, elle)
+    liste = ebelediye.belediye_listesi(edevlet, elle, detsis=[])
     # Diyarbakır Yenişehir e-Devlet'te yok; aynı adlı ilçe başka illerde de olduğu için il önekiyle eklenir.
     assert liste["diyarbakir-yenisehir-belediyesi"]["ad"] == "Yenişehir Belediyesi"
     assert liste["diyarbakir-yenisehir-belediyesi"]["il"] == "Diyarbakır"
@@ -308,6 +308,53 @@ def test_belediye_listesi_edevlette_olmayanlari_ekler():
     assert liste["ornek-belde-belediyesi"]["tur"] == "belde"
     assert not any(k["il"] == "Zonguldak" and k["ad"] == "Ereğli Belediyesi" for k in liste.values())
     assert 1000 <= len(liste) <= 1100
+    # DETSİS listesiyle beldeler de eklenir (gerçek dosya).
+    assert len(ebelediye.belediye_listesi(edevlet, elle)) >= 1400
+
+
+def test_detsis_eslestirme_ve_beldeler():
+    edevlet = {"karadeniz-eregli-belediyesi": {"ad": "Karadeniz Ereğli Belediyesi", "il": "Zonguldak", "tur": "ilce",
+                                               "hizmetler": {}},
+               "ondokuzmayis-belediyesi": {"ad": "Ondokuzmayıs Belediyesi", "il": "Samsun", "tur": "ilce",
+                                           "hizmetler": {}, "web": "https://www.19mayis.bel.tr/"}}
+    detsis = [
+        {"detsis": "1", "ad": "Ereğli Belediyesi", "il": "Zonguldak", "ilce": "Ereğli", "web": "https://www.kdzeregli.bel.tr/"},
+        {"detsis": "2", "ad": "Ereğli Belediyesi", "il": "Konya", "ilce": "Ereğli", "web": "https://www.eregli.bel.tr/"},
+        {"detsis": "3", "ad": "19 Mayıs Belediyesi", "il": "Samsun", "ilce": "19 Mayıs", "web": "https://x.bel.tr/"},
+        {"detsis": "4", "ad": "Akarçay Görümlü Belediyesi", "il": "Tokat", "ilce": "Almus", "web": None},
+        {"detsis": "5", "ad": "Akören Belediyesi", "il": "Afyonkarahisar", "ilce": "Sinanpaşa", "web": "https://a.bel.tr/"},
+        {"detsis": "6", "ad": "Akören Belediyesi", "il": "Konya", "ilce": "Akören", "web": "https://b.bel.tr/"},
+    ]
+    liste = ebelediye.belediye_listesi(edevlet, {}, detsis)
+    # e-Devlet'te ön ekle yazılan ilçe ve farklı adla yazılan belediye eşleşir; yeni kayıt açılmaz.
+    assert liste["karadeniz-eregli-belediyesi"]["detsis_web"] == "https://www.kdzeregli.bel.tr/"
+    assert liste["ondokuzmayis-belediyesi"]["detsis"] == "3"
+    assert not any(k.get("detsis") == "1" for s, k in liste.items() if s != "karadeniz-eregli-belediyesi")
+    # Konya Ereğli ilceler.json'dan gelen kayıtla eşleşir.
+    assert liste["konya-eregli-belediyesi"]["detsis_web"] == "https://www.eregli.bel.tr/"
+    # Beldeler eklenir; sitesi olmayan da taranır (adres tahmini). Aynı adlı belde başka ilde varsa il öneki alır.
+    assert liste["akarcay-gorumlu-belediyesi"]["tur"] == "belde"
+    assert "detsis_web" not in liste["akarcay-gorumlu-belediyesi"]
+    assert liste["afyonkarahisar-akoren-belediyesi"]["detsis_web"] == "https://a.bel.tr/"
+    assert liste["akoren-belediyesi"]["tur"] == "ilce" and liste["akoren-belediyesi"]["detsis"] == "6"
+
+
+def test_detsis_site_adresi():
+    assert detsis.site_adresi("www.x.bel.tr") == "https://www.x.bel.tr/"
+    assert detsis.site_adresi("http://x.bel.tr/a") == "https://x.bel.tr/a"
+    assert detsis.site_adresi("www@mut.bel.tr") == "https://mut.bel.tr/"
+    assert detsis.site_adresi("info@.erentepe.bel.tr") == "https://erentepe.bel.tr/"
+    assert detsis.site_adresi("") is None and detsis.site_adresi("yok") is None
+    assert detsis.belediye_adi("Adana Büyükşehir Belediye Başkanlığı") == "Adana Büyükşehir Belediyesi"
+
+
+def test_detsis_sitesi_e_devlettekine_ek_olarak_denenir():
+    sayfalar = {"https://www.yeni.bel.tr/": SITE.replace("yildirim", "yeni").replace("Yıldırım", "Yeni"),
+                "https://ebelediye.yeni.bel.tr/": PORTAL.replace("yildirim", "yeni")}
+    kayit = {"ad": "Yeni Belediyesi", "il": "Bursa", "tur": "belde", "hizmetler": {},
+             "web": "https://eski-acilmayan.bel.tr/", "detsis_web": "https://www.yeni.bel.tr/"}
+    p = asyncio.run(_bul("yeni-belediyesi", kayit, sayfalar))
+    assert p.portal == "https://ebelediye.yeni.bel.tr/" and p.kaynak == "web-sitesi"
 
 
 def _tek(slug, ad, il, **ek):
