@@ -1,1 +1,196 @@
-[]
+[
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": "2026-12-14T10:56:34+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "adiyaman-da-nikah-sayisinda-rekor-artis",
+  "baslik": "Adıyaman’da nikâh sayısında rekor artış",
+  "url": "https://adiyaman.bel.tr/kq1cv2-adiyamanda-ni"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": "2026-12-14T10:56:34+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "komur-de-kultur-sanat-merkezi-nin-acilisi-yapildi",
+  "baslik": "Kömür’de Kültür Sanat Merkezi’nin açılışı yapıldı",
+  "url": "https://adiyaman.bel.tr/k44qtx-komurde-kultu"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": "2026-12-14T10:56:34+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "stratejik-plan-hazirliklari-basladi",
+  "baslik": "Stratejik Plan Hazırlıkları Başladı",
+  "url": "https://adiyaman.bel.tr/uln1pi-stratejik-pla"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": "2026-12-14T10:56:34+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "zabita-ekiplerimiz-sagliksiz-ete-gecit-vermedi",
+  "baslik": "Zabıta Ekiplerimiz Sağlıksız Ete Geçit Vermedi",
+  "url": "https://adiyaman.bel.tr/IF0LV8-ZABITA-EKIPLERIMIZ-SAGLIKSIZ-ETE-"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": "2026-12-14T10:56:34+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "kangrenlesen-su-sorununu-cozduk",
+  "baslik": "Kangrenleşen Su Sorununu Çözdük",
+  "url": "https://adiyaman.bel.tr/8ogmuh-kangrenlesen",
+  "ilk_goruldu": "2026-12-14T10:56:34+00:00"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "antalya-kumluca-belediyesi",
+  "belediye_adi": "Antalya Kumluca Belediyesi",
+  "il": "Antalya",
+  "hizmet_sayisi": 20
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "buyukcekmece-belediyesi",
+  "belediye_adi": "Büyükçekmece Belediyesi",
+  "il": "İstanbul",
+  "hizmet_sayisi": 46
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": "2026-12-14T10:56:34+00:00",
+  "belediye": "derince-belediyesi",
+  "belediye_adi": "Derince Belediyesi",
+  "il": "Kocaeli",
+  "anahtar": "sorgula",
+  "baslik": "Sorgula",
+  "url": "http://ebelediye.derince.bel.tr/webportal/index.php?wwsayfa=56#sorgula",
+  "ilk_goruldu": "2026-12-14T10:56:34+00:00"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "geyikli-belediyesi",
+  "belediye_adi": "Geyikli Belediyesi",
+  "il": "Çanakkale",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "manisa-demirci-belediyesi",
+  "belediye_adi": "Manisa Demirci Belediyesi",
+  "il": "Manisa",
+  "hizmet_sayisi": 10
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "muratli-belediyesi",
+  "belediye_adi": "Muratlı Belediyesi",
+  "il": "Tekirdağ",
+  "hizmet_sayisi": 29
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "nurdagi-belediyesi",
+  "belediye_adi": "Nurdağı Belediyesi",
+  "il": "Gaziantep",
+  "hizmet_sayisi": 10
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "tavsanli-belediyesi",
+  "belediye_adi": "Tavşanlı Belediyesi",
+  "il": "Yalova",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "yenice-belediyesi",
+  "belediye_adi": "Yenice Belediyesi",
+  "il": "Karabük",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "ziyaret-belediyesi",
+  "belediye_adi": "Ziyaret Belediyesi",
+  "il": "Amasya",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "keles-belediyesi",
+  "belediye_adi": "Keles Belediyesi",
+  "il": "Bursa",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "sarkikaraagac-belediyesi",
+  "belediye_adi": "Şarkikaraağaç Belediyesi",
+  "il": "Isparta",
+  "hizmet_sayisi": 9
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "korgan-belediyesi",
+  "belediye_adi": "Korgan Belediyesi",
+  "il": "Ordu",
+  "hizmet_sayisi": 9
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "samsun-ayvacik-belediyesi",
+  "belediye_adi": "Ayvacık Belediyesi",
+  "il": "Samsun",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T07:41:23+00:00",
+  "onceki": null,
+  "belediye": "divrigi-belediyesi",
+  "belediye_adi": "Divriği Belediyesi",
+  "il": "Sivas",
+  "hizmet_sayisi": 11
+ }
+]

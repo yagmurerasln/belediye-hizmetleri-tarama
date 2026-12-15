@@ -20,6 +20,10 @@
    "emlak.almus.bel.tr"
   ]
  },
+ "altinyayla.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": []
+ },
  "altunhisar.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -96,6 +100,14 @@
    "web.beyagac.bel.tr"
   ]
  },
+ "beykoy.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "ebelediye.beykoy.bel.tr",
+   "cpcalendars.beykoy.bel.tr",
+   "cpcontacts.beykoy.bel.tr"
+  ]
+ },
  "bozova.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -141,12 +153,31 @@
    "m.cayiralan.bel.tr"
   ]
  },
+ "ceyhan.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "e-hizmet.ceyhan.bel.tr",
+   "ebelediye.ceyhan.bel.tr",
+   "100yil.ceyhan.bel.tr",
+   "barinak.ceyhan.bel.tr",
+   "dosya.ceyhan.bel.tr",
+   "edevlet.ceyhan.bel.tr",
+   "tapu.ceyhan.bel.tr"
+  ]
+ },
  "cungus.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
    "cermik.cungus.bel.tr",
    "email.cungus.bel.tr",
    "sub.cungus.bel.tr"
+  ]
+ },
+ "dicle.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "cpcalendars.dicle.bel.tr",
+   "cpcontacts.dicle.bel.tr"
   ]
  },
  "didim.bel.tr": {
@@ -203,6 +234,10 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "eskipazar.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": []
+ },
  "gemerek.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -240,6 +275,25 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
    "e-hizmet.hisarcik.bel.tr"
+  ]
+ },
+ "ibradi.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "a.ibradi.bel.tr",
+   "ebld.ibradi.bel.tr",
+   "gerentoloji.ibradi.bel.tr",
+   "gerontoloji.ibradi.bel.tr",
+   "restaurant.ibradi.bel.tr",
+   "sms.ibradi.bel.tr",
+   "yoresel.ibradi.bel.tr",
+   "antalyamotosiklettutkunlari.com.tr.ibradi.bel.tr"
+  ]
+ },
+ "ihsaniye.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "ebys.ihsaniye.bel.tr"
   ]
  },
  "imranli.bel.tr": {
@@ -304,6 +358,10 @@
    "tahsilat.kibriscik.bel.tr"
   ]
  },
+ "korgun.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": []
+ },
  "kovancilar.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -313,6 +371,12 @@
  "kozlu.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
+ },
+ "kozluk.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "ebelediye.kozluk.bel.tr"
+  ]
  },
  "kulp.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
@@ -369,6 +433,13 @@
    "cpcontacts.posof.bel.tr"
   ]
  },
+ "samsat.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "cpcalendars.samsat.bel.tr",
+   "cpcontacts.samsat.bel.tr"
+  ]
+ },
  "saraykent.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -404,11 +475,51 @@
    "cpcontacts.seydiler.bel.tr"
   ]
  },
+ "seydisehir.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "webportal.seydisehir.bel.tr",
+   "2.seydisehir.bel.tr",
+   "dogrulama.seydisehir.bel.tr",
+   "eimar.seydisehir.bel.tr",
+   "gonulluyum.seydisehir.bel.tr",
+   "istihdam.seydisehir.bel.tr",
+   "jumi.seydisehir.bel.tr",
+   "keos.seydisehir.bel.tr",
+   "kl.seydisehir.bel.tr",
+   "km.seydisehir.bel.tr",
+   "ksm.seydisehir.bel.tr",
+   "kultur.seydisehir.bel.tr",
+   "mavi.seydisehir.bel.tr",
+   "spor.seydisehir.bel.tr",
+   "webmis.seydisehir.bel.tr"
+  ]
+ },
+ "sinanpasa.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "qr.sinanpasa.bel.tr"
+  ]
+ },
+ "soma.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": [
+   "ebys.soma.bel.tr",
+   "webportal.soma.bel.tr",
+   "beta.soma.bel.tr",
+   "cpcalendars.soma.bel.tr",
+   "cpcontacts.soma.bel.tr"
+  ]
+ },
  "taskent.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
    "cp.taskent.bel.tr"
   ]
+ },
+ "tasoluk.bel.tr": {
+  "tarih": "2026-12-15T07:41:23+00:00",
+  "alt_alanlar": []
  },
  "tercan.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",

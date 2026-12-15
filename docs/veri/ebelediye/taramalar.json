@@ -1,5 +1,55 @@
 [
  {
+  "baslangic": "2026-12-15T07:41:23+00:00",
+  "bitis": "2026-12-15T08:32:22+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 341,
+  "hizmet_sayisi": 3765,
+  "olay_sayisi": 20,
+  "hata_sayisi": 7,
+  "hatalar": [
+   {
+    "belediye": "akyurt-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cihanbeyli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mezitli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mudanya-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://tahsilat.mudanya.bel.tr/: portal adresine benzemiyor; https://mudanya.bel.tr/hizmet/evlendirme-islemleri: portal adresine benzemiyor; https://tahsilat.mudanya.bel.tr/FastPayment: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "tarsus-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "dalaman-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "alapli-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://alapli.bel.tr/cenaze-hizmetleri: portal adresine benzemiyor"
+   }
+  ],
+  "taranan_belediye_sayisi": 1050,
+  "portalsiz_sayisi": 562,
+  "okunamayan_portal_sayisi": 154,
+  "bulunma_yollari": {
+   "onceki": 314,
+   "web-sitesi": 15,
+   "elle": 3,
+   "e-devlet": 1,
+   "tahmin": 1
+  }
+ },
+ {
   "baslangic": "2026-12-14T10:56:34+00:00",
   "bitis": "2026-12-14T11:39:11+00:00",
   "ilk_tarama": true,
