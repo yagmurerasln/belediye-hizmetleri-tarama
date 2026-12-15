@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from bs4 import BeautifulSoup
+from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from . import ebelediye as eb
 from . import ebelediye_ayristir as ea
@@ -33,24 +33,24 @@ ADAY_ADRESI = re.compile(r"belediye|online|hizmet|islem|tahsilat|odeme|borc|verg
 
 
 def _baslik(html: str) -> str:
-    s = BeautifulSoup(html[:200000], "html.parser")
-    t = s.title.get_text(" ", strip=True) if s.title else ""
-    h = s.find("h1")
-    return " | ".join(x for x in (t, h.get_text(" ", strip=True) if h else "") if x)[:150]
+    s = HTMLParser(html[:200000])
+    t, h = s.css_first("title"), s.css_first("h1")
+    return " | ".join(x for x in (t.text(strip=True) if t else "", h.text(separator=" ", strip=True) if h else "")
+                      if x)[:150]
 
 
 def adaylar(html: str, sayfa_url: str, site_alan: str | None) -> dict[str, str]:
     """Portal olabilecek linkler: adres -> link metni."""
     sonuc: dict[str, str] = {}
-    for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
-        href = a["href"].strip()
+    for a in HTMLParser(html).css("a[href]"):
+        href = (a.attributes.get("href") or "").strip()
         if href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
         url = urljoin(sayfa_url, href).split("#")[0]
         host = ea.sunucu_adi(url)
         if not host or ea._dis_site_mi(host):  # noqa: SLF001
             continue
-        metin = sadelestir(a.get_text(" ", strip=True) or a.get("title", ""))
+        metin = sadelestir(a.text(separator=" ", strip=True) or a.attributes.get("title") or "")
         yol = sadelestir(urlsplit(url).path + " " + host)
         alt_alan = site_alan and ea.kayitli_alan(host) == site_alan and host.removeprefix("www.") != site_alan
         if ADAY_METNI.search(metin) or ADAY_ADRESI.search(yol) or alt_alan:

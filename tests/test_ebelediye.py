@@ -644,3 +644,12 @@ def test_sitenin_ana_sayfasi_portal_sayilmaz():
             await g.kapat()
     p = asyncio.run(bul())
     assert not p.hizmetler
+
+
+def test_arastirma_adaylari():
+    from tarayici import ebelediye_arastir
+    html = """<a href="/haberler">Haberler</a><a href="https://tahsilat.x.bel.tr/">Hızlı Ödeme</a>
+    <a href="https://kent.x.bel.tr/">Kent</a><a href="/online-islemler">Online İşlemler</a>
+    <a href="https://www.facebook.com/x">Facebook</a>"""
+    a = ebelediye_arastir.adaylar(html, "https://www.x.bel.tr/", "x.bel.tr")
+    assert set(a) == {"https://tahsilat.x.bel.tr/", "https://kent.x.bel.tr/", "https://www.x.bel.tr/online-islemler"}
