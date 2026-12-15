@@ -225,8 +225,8 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     denenen: set[str] = set()
     ilk_okunamayan: PortalSonucu | None = None
     # Sitenin içindeki bir "e-Belediye" sayfası (ör. adiyaman.bel.tr/EBELEDIYE) yalnız ayrı bir portal
-    # (ebelediye.adiyaman.bel.tr) bulunamazsa kullanılır: böyle sayfalar çoğu zaman yalnız portala link verir,
-    # yanında haber ve müdürlük adları da bulunur.
+    # (ebelediye.adiyaman.bel.tr) bulunamazsa kullanılır: böyle sayfalar çoğu zaman portala link veren bir
+    # tanıtım sayfasıdır; hizmet yerine haber ve müdürlük adları okunur.
     yedek: PortalSonucu | None = None
     hatalar: list[str] = []
     reddedilen: list[str] = []
@@ -305,7 +305,8 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         yedek = yedek or s
         return None
 
-    if s := kabul(await dene(onceki, "onceki")):
+    # Önceki taramada bulunan adres yeniden araştırılmaz (ayrı portal tercihi bulunurken uygulandı).
+    if s := await dene(onceki, "onceki"):
         return s
 
     # e-Devlet'teki "e-Belediye" hizmeti kurumun portalına yönlendirir. Çoğu kimlik doğrulama (e-Devlet girişi)

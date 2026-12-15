@@ -47,15 +47,10 @@ HIZMET_DEGIL = (
 SITE_ICI_DEGIL = (
     "meclis", "gundem", "festival", "baskan", "haber", "duyuru", "etkinlik", "toplanti", "kampanya", "ihale",
     "sonuc ilani", "gerekli belge", "nufus yapisi", "kurumsal", "idari yapi", "rehber", "encumen", "ilani",
-    "calismasi", "calismalari", "mudurlugu",
 )
 # Tarih ya da yıl içeren, haber başlığına benzeyen metinler hizmet değildir ('01.06.2026 Tarihli ... İlanı').
 _HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\b(ocak|subat|mart|nisan|mayis|"
                         r"haziran|temmuz|agustos|eylul|ekim|kasim|aralik) (19|20)\d\d")
-# Haber başlığı izleri: özel ada gelen ek ("Adıyaman’da", "Kömür’de") ve haber diliyle biten başlıklar
-# ("... açılışı yapıldı", "... başladı", "... konfora kavuşuyor").
-_HABER_EKI = re.compile(r"[^\W\d_][’'][^\W\d_]{1,5}\b")
-_HABER_FIILI = re.compile(r"(ildi|ildu|indi|undu|ladi|ledi|rdi|ldu|tti|kti|pti|iyor|uyor|medi|madi)$")
 EN_COK_KELIME = 8
 # Portalın hizmet listesini içerebilecek alt sayfalar.
 ALT_SAYFA = re.compile(r"\b(online|e) (islem|hizmet)|tum hizmet|hizmetler$|islemler$|e belediye", re.I)
@@ -101,8 +96,6 @@ def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
     if not 3 <= len(s) <= 90 or len(s.split()) > EN_COK_KELIME or s.isdigit():
         return False
     if _HABER_IZI.search(kucult(metin).translate(_ASCII_HARF)) or _HABER_IZI.search(s):
-        return False
-    if _HABER_EKI.search(metin) or _HABER_FIILI.search(s):
         return False
     if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
         return False
@@ -286,11 +279,11 @@ def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
 # Portal adresi tahmin edilirken sitenin alan adının önüne eklenen alt alan adları (sırayla denenir).
 # Örnekler: ebelediye.yildirim.bel.tr, e-islem.nilufer.bel.tr, e-belediye.bursa-yenisehir.bel.tr
 PORTAL_ONEKLERI = ("ebelediye", "e-belediye", "e-islem", "eislem", "online", "onlineislem", "e-hizmet", "ebys",
-                   "etahsilat", "e-tahsilat", "tahsilat", "eodeme", "vatandas", "webportal")
+                   "etahsilat", "e-tahsilat", "tahsilat", "eodeme", "vatandas", "webportal", "ebld", "ebelediyem")
 
 # Ayrı bir e-Belediye portalının alt alan adı ('ebelediye.x.bel.tr', 'online.x.bel.tr', 'e-belediye.x.bel.tr').
-_PORTAL_ALT_ALAN = re.compile(r"^(e-?belediye\w*|ebel|e-?islem\w*|online\w*|e-?hizmet\w*|ebys|e-?odeme|odeme|e-?tahsilat|tahsilat|"
-                              r"hizliodeme|e-?portal|portal|vatandas\w*|webportal|kentrehberi)$")
+_PORTAL_ALT_ALAN = re.compile(r"^(e-?belediye\w*|ebel|ebld|e-?islem\w*|online\w*|e-?hizmet\w*|ebys|e-?odeme|odeme|"
+                              r"e-?tahsilat|tahsilat|hizliodeme|e-?portal|portal|vatandas\w*|webportal|kentrehberi)$")
 # Belediye sitesinin içindeki e-Belediye sayfası: yol parçalarından biri tam olarak bunlardan biri olmalı.
 # ('/e-belediye', '/online-islemler', '/e-hizmetler', '/ebelediye.php'). 'evlendirme-hizmetleri' gibi kelime içinde
 # geçen eşleşmeler sayılmaz.

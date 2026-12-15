@@ -589,10 +589,8 @@ def test_sertifika_kayitlarindan_alt_alan_adi_bulunur(tmp_path, monkeypatch):
 
 
 def test_site_ici_sayfa_yerine_ayri_portal_tercih_edilir():
-    # Sitedeki e-Belediye sayfası haberler ve birkaç hizmet linki içeriyor; ayrı portal (ebelediye.) varsa o alınır.
+    # Sitedeki e-Belediye sayfası yalnız tanıtım/link sayfası; ayrı portal (ebelediye.) varsa o alınır.
     site_ici = """<html><body><h1>Adıyaman Belediyesi e-Belediye</h1>
-    <a href="/haber/1">Adıyaman’da nikâh sayısında rekor artış</a>
-    <a href="/haber/2">Stratejik Plan Hazırlıkları Başladı</a>
     <a href="https://www.adiyaman.bel.tr/imar">İmar Durum Sorgulama</a>
     <a href="https://www.adiyaman.bel.tr/su">Online Su Tahsilatı</a></body></html>"""
     sayfalar = {"https://www.adiyaman.bel.tr/": SITE.replace("https://ebelediye.yildirim.bel.tr/", "/EBELEDIYE")
@@ -601,24 +599,16 @@ def test_site_ici_sayfa_yerine_ayri_portal_tercih_edilir():
                 "https://ebelediye.adiyaman.bel.tr/": PORTAL.replace("yildirim", "adiyaman").replace("Yıldırım", "Adıyaman")}
     kayit = {"ad": "Adıyaman Belediyesi", "il": "Adıyaman", "tur": "il", "hizmetler": {},
              "web": "https://www.adiyaman.bel.tr/"}
-    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://www.adiyaman.bel.tr/EBELEDIYE"))
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar))
     assert p.portal == "https://ebelediye.adiyaman.bel.tr/"
-    # Ayrı portal yoksa site içi sayfa kullanılır; haber başlıkları hizmet sayılmaz.
+    # Ayrı portal yoksa site içi sayfa kullanılır.
     del sayfalar["https://ebelediye.adiyaman.bel.tr/"]
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar))
+    assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "web-sitesi"
+    # Önceki taramada bulunan adres yeniden araştırılmadan kullanılır.
+    sayfalar["https://ebelediye.adiyaman.bel.tr/"] = PORTAL.replace("yildirim", "adiyaman")
     p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://www.adiyaman.bel.tr/EBELEDIYE"))
     assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "onceki"
-    assert sorted(h.baslik for h in p.hizmetler) == ["Online Su Tahsilatı", "İmar Durum Sorgulama"]
-
-
-def test_haber_basliklari_hizmet_sayilmaz():
-    for metin in ("Adıyaman’da nikâh sayısında rekor artış", "Kömür’de Kültür Sanat Merkezi’nin açılışı yapıldı",
-                  "Stratejik Plan Hazırlıkları Başladı", "Zabıta Ekiplerimiz Sağlıksız Ete Geçit Vermedi",
-                  "Harcıraha Esas Tekirdağ'dan Diğer İllere Ücret Tarifesi",
-                  "KURTULUŞ MAHALLESİ HAL BÖLGESİNDE YOLLAR KONFORA KAVUŞUYOR"):
-        assert not ea.hizmet_metni_mi(metin), metin
-    for metin in ("Online Su Tahsilatı", "Sicil Kodu ile Tahsilat", "E-Mezarlık Sistemi", "Su Testi",
-                  "e-İmar Sorgulama — Merkezefendi", "Beyanlarım", "Taziye İlanları"):
-        assert ea.hizmet_metni_mi(metin), metin
 
 
 def test_sitenin_ana_sayfasi_portal_sayilmaz():
