@@ -16,7 +16,7 @@ import sys
 
 from .calistir import KULLANICI_AJANI
 
-SAYFA_SURESI = 25_000      # ms: sayfanın açılması için en uzun süre
+SAYFA_SURESI = 45_000      # ms: sayfanın açılması için en uzun süre
 BEKLEME = 4_000            # ms: açıldıktan sonra JavaScript'in listeyi çizmesi için en uzun bekleme
 
 

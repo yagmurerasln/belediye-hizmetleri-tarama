@@ -684,3 +684,34 @@ def test_tarayici_yoksa_bos_doner(monkeypatch):
 def test_metrekare_isareti():
     h = ea.hizmetler('<a href="/a">Arsa m<sup>2</sup> Değeri Sorgulama</a>', "https://e-hizmet.x.bel.tr/")
     assert [x.baslik for x in h] == ["Arsa m² Değeri Sorgulama"]
+
+
+def test_sampas_menu_servisinden_okunur():
+    # Sampaş "Online Belediyem": sayfa JavaScript ile çizilir, menü /api/MenuListe servisinden gelir.
+    sayfa = ('<html><head><title>Selçuk Belediyesi - E-Belediye</title></head><body>'
+             '<noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div>'
+             '<script type="module" src="/assets/index.js"></script></body></html>')
+    menu = json.dumps({"data": [
+        {"sqId": 42, "parentId": 0, "menuAdi": "Tarifeler", "uyeTipi": 2, "aktifPasif": "A", "sayfaLink": "/tarifeler"},
+        {"sqId": 46, "parentId": 42, "menuAdi": "Eğlence Vergisi Tarifeleri", "uyeTipi": 2, "aktifPasif": "A",
+         "sayfaLink": "/tarifeler/eglence-vergisi-tarifeleri"},
+        {"sqId": 48, "parentId": 690, "menuAdi": "E Bordro İşlemleri", "uyeTipi": 3, "aktifPasif": "A",
+         "sayfaLink": "/personel-islemleri/ebordro"},
+        {"sqId": 790, "parentId": 451, "menuAdi": "Reklam/Afiş Kontrol", "uyeTipi": 1, "aktifPasif": "A",
+         "sayfaLink": "/admin-islemleri/afis-reklam"},
+        {"sqId": 510, "parentId": 0, "menuAdi": "Güvenlik Metni", "uyeTipi": 2, "aktifPasif": "A",
+         "sayfaLink": "/guvenlik-metni"},
+        {"sqId": 550, "parentId": 0, "menuAdi": "Sicil Arama Ekranı", "uyeTipi": 2, "aktifPasif": "A",
+         "sayfaLink": "/sicil-arama"},
+        {"sqId": 571, "parentId": 0, "menuAdi": "Eski Hizmet", "uyeTipi": 2, "aktifPasif": "P", "sayfaLink": "/x"},
+    ]})
+    sayfalar = {"https://ebelediye.selcuk.bel.tr/": sayfa, "https://ebelediye.selcuk.bel.tr/api/MenuListe": menu}
+    kayit = {"ad": "Selçuk Belediyesi", "il": "İzmir", "tur": "ilce", "hizmetler": {}}
+    p = asyncio.run(_bul("selcuk-belediyesi", kayit, sayfalar, elle={"selcuk-belediyesi": "https://ebelediye.selcuk.bel.tr/"}))
+    assert [(h.baslik, h.url) for h in p.hizmetler] == [
+        ("Eğlence Vergisi Tarifeleri", "https://ebelediye.selcuk.bel.tr/tarifeler/eglence-vergisi-tarifeleri"),
+        ("Sicil Arama Ekranı", "https://ebelediye.selcuk.bel.tr/sicil-arama")]
+    # Servis yoksa (başka yazılım) portal JavaScript'li olarak okunamayanlara düşer.
+    del sayfalar["https://ebelediye.selcuk.bel.tr/api/MenuListe"]
+    p = asyncio.run(_bul("selcuk-belediyesi", kayit, sayfalar, elle={"selcuk-belediyesi": "https://ebelediye.selcuk.bel.tr/"}))
+    assert not p.hizmetler and "JavaScript" in p.neden

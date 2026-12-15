@@ -9,6 +9,8 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 - e-Belediye: JavaScript ile çalışan portallar (ör. 70'ten fazla belediyenin kullandığı `e-hizmet.<ad>.bel.tr`)
   gerçek tarayıcıda (Playwright, Chromium) açılıp okunuyor (`--tarayici`, `requirements-js.txt`). İş akışı
   Chromium'u kurup tarayıcıyla tarıyor.
+- e-Belediye: Sampaş "Online Belediyem" portallarının (`ebelediye.<ad>.bel.tr/anasayfa`) hizmetleri giriş
+  gerektirmeyen `/api/MenuListe` servisinden okunuyor (Efeler, Söke, Selçuk, Kula, Burhaniye, Bornova, Adıyaman...).
 - e-Belediye araştırma iş akışı (`ebelediye-arastir.yml`, `python -m tarayici.ebelediye_arastir`): portalı
   bulunamayan belediyelerin sitelerindeki portal adaylarını veri değiştirmeden listeler; geliştirme dallarında
   seçili illerde kaydetmeden tarayıcılı deneme taraması yapar.

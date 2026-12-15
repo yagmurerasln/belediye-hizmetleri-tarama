@@ -151,6 +151,11 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
   (`tarayici/ebelediye_js.py`; durum kaydında `"tarayici": true`). Tarayıcıda başka bir alan adına yönlenen sayfa
   kullanılmaz. Yerelde: `pip install -r requirements-js.txt && python -m playwright install chromium`.
   Tarayıcıda da okunamayanlar "portal JavaScript ile çalışıyor" nedeniyle `okunamayanlar.json`'a yazılır.
+- **Sampaş "Online Belediyem" portalları** (`ebelediye.<ad>.bel.tr/anasayfa`; Efeler, Söke, Selçuk, Kula,
+  Burhaniye, Bornova, Adıyaman...) menüyü JavaScript ile çizer ve hizmetleri link değil kart olarak gösterir. Menü,
+  giriş gerektirmeyen `/api/MenuListe` servisinden JSON olarak okunur (`ebelediye_ayristir.menu_hizmetleri`):
+  yalnız vatandaş menüsü (`uyeTipi` 2), yayındaki (`aktifPasif` A) ve alt menüsü olmayan öğeler alınır; yönetici
+  ve personel menüleri, güvenlik/KVKK metinleri alınmaz.
 - Hizmetleri yalnız **giriş yaptıktan sonra** gösteren portallar okunamaz.
 - Hizmet adları portal yazılımına göre değişir ("Borç Sorgulama" / "Borç Ödeme"); belediyeler arası
   karşılaştırma e-Devlet'teki kadar düzgün değildir.

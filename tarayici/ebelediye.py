@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 
@@ -93,6 +93,13 @@ class Getirici:
                             break  # alan adı yok / bağlantı reddedildi: tekrar denemenin anlamı yok
                 await asyncio.sleep(1 + deneme)
         raise RuntimeError(f"{url}: {son_hata.__class__.__name__}: {son_hata}")
+
+    async def json_getir(self, url: str):
+        """JSON yanıt veren servisi okur (hata olursa istisna fırlatır)."""
+        async with self.sinir:
+            y = await self.http.get(url, headers={"Accept": "application/json, text/plain, */*"})
+            y.raise_for_status()
+            return y.json()
 
     async def kapat(self):
         await self.http.aclose()
@@ -159,6 +166,13 @@ async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = 
             continue
         for h in ea.hizmetler(alt_html, alt_url):
             bulunan.setdefault(h.anahtar, h)
+    if not bulunan and ea.ayri_portal_mi(son_url):
+        # Sampaş "Online Belediyem": menü JavaScript ile çizilir, ama giriş gerektirmeyen servisten okunabilir.
+        try:
+            veri = await g.json_getir(urljoin(son_url, ea.MENU_SERVISI))
+            bulunan = {h.anahtar: h for h in ea.menu_hizmetleri(veri, son_url)}
+        except Exception:  # noqa: BLE001 - servis yoksa (başka yazılım) sorun değil
+            pass
     neden = None
     if not bulunan:
         neden = ("portal JavaScript ile çalışıyor; hizmet listesi sayfada yok" if ea.js_ile_mi(html)

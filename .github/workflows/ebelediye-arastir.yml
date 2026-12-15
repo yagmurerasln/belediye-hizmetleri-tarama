@@ -76,13 +76,7 @@ jobs:
               if o.get("portal") and "JavaScript" in (o.get("neden") or ""):
                   print(o["portal"])
           PY
-          python -m tarayici.ebelediye_js $(head -n 12 "$RUNNER_TEMP/js_portallar.txt") https://ebelediye.adiyaman.bel.tr/anasayfa
-          # ebelediye.<ad>.bel.tr/anasayfa yazılımının menü servisi (giriş gerektirmez).
-          for u in selcuk efeler soke kula burhaniye adiyaman; do
-            echo "MENU	$u	$(curl -sS -m 20 -H 'Accept: application/json, text/plain, */*' \
-              -A 'Mozilla/5.0 (compatible; BelediyeHizmetleriTarama/1.0)' \
-              "https://ebelediye.$u.bel.tr/api/MenuListe" | head -c 6000)"
-          done
+          python -m tarayici.ebelediye_js $(head -n 12 "$RUNNER_TEMP/js_portallar.txt")
       - uses: actions/upload-artifact@v7
         if: always()
         with:

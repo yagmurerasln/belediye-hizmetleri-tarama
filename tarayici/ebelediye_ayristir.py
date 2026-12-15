@@ -238,6 +238,36 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
                    for h in bulunan.values()), key=lambda h: h.anahtar)
 
 
+# Sampaş "Online Belediyem" portalları (ebelediye.<ad>.bel.tr/anasayfa) menüyü JavaScript ile çizer; menü giriş
+# gerektirmeyen bu servisten JSON olarak alınır: {"data": [{"sqId", "parentId", "menuAdi", "sayfaLink",
+# "uyeTipi", "aktifPasif", ...}]}. uyeTipi 1 yönetici, 3 personel (e-bordro) menüsüdür; vatandaş menüsü 2'dir.
+MENU_SERVISI = "/api/MenuListe"
+_MENU_DEGIL = ("guvenlik metni", "kvkk", "aydinlatma", "gizlilik", "cerez")
+
+
+def menu_hizmetleri(veri, portal_url: str) -> list[Hizmet]:
+    """MENU_SERVISI yanıtındaki vatandaş hizmetleri (alt menüsü olmayan, yayında olan öğeler)."""
+    ogeler = veri.get("data") if isinstance(veri, dict) else veri
+    if not isinstance(ogeler, list):
+        return []
+    ogeler = [o for o in ogeler if isinstance(o, dict) and o.get("menuAdi") and o.get("aktifPasif", "A") == "A"
+              and o.get("uyeTipi", 2) == 2]
+    ust_menuler = {o.get("parentId") for o in ogeler}
+    bulunan: dict[str, Hizmet] = {}
+    for o in sorted(ogeler, key=lambda o: (o.get("parentId") or 0, o.get("menuSirasi") or 0)):
+        if o.get("sqId") in ust_menuler:
+            continue  # alt menüsü olan öğe başlıktır ('Tarifeler'), hizmet değildir
+        baslik = _baslik_temizle(bosluk_temizle(str(o["menuAdi"])))
+        s = sadelestir(baslik)
+        if not s or any(d in s for d in _MENU_DEGIL + HIZMET_DEGIL):
+            continue
+        url = urljoin(portal_url, str(o.get("sayfaLink") or "/"))
+        anahtar = hizmet_anahtari(baslik)
+        if anahtar and anahtar not in bulunan:
+            bulunan[anahtar] = Hizmet(anahtar, baslik, url)
+    return sorted(bulunan.values(), key=lambda h: h.anahtar)
+
+
 def saglayici(html: str, url: str = "") -> str | None:
     """Portal yazılımının firması (tahmini)."""
     iz = sadelestir(html[-20000:] + " " + html[:5000]) + " " + url.lower()
