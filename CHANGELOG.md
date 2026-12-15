@@ -67,8 +67,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   olayı üretilmiyor.
 
 ### Değişti
-- Hizmet sayısı e-Devlet'teki gibi hesaplanıyor: yukarıdaki iki başlığın altındaki hizmetler +1 eklemiyor, her
-  başlık toplamda 1 sayılıyor (site, Excel çalışması, tarama özeti ve bildirimler).
+- Hizmet sayısı e-Devlet'teki gibi hesaplanıyor: Kimlik Doğrulama hizmetleri tek tek sayılıyor, Kuruma Ait
+  İnternet Sitesi hizmetleri sayılmıyor (site, Excel çalışması, tarama özeti ve bildirimler). 14.12.2026'da kısa süre
+  kullanılan "başlık başına 1" kuralıyla hesaplanmış tarama özetleri (`taramalar.json`, 7 kayıt) yeniden hesaplandı.
 - Kuruma ait sitelerdeki hizmetler bir sonraki taramada "eklendi" olarak bildirilir; bu değişiklikler sitede ve
   e-postada ayrı renkte gösterilir. Excel çalışmasında bu hizmetlere X konmaz, satır eklenmez, not ve kayıt düşülmez;
   yalnız belediyenin hücresi yeşile boyanır.
