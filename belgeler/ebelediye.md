@@ -145,9 +145,12 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 
 ## Sınırlar
 
-- **JavaScript ile çalışan portallar** (tek sayfa uygulamaları) hizmet listesini HTML'de vermez; bunlar
-  "portal JavaScript ile çalışıyor" nedeniyle `okunamayanlar.json`'a yazılır. Bunlar için tarayıcı
-  (Playwright) desteği ileride eklenebilir.
+- **JavaScript ile çalışan portallar** (ör. `e-hizmet.<ad>.bel.tr`, `ebelediye.<ad>.bel.tr/page/AnaSayfa`)
+  hizmet listesini HTML'de vermez. `--tarayici` verilirse (iş akışında verilir) hizmeti okunamayan her portal
+  gerçek bir tarayıcıda (Playwright, Chromium) açılır ve JavaScript çalıştıktan sonraki sayfa okunur
+  (`tarayici/ebelediye_js.py`; durum kaydında `"tarayici": true`). Tarayıcıda başka bir alan adına yönlenen sayfa
+  kullanılmaz. Yerelde: `pip install -r requirements-js.txt && python -m playwright install chromium`.
+  Tarayıcıda da okunamayanlar "portal JavaScript ile çalışıyor" nedeniyle `okunamayanlar.json`'a yazılır.
 - Hizmetleri yalnız **giriş yaptıktan sonra** gösteren portallar okunamaz.
 - Hizmet adları portal yazılımına göre değişir ("Borç Sorgulama" / "Borç Ödeme"); belediyeler arası
   karşılaştırma e-Devlet'teki kadar düzgün değildir.
@@ -172,3 +175,14 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 `.github/workflows/ebelediye.yml` günde bir kez (Türkiye saatiyle sabah) çalışır; elle de başlatılabilir
 (**Actions → e-Belediye taraması → Run workflow**). e-Devlet taramasıyla aynı eşzamanlılık grubundadır, aynı anda
 çalışmazlar. Sitedeki **Şimdi tara** düğmesi yalnız e-Devlet taramasını başlatır.
+
+## Bekleyen konular
+
+- **İçişleri Bakanlığı e-Belediye Bilgi Sistemi (`belediye.gov.tr`) kullanan belediyeler.** Aşağıdaki 27 belediyenin
+  sitesindeki "e-Belediye" linki kendi portalına değil Bakanlığın ortak sistemine (`https://www.belediye.gov.tr/`)
+  gider. Ana sayfada belediyeye özel hizmet listesi görünmüyor; hizmetlerin giriş yapmadan görülebildiği bir sayfa
+  olup olmadığı henüz incelenmedi (site otomatik isteklere "Access Denied" döndürüyor). Şimdilik portalsız
+  sayılıyorlar. 15.12.2026 araştırmasından:
+  Bala, Finike, Erdek, Osmancık, Kocaköy, Kayapınar, Palu, Yavuzeli, Güce (link: `/belediyeler`), Hakkari,
+  Yenişarbademli, Kars, Kağızman, Sarıoğlan, Mardin Büyükşehir, Yeşilli, Nusaybin, Muş, Harran,
+  Ceylanpınar (link: `/e-belediye-giris`), Baykan, Kurtalan, Gölova, Sulusaray, Özalp, Van Saray, Yozgat Aydıncık.

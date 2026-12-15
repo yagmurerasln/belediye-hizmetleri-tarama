@@ -1,0 +1,81 @@
+"""JavaScript ile çalışan e-Belediye portallarını gerçek bir tarayıcıda (Playwright, Chromium) açar.
+
+Bazı portallar (ör. e-hizmet.<ad>.bel.tr, ebelediye.<ad>.bel.tr/page/AnaSayfa) hizmet listesini HTML'de vermez;
+liste sayfa açıldıktan sonra JavaScript ile çizilir. Bu modül yalnız ilk okumada hizmeti bulunamayan portalları
+açar ve JavaScript çalıştıktan sonraki HTML'i döndürür; hizmetler yine ebelediye_ayristir ile okunur.
+
+Playwright isteğe bağlıdır (requirements-js.txt). Kurulu değilse ya da tarayıcı açılamazsa boş sonuç döner ve
+tarama tarayıcısız devam eder.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import os
+import sys
+
+from .calistir import KULLANICI_AJANI
+
+SAYFA_SURESI = 25_000      # ms: sayfanın açılması için en uzun süre
+BEKLEME = 4_000            # ms: açıldıktan sonra JavaScript'in listeyi çizmesi için en uzun bekleme
+
+
+def kullanilabilir_mi() -> bool:
+    try:
+        import playwright.async_api  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+async def _ac(baglam, url: str) -> tuple[str, str] | None:
+    sayfa = await baglam.new_page()
+    try:
+        await sayfa.goto(url, wait_until="domcontentloaded", timeout=SAYFA_SURESI)
+        try:
+            await sayfa.wait_for_load_state("networkidle", timeout=BEKLEME * 2)
+        except Exception:  # noqa: BLE001 - sürekli istek atan sayfalarda ağ hiç durmaz; yine de içerik alınır
+            pass
+        # Liste çizilene kadar kısa bir süre daha bekle (bağlantı sayısı artmayı bırakınca dur).
+        onceki = -1
+        for _ in range(BEKLEME // 500):
+            sayi = await sayfa.locator("a, button").count()
+            if sayi == onceki and sayi > 0:
+                break
+            onceki = sayi
+            await sayfa.wait_for_timeout(500)
+        return sayfa.url, await sayfa.content()
+    except Exception as e:  # noqa: BLE001
+        print(f"Tarayıcı ile açılamadı: {url}: {str(e).splitlines()[0][:150]}", file=sys.stderr)
+        return None
+    finally:
+        await sayfa.close()
+
+
+async def sayfalari_ac(urller: list[str], es_zamanli: int = 4) -> dict[str, tuple[str, str]]:
+    """url -> (son adres, JavaScript çalıştıktan sonraki HTML). Açılamayanlar sonuçta yer almaz."""
+    if not urller or not kullanilabilir_mi():
+        return {}
+    from playwright.async_api import async_playwright
+
+    sonuc: dict[str, tuple[str, str]] = {}
+    try:
+        async with async_playwright() as pw:
+            # CHROMIUM_YOLU: Playwright'ın kendi indirdiği yerine kullanılacak Chromium (ör. yerel deneme).
+            tarayici = await pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_YOLU") or None)
+            try:
+                # Sertifikası eksik/hatalı belediye siteleri de açılsın (httpx tarafındaki http denemesine benzer).
+                baglam = await tarayici.new_context(user_agent=KULLANICI_AJANI, locale="tr-TR",
+                                                    ignore_https_errors=True)
+                sinir = asyncio.Semaphore(es_zamanli)
+
+                async def bir(u: str):
+                    async with sinir:
+                        if r := await _ac(baglam, u):
+                            sonuc[u] = r
+                await asyncio.gather(*(bir(u) for u in dict.fromkeys(urller)))
+            finally:
+                await tarayici.close()
+    except Exception as e:  # noqa: BLE001 - tarayıcı açılamazsa tarama tarayıcısız sürer
+        print(f"Tarayıcı başlatılamadı, JavaScript'li portallar okunmadı: {e}", file=sys.stderr)
+    return sonuc

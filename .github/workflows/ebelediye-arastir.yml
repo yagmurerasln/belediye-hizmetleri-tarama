@@ -6,7 +6,7 @@ on:
   # Yeni iş akışı varsayılan dalda olmadan elle başlatılamadığı için geliştirme dallarında push ile de çalışır.
   push:
     branches-ignore: ["main"]
-    paths: ["tarayici/ebelediye_arastir.py", ".github/workflows/ebelediye-arastir.yml"]
+    paths: ["tarayici/ebelediye*.py", ".github/workflows/ebelediye-arastir.yml"]
   workflow_dispatch:
     inputs:
       il:
@@ -15,6 +15,10 @@ on:
         default: ""
       neden:
         description: "Yalnız okunamama nedeninde bu metin geçenler (örn. bulunamadı). Boş = tümü"
+        required: false
+        default: ""
+      deneme_illeri:
+        description: "Kaydetmeden deneme taraması yapılacak iller (tarayıcı ile). Boş = deneme yok"
         required: false
         default: ""
 
@@ -31,8 +35,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-js.txt
       - name: Araştır
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.deneme_illeri == ''
         env:
           IL: ${{ github.event.inputs.il }}
           NEDEN: ${{ github.event.inputs.neden }}
@@ -40,6 +45,29 @@ jobs:
           ARG=""
           for i in $IL; do ARG="$ARG --il $i"; done
           python -m tarayici.ebelediye_arastir $ARG ${NEDEN:+--neden "$NEDEN"} --cikti "$RUNNER_TEMP/arastirma.json"
+      # Geliştirme dalında kod değişince (push) ya da deneme_illeri verilince: seçili illerde kaydetmeden deneme
+      # taraması (tarayıcı ile). Sonuç kayda belediye başına bir "DENEME" satırı olarak yazılır.
+      - name: Tarayıcıyı kur (Chromium)
+        if: github.event_name == 'push' || github.event.inputs.deneme_illeri != ''
+        run: python -m playwright install --with-deps chromium
+      - name: Deneme taraması (kaydedilmez)
+        if: github.event_name == 'push' || github.event.inputs.deneme_illeri != ''
+        env:
+          ILLER: ${{ github.event.inputs.deneme_illeri || 'adana aydin manisa izmir balikesir kastamonu' }}
+        run: |
+          ARG=""
+          for i in $ILLER; do ARG="$ARG --il $i"; done
+          python -m tarayici.ebelediye $ARG --veri-dizini "$RUNNER_TEMP/deneme" --sertifika-sinir 0 --tarayici
+          python - <<'PY'
+          import json, os
+          d = os.path.join(os.environ["RUNNER_TEMP"], "deneme")
+          for slug, b in json.load(open(os.path.join(d, "durum.json")))["belediyeler"].items():
+              print("DENEME\t" + json.dumps({"slug": slug, "url": b["url"], "kaynak": b.get("kaynak"),
+                    "tarayici": b.get("tarayici", False), "sayi": len(b["hizmetler"]),
+                    "ornek": [h["baslik"] for h in b["hizmetler"].values()][:8]}, ensure_ascii=False))
+          for o in json.load(open(os.path.join(d, "okunamayanlar.json"))):
+              print("OKUNAMADI\t" + json.dumps({k: o.get(k) for k in ("belediye", "portal", "neden")}, ensure_ascii=False))
+          PY
       - uses: actions/upload-artifact@v7
         if: always()
         with:

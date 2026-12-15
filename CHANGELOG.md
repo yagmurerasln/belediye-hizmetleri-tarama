@@ -6,6 +6,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- e-Belediye: JavaScript ile çalışan portallar (ör. 70'ten fazla belediyenin kullandığı `e-hizmet.<ad>.bel.tr`)
+  gerçek tarayıcıda (Playwright, Chromium) açılıp okunuyor (`--tarayici`, `requirements-js.txt`). İş akışı
+  Chromium'u kurup tarayıcıyla tarıyor.
+- e-Belediye araştırma iş akışı (`ebelediye-arastir.yml`, `python -m tarayici.ebelediye_arastir`): portalı
+  bulunamayan belediyelerin sitelerindeki portal adaylarını veri değiştirmeden listeler; geliştirme dallarında
+  seçili illerde kaydetmeden tarayıcılı deneme taraması yapar.
 - e-Belediye taraması DETSİS belediye listesini kullanıyor (`tarayici/detsis_belediyeler.json`,
   `python -m tarayici.detsis <csv>`): e-Devlet'te ve `ilceler.json`'da olmayan 359 belde belediyesi listeye
   eklendi (1050 → 1408 belediye) ve portal, DETSİS'teki resmi internet sitesinden de aranıyor. Önceki taramada sitesi

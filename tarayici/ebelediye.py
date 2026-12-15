@@ -52,6 +52,7 @@ class PortalSonucu:
     saglayici: str | None = None
     neden: str | None = None           # hizmet okunamadıysa nedeni
     kaldir: bool = False               # önceki kayıt da silinsin (elle devre dışı ya da iki belediyede bulundu)
+    tarayici: bool = False             # hizmetler gerçek tarayıcıda (JavaScript çalıştırılarak) okundu
 
 
 class Getirici:
@@ -384,6 +385,28 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     return PortalSonucu(neden="e-Belediye portalı bulunamadı")
 
 
+async def _tarayici_ile_oku(sonuclar: list, js_ac) -> None:
+    """Portalı bulunup hizmetleri okunamayan belediyelerin portalını gerçek tarayıcıda açar (JavaScript ile çizilen
+    listeler). Portal adresi zaten doğrulanmıştır; tarayıcıda başka bir alan adına yönlenirse kullanılmaz."""
+    bekleyen = [p for _s, _k, p in sonuclar if p.portal and not p.hizmetler and not p.kaldir]
+    if not bekleyen:
+        return
+    print(f"{len(bekleyen)} portal tarayıcıda açılıyor (JavaScript)…", file=sys.stderr)
+    sayfalar = await js_ac([p.portal for p in bekleyen])
+    okunan = 0
+    for p in bekleyen:
+        if not (r := sayfalar.get(p.portal)):
+            continue
+        son, html = r
+        if ea.kayitli_alan(ea.sunucu_adi(son)) != ea.kayitli_alan(ea.sunucu_adi(p.portal)):
+            continue
+        if hizmetler := sorted({h.anahtar: h for h in ea.hizmetler(html, son)}.values(), key=lambda h: h.anahtar):
+            p.hizmetler, p.neden, p.tarayici = hizmetler, None, True
+            p.saglayici = p.saglayici or ea.saglayici(html, son)
+            okunan += 1
+    print(f"Tarayıcıyla {okunan} portalın hizmetleri okundu.", file=sys.stderr)
+
+
 def _portal_anahtari(url: str) -> str:
     p = urlsplit(url)
     return f"{(p.hostname or '').removeprefix('www.')}{p.path.rstrip('/')}".lower()
@@ -478,9 +501,11 @@ def _detsis_ekle(liste: dict, detsis: list[dict]) -> None:
 
 async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: int,
                zaman: str, transport=None, il_tamami: bool = True, alt_alan_onbellegi: dict | None = None,
-               sertifika_sinir: int = 0, sertifika_sure: float = 15 * 60) -> tuple[fark.TaramaSonucu, list[dict]]:
+               sertifika_sinir: int = 0, sertifika_sure: float = 15 * 60,
+               js_ac=None) -> tuple[fark.TaramaSonucu, list[dict]]:
     """alt_alan_onbellegi: crt.sh yanıtları (yerinde güncellenir); sertifika_sinir: bu taramadaki yeni sorgu sınırı;
-    sertifika_sure: crt.sh sorgularının toplam süre bütçesi (saniye)."""
+    sertifika_sure: crt.sh sorgularının toplam süre bütçesi (saniye); js_ac: hizmetleri okunamayan portalları gerçek
+    tarayıcıda açan fonksiyon (ebelediye_js.sayfalari_ac; None: tarayıcı kullanılmaz)."""
     g = Getirici(es_zamanli, transport)
     bulucu = AltAlanBulucu(g, alt_alan_onbellegi if alt_alan_onbellegi is not None else {}, sertifika_sinir, zaman,
                            sertifika_sure)
@@ -495,6 +520,8 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
         sonuclar = await asyncio.gather(*(bir(s, k) for s, k in belediyeler.items()))
     finally:
         await g.kapat()
+    if js_ac:
+        await _tarayici_ile_oku(sonuclar, js_ac)
 
     # Aynı portal birden çok belediyede bulunduysa (ör. iki ildeki Kepez ya da Hacılar) hangisinin olduğu
     # bilinemez: otomatik bulunanların hiçbirine yazılmaz, elle doğrulanması için okunamayanlara yazılır.
@@ -515,7 +542,8 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
     for slug, k, p in sonuclar:
         tur = k.get("tur") or turler.tur_belirle(k["il"], k["ad"])
         if p.hizmetler:
-            ek = {"kaynak": p.kaynak, "saglayici": p.saglayici, "edevlet": k.get("url")}
+            ek = {"kaynak": p.kaynak, "saglayici": p.saglayici, "edevlet": k.get("url"),
+                  "tarayici": p.tarayici or None}
             bel_sonuclari.append(fark.BelediyeSonucu(slug, k["ad"], k["il"], tur, p.portal, p.hizmetler,
                                                      ek={a: d for a, d in ek.items() if d}))
         else:
@@ -573,6 +601,15 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
     return {**ozet, "olaylar": olaylar}
 
 
+def _js_ac():
+    from . import ebelediye_js
+    if not ebelediye_js.kullanilabilir_mi():
+        print("--tarayici verildi ama Playwright kurulu değil (pip install -r requirements-js.txt); "
+              "JavaScript'li portallar okunmayacak.", file=sys.stderr)
+        return None
+    return ebelediye_js.sayfalari_ac
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m tarayici.ebelediye",
                                 description="Belediyelerin e-Belediye portallarındaki hizmetleri tarar.")
@@ -589,6 +626,8 @@ def main(argv: list[str] | None = None) -> int:
                         "alt_alanlar.json'da 30 gün saklanır.")
     p.add_argument("--sertifika-sure", type=int, default=15,
                    help="crt.sh sorgularının bu taramadaki toplam süre bütçesi (dakika)")
+    p.add_argument("--tarayici", action="store_true",
+                   help="Hizmetleri okunamayan portalları gerçek tarayıcıda (Playwright) aç; requirements-js.txt gerekir")
     p.add_argument("--olay-dosyasi", type=Path, help="Bu taramada bulunan değişiklikleri bu dosyaya yaz")
     a = p.parse_args(argv)
 
@@ -625,7 +664,8 @@ def main(argv: list[str] | None = None) -> int:
     sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum, a.es_zamanli, baslangic,
                                              il_tamami=not a.belediye, alt_alan_onbellegi=alt_alanlar,
                                              sertifika_sinir=a.sertifika_sinir,
-                                             sertifika_sure=a.sertifika_sure * 60))
+                                             sertifika_sure=a.sertifika_sure * 60,
+                                             js_ac=_js_ac() if a.tarayici else None))
     a.veri_dizini.mkdir(parents=True, exist_ok=True)
     _yaz(onbellek_yolu, dict(sorted(alt_alanlar.items())))
 

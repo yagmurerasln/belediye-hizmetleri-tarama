@@ -643,3 +643,39 @@ def test_arastirma_adaylari():
     <a href="https://www.facebook.com/x">Facebook</a>"""
     a = ebelediye_arastir.adaylar(html, "https://www.x.bel.tr/", "x.bel.tr")
     assert set(a) == {"https://tahsilat.x.bel.tr/", "https://kent.x.bel.tr/", "https://www.x.bel.tr/online-islemler"}
+
+
+def test_javascriptli_portal_tarayici_ile_okunur():
+    # Portal HTML'de hizmet vermiyor (JavaScript ile çiziliyor); tarayıcıda açılınca liste görünür.
+    bos = '<html><head><title>Kozan Belediyesi - E-Belediye</title></head><body><div id="root"></div></body></html>'
+    cizilmis = ('<html><head><title>Kozan Belediyesi - E-Belediye</title></head><body><div id="root">'
+                '<button>Borç Sorgulama</button><button>Online Ödeme</button>'
+                '<a href="/beyan">Emlak Beyan Bilgileri</a></div></body></html>')
+    sayfalar = {"https://ebelediye.kozan.bel.tr/": bos}
+    elle = {"kozan-belediyesi": "https://ebelediye.kozan.bel.tr/"}
+    acilan = []
+
+    async def js_ac(urller):
+        acilan.extend(urller)
+        return {"https://ebelediye.kozan.bel.tr/": ("https://ebelediye.kozan.bel.tr/page/AnaSayfa", cizilmis)}
+
+    liste = {"kozan-belediyesi": {"ad": "Kozan Belediyesi", "il": "Adana", "tur": "ilce", "hizmetler": {}}}
+    sonuc, okunamayan = asyncio.run(ebelediye.tara(liste, elle, {}, 4, "2026-12-15T00:00:00+00:00",
+                                                   transport=_transport(sayfalar), js_ac=js_ac))
+    assert acilan == ["https://ebelediye.kozan.bel.tr/"] and not okunamayan
+    b = sonuc.belediyeler[0]
+    assert sorted(h.baslik for h in b.hizmetler) == ["Borç Sorgulama", "Emlak Beyan Bilgileri", "Online Ödeme"]
+    assert b.ek["tarayici"] is True
+
+    # Tarayıcıda başka bir alan adına yönlenen sayfa kullanılmaz.
+    async def baska(urller):
+        return {u: ("https://www.belediye.gov.tr/", cizilmis) for u in urller}
+    sonuc, okunamayan = asyncio.run(ebelediye.tara(liste, elle, {}, 4, "2026-12-15T00:00:00+00:00",
+                                                   transport=_transport(sayfalar), js_ac=baska))
+    assert not sonuc.belediyeler[0].hizmetler and len(okunamayan) == 1
+
+
+def test_tarayici_yoksa_bos_doner(monkeypatch):
+    from tarayici import ebelediye_js
+    monkeypatch.setattr(ebelediye_js, "kullanilabilir_mi", lambda: False)
+    assert asyncio.run(ebelediye_js.sayfalari_ac(["https://x.bel.tr/"])) == {}
