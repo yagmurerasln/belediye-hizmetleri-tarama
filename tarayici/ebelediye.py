@@ -224,6 +224,10 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     ek = _elle_kayit(elle[slug]) if slug in elle else {}
     denenen: set[str] = set()
     ilk_okunamayan: PortalSonucu | None = None
+    # Sitenin içindeki bir "e-Belediye" sayfası (ör. adiyaman.bel.tr/EBELEDIYE) yalnız ayrı bir portal
+    # (ebelediye.adiyaman.bel.tr) bulunamazsa kullanılır: böyle sayfalar çoğu zaman yalnız portala link verir,
+    # yanında haber ve müdürlük adları da bulunur.
+    yedek: PortalSonucu | None = None
     hatalar: list[str] = []
     reddedilen: list[str] = []
 
@@ -275,6 +279,10 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             if not ea.alan_adi_belediyenin_mi(s.portal, ad, il, site if site_guvenilir else None):
                 reddedilen.append(f"{s.portal}: alan adı bu belediyenin değil")
                 return None
+            if site_sayfa and not ea.ayri_portal_mi(s.portal) and \
+                    _portal_anahtari(s.portal) == _portal_anahtari(site_sayfa[0]):
+                reddedilen.append(f"{s.portal}: sitenin ana sayfası")
+                return None
             ayni_alan = site_guvenilir and ea.kayitli_alan(ea.sunucu_adi(s.portal)) == ea.kayitli_alan(ea.sunucu_adi(site))
             if ayni_adli and not ayni_alan and not ea.il_adi_geciyor_mu(html, s.portal, il):
                 reddedilen.append(f"{s.portal}: aynı adlı başka belediyenin portalı olabilir ({il} adı geçmiyor)")
@@ -289,7 +297,15 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         return await dene(ek["portal"], "elle", dogrula=False) or ilk_okunamayan or PortalSonucu(
             ek["portal"], "elle", neden=hatalar[-1] if hatalar else "okunamadı")
 
-    if s := await dene(onceki, "onceki"):
+    def kabul(s: PortalSonucu | None) -> PortalSonucu | None:
+        """Ayrı portal hemen kabul edilir; site içi sayfa yedekte tutulur, arama sürer."""
+        nonlocal yedek
+        if not s or ea.ayri_portal_mi(s.portal):
+            return s
+        yedek = yedek or s
+        return None
+
+    if s := kabul(await dene(onceki, "onceki")):
         return s
 
     # e-Devlet'teki "e-Belediye" hizmeti kurumun portalına yönlendirir. Çoğu kimlik doğrulama (e-Devlet girişi)
@@ -297,7 +313,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     for anahtar in EBELEDIYE_HIZMETLERI:
         h = kayit.get("hizmetler", {}).get(anahtar)
         if h and (yon := await sayfa(h["url"])) and not edevlet_girisi_mi(yon[0], yon[1]):
-            if s := await dene(ea.portal_linki(yon[1], yon[0], her_dis_link=True), "e-devlet"):
+            if s := kabul(await dene(ea.portal_linki(yon[1], yon[0], her_dis_link=True), "e-devlet")):
                 return s
 
     # Belediye sitesinin ana sayfası ve "Online İşlemler", "e-Hizmetler" gibi menü sayfaları.
@@ -308,7 +324,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
                 site_sayfalari.append(p)
     for son, html in site_sayfalari:
         for link in ea.portal_linkleri(html, son)[:3]:
-            if s := await dene(link, "web-sitesi"):
+            if s := kabul(await dene(link, "web-sitesi")):
                 return s
 
     site_alan = ea.kayitli_alan(ea.sunucu_adi(site)) if site and site_guvenilir else None
@@ -336,7 +352,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             if puan >= ea.PORTAL_ESIGI or (puan >= 3 and ea.js_ile_mi(html)):
                 puanli.append((-puan, len(puanli), son, kaynak, html))
         for _, _, son, kaynak, html in sorted(puanli)[:4]:
-            if s := await dene(son, kaynak, sekil=False, onceden=(son, html)):
+            if s := kabul(await dene(son, kaynak, sekil=False, onceden=(son, html))):
                 return s
         return None
 
@@ -358,6 +374,8 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         if s := await adaylari_dene({f"https://{h}/": "sertifika" for h in await alt_alan_bul(site_alan)}):
             return s
 
+    if yedek:
+        return yedek
     if ilk_okunamayan:
         return ilk_okunamayan
     if reddedilen:

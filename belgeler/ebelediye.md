@@ -78,12 +78,20 @@ su idaresinin sitesi, aynı adlı başka ildeki belediyenin portalı). Elle giri
 | Aynı adda başka ilde belediye varsa portalda/sitede il adı geçiyor mu? | Antalya Kepez → `kepez.bel.tr` (sitede "Antalya") | Çanakkale Kepez → `kepez.bel.tr` |
 | Aynı portal başka bir belediyede de bulundu mu? | — | iki Hacılar aynı adrese çıkarsa ikisine de yazılmaz |
 
+| Adres sitenin ana sayfası mı? (ör. `ebelediye.x.bel.tr` ana sayfaya yönleniyorsa) | — | `www.tekirdag.bel.tr` |
+
+**Ayrı portal önceliklidir.** Sitenin içindeki bir e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) yalnız ayrı bir
+portal (`ebelediye.adiyaman.bel.tr`) bulunamazsa kullanılır; önceki taramada site içi sayfa bulunmuş olsa da her
+taramada ayrı portal yeniden aranır. Site içi sayfalar çoğu zaman haber, duyuru ve müdürlük adları da içerir.
+
 Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres biliniyorsa elle girilir.
 
 3. Portalın ana sayfasındaki ve en fazla 3 alt sayfasındaki ("Online İşlemler", "Tüm Hizmetler"...) linkler ve
    düğmeler okunur. Metni bir belediye hizmetine benzeyenler (borç, ödeme, sorgulama, beyan, ruhsat, imar, nikah,
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
-   linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
+   linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz;
+   özel ada ek alan ("Adıyaman’da", "Kömür’de") ya da haber diliyle biten ("... yapıldı", "... başladı",
+   "... kavuşuyor") başlıklar da haber sayılır. Portal ayrı bir
    alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.

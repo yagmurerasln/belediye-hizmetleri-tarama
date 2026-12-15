@@ -31,6 +31,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: sitenin içindeki e-Belediye sayfası bir kez bulununca ayrı portal hiç aranmıyordu; sayfadaki haber
+  başlıkları ve müdürlük adları hizmet sayılıyordu (ör. Adıyaman'da "Adıyaman’da nikâh sayısında rekor artış").
+  Artık ayrı portal (`ebelediye.` vb.) önceliklidir, site içi sayfa yalnız yedek olarak kullanılır; sitenin ana
+  sayfası portal sayılmaz (Tekirdağ); özel ad ekli ve haber diliyle biten başlıklar atılıyor. Adıyaman portalı
+  `ebelediye_adresleri.json`'a eklendi. e-Belediye ayrıştırıcı sürümü 3: veri ilk taramada baştan kuruluyor.
 - Hizmet sayısı e-Devlet'tekiyle aynı hesaplanıyor: Kimlik Doğrulama hizmetleri tek tek sayılıyor, Kuruma Ait
   İnternet Sitesi hizmetleri hiç sayılmıyor (önceki "başlık başına 1" kuralı yanlıştı; örn. Bağcılar sitede 43,
   e-Devlet'te 42 görünüyordu). Kural e-Devlet il sayfalarındaki sayılarla doğrulandı (İstanbul'da 42 belediyenin
