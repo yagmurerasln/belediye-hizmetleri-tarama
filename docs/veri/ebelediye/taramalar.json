@@ -1,5 +1,25 @@
 [
  {
+  "baslangic": "2026-12-15T20:53:24+00:00",
+  "bitis": "2026-12-15T22:33:56+00:00",
+  "ilk_tarama": true,
+  "il_sayisi": 81,
+  "belediye_sayisi": 340,
+  "hizmet_sayisi": 3674,
+  "olay_sayisi": 0,
+  "hata_sayisi": 0,
+  "hatalar": [],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 884,
+  "okunamayan_portal_sayisi": 184,
+  "bulunma_yollari": {
+   "web-sitesi": 293,
+   "tahmin": 44,
+   "e-devlet": 1,
+   "elle": 2
+  }
+ },
+ {
   "baslangic": "2026-12-15T08:52:28+00:00",
   "bitis": "2026-12-15T10:00:54+00:00",
   "ilk_tarama": false,
