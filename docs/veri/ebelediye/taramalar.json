@@ -1,5 +1,58 @@
 [
  {
+  "baslangic": "2026-12-15T08:52:28+00:00",
+  "bitis": "2026-12-15T10:00:54+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 376,
+  "hizmet_sayisi": 4108,
+  "olay_sayisi": 39,
+  "hata_sayisi": 8,
+  "hatalar": [
+   {
+    "belediye": "akyurt-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kozakli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mezitli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mudanya-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://tahsilat.mudanya.bel.tr/: portal adresine benzemiyor; https://mudanya.bel.tr/hizmet/evlendirme-islemleri: portal adresine benzemiyor; https://tahsilat.mudanya.bel.tr/FastPayment: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "tarsus-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "puturge-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://78.188.226.11: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "dalaman-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "siverek-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 863,
+  "okunamayan_portal_sayisi": 177,
+  "bulunma_yollari": {
+   "onceki": 327,
+   "elle": 3,
+   "web-sitesi": 35,
+   "tahmin": 3
+  }
+ },
+ {
   "baslangic": "2026-12-15T07:41:23+00:00",
   "bitis": "2026-12-15T08:32:22+00:00",
   "ilk_tarama": false,
