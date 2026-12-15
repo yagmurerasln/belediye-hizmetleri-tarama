@@ -6,6 +6,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- e-Belediye taraması DETSİS belediye listesini kullanıyor (`tarayici/detsis_belediyeler.json`,
+  `python -m tarayici.detsis <csv>`): e-Devlet'te ve `ilceler.json`'da olmayan 359 belde belediyesi listeye
+  eklendi (1050 → 1408 belediye) ve portal, DETSİS'teki resmi internet sitesinden de aranıyor. Önceki taramada sitesi
+  bilinmediği için portalı aranamayan ~310 belediyenin artık sitesi var. Ayrıntılar: `belgeler/ebelediye.md`.
 - "Kimlik Doğrulama Hizmetleri" ve "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" başlıkları altındaki
   hizmetler sitede ayrı renkte gösteriliyor (belediye sayfası, Hizmetler, Karşılaştır ve bunların Excel'leri).
   Tarayıcı bu hizmetlere `grup` alanını (`kimlik`, `kurum`) yazıyor; kuruma ait sitelerdeki hizmetler (örn. CİMER'e

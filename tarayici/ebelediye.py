@@ -39,6 +39,7 @@ from .calistir import KULLANICI_AJANI, ozet_yazdir
 from .metin import sadelestir
 
 ELLE_ADRESLER = Path(__file__).parent / "ebelediye_adresleri.json"
+DETSIS_DOSYASI = Path(__file__).parent / "detsis_belediyeler.json"
 SAKLANACAK_TARAMA = 365
 EBELEDIYE_HIZMETLERI = ("e-belediye", "e-belediye-hizmetleri", "e-belediye-islemleri")
 
@@ -238,9 +239,15 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
 
     # Belediyenin resmi sitesi: elle girilen > e-Devlet'te yazan > alan adı tahmini (sayfada belediyenin adı ve
     # gerekiyorsa il adı geçmeli; yoksa 'kepez.bel.tr' Çanakkale'nin Kepez'i için de kabul edilirdi).
-    site = ek.get("site") or kayit.get("web")
+    # e-Devlet'teki ve DETSİS'teki adres farklıysa (ya da biri açılmıyorsa) ikisi de denenir; açılan ilk adres kullanılır.
+    adaylar = list(dict.fromkeys(a for a in (ek.get("site"), kayit.get("web"), kayit.get("detsis_web")) if a))
+    site = adaylar[0] if adaylar else None
     site_guvenilir = bool(site)
-    site_sayfa = await sayfa(site) if site else None
+    site_sayfa = None
+    for aday in adaylar:
+        if site_sayfa := await sayfa(aday):
+            site = aday
+            break
     if not site:
         for alan in ea.alan_adi_tahminleri(slug, il, kayit.get("tur", "")):
             s = await sayfa(f"https://www.{alan}")
@@ -363,12 +370,14 @@ def _portal_anahtari(url: str) -> str:
     return f"{(p.hostname or '').removeprefix('www.')}{p.path.rstrip('/')}".lower()
 
 
-def belediye_listesi(edevlet: dict, elle: dict) -> dict:
-    """Taranacak belediyeler: e-Devlet'teki belediyeler + e-Devlet'te olmayan il/ilçe belediyeleri + elle eklenenler.
+def belediye_listesi(edevlet: dict, elle: dict, detsis: list[dict] | None = None) -> dict:
+    """Taranacak belediyeler: e-Devlet'teki belediyeler + e-Devlet'te olmayan il/ilçe belediyeleri + elle eklenenler
+    + DETSİS'teki belediyeler (tarayici/detsis_belediyeler.json).
 
     e-Devlet'te sayfası olmayan (ya da e-Belediye hizmeti olmayan) belediyelerin de kendi portalı olabilir
-    (ör. Diyarbakır Yenişehir). İl ve ilçe listesi tarayici/ilceler.json'dan gelir; belde belediyelerinin resmi
-    listesi olmadığı için e-Devlet'te olmayan bir belde ebelediye_adresleri.json'a ad ve il ile eklenebilir.
+    (ör. Diyarbakır Yenişehir). İl ve ilçe listesi tarayici/ilceler.json'dan, belde belediyeleri ve belediyelerin
+    resmi internet siteleri DETSİS listesinden gelir. Listede olmayan bir belde ebelediye_adresleri.json'a ad ve il
+    ile eklenebilir.
     """
     liste = {s: dict(k) for s, k in edevlet.items()}
     bilinen = {(sadelestir(k["il"]), ea.ad_cekirdegi(k["ad"], k["il"])) for k in liste.values()}
@@ -399,7 +408,53 @@ def belediye_listesi(edevlet: dict, elle: dict) -> dict:
         if slug not in liste and k.get("ad") and k.get("il"):
             liste[slug] = {"ad": k["ad"], "il": k["il"], "tur": k.get("tur") or turler.tur_belirle(k["il"], k["ad"]),
                            "hizmetler": {}}
+    _detsis_ekle(liste, detsis_listesi() if detsis is None else detsis)
     return liste
+
+
+# DETSİS ile e-Devlet'in aynı belediyeye verdiği farklı adlar (sadeleştirilmiş ad çekirdeği).
+_AD_ESLERI = {"19 mayis": "ondokuzmayis"}
+
+
+def detsis_listesi() -> list[dict]:
+    return _oku(DETSIS_DOSYASI, {}).get("belediyeler", [])
+
+
+def _detsis_ekle(liste: dict, detsis: list[dict]) -> None:
+    """DETSİS kayıtlarını listedeki belediyelerle eşleştirir: eşleşenlere resmi site (detsis_web) yazılır,
+    eşleşmeyenler (çoğu belde belediyesi) listeye eklenir. Eşleştirme il + ad çekirdeğiyle yapılır; boşluklar
+    yok sayılır ('Akarçay Görümlü' = 'Akarçaygörümlü'). İlçe belediyesi e-Devlet'te ön ekle yazılmış olabilir
+    ('Karadeniz Ereğli' = Zonguldak'ın Ereğli ilçesi)."""
+    def anahtar(ad: str, il: str) -> tuple[str, str]:
+        c = ea.ad_cekirdegi(ad, il)
+        return sadelestir(il), _AD_ESLERI.get(c, c).replace(" ", "")
+
+    dizin = {anahtar(k["ad"], k["il"]): s for s, k in liste.items()}
+    cekirdek_illeri: dict[str, set[str]] = {}
+    for d in detsis:
+        cekirdek_illeri.setdefault(anahtar(d["ad"], d["il"])[1], set()).add(sadelestir(d["il"]))
+    for d in detsis:
+        il_s, c = anahtar(d["ad"], d["il"])
+        slug = dizin.get((il_s, c))
+        if not slug and c == sadelestir(d.get("ilce", "")).replace(" ", ""):
+            # İlçe belediyesi: aynı ildeki '<ön ek> <ilçe>' adlı kayıt.
+            uyan = [s for (i, a), s in dizin.items() if i == il_s and a.endswith(c) and liste[s].get("tur") == "ilce"]
+            slug = uyan[0] if len(uyan) == 1 else None
+        if slug:
+            k = liste[slug]
+            k.setdefault("detsis", d["detsis"])
+            if d.get("web"):
+                k.setdefault("detsis_web", d["web"])
+            continue
+        cekirdek = ea.ad_cekirdegi(d["ad"], d["il"]).replace(" ", "-")
+        slug = f"{cekirdek}-belediyesi"
+        if slug in liste or len(cekirdek_illeri[c]) > 1 or _ayni_adli_var_mi(d["ad"], d["il"]):
+            slug = f"{il_s.replace(' ', '-')}-{slug}"
+        if slug in liste:
+            continue
+        liste[slug] = {"ad": d["ad"], "il": d["il"], "tur": turler.tur_belirle(d["il"], d["ad"]), "hizmetler": {},
+                       "detsis": d["detsis"], **({"detsis_web": d["web"]} if d.get("web") else {})}
+        dizin[(il_s, c)] = slug
 
 
 async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: int,
