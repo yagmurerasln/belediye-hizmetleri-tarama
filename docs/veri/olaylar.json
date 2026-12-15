@@ -1,6 +1,57 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-15T17:06:34+00:00",
+  "onceki": "2026-12-15T06:18:21+00:00",
+  "belediye": "bilecik-sogut-belediyesi",
+  "belediye_adi": "Bilecik Söğüt Belediyesi",
+  "il": "Bilecik",
+  "anahtar": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama",
+  "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama",
+  "url": "https://www.turkiye.gov.tr/sogut-belediyesi-emlak-vergisi-bildirim-sureti-sorgu"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T17:06:34+00:00",
+  "onceki": null,
+  "belediye": "canakkale-ayvacik-belediyesi",
+  "belediye_adi": "Çanakkale Ayvacık Belediyesi",
+  "il": "Çanakkale",
+  "hizmet_sayisi": 0
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-15T17:06:34+00:00",
+  "onceki": "2026-12-15T06:18:21+00:00",
+  "belediye": "kilis-belediyesi",
+  "belediye_adi": "Kilis Belediyesi",
+  "il": "Kilis",
+  "anahtar": "abonelik-sozlesme-feshi-basvurusu",
+  "baslik": "Abonelik Sözleşme Feshi Başvurusu",
+  "url": "https://www.turkiye.gov.tr/kilis-belediyesi-abonelik-sozlesme-feshi-basvurusu"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-15T17:06:34+00:00",
+  "onceki": "2026-12-15T06:18:21+00:00",
+  "belediye": "kilis-belediyesi",
+  "belediye_adi": "Kilis Belediyesi",
+  "il": "Kilis",
+  "anahtar": "yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi",
+  "baslik": "Yeni Abonelik (Abonelik Devri / İsim Değişikliği) Başvurusu ve Takibi",
+  "url": "https://www.turkiye.gov.tr/kilis-belediyesi-yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi"
+ },
+ {
+  "tur": "BELEDIYE_CIKARILDI",
+  "tespit": "2026-12-15T17:06:34+00:00",
+  "onceki": "2026-12-15T06:18:21+00:00",
+  "belediye": "ayvacik-belediyesi",
+  "belediye_adi": "Ayvacık Belediyesi",
+  "il": "Çanakkale",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-14T18:02:24+00:00",
   "onceki": "2026-12-14T11:39:26+00:00",
   "belediye": "ceyhan-belediyesi",
