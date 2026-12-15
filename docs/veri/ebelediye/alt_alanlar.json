@@ -33,6 +33,16 @@
    "panel.altunhisar.bel.tr"
   ]
  },
+ "arac.bel.tr": {
+  "tarih": "2026-12-15T08:52:28+00:00",
+  "alt_alanlar": [
+   "online.arac.bel.tr",
+   "cinaralticafe.arac.bel.tr",
+   "fenisleri.arac.bel.tr",
+   "its.arac.bel.tr",
+   "terminal.arac.bel.tr"
+  ]
+ },
  "ardanuc.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -333,6 +343,15 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "kars.bel.tr": {
+  "tarih": "2026-12-15T08:52:28+00:00",
+  "alt_alanlar": [
+   "ebys.kars.bel.tr",
+   "odeme.kars.bel.tr",
+   "cbs.kars.bel.tr",
+   "english.kars.bel.tr"
+  ]
+ },
  "kavaklidere.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -352,10 +371,33 @@
    "panelnb.kesan.bel.tr"
   ]
  },
+ "kestel.bel.tr": {
+  "tarih": "2026-12-15T08:52:28+00:00",
+  "alt_alanlar": [
+   "kentrehberi.kestel.bel.tr",
+   "webportal.kestel.bel.tr",
+   "eimar.kestel.bel.tr",
+   "en.kestel.bel.tr",
+   "etkinlik.kestel.bel.tr",
+   "genclikspor.kestel.bel.tr",
+   "istihdam.kestel.bel.tr",
+   "netbaskan.kestel.bel.tr",
+   "old.kestel.bel.tr",
+   "rezervasyon.kestel.bel.tr",
+   "sahiplen.kestel.bel.tr",
+   "xyz.kestel.bel.tr"
+  ]
+ },
  "kibriscik.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
    "tahsilat.kibriscik.bel.tr"
+  ]
+ },
+ "kizilkaya.bel.tr": {
+  "tarih": "2026-12-15T08:52:28+00:00",
+  "alt_alanlar": [
+   "kvkk.kizilkaya.bel.tr"
   ]
  },
  "korgun.bel.tr": {
@@ -495,11 +537,29 @@
    "webmis.seydisehir.bel.tr"
   ]
  },
+ "siirt.bel.tr": {
+  "tarih": "2026-12-15T08:52:28+00:00",
+  "alt_alanlar": [
+   "online.siirt.bel.tr",
+   "barinak.siirt.bel.tr",
+   "cpcalendars.siirt.bel.tr",
+   "cpcontacts.siirt.bel.tr",
+   "dosya.siirt.bel.tr",
+   "durak.siirt.bel.tr",
+   "file.siirt.bel.tr",
+   "hediyegb.siirt.bel.tr",
+   "uygulama.siirt.bel.tr"
+  ]
+ },
  "sinanpasa.bel.tr": {
   "tarih": "2026-12-15T07:41:23+00:00",
   "alt_alanlar": [
    "qr.sinanpasa.bel.tr"
   ]
+ },
+ "sincik.bel.tr": {
+  "tarih": "2026-12-15T08:52:28+00:00",
+  "alt_alanlar": []
  },
  "soma.bel.tr": {
   "tarih": "2026-12-15T07:41:23+00:00",

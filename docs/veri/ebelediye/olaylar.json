@@ -1,5 +1,368 @@
 [
  {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": "2026-12-15T07:41:23+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "adiyaman-da-nikah-sayisinda-rekor-artis",
+  "baslik": "Adıyaman’da nikâh sayısında rekor artış",
+  "url": "https://adiyaman.bel.tr/kq1cv2-adiyamanda-ni",
+  "ilk_goruldu": "2026-12-15T07:41:23+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": "2026-12-15T07:41:23+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "komur-de-kultur-sanat-merkezi-nin-acilisi-yapildi",
+  "baslik": "Kömür’de Kültür Sanat Merkezi’nin açılışı yapıldı",
+  "url": "https://adiyaman.bel.tr/k44qtx-komurde-kultu",
+  "ilk_goruldu": "2026-12-15T07:41:23+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": "2026-12-15T07:41:23+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "stratejik-plan-hazirliklari-basladi",
+  "baslik": "Stratejik Plan Hazırlıkları Başladı",
+  "url": "https://adiyaman.bel.tr/uln1pi-stratejik-pla",
+  "ilk_goruldu": "2026-12-15T07:41:23+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": "2026-12-15T07:41:23+00:00",
+  "belediye": "adiyaman-belediyesi",
+  "belediye_adi": "Adıyaman Belediyesi",
+  "il": "Adıyaman",
+  "anahtar": "zabita-ekiplerimiz-sagliksiz-ete-gecit-vermedi",
+  "baslik": "Zabıta Ekiplerimiz Sağlıksız Ete Geçit Vermedi",
+  "url": "https://adiyaman.bel.tr/IF0LV8-ZABITA-EKIPLERIMIZ-SAGLIKSIZ-ETE-",
+  "ilk_goruldu": "2026-12-15T07:41:23+00:00"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "sehzadeler-belediyesi",
+  "belediye_adi": "Şehzadeler Belediyesi",
+  "il": "Manisa",
+  "hizmet_sayisi": 24
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "burdur-kemer-belediyesi",
+  "belediye_adi": "Kemer Belediyesi",
+  "il": "Burdur",
+  "hizmet_sayisi": 7
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "canakkale-yenice-belediyesi",
+  "belediye_adi": "Yenice Belediyesi",
+  "il": "Çanakkale",
+  "hizmet_sayisi": 14
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "kastamonu-pinarbasi-belediyesi",
+  "belediye_adi": "Pınarbaşı Belediyesi",
+  "il": "Kastamonu",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "degirmenayvali-belediyesi",
+  "belediye_adi": "Değirmenayvalı Belediyesi",
+  "il": "Afyonkarahisar",
+  "hizmet_sayisi": 3
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "erkmen-belediyesi",
+  "belediye_adi": "Erkmen Belediyesi",
+  "il": "Afyonkarahisar",
+  "hizmet_sayisi": 8
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "esmekaya-belediyesi",
+  "belediye_adi": "Eşmekaya Belediyesi",
+  "il": "Aksaray",
+  "hizmet_sayisi": 5
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "vezirhan-belediyesi",
+  "belediye_adi": "Vezirhan Belediyesi",
+  "il": "Bilecik",
+  "hizmet_sayisi": 10
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "burdur-sogut-belediyesi",
+  "belediye_adi": "Söğüt Belediyesi",
+  "il": "Burdur",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "umurbey-belediyesi",
+  "belediye_adi": "Umurbey Belediyesi",
+  "il": "Çanakkale",
+  "hizmet_sayisi": 10
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "yaylakent-belediyesi",
+  "belediye_adi": "Yaylakent Belediyesi",
+  "il": "Çankırı",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "yenimuhacir-belediyesi",
+  "belediye_adi": "Yenimuhacir Belediyesi",
+  "il": "Edirne",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "aydindere-belediyesi",
+  "belediye_adi": "Aydındere Belediyesi",
+  "il": "Giresun",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "cavuslu-belediyesi",
+  "belediye_adi": "Çavuşlu Belediyesi",
+  "il": "Giresun",
+  "hizmet_sayisi": 8
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "kovanlik-belediyesi",
+  "belediye_adi": "Kovanlık Belediyesi",
+  "il": "Giresun",
+  "hizmet_sayisi": 8
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "yavuzkemal-belediyesi",
+  "belediye_adi": "Yavuzkemal Belediyesi",
+  "il": "Giresun",
+  "hizmet_sayisi": 8
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "gumusgoze-belediyesi",
+  "belediye_adi": "Gümüşgöze Belediyesi",
+  "il": "Gümüşhane",
+  "hizmet_sayisi": 8
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "ozkurtun-belediyesi",
+  "belediye_adi": "Özkürtün Belediyesi",
+  "il": "Gümüşhane",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "gumushane-sogutlu-belediyesi",
+  "belediye_adi": "Söğütlü Belediyesi",
+  "il": "Gümüşhane",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "guneykent-belediyesi",
+  "belediye_adi": "Güneykent Belediyesi",
+  "il": "Isparta",
+  "hizmet_sayisi": 10
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "sav-belediyesi",
+  "belediye_adi": "Sav Belediyesi",
+  "il": "Isparta",
+  "hizmet_sayisi": 10
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "cakilli-belediyesi",
+  "belediye_adi": "Çakıllı Belediyesi",
+  "il": "Kırklareli",
+  "hizmet_sayisi": 9
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "igneada-belediyesi",
+  "belediye_adi": "İğneada Belediyesi",
+  "il": "Kırklareli",
+  "hizmet_sayisi": 7
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "kavakli-belediyesi",
+  "belediye_adi": "Kavaklı Belediyesi",
+  "il": "Kırklareli",
+  "hizmet_sayisi": 8
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "kurucay-belediyesi",
+  "belediye_adi": "Kuruçay Belediyesi",
+  "il": "Kütahya",
+  "hizmet_sayisi": 6
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "yaygin-belediyesi",
+  "belediye_adi": "Yaygın Belediyesi",
+  "il": "Muş",
+  "hizmet_sayisi": 5
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "uchisar-belediyesi",
+  "belediye_adi": "Uçhisar Belediyesi",
+  "il": "Nevşehir",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "azatli-belediyesi",
+  "belediye_adi": "Azatlı Belediyesi",
+  "il": "Niğde",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "buyukkoy-belediyesi",
+  "belediye_adi": "Büyükköy Belediyesi",
+  "il": "Rize",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "kendirli-belediyesi",
+  "belediye_adi": "Kendirli Belediyesi",
+  "il": "Rize",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "madenli-belediyesi",
+  "belediye_adi": "Madenli Belediyesi",
+  "il": "Rize",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "baydarli-belediyesi",
+  "belediye_adi": "Baydarlı Belediyesi",
+  "il": "Tokat",
+  "hizmet_sayisi": 7
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "catalagzi-belediyesi",
+  "belediye_adi": "Çatalağzı Belediyesi",
+  "il": "Zonguldak",
+  "hizmet_sayisi": 14
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "elvanpazarcik-belediyesi",
+  "belediye_adi": "Elvanpazarcık Belediyesi",
+  "il": "Zonguldak",
+  "hizmet_sayisi": 9
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-15T08:52:28+00:00",
+  "onceki": null,
+  "belediye": "zonguldak-persembe-belediyesi",
+  "belediye_adi": "Perşembe Belediyesi",
+  "il": "Zonguldak",
+  "hizmet_sayisi": 11
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-15T07:41:23+00:00",
   "onceki": "2026-12-14T10:56:34+00:00",
