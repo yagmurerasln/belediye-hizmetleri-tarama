@@ -679,3 +679,8 @@ def test_tarayici_yoksa_bos_doner(monkeypatch):
     from tarayici import ebelediye_js
     monkeypatch.setattr(ebelediye_js, "kullanilabilir_mi", lambda: False)
     assert asyncio.run(ebelediye_js.sayfalari_ac(["https://x.bel.tr/"])) == {}
+
+
+def test_metrekare_isareti():
+    h = ea.hizmetler('<a href="/a">Arsa m<sup>2</sup> Değeri Sorgulama</a>', "https://e-hizmet.x.bel.tr/")
+    assert [x.baslik for x in h] == ["Arsa m² Değeri Sorgulama"]

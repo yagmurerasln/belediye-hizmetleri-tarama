@@ -113,7 +113,12 @@ _BASLIK_OGESI = "h1, h2, h3, h4, h5, h6, strong, b, [class*=title], [class*=basl
 _METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3})\s*$", re.I)
 
 
+# 'm<sup>2</sup>' metne 'm 2' olarak geçer ('Arsa m 2 Değeri Sorgulama').
+_METREKARE = re.compile(r"\b([mM]) ?(?:2|²)\b")
+
+
 def _baslik_temizle(metin: str) -> str:
+    metin = _METREKARE.sub(r"\1²", metin)
     onceki = None
     while metin and metin != onceki:
         onceki, metin = metin, _METIN_EKI.sub("", metin).strip()

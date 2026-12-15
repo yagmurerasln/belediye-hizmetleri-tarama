@@ -68,6 +68,15 @@ jobs:
           for o in json.load(open(os.path.join(d, "okunamayanlar.json"))):
               print("OKUNAMADI\t" + json.dumps({k: o.get(k) for k in ("belediye", "portal", "neden")}, ensure_ascii=False))
           PY
+          # Tarayıcıda da okunamayan JavaScript'li portalların yapısı (neden okunamadığını görmek için).
+          python - <<'PY' > "$RUNNER_TEMP/js_portallar.txt"
+          import json, os
+          d = os.path.join(os.environ["RUNNER_TEMP"], "deneme")
+          for o in json.load(open(os.path.join(d, "okunamayanlar.json"))):
+              if o.get("portal") and "JavaScript" in (o.get("neden") or ""):
+                  print(o["portal"])
+          PY
+          python -m tarayici.ebelediye_js $(head -n 12 "$RUNNER_TEMP/js_portallar.txt") https://ebelediye.adiyaman.bel.tr/anasayfa
       - uses: actions/upload-artifact@v7
         if: always()
         with:

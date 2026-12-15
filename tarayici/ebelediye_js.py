@@ -79,3 +79,37 @@ async def sayfalari_ac(urller: list[str], es_zamanli: int = 4) -> dict[str, tupl
     except Exception as e:  # noqa: BLE001 - tarayıcı açılamazsa tarama tarayıcısız sürer
         print(f"Tarayıcı başlatılamadı, JavaScript'li portallar okunmadı: {e}", file=sys.stderr)
     return sonuc
+
+
+def _yapi(html: str) -> dict:
+    """Tarayıcıda da hizmeti okunamayan sayfanın tıklanabilir öğeleri (neden okunamadığını görmek için)."""
+    import re
+
+    from selectolax.lexbor import LexborHTMLParser as HTMLParser
+    agac = HTMLParser(html)
+    secici = ("a, button, [onclick], [role=button], [routerlink], [ng-click], [class*=card], [class*=item], "
+              "[class*=menu] li, [class*=hizmet], [class*=service], [class*=tile], [class*=box]")
+    ogeler = []
+    for d in agac.css(secici):
+        t = re.sub(r"\s+", " ", d.text(separator=" ", strip=True))[:60]
+        if t and (d.tag, t) not in ogeler:
+            ogeler.append((d.tag, t))
+    return {"boyut": len(html), "baslik": (agac.css_first("title").text(strip=True) if agac.css_first("title") else ""),
+            "ogeler": [f"{e}:{t}" for e, t in ogeler[:60]],
+            "govde": re.sub(r"\s+", " ", agac.body.text(separator=" ", strip=True) if agac.body else "")[:1500]}
+
+
+def main(argv: list[str] | None = None) -> int:
+    """python -m tarayici.ebelediye_js URL... : sayfaları tarayıcıda açar, okunan hizmetleri ve yapıyı yazar."""
+    import json
+
+    from . import ebelediye_ayristir as ea
+    urller = argv if argv is not None else sys.argv[1:]
+    for u, (son, html) in asyncio.run(sayfalari_ac(urller)).items():
+        print("JS\t" + json.dumps({"url": u, "son": son, "hizmetler": [h.baslik for h in ea.hizmetler(html, son)],
+                                   **_yapi(html)}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
