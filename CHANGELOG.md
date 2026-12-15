@@ -27,6 +27,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- Hizmet sayısı e-Devlet'tekiyle aynı hesaplanıyor: Kimlik Doğrulama hizmetleri tek tek sayılıyor, Kuruma Ait
+  İnternet Sitesi hizmetleri hiç sayılmıyor (önceki "başlık başına 1" kuralı yanlıştı; örn. Bağcılar sitede 43,
+  e-Devlet'te 42 görünüyordu). Kural e-Devlet il sayfalarındaki sayılarla doğrulandı; site, Excel, özet ve
+  bildirimler bu kurala geçti, Excel çalışmasındaki 109 sayı güncellendi.
+- e-Devlet: 33 belediyede internet sitesi olarak `detsis.gov.tr` kaydediliyordu (sayfadaki DETSIS künyesi linki).
 - e-Belediye: ayrıştırıcı sürümü değişince toplu erişim denetimi atlanıyor ve `durum.json` / `olaylar.json`
   tarama başlamadan siliniyordu; erişim sorunu olan bir günde veri sessizce küçülebilirdi. Denetim artık sürüm
   değişince de yapılıyor, eski dosyalar yalnız kayıt sırasında değiştiriliyor. Sürüm değişmişken `--il` /

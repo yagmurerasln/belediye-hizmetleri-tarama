@@ -187,16 +187,16 @@ function secenekler(liste, secili, bos) {
 
 /* Ayrı renkle gösterilen hizmet grupları. Anahtar: e-Devlet adından üretilen hizmet anahtarı.
    veriden: grup, tarayıcının hizmete yazdığı "grup" alanından gelir (e-Devlet'teki ayrı başlıklar). Bu başlıkların
-   altındaki hizmetler, kaç tane olursa olsun e-Devlet'in "N e-hizmet" sayısına başlık başına 1 girer (hizmetSayisi). */
+   altındaki hizmetler e-Devlet'in "N e-hizmet" sayısına şöyle girer: Kimlik Doğrulama tek tek, Kuruma Ait hiç (hizmetSayisi). */
 const HIZMET_GRUPLARI = {
   kimlik: {
-    ad: "Kimlik Doğrulama Hizmetleri (hepsi birlikte 1 hizmet sayılır)",
+    ad: "Kimlik Doğrulama Hizmetleri",
     excelRenk: "FFE4DFEC",
     veriden: true,
     anahtarlar: [],
   },
   kurum: {
-    ad: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler (hepsi birlikte 1 hizmet sayılır)",
+    ad: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler (e-Devlet'in hizmet sayısına girmez)",
     excelRenk: "FFE2EFDA",
     veriden: true,
     anahtarlar: [],
@@ -225,13 +225,10 @@ const baslikGrubu = (anahtar) => D.katalog?.get(anahtar)?.grup ?? "";
 const grupAciklamasi = (gruplar = Object.keys(HIZMET_GRUPLARI)) => gruplar.length ? `<p class="grup-aciklama">${gruplar.map((g) =>
   `<span><span class="grup-isaret ${g}" aria-hidden="true"></span>${kacis(HIZMET_GRUPLARI[g].ad)}</span>`).join("")}</p>` : "";
 const grupSinifi = (g) => (g ? ` grup-${g}" title="${kacis(HIZMET_GRUPLARI[g].ad)}` : "");
-/* Belediyenin e-Devlet'teki "N e-hizmet" sayısı: 'Kimlik Doğrulama' ve 'Kuruma Ait İnternet Sitesi' başlıklarının
-   altındaki hizmetler +1 eklemez, her başlık toplamda 1 sayılır. Grup bilgisi olmayan (e-Belediye) veride kayıt sayısıdır. */
+/* Belediyenin e-Devlet'teki "N e-hizmet" sayısı: 'Kimlik Doğrulama' hizmetleri tek tek sayılır, 'Kuruma Ait İnternet
+   Sitesi' hizmetleri sayılmaz (e-Devlet il sayfalarıyla doğrulandı). Grup bilgisi olmayan (e-Belediye) veride kayıt sayısıdır. */
 function hizmetSayisi(b) {
-  const gruplar = new Set();
-  let n = 0;
-  for (const h of Object.values(b.hizmetler)) h.grup ? gruplar.add(h.grup) : n++;
-  return n + gruplar.size;
+  return Object.values(b.hizmetler).filter((h) => h.grup !== "kurum").length;
 }
 
 /* Excel (.xlsx) dosyası üretir. Dış kütüphane kullanmaz: xlsx, birkaç XML dosyasının sıkıştırılmamış zip'idir. */
@@ -679,7 +676,7 @@ function sayfaBelediye(slug) {
   const hSayi = hizmetSayisi(b);
   const varOlanGruplar = Object.keys(HIZMET_GRUPLARI).filter((g) => hizmetler.some((h) => h.grup === g));
   const sayiAciklama = hSayi !== hizmetler.length
-    ? ` title="${hizmetler.length} kayıt; ayrı renkli başlıkların altındaki hizmetler başlık başına 1 sayılır"` : "";
+    ? ` title="${hizmetler.length} kayıt; Kuruma Ait İnternet Sitesi hizmetleri e-Devlet'in hizmet sayısına girmez"` : "";
   const olaylar = D.olaylar.filter((o) => o.belediye === slug);
   const ayniTur = Object.values(D.durum.belediyeler).filter((x) => x.tur === b.tur);
   const eksik = [...D.katalog.values()].filter((k) => !(k.anahtar in b.hizmetler))
