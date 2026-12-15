@@ -39,6 +39,19 @@ def _baslik(html: str) -> str:
                       if x)[:150]
 
 
+def _yapi(html: str) -> dict:
+    """Hizmetleri okunamayan portalın yapısı (neden okunamadığını anlamak için): link/düğme metinleri, betikler."""
+    agac = HTMLParser(html)
+    metinler = []
+    for d in agac.css("a, button, [onclick], li, .card, [class*=hizmet], [class*=menu] span"):
+        t = re.sub(r"\s+", " ", d.text(separator=" ", strip=True))[:50]
+        if t and t not in metinler:
+            metinler.append(t)
+    return {"boyut": len(html), "a": len(agac.css("a")), "metinler": metinler[:40],
+            "betikler": [x.attributes.get("src") for x in agac.css("script[src]")][:8],
+            "iframe": [x.attributes.get("src") for x in agac.css("iframe[src]")][:3]}
+
+
 def adaylar(html: str, sayfa_url: str, site_alan: str | None) -> dict[str, str]:
     """Portal olabilecek linkler: adres -> link metni."""
     sonuc: dict[str, str] = {}
@@ -112,7 +125,8 @@ async def arastir(g: eb.Getirici, slug: str, kayit: dict, sinir: int) -> dict:
         except Exception:  # noqa: BLE001
             return None
         hiz = ea.hizmetler(h, s)
-        return {"url": url, "son": s, "metin": metin, "baslik": _baslik(h), "puan": ea.portal_puani(h, s),
+        yapi = _yapi(h) if not hiz and ea.portal_puani(h, s) >= 3 else None
+        return {"yapi": yapi, "url": url, "son": s, "metin": metin, "baslik": _baslik(h), "puan": ea.portal_puani(h, s),
                 "hizmet": len(hiz), "ornek": [x.baslik for x in hiz[:5]], "saglayici": ea.saglayici(h, s),
                 "js": ea.js_ile_mi(h), "il_geciyor": ea.il_adi_geciyor_mu(h, s, kayit["il"])}
 
