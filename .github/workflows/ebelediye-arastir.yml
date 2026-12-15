@@ -50,17 +50,15 @@ jobs:
       - name: Tarayıcıyı kur (Chromium)
         if: github.event_name == 'push' || github.event.inputs.deneme_illeri != ''
         run: python -m playwright install --with-deps chromium
-      - name: Sampaş menü servisi ve görünen sayfa (Efeler, Selçuk)
+      - name: Çerçeveli ve elle eklenen portalların yapısı (CityPlus, OSAK, Balçova)
         if: github.event_name == 'push'
         run: |
-          for u in efeler selcuk; do
-            echo "MENUTAM	$u	$(curl -sS -m 30 -H 'Accept: application/json' "https://ebelediye.$u.bel.tr/api/MenuListe")"
-          done
-          python -m tarayici.ebelediye_js https://ebelediye.efeler.bel.tr/anasayfa https://ebelediye.selcuk.bel.tr/anasayfa
+          python -m tarayici.ebelediye_js https://eybs.kadikoy.bel.tr/ebelediye https://ebys.silivri.bel.tr/ebelediye \
+            https://odeme.kars.bel.tr/ https://odeme.vanedremit.bel.tr/ https://e-belediye.balcova.bel.tr/ebelediye/
       - name: Deneme taraması (kaydedilmez)
         if: github.event_name == 'push' || github.event.inputs.deneme_illeri != ''
         env:
-          ILLER: ${{ github.event.inputs.deneme_illeri || 'aydin' }}
+          ILLER: ${{ github.event.inputs.deneme_illeri || 'kars van izmir' }}
         run: |
           ARG=""
           for i in $ILLER; do ARG="$ARG --il $i"; done

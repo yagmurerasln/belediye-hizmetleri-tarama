@@ -18,6 +18,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   `python -m tarayici.detsis <csv>`): e-Devlet'te ve `ilceler.json`'da olmayan 359 belde belediyesi listeye
   eklendi (1050 → 1408 belediye) ve portal, DETSİS'teki resmi internet sitesinden de aranıyor. Önceki taramada sitesi
   bilinmediği için portalı aranamayan ~310 belediyenin artık sitesi var. Ayrıntılar: `belgeler/ebelediye.md`.
+- e-Belediye: tarayıcıyla açılan portallarda iç çerçevelerin (iframe) içeriği de okunuyor (CityPlus: Kadıköy, Silivri).
+- e-Belediye: elle adresler: Kars ve Van Edremit (`odeme.<ad>.bel.tr`, OSAK), Balçova
+  (`e-belediye.balcova.bel.tr/ebelediye/`); Balya ve Ağlı'nın portalı yok (`null`).
 - "Kimlik Doğrulama Hizmetleri" ve "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" başlıkları altındaki
   hizmetler sitede ayrı renkte gösteriliyor (belediye sayfası, Hizmetler, Karşılaştır ve bunların Excel'leri).
   Tarayıcı bu hizmetlere `grup` alanını (`kimlik`, `kurum`) yazıyor; kuruma ait sitelerdeki hizmetler (örn. CİMER'e
@@ -39,6 +42,8 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: Sampaş menü servisinde o belediyede gizli olan (üst menüsü listede olmayan) öğeler artık hizmet
+  sayılmıyor (Efeler 26 → 13).
 - e-Belediye: sitenin içindeki e-Belediye tanıtım sayfası portal seçiliyordu ve ayrı portal hiç aranmıyordu; o
   sayfadaki haber başlıkları ve müdürlük adları hizmet sayılıyordu (ör. Adıyaman: `adiyaman.bel.tr/EBELEDIYE`,
   doğrusu `ebelediye.adiyaman.bel.tr`). Artık ayrı portal önceliklidir, site içi sayfa yalnız ayrı portal yoksa

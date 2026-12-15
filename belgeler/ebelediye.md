@@ -155,7 +155,11 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
   Burhaniye, Bornova, Adıyaman...) menüyü JavaScript ile çizer ve hizmetleri link değil kart olarak gösterir. Menü,
   giriş gerektirmeyen `/api/MenuListe` servisinden JSON olarak okunur (`ebelediye_ayristir.menu_hizmetleri`):
   yalnız vatandaş menüsü (`uyeTipi` 2), yayındaki (`aktifPasif` A) ve alt menüsü olmayan öğeler alınır; yönetici
-  ve personel menüleri, güvenlik/KVKK metinleri alınmaz.
+  ve personel menüleri, güvenlik/KVKK metinleri alınmaz. Servis yazılımın bütün kataloğunu döndürür; üst menüsü
+  listede olmayan öğeler o belediyede gizlidir ve sayılmaz (Efeler: 42 kayıttan 13 hizmet).
+- **İç çerçevede (iframe) liste gösteren portallar** (ör. CityPlus: `eybs.kadikoy.bel.tr/ebelediye`, liste
+  `epa.process.doms?_ekey=...` adresli çerçevede): tarayıcıyla açılınca çerçevelerin gövdesi de okunur; çerçevedeki
+  göreli bağlantılar çerçevenin adresine göre mutlak yapılır.
 - Hizmetleri yalnız **giriş yaptıktan sonra** gösteren portallar okunamaz.
 - Hizmet adları portal yazılımına göre değişir ("Borç Sorgulama" / "Borç Ödeme"); belediyeler arası
   karşılaştırma e-Devlet'teki kadar düzgün değildir.
@@ -183,11 +187,17 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 
 ## Bekleyen konular
 
-- **İçişleri Bakanlığı e-Belediye Bilgi Sistemi (`belediye.gov.tr`) kullanan belediyeler.** Aşağıdaki 27 belediyenin
+- **İçişleri Bakanlığı e-Belediye Bilgi Sistemi (`belediye.gov.tr`) kullanan belediyeler.** Aşağıdaki 26 belediyenin
   sitesindeki "e-Belediye" linki kendi portalına değil Bakanlığın ortak sistemine (`https://www.belediye.gov.tr/`)
   gider. Ana sayfada belediyeye özel hizmet listesi görünmüyor; hizmetlerin giriş yapmadan görülebildiği bir sayfa
   olup olmadığı henüz incelenmedi (site otomatik isteklere "Access Denied" döndürüyor). Şimdilik portalsız
   sayılıyorlar. 15.12.2026 araştırmasından:
   Bala, Finike, Erdek, Osmancık, Kocaköy, Kayapınar, Palu, Yavuzeli, Güce (link: `/belediyeler`), Hakkari,
-  Yenişarbademli, Kars, Kağızman, Sarıoğlan, Mardin Büyükşehir, Yeşilli, Nusaybin, Muş, Harran,
+  Yenişarbademli, Kağızman, Sarıoğlan, Mardin Büyükşehir, Yeşilli, Nusaybin, Muş, Harran,
   Ceylanpınar (link: `/e-belediye-giris`), Baykan, Kurtalan, Gölova, Sulusaray, Özalp, Van Saray, Yozgat Aydıncık.
+  Kars bu listedeydi; sitedeki "e-Belediye" linki belediye.gov.tr'ye gitse de asıl portalı "e-Fatura" linkindeki
+  `odeme.kars.bel.tr` (OSAK) çıktı ve elle eklendi. Listedeki diğerlerinde de sitenin başka bir linkinde ayrı portal
+  olabilir.
+- **Portalı olmayan belediyeler (elle `null`).** Balya (e-Belediye hizmetleri İçişleri sistemine ve turkiye.gov.tr'ye
+  taşınmış) ve Ağlı (sayfa "Güncelleniyor", hizmetler turkiye.gov.tr'de) taranmaz; portal açılırsa
+  `ebelediye_adresleri.json`'dan çıkarılmalı.

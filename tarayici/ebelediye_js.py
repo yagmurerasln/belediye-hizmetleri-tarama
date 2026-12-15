@@ -44,12 +44,44 @@ async def _ac(baglam, url: str) -> tuple[str, str] | None:
                 break
             onceki = sayi
             await sayfa.wait_for_timeout(500)
-        return sayfa.url, await sayfa.content()
+        return sayfa.url, await _cerceveli_icerik(sayfa)
     except Exception as e:  # noqa: BLE001
         print(f"Tarayıcı ile açılamadı: {url}: {str(e).splitlines()[0][:150]}", file=sys.stderr)
         return None
     finally:
         await sayfa.close()
+
+
+# Çerçevenin gövdesi; göreli bağlantılar çerçevenin kendi adresine göre mutlak yapılır (ana sayfaya eklenince
+# ana sayfanın adresine göre çözülmesinler diye).
+_GOVDE_JS = """() => {
+  if (!document.body) return '';
+  const k = document.body.cloneNode(true);
+  const asil = document.body.querySelectorAll('a[href]');
+  k.querySelectorAll('a[href]').forEach((a, i) => { if (asil[i]) a.setAttribute('href', asil[i].href); });
+  return k.innerHTML;
+}"""
+
+
+async def _cerceveli_icerik(sayfa) -> str:
+    """Sayfanın HTML'i; iç çerçevelerin (iframe) gövdesi </body> öncesine eklenir.
+
+    Bazı portallar (ör. CityPlus: /ebelediye sayfası listeyi epa.process.doms?_ekey=... adresli bir iframe'de
+    gösterir) hizmetleri iç çerçevede çizer; sayfa.content() yalnız ana çerçeveyi verdiği için bunlar eklenir.
+    """
+    html = await sayfa.content()
+    parcalar = []
+    for cerceve in sayfa.frames[1:]:
+        try:
+            govde = await cerceve.evaluate(_GOVDE_JS)
+        except Exception:  # noqa: BLE001 - kapanmış ya da erişilemeyen çerçeve atlanır
+            continue
+        if govde and govde.strip():
+            parcalar.append(f"<div>{govde}</div>")
+    if not parcalar:
+        return html
+    i = html.lower().rfind("</body>")
+    return html[:i] + "".join(parcalar) + html[i:] if i >= 0 else html + "".join(parcalar)
 
 
 async def sayfalari_ac(urller: list[str], es_zamanli: int = 4) -> dict[str, tuple[str, str]]:

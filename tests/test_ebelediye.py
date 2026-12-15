@@ -718,3 +718,28 @@ def test_sampas_menu_servisinden_okunur():
     del sayfalar["https://ebelediye.selcuk.bel.tr/api/MenuListe"]
     p = asyncio.run(_bul("selcuk-belediyesi", kayit, sayfalar, elle={"selcuk-belediyesi": "https://ebelediye.selcuk.bel.tr/"}))
     assert not p.hizmetler and "JavaScript" in p.neden
+
+
+def test_ic_cerceve_icerigi_eklenir():
+    """CityPlus gibi listeyi iframe'de gösteren portallarda çerçeve gövdesi ana sayfaya eklenir."""
+    from tarayici import ebelediye_js
+
+    class Cerceve:
+        def __init__(self, govde=None, hata=False):
+            self.govde, self.hata = govde, hata
+
+        async def evaluate(self, _js):
+            if self.hata:
+                raise RuntimeError("çerçeve kapandı")
+            return self.govde
+
+    class Sayfa:
+        frames = [Cerceve(), Cerceve('<a href="https://p.bel.tr/epa/emlak">Emlak Borcu</a>'), Cerceve(hata=True),
+                  Cerceve("  ")]
+
+        async def content(self):
+            return "<html><body><h1>Ana</h1><iframe></iframe></body></html>"
+
+    html = asyncio.run(ebelediye_js._cerceveli_icerik(Sayfa()))
+    assert html == ('<html><body><h1>Ana</h1><iframe></iframe><div><a href="https://p.bel.tr/epa/emlak">'
+                    "Emlak Borcu</a></div></body></html>")
