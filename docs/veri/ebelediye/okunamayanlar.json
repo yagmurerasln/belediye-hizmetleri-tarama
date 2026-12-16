@@ -1698,7 +1698,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "e-Belediye portalı bulunamadı"
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kavakbasi.bel.tr/haber/kavakbaşı-belediyesi-nde-hizmet-iş-sendikası-ile-toplu-iş-sözleşmesi-protokolü-imzalandı: portal adresine benzemiyor; https://www.kavakbasi.bel.tr/foto/belediye-hizmet-binası: portal adresine benzemiyor"
  },
  {
   "belediye": "mutki-belediyesi",
@@ -3816,6 +3816,15 @@
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
+  "belediye": "beydag-belediyesi",
+  "ad": "Beydağ Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.beydag.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "https://e-hizmet.beydag.bel.tr/#/home: ConnectTimeout: "
+ },
+ {
   "belediye": "cigli-belediyesi",
   "ad": "Çiğli Belediyesi",
   "il": "İzmir",
@@ -3957,7 +3966,7 @@
   "tur": "il",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://karabuk.bel.tr/komisyonlar.asp?m=2&katid=34: portal adresine benzemiyor; https://www.karabuk.bel.tr/icerik.asp?i_id=54: portal adresine benzemiyor; https://www.karabuk.bel.tr/proje.asp?id=412: portal adresine benzemiyor"
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://karabuk.bel.tr/komisyonlar.asp?m=2&katid=34: portal adresine benzemiyor; https://www.karabuk.bel.tr/icerik.asp?i_id=54: portal adresine benzemiyor"
  },
  {
   "belediye": "yortan-belediyesi",
@@ -4551,7 +4560,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.basiskele.bel.tr/haber/1/12930/basiskele-belediyesi-karla-mucadeleye-hazir.aspx: portal adresine benzemiyor; https://www.basiskele.bel.tr/proje-d/8/306/basiskele-belediyesi-sosyal-tesisi: portal adresine benzemiyor; https://www.basiskele.bel.tr/picture/17/12930/basiskele-belediyesi-karla-mucadeleye-hazir.aspx: portal adresine benzemiyor"
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.basiskele.bel.tr/proje-d/8/306/basiskele-belediyesi-sosyal-tesisi: portal adresine benzemiyor; https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=cbbbda9a-2c53-4a26-9962-a4e17261b778: portal adresine benzemiyor"
  },
  {
   "belediye": "darica-belediyesi",
@@ -4887,6 +4896,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "kutahya-tavsanli-belediyesi",
+  "ad": "Kütahya Tavşanlı Belediyesi",
+  "il": "Kütahya",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.tavsanli.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "https://e-hizmet.tavsanli.bel.tr/#/home: ReadError: "
+ },
+ {
   "belediye": "nasa-belediyesi",
   "ad": "Naşa Belediyesi",
   "il": "Kütahya",
@@ -4941,15 +4959,6 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
-  "belediye": "kutahya-yenikent-belediyesi",
-  "ad": "Yenikent Belediyesi",
-  "il": "Kütahya",
-  "tur": "belde",
-  "portal": null,
-  "saglayici": null,
-  "neden": "e-Belediye portalı bulunamadı"
- },
- {
   "belediye": "arguvan-belediyesi",
   "ad": "Arguvan Belediyesi",
   "il": "Malatya",
@@ -4966,6 +4975,15 @@
   "portal": "https://ebelediye.battalgazi.bel.tr/",
   "saglayici": null,
   "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+ },
+ {
+  "belediye": "dogansehir-belediyesi",
+  "ad": "Doğanşehir Belediyesi",
+  "il": "Malatya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "doganyol-belediyesi",
@@ -5011,6 +5029,15 @@
   "portal": "https://ebelediye.malatya.bel.tr/anasayfa",
   "saglayici": null,
   "neden": "https://ebelediye.malatya.bel.tr/anasayfa: ConnectTimeout: "
+ },
+ {
+  "belediye": "puturge-belediyesi",
+  "ad": "Pütürge Belediyesi",
+  "il": "Malatya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://78.188.226.11: portal adresine benzemiyor"
  },
  {
   "belediye": "yazihan-belediyesi",
@@ -5211,6 +5238,15 @@
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
+  "belediye": "dalaman-belediyesi",
+  "ad": "Dalaman Belediyesi",
+  "il": "Muğla",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
   "belediye": "kavaklidere-belediyesi",
   "ad": "Kavaklıdere Belediyesi",
   "il": "Muğla",
@@ -5240,15 +5276,6 @@
  {
   "belediye": "ula-belediyesi",
   "ad": "Ula Belediyesi",
-  "il": "Muğla",
-  "tur": "ilce",
-  "portal": null,
-  "saglayici": null,
-  "neden": "e-Belediye portalı bulunamadı"
- },
- {
-  "belediye": "yatagan-belediyesi",
-  "ad": "Yatağan Belediyesi",
   "il": "Muğla",
   "tur": "ilce",
   "portal": null,
@@ -6018,7 +6045,7 @@
   "tur": "il",
   "portal": null,
   "saglayici": null,
-  "neden": "e-Belediye portalı bulunamadı"
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://osmaniye-bld.gov.tr/frit-ii-belediye-hizmetleri-gelistirme-projesi-belgep-osmaniye-merkez-icmesuyu-ve-kanalizasyon-projesi: portal adresine benzemiyor; https://osmaniye-bld.gov.tr/osmaniye-belediyesinden-bakima-ihtiyac-duyan-vatandaslar-icin-evde-kisisel-bakim-ve-banyo-hizmeti.html: portal adresine benzemiyor; https://osmaniye-bld.gov.tr/osmaniye-belediyesi-millet-bahcesi-sosyal-tesisler.html: portal adresine benzemiyor"
  },
  {
   "belediye": "sumbas-belediyesi",

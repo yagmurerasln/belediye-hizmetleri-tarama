@@ -1,5 +1,78 @@
 [
  {
+  "baslangic": "2026-12-16T12:53:34+00:00",
+  "bitis": "2026-12-16T14:08:16+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 506,
+  "hizmet_sayisi": 5724,
+  "olay_sayisi": 4,
+  "hata_sayisi": 13,
+  "hatalar": [
+   {
+    "belediye": "beydag-belediyesi",
+    "hata": "https://e-hizmet.beydag.bel.tr/#/home: ConnectTimeout: "
+   },
+   {
+    "belediye": "kutahya-tavsanli-belediyesi",
+    "hata": "https://e-hizmet.tavsanli.bel.tr/#/home: ReadError: "
+   },
+   {
+    "belediye": "tarsus-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "tavsanli-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "meric-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "dogansehir-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "puturge-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://78.188.226.11: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "dalaman-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "guneysu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "iyidere-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kazanci-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "kiyikoy-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kiyikoy.bel.tr/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor; https://www.kiyikoy.bel.tr/haber/e-belediye-arsa-arazi-rayic-bedellerinizi-sorgulamak-icin-tiklayiniz: portal adresine benzemiyor; https://www.kiyikoy.bel.tr/haber/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kendirli-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://kendirli.bel.tr/haber/yeni-belediye-hizmet-binasinin-temel-atma-toreni-gerceklesti: portal adresine benzemiyor; https://kendirli.bel.tr/haber/yeni-belediye-hizmet-binamiz-hizmete-aciliyor: portal adresine benzemiyor"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 767,
+  "okunamayan_portal_sayisi": 148,
+  "bulunma_yollari": {
+   "onceki": 423,
+   "elle": 68,
+   "web-sitesi": 1,
+   "tahmin": 1
+  }
+ },
+ {
   "baslangic": "2026-12-16T11:14:01+00:00",
   "bitis": "2026-12-16T12:15:22+00:00",
   "ilk_tarama": false,

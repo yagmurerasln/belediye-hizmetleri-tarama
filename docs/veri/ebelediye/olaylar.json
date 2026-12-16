@@ -1,5 +1,48 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-16T12:53:34+00:00",
+  "onceki": "2026-12-16T11:14:01+00:00",
+  "belediye": "kartal-belediyesi",
+  "belediye_adi": "Kartal Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "deri-giyim-aksesuar-yapimi",
+  "baslik": "Deri Giyim Aksesuar Yapımı",
+  "url": "https://e-belediye.kartal.bel.tr/Basvuru/Index/Deri Giyim Aksesuar Yapımı"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-16T12:53:34+00:00",
+  "onceki": "2026-12-16T11:14:01+00:00",
+  "belediye": "canakkale-yenice-belediyesi",
+  "belediye_adi": "Yenice Belediyesi",
+  "il": "Çanakkale",
+  "anahtar": "cal-koyu-spor-tesisi-acilisi-yapildi",
+  "baslik": "ÇAL KÖYÜ SPOR TESİSİ AÇILIŞI YAPILDI",
+  "url": "http://yenicebelediyesi.bel.tr/Detay/cal-koyu-spor-tesisi-acilisi-yapildi.html"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-16T12:53:34+00:00",
+  "onceki": "2026-12-16T11:14:01+00:00",
+  "belediye": "canakkale-yenice-belediyesi",
+  "belediye_adi": "Yenice Belediyesi",
+  "il": "Çanakkale",
+  "anahtar": "imar-plan-tadilati",
+  "baslik": "İMAR PLAN TADİLATI",
+  "url": "http://yenicebelediyesi.bel.tr/Detay/imar-plan-tadilati.html",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-16T12:53:34+00:00",
+  "onceki": null,
+  "belediye": "kutahya-yenikent-belediyesi",
+  "belediye_adi": "Yenikent Belediyesi",
+  "il": "Kütahya",
+  "hizmet_sayisi": 11
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-12-16T11:14:01+00:00",
   "onceki": null,
