@@ -24,6 +24,10 @@ _ASCII_HARF = str.maketrans("çğıöşüâîû", "cgiosuaiu")
 
 # Hizmetlerin nasıl okunduğu değiştiğinde artırılır (sahte "eklendi/kaldırıldı" olaylarını önler).
 AYRISTIRICI_SURUMU = 3
+# Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
+# her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
+# 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
+HIZMET_SURUMU = 2
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -41,6 +45,9 @@ HIZMET_DEGIL = (
     "kayit ol", "oturum", "cikis", "iletisim", "hakkimizda", "yardim", "sikca sorulan", "kullanim kosul",
     "facebook", "twitter", "instagram", "youtube", "whatsapp", "linkedin", "mobil uygulama", "app store",
     "google play", "tumunu gor", "devamini oku", "detay",
+    # Bilgi sayfaları: hizmet kelimesi içerir ama bir işlem değildir.
+    "odeme noktalari", "odeme noktalarimiz", "hizmet noktalari", "hizmet noktalarimiz", "telefon rehberi",
+    "vergi takvimi", "dilekce ve formlar",
 )
 # Portal belediye sitesinin bir sayfasındaysa sitenin haber, duyuru, meclis/ihale ilanı ve bilgi sayfaları da
 # sayfada olur; bunlar orada hizmet sayılmaz. Ayrı portallarda 'İhaleler', 'Encümen Kararları' gerçek hizmettir.
@@ -130,6 +137,55 @@ def _metin(dugum) -> str:
                            or bosluk_temizle(dugum.attributes.get("aria-label") or ""))
 
 
+# Alt menüyü açan grup başlığı ('Başvurular ▾'): kendisi bir ekran açmaz, hizmetler altındaki linklerdir.
+_ACILIR_MENU = ("dropdown", "collapse", "submenu")
+
+
+def _menu_basligi_mi(dugum) -> bool:
+    """Adresi olmayan, yalnız alt menüsünü açan öğe mi? (Bootstrap 'dropdown-toggle', aria-haspopup ya da
+    aynı liste öğesinde alt menüsü olan başlık.)"""
+    nit = dugum.attributes
+    if any((nit.get(a) or "").lower() in _ACILIR_MENU for a in ("data-toggle", "data-bs-toggle")):
+        return True
+    if (nit.get("aria-haspopup") or "false").lower() not in ("false", ""):
+        return True
+    if any(k in (nit.get("class") or "").lower() for k in ("dropdown-toggle", "submenu-toggle", "menu-toggle")):
+        return True
+    ust = dugum.parent
+    if ust is None or ust.tag != "li":
+        return False
+    for alt in ust.css("ul a[href], ol a[href]"):
+        href = (alt.attributes.get("href") or "").strip()
+        if href and not href.startswith(("#", "javascript:")):
+            return True
+    return False
+
+
+def _adres_ozu(url: str) -> str:
+    """Aynı ekranı gösteren adresleri eşlemek için: '/Borc/Index/' == '/Borc/Index'. '#/yol' gibi tek sayfa
+    uygulaması yolları ekranı belirlediği için korunur."""
+    p = urlsplit(url)
+    yol = p.path.rstrip("/") or "/"
+    spa_yolu = p.fragment if p.fragment.startswith("/") and p.fragment.strip("/") else ""
+    return f"{p.scheme}://{p.netloc.lower()}{yol}?{p.query}#{spa_yolu}"
+
+
+def tekrarlari_birlestir(liste: list[Hizmet]) -> list[Hizmet]:
+    """Aynı ekrana giden ve adı diğerinin adını tümüyle içeren hizmetten biri atılır: 'Borç Sorgulama' ile
+    'Borç Sorgulama ve Ödeme' aynı adrese gidiyorsa ikincisi kalır. Adları farklı olanlar ('Hızlı Ödeme') kalır."""
+    gruplar: dict[str, list[Hizmet]] = {}
+    for h in liste:
+        gruplar.setdefault(_adres_ozu(h.url), []).append(h)
+    atilan: set[str] = set()
+    for grup in gruplar.values():
+        for h in grup:
+            kelimeler = set(h.anahtar.split("-"))
+            if any(d.anahtar != h.anahtar and d.anahtar not in atilan and kelimeler < set(d.anahtar.split("-"))
+                   for d in grup):
+                atilan.add(h.anahtar)
+    return [h for h in liste if h.anahtar not in atilan]
+
+
 def _temiz_agac(html: str):
     agac = HTMLParser(html)
     for gereksiz in agac.css("script, style, noscript, template"):
@@ -191,6 +247,18 @@ def alt_sayfalar(html: str, sayfa_url: str, sinir: int = 3) -> list[str]:
     return sonuc
 
 
+_GIRIS_YOLU = re.compile(r"^(.*?/)(giris|login)(/|\.|$)", re.I)
+
+
+def giris_sayfasi_koku(url: str) -> str | None:
+    """Portal adresi bir giriş sayfasıysa ('/Giris/Index/?returnURL=/Borc', '/ebelediye/login.xhtml') portalın
+    ana sayfası. Giriş sayfasında menünün bir kısmı görünür; ana sayfada hizmetlerin tamamı vardır."""
+    parca = urlsplit(url)
+    if not (m := _GIRIS_YOLU.match(parca.path)):
+        return None
+    return f"{parca.scheme}://{parca.netloc}{m.group(1)}"
+
+
 def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
     """Portal sayfasındaki hizmetler. Linkler ve düğmeler okunur; metni hizmete benzemeyenler atılır.
 
@@ -212,7 +280,10 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
         if not hizmet_metni_mi(metin, site_ici):
             continue
         href = (dugum.attributes.get("href") or "").strip()
-        if href and not href.startswith(("#", "javascript:")):
+        gercek_adres = href and not href.startswith(("#", "javascript:"))
+        if not gercek_adres and _menu_basligi_mi(dugum):
+            continue
+        if gercek_adres:
             url = urljoin(sayfa_url, href)
             parca = urlsplit(url)
             if parca.scheme not in ("http", "https"):
@@ -226,11 +297,12 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
         if anahtar and anahtar not in bulunan:
             bulunan[anahtar] = Hizmet(anahtar, metin, url)
 
+    kalan = tekrarlari_birlestir(list(bulunan.values()))
     adres_sayisi: dict[str, int] = {}
-    for h in bulunan.values():
+    for h in kalan:
         adres_sayisi[h.url] = adres_sayisi.get(h.url, 0) + 1
     return sorted((Hizmet(h.anahtar, h.baslik, f"{h.url.split('#')[0]}#{h.anahtar}") if adres_sayisi[h.url] > 1 else h
-                   for h in bulunan.values()), key=lambda h: h.anahtar)
+                   for h in kalan), key=lambda h: h.anahtar)
 
 
 def saglayici(html: str, url: str = "") -> str | None:

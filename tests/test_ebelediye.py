@@ -643,3 +643,69 @@ def test_arastirma_adaylari():
     <a href="https://www.facebook.com/x">Facebook</a>"""
     a = ebelediye_arastir.adaylar(html, "https://www.x.bel.tr/", "x.bel.tr")
     assert set(a) == {"https://tahsilat.x.bel.tr/", "https://kent.x.bel.tr/", "https://www.x.bel.tr/online-islemler"}
+
+
+# Büyükçekmece portalının (Universal Yazılım) menü yapısı örnek alınarak sadeleştirilmiş sayfa.
+MENULU_PORTAL = """<html><body>
+<nav><ul class="navbar-nav">
+ <li class="nav-item dropdown">
+  <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true">Başvurular</a>
+  <ul class="dropdown-menu">
+   <li><a class="dropdown-item" href="/Nikah/NikahBasvuru/">Nikah Başvuru</a></li>
+   <li><a class="dropdown-item" href="https://ulakbel.x.bel.tr/WebBasvuru/bilirkisi#/">Bilirkişi Başvurusu</a></li>
+  </ul></li>
+ <li class="dropdown"><a href="#">E-Beyanname</a>
+  <ul><li><a href="/Beyan/EmlakBeyanOlustur/">Emlak Beyanı Oluştur</a></li></ul></li>
+ <li><a href="#">Hızlı Borç Sorgulama</a></li>
+ <li><a href="/Borc/Index">Borç Sorgulama</a></li>
+ <li><a href="/Borc/Index">Hızlı Ödeme</a></li>
+</ul></nav>
+<main>
+ <a href="/Borc/Index/">Borç Sorgulama ve Ödeme</a>
+ <a href="https://ulakbel.x.bel.tr/App/#/dilek">Şikayet Başvurusu</a>
+ <a href="https://ulakbel.x.bel.tr/App/#/sikayet-sorgula">Şikayet Sorgula</a>
+</main>
+<footer><a href="/Home/OdemeNoktalari">Ödeme Noktaları</a>
+ <a href="https://www.x.bel.tr/icerik/hizmet-noktalari">Hizmet Noktalarımız</a>
+ <a href="https://www.x.bel.tr/dilekce-formlar">Dilekçe ve Formlar</a></footer>
+</body></html>"""
+
+
+def test_menu_grup_basliklari_ve_bilgi_sayfalari_hizmet_sayilmaz():
+    h = {x.baslik: x.url for x in ea.hizmetler(MENULU_PORTAL, "https://ebelediye.x.bel.tr/")}
+    # Alt menüyü açan başlıklar ('Başvurular', 'E-Beyanname') ve bilgi sayfaları atılır; adresi olmayan ama alt
+    # menüsü de olmayan düğme ('Hızlı Borç Sorgulama') kalır.
+    assert set(h) == {"Nikah Başvuru", "Bilirkişi Başvurusu", "Emlak Beyanı Oluştur", "Hızlı Borç Sorgulama",
+                      "Hızlı Ödeme", "Borç Sorgulama ve Ödeme", "Şikayet Başvurusu", "Şikayet Sorgula"}
+    # 'Borç Sorgulama' aynı ekrana giden 'Borç Sorgulama ve Ödeme'nin içinde kalır; adı farklı 'Hızlı Ödeme'
+    # kalır. Tek sayfa uygulamasında '#/yol' farklı ekrandır: iki 'Şikayet Başvurusu' birleştirilmez.
+    assert h["Şikayet Sorgula"] == "https://ulakbel.x.bel.tr/App/#/sikayet-sorgula"
+
+
+@pytest.mark.parametrize("url, beklenen", [
+    ("https://ebelediye.x.bel.tr/Giris/Index/?returnURL=/Borc", "https://ebelediye.x.bel.tr/"),
+    ("https://online.x.bel.tr/ebelediye/login.xhtml", "https://online.x.bel.tr/ebelediye/"),
+    ("https://tahsilat.x.bel.tr/login.aspx", "https://tahsilat.x.bel.tr/"),
+    ("https://ebelediye.x.bel.tr/", None),
+    ("https://ebelediye.x.bel.tr/GirisimciDestek", None),
+])
+def test_giris_sayfasi_koku(url, beklenen):
+    assert ea.giris_sayfasi_koku(url) == beklenen
+
+
+def test_hizmet_surumu_degisince_okuma_farki_bildirilmez():
+    z = "2026-12-17T01:40:00+00:00"
+    eski = {"belediyeler": {
+        "a": {"hizmetler": {}},  # eski kurallarla okunmuş (sürüm yazılmamış)
+        "b": {"hizmetler": {}, "hizmet_surumu": ea.HIZMET_SURUMU},
+        "c": {"hizmetler": {}},  # bu taramada okunamadı
+    }}
+    yeni = {"belediyeler": {"a": {"son_basarili_tarama": z}, "b": {"son_basarili_tarama": z},
+                            "c": {"son_basarili_tarama": "eski", "son_hata": z}}}
+    olaylar = [{"tur": "HIZMET_KALDIRILDI", "belediye": "a"}, {"tur": "HIZMET_KALDIRILDI", "belediye": "b"},
+               {"tur": "BELEDIYE_EKLENDI", "belediye": "a"}]
+    kalan = ebelediye._hizmet_surumunu_isle(eski, yeni, olaylar, z)
+    assert kalan == olaylar[1:]
+    assert yeni["belediyeler"]["a"]["hizmet_surumu"] == ea.HIZMET_SURUMU
+    # Okunamayan belediye eski sürümde kalır; okunduğu taramada farkı yine bildirilmez.
+    assert "hizmet_surumu" not in yeni["belediyeler"]["c"]

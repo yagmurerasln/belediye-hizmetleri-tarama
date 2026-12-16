@@ -38,6 +38,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: genel okuyucu hizmet olmayan öğeleri de alıyordu (ör. Büyükçekmece). Artık alınmıyor: alt menüyü açan
+  grup başlıkları ("Başvurular", "E-Beyanname", "Dilek Şikayet Talepleri"), bilgi sayfaları ("Ödeme Noktaları",
+  "Hizmet Noktalarımız", "Dilekçe ve Formlar", "Telefon Rehberi", "Vergi Takvimi") ve aynı ekrana giden, adı
+  diğerinin içinde kalan tekrarlar ("Borç Sorgulama" + "Borç Sorgulama ve Ödeme"). Portal adresi bir giriş sayfasıysa
+  (`/Giris/Index/?returnURL=...`, `login.xhtml`) portalın ana sayfası da okunur. Hizmet okuma sürümü
+  (`HIZMET_SURUMU`) 2 oldu: portal adresleri korunur, bu düzeltmenin kaldırdığı öğeler "kaldırıldı" olayı üretmez.
 - e-Belediye: sitenin içindeki e-Belediye tanıtım sayfası portal seçiliyordu ve ayrı portal hiç aranmıyordu; o
   sayfadaki haber başlıkları ve müdürlük adları hizmet sayılıyordu (ör. Adıyaman: `adiyaman.bel.tr/EBELEDIYE`,
   doğrusu `ebelediye.adiyaman.bel.tr`). Artık ayrı portal önceliklidir, site içi sayfa yalnız ayrı portal yoksa

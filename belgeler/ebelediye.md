@@ -193,6 +193,10 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
   adreslerini ve hizmet listelerini taşımaz, veriyi baştan kurar (olay üretmez). Eski dosyalar ancak tarama bitip
   aşağıdaki toplu erişim denetiminden geçince değiştirilir. Sürüm değişmişken `--il` / `--belediye` ile kısmi tarama
   yapılmaz (diğer illerin verisi silinmesin diye); önce tam tarama gerekir.
+- Yalnız hizmet okuma/süzme kuralları değişince (portal bulma aynı kalırken) `HIZMET_SURUMU` artırılır. Portal
+  adresleri korunur; her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları "eklendi/kaldırıldı"
+  olayı sayılmaz. Sürüm belediye kaydında (`hizmet_surumu`) tutulur, bu yüzden o gün okunamayan belediye de ilk
+  okunduğu taramada sahte olay üretmez. Kısmi tarama serbesttir.
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
 - Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez. Bu
