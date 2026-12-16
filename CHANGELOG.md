@@ -10,6 +10,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   `tarayici/ebelediye_okuyucular.py`). Daha önce "portal JavaScript ile çalışıyor" diye okunamayan bu portalların
   hizmetleri, portalın menüyü aldığı yerden okunuyor. Ayrıntılar: `belgeler/ebelediye.md#yazılıma-özel-okuyucular`.
 - e-Belediye: 40 ilde elle bulunan 168 portal adresi `ebelediye_adresleri.json`'a eklendi.
+- Sitede e-Belediye kaynağında belediye sayfasındaki hizmet adı, portaldaki o ekranı yeni sekmede açar; yanındaki
+  "diğer belediyeler" bağlantısı hizmeti sunan belediyeleri gösterir. Hizmet sayfasındaki belediye tablosuna
+  "Portalda" sütunu eklendi.
 - e-Belediye taraması DETSİS belediye listesini kullanıyor (`tarayici/detsis_belediyeler.json`,
   `python -m tarayici.detsis <csv>`): e-Devlet'te ve `ilceler.json`'da olmayan 359 belde belediyesi listeye
   eklendi (1050 → 1408 belediye) ve portal, DETSİS'teki resmi internet sitesinden de aranıyor. Önceki taramada sitesi
