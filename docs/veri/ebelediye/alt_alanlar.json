@@ -258,6 +258,15 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "hamur.bel.tr": {
+  "tarih": "2026-12-16T08:35:29+00:00",
+  "alt_alanlar": [
+   "blog.hamur.bel.tr",
+   "cpcalendars.hamur.bel.tr",
+   "cpcontacts.hamur.bel.tr",
+   "ha.hamur.bel.tr"
+  ]
+ },
  "han.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
@@ -536,6 +545,10 @@
    "spor.seydisehir.bel.tr",
    "webmis.seydisehir.bel.tr"
   ]
+ },
+ "siberguvenlik.gov.tr": {
+  "tarih": "2026-12-16T08:35:29+00:00",
+  "alt_alanlar": []
  },
  "siirt.bel.tr": {
   "tarih": "2026-12-15T08:52:28+00:00",
