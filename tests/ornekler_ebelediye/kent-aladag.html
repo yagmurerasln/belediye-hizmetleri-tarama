@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffffff'/></svg>" />
+  <script>
+    try {
+      var cached = localStorage.getItem('eb_kurum');
+      if (cached) {
+        var k = JSON.parse(cached);
+        if (k && k.kurumAmblemi) {
+          var a = k.kurumAmblemi.trim();
+          var src = a;
+          if (!a.startsWith('data:') && !a.startsWith('http') && !a.startsWith('/')) {
+            if (a.startsWith('R0lGOD')) src = 'data:image/gif;base64,' + a;
+            else if (a.startsWith('iVBORw')) src = 'data:image/png;base64,' + a;
+            else if (a.startsWith('/9j/')) src = 'data:image/jpeg;base64,' + a;
+            else if (a.startsWith('PHN2Zy') || a.startsWith('PD94bWw')) src = 'data:image/svg+xml;base64,' + a;
+            else src = 'data:image/png;base64,' + a;
+          }
+          var l = document.getElementById('dynamic-favicon');
+          if (l) l.href = src;
+        }
+      }
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Belediye</title>
+  <script type="module" crossorigin src="/assets/index-BhyjMRi8.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-xbYcBPUe.css">
+</head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>
