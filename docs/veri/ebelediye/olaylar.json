@@ -1,6 +1,24 @@
 [
  {
   "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-16T11:14:01+00:00",
+  "onceki": null,
+  "belediye": "gelibolu-belediyesi",
+  "belediye_adi": "Gelibolu Belediyesi",
+  "il": "Çanakkale",
+  "hizmet_sayisi": 10
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-16T11:14:01+00:00",
+  "onceki": null,
+  "belediye": "kinik-belediyesi",
+  "belediye_adi": "Kınık Belediyesi",
+  "il": "İzmir",
+  "hizmet_sayisi": 14
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-12-16T08:35:29+00:00",
   "onceki": null,
   "belediye": "abana-belediyesi",
