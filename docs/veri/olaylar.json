@@ -1,6 +1,41 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-16T10:21:11+00:00",
+  "onceki": "2026-12-16T03:49:25+00:00",
+  "belediye": "beysehir-belediyesi",
+  "belediye_adi": "Beyşehir Belediyesi",
+  "il": "Konya",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/beysehir-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-16T10:21:11+00:00",
+  "onceki": "2026-12-16T03:49:25+00:00",
+  "belediye": "beysehir-belediyesi",
+  "belediye_adi": "Beyşehir Belediyesi",
+  "il": "Konya",
+  "anahtar": "tahakkuk-bilgileri-sorgulama-ve-odeme",
+  "baslik": "Tahakkuk Bilgileri Sorgulama ve Ödeme",
+  "url": "https://www.turkiye.gov.tr/beysehir-belediyesi-tahakkuk-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-16T10:21:11+00:00",
+  "onceki": "2026-12-16T03:49:25+00:00",
+  "belediye": "beysehir-belediyesi",
+  "belediye_adi": "Beyşehir Belediyesi",
+  "il": "Konya",
+  "anahtar": "tahsilat-bilgileri-sorgulama",
+  "baslik": "Tahsilat Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/beysehir-belediyesi-tahsilat-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-15T17:06:34+00:00",
   "onceki": "2026-12-15T06:18:21+00:00",
   "belediye": "bilecik-sogut-belediyesi",
