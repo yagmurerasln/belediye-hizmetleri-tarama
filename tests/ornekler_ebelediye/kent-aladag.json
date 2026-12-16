@@ -1,0 +1,56 @@
+{
+ "HataCLib": {
+  "HataKodu": 0,
+  "HataAciklama": ""
+ },
+ "GirisYapildiMi": false,
+ "KullaniciKaydiOlacakmi": true,
+ "KullaniciAdi": "",
+ "BelediyeAdi": "Aladağ Belediyesi",
+ "IletisimBilgisi": "",
+ "AnaMenuMesaji": "<p>(kısaltıldı)</p>",
+ "MenuList": [
+  {
+   "Id": 20,
+   "ParentId": 0,
+   "NesneId": 1733228619,
+   "Adi": "Tarifeler"
+  },
+  {
+   "Id": 21,
+   "ParentId": 20,
+   "NesneId": 1733228612,
+   "Adi": "Emlak İnşaat Maliyet Fiyatları"
+  },
+  {
+   "Id": 22,
+   "ParentId": 20,
+   "NesneId": 1733228625,
+   "Adi": "Emlak Mahalle Sokak Fiyatları"
+  },
+  {
+   "Id": 23,
+   "ParentId": 20,
+   "NesneId": 1733234032,
+   "Adi": "Emlak Arazi Fiyatları"
+  },
+  {
+   "Id": 24,
+   "ParentId": 20,
+   "NesneId": 1733232630,
+   "Adi": "Çtv Grup/Derece Fiyatları"
+  },
+  {
+   "Id": 30,
+   "ParentId": 0,
+   "NesneId": 1731757191,
+   "Adi": "Başvurular"
+  },
+  {
+   "Id": 33,
+   "ParentId": 30,
+   "NesneId": 1731757210,
+   "Adi": "Bilgi Edinme Başvurusu"
+  }
+ ]
+}

@@ -34,6 +34,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from . import ebelediye_ayristir as ea
+from . import ebelediye_okuyucular as okuyucular
 from . import fark, turler
 from .calistir import KULLANICI_AJANI, ozet_yazdir
 from .metin import sadelestir
@@ -93,6 +94,26 @@ class Getirici:
                 await asyncio.sleep(1 + deneme)
         raise RuntimeError(f"{url}: {son_hata.__class__.__name__}: {son_hata}")
 
+    async def betik_getir(self, url: str) -> str:
+        """JavaScript paketi. Bazı sunucular 'Accept: text/html' ile istenen betiğe 406 döndürür."""
+        async with self.sinir:
+            y = await self.http.get(url, headers={"Accept": "*/*"})
+        y.raise_for_status()
+        return y.text
+
+    async def json_getir(self, url: str, govde: dict | None = None):
+        """JSON yanıt veren portal API'leri için: govde verilirse POST (JSON gövdeli), yoksa GET. Yanıt JSON
+        değilse ya da istek başarısızsa istisna fırlatır. Okuyucular yalnız tanıdıkları adreslere istek atar."""
+        async with self.sinir:
+            if govde is None:
+                y = await self.http.get(url, headers={"Accept": "application/json"})
+            else:
+                y = await self.http.post(url, json=govde, headers={"Accept": "application/json"})
+        y.raise_for_status()
+        if "json" not in y.headers.get("content-type", ""):
+            raise ValueError(f"{url}: JSON değil")
+        return y.json()
+
     async def kapat(self):
         await self.http.aclose()
 
@@ -150,6 +171,9 @@ class AltAlanBulucu:
 async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = None) -> tuple[PortalSonucu, str]:
     """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner. onceden: zaten indirilmiş ana sayfa."""
     son_url, html = onceden or await g.getir(url)
+    # Yazılımı tanınan portallar (menüsü JavaScript ile çizilenler) kendi menü verisinden okunur.
+    if (ozel := await okuyucular.isaretli_oku(g, son_url, html)) is not None:
+        return PortalSonucu(son_url, None, ozel.hizmetler, ozel.saglayici, ozel.neden), html
     bulunan = {h.anahtar: h for h in ea.hizmetler(html, son_url)}
     for alt in ea.alt_sayfalar(html, son_url):
         try:
@@ -159,6 +183,8 @@ async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = 
         for h in ea.hizmetler(alt_html, alt_url):
             bulunan.setdefault(h.anahtar, h)
     neden = None
+    if not bulunan and (ozel := await okuyucular.yoklayarak_oku(g, son_url, html)) is not None:
+        return PortalSonucu(son_url, None, ozel.hizmetler, ozel.saglayici, ozel.neden), html
     if not bulunan:
         neden = ("portal JavaScript ile çalışıyor; hizmet listesi sayfada yok" if ea.js_ile_mi(html)
                  else "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)")

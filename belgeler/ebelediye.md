@@ -99,6 +99,34 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
 Portal yazılımı (Ulakbel, Sampaş, Univera, Netcad, İnnova) sayfada firma adı geçiyorsa **tahmini** olarak yazılır;
 yeni bir firma `SAGLAYICILAR` sözlüğüne eklenebilir.
 
+## Yazılıma özel okuyucular
+
+Menüsü JavaScript ile çizilen portallarda hizmet linkleri HTML'de yoktur; genel ayrıştırıcı bunlarda hiçbir şey
+bulamaz. Yaygın dört yazılımın menüsü, portalın menüyü aldığı yerden okunur (`tarayici/ebelediye_okuyucular.py`):
+
+| Yazılım | Nasıl tanınır | Menü nereden okunur |
+|---|---|---|
+| OLGU (`e-hizmet.<ad>.bel.tr`) | Sayfada `window.B2CMenuItems` | Sayfadaki menü dizisi; öğe adları `/<sürüm>/b2c-app.js` paketindeki Türkçe sözlükten |
+| Kent Yazılım | Sayfada `eb_kurum` izi | `POST <ApiUrl>/EBelediyeController/EBelediyeSv.svc/MenuListe` (`ApiUrl`: `/config.json`) |
+| Sampaş | Sayfada iz yok; genel ayrıştırıcı boş dönerse denenir | `GET /api/MenuListe` |
+| Belsoft (Next.js) | Sayfada iz yok; `/_next/static/` varsa ve genel ayrıştırıcı boş dönerse denenir | `POST /Service/api/RetrieveMenusByParentMenuCodeWithoutAuthorization` |
+
+Okuyucular portalın kendi menü kurallarını uygular: etkin olmayan, yayını bitmiş ya da üst menüsü gösterilmeyen
+öğeler alınmaz; yalnız alt menüsü olmayan öğeler (asıl hizmet ekranları) hizmet sayılır. Aynı ad iki menüde
+geçiyorsa ya da tek kelimeyse üst menünün adı eklenir ("Emlak Vergisi - Bildirimlerim", "Çevre Temizlik Vergisi -
+Tarife"). Hesap ve bilgilendirme öğeleri (üyelik, şifre, KVKK, güvenlik metni) alınmaz.
+
+**Yanlış okumaya karşı:** API yanıtının biçimi beklenenle birebir uymazsa okuyucu hiçbir hizmet yazmaz. Sampaş ve
+Belsoft'ta bu "bu yazılım değil" sayılır ve eski neden ("portal JavaScript ile çalışıyor") yazılır; izden tanınan
+OLGU ve Kent'te `okunamayanlar.json`'a "OLGU menüsü okunamadı: ..." yazılır. OLGU menüsünde adı sözlükte olmayan bir
+öğe varsa menünün tamamı okunmamış sayılır: eksik liste sahte "hizmet kaldırıldı" olayı üretir.
+
+Kent Yazılım'da yalnız belediyenin tanımladığı menü (tarifeler, başvurular) okunur; borç ödeme gibi her kurulumda
+aynı olan sabit ekranlar uygulamanın içindedir ve okunmaz.
+
+Yeni bir yazılım eklemek için: portalın menüyü aldığı isteği tarayıcının geliştirici araçlarında (Ağ sekmesi) bulun,
+yanıtı `tests/ornekler_ebelediye/` altına örnek olarak koyun, okuyucuyu ve beklenen listeyi içeren testi yazın.
+
 ## DETSİS listesini güncelleme
 
 DETSİS'ten alınan belediye listesi (CSV, `;` ile ayrılmış: `birim_id`, `ad`, `web`, `il`, `ilce`, ...) şu komutla
@@ -145,9 +173,9 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 
 ## Sınırlar
 
-- **JavaScript ile çalışan portallar** (tek sayfa uygulamaları) hizmet listesini HTML'de vermez; bunlar
-  "portal JavaScript ile çalışıyor" nedeniyle `okunamayanlar.json`'a yazılır. Bunlar için tarayıcı
-  (Playwright) desteği ileride eklenebilir.
+- **JavaScript ile çalışan portallar** (tek sayfa uygulamaları) hizmet listesini HTML'de vermez. OLGU, Kent,
+  Sampaş ve Belsoft [yazılıma özel okuyucularla](#yazılıma-özel-okuyucular) okunur; diğerleri (BELSAŞ, DigiSmart,
+  OMİS, CityPlus...) "portal JavaScript ile çalışıyor" nedeniyle `okunamayanlar.json`'a yazılır.
 - Hizmetleri yalnız **giriş yaptıktan sonra** gösteren portallar okunamaz.
 - Hizmet adları portal yazılımına göre değişir ("Borç Sorgulama" / "Borç Ödeme"); belediyeler arası
   karşılaştırma e-Devlet'teki kadar düzgün değildir.
