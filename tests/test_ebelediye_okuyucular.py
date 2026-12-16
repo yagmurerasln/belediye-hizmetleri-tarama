@@ -120,6 +120,14 @@ def test_belsoft_menusu_portalin_kuraliyla_okunur():
     # Etkin olmayan (7256 sayılı yapılandırma) ve hesap işlemleri (üyelik, şifre) hizmet sayılmaz.
     assert not any("Yapılandırma" in b or "Şifre" in b or "Üyelik" in b for b in basliklar)
     assert len(h) == 16
+    urller = {x.baslik: x.url for x in h}
+    assert urller["Hızlı Ödeme"] == "https://ebelediye.turkoglu.bel.tr/fast-payment"
+    assert urller["Meclis Kararları"] == "https://ebelediye.turkoglu.bel.tr/resolution-council-observation"
+
+
+def test_belsoft_uygulamada_ekrani_olmayan_kod_gosterilmez():
+    veri = _json("belsoft-turkoglu.json") + [{"MenuCode": "980299", "MenuName": "YENİ ÖDEME", "IsActive": True}]
+    assert "Yeni Ödeme" not in _basliklar(ok.belsoft_hizmetleri(veri, "https://ebelediye.turkoglu.bel.tr/"))
 
 
 def test_tr_baslik():
@@ -133,7 +141,9 @@ def test_kent_menusu():
     h = ok.kent_hizmetleri(_json("kent-aladag.json"), "https://ebelediye.aladag.bel.tr/")
     assert _basliklar(h) == sorted(["Bilgi Edinme Başvurusu", "Çtv Grup/Derece Fiyatları", "Emlak Arazi Fiyatları",
                                     "Emlak İnşaat Maliyet Fiyatları", "Emlak Mahalle Sokak Fiyatları"])
-    assert all(x.url.startswith("https://ebelediye.aladag.bel.tr/#") for x in h)
+    urller = {x.baslik: x.url for x in h}
+    assert urller["Emlak İnşaat Maliyet Fiyatları"] == "https://ebelediye.aladag.bel.tr/tarifeler-insaat"
+    assert urller["Bilgi Edinme Başvurusu"] == "https://ebelediye.aladag.bel.tr/bilgi-edinme"
 
 
 def test_kent_hata_kodu_varsa_okumaz():

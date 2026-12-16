@@ -121,6 +121,11 @@ Belsoft'ta bu "bu yazılım değil" sayılır ve eski neden ("portal JavaScript 
 OLGU ve Kent'te `okunamayanlar.json`'a "OLGU menüsü okunamadı: ..." yazılır. OLGU menüsünde adı sözlükte olmayan bir
 öğe varsa menünün tamamı okunmamış sayılır: eksik liste sahte "hizmet kaldırıldı" olayı üretir.
 
+Her hizmete portaldaki ekranının adresi yazılır; sitede hizmet adına tıklayınca o ekran açılır. Belsoft ve Kent
+uygulamaları menü kodlarını kendi içlerindeki sabit bir listeyle ekranlara bağlar ve listede olmayan kodu göstermez;
+okuyucu da aynı listeyi kullanır (`BELSOFT_EKRANLARI`, `KENT_EKRANLARI`). Yazılımın yeni sürümünde yeni bir ekran
+eklenirse bu listelere de eklenmelidir.
+
 Kent Yazılım'da yalnız belediyenin tanımladığı menü (tarifeler, başvurular) okunur; borç ödeme gibi her kurulumda
 aynı olan sabit ekranlar uygulamanın içindedir ve okunmaz.
 

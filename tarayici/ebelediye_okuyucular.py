@@ -235,6 +235,16 @@ def _agac_yapraklari(ogeler: list[dict], kimlik: str, ust: str, ad: str) -> list
             if o[kimlik] not in cocuklu and bagli(o)]
 
 
+# Kent uygulaması menü öğelerini NesneId ile kendi ekranlarına bağlar; listede olmayan öğeyi göstermez.
+# Kaynak: uygulama paketi (assets/index-*.js, Aralık 2026).
+KENT_EKRANLARI = {
+    1731757140: "beyanlar", 1731757202: "hizmet-masasi", 1731757210: "bilgi-edinme", 1731757222: "gecmis-odemeler",
+    1731757226: "istek-sikayet-sorgula", 1731757241: "bordro", 1731757247: "mezarlik", 1731757252: "ebys",
+    1733228612: "tarifeler-insaat", 1733228620: "tarifeler-asinma", 1733228625: "tarifeler",
+    1733232630: "tarifeler-ctv", 1733234032: "tarifeler-arazi", 2033233794: "yapilandirma",
+}
+
+
 def kent_hizmetleri(veri, portal_url: str) -> list[Hizmet]:
     if not isinstance(veri, dict) or not isinstance(veri.get("MenuList"), list):
         raise BicimHatasi("Kent menü yanıtında MenuList yok")
@@ -245,8 +255,10 @@ def kent_hizmetleri(veri, portal_url: str) -> list[Hizmet]:
     if not all(isinstance(o, dict) and isinstance(o.get("Id"), int) and isinstance(o.get("Adi"), str)
                for o in ogeler):
         raise BicimHatasi("Kent menü öğeleri beklenen biçimde değil")
+    kok = _kok(portal_url)
     yapraklar = _agac_yapraklari(ogeler, "Id", "ParentId", "Adi")
-    return _liste([(ust, o["Adi"], portal_url.split("#")[0]) for ust, o in yapraklar])
+    return _liste([(ust, o["Adi"], f"{kok}/{KENT_EKRANLARI[o.get('NesneId')]}") for ust, o in yapraklar
+                   if o.get("NesneId") in KENT_EKRANLARI])
 
 
 async def _kent_oku(g, url: str, html: str) -> Okuma:
@@ -299,13 +311,25 @@ async def _sampas_oku(g, url: str) -> Okuma:
 
 # --- Belsoft ----------------------------------------------------------------------------------------------
 
+# Belsoft uygulaması API'den gelen menüyü bu listeyle süzer (listede olmayan kod gösterilmez) ve her kodu bu
+# ekrana bağlar. Kaynak: uygulama paketi (_next/static/chunks, Aralık 2026).
+BELSOFT_EKRANLARI = {
+    "980101": "account/user-update", "980102": "register", "980103": "forgot-password",
+    "980104": "registry-observation", "980201": "debt-questioning", "980202": "fast-payment",
+    "980203": "matrimony-payment", "980301": "estate-declaration-land", "980302": "estate-declaration-plot",
+    "980303": "estate-declaration-building", "980304": "ect-declaration", "980305": "ad-declaration",
+    "980306": "entertainment-declaration", "980402": "debt-restructuring", "980501": "resolution-council-observation",
+    "980502": "resolution-comittee-observation", "980601": "estate-street-valuation",
+    "980602": "estate-construction-cost", "980603": "estate-abrasion-share", "980604": "ect-annual-price",
+    "980605": "advertising-tax-annual-group-tariff", "980701": "contract-cancellation",
+}
 BELSOFT_MENU = ("/Service/api/RetrieveMenusByParentMenuCodeWithoutAuthorization",
                 "/service/api/RetrieveMenusByParentMenuCodeWithoutAuthorization")
 
 
 def belsoft_hizmetleri(veri, portal_url: str) -> list[Hizmet]:
     """Portalın kendi kuralıyla: '98' ile başlayan 4 haneli kodlar grup, grubun kodunu sürdüren 6 haneli etkin
-    kodlar gruptaki hizmetlerdir; etkin hizmeti olmayan grup gösterilmez."""
+    kodlar gruptaki hizmetlerdir; etkin hizmeti olmayan grup ve uygulamada ekranı olmayan kod gösterilmez."""
     if isinstance(veri, dict):
         veri = veri.get("Data") or veri.get("data")
     if isinstance(veri, list) and veri and isinstance(veri[0], list):
@@ -319,8 +343,10 @@ def belsoft_hizmetleri(veri, portal_url: str) -> list[Hizmet]:
     yapraklar = []
     for grup in gruplar:
         for o in veri:
-            if len(o["MenuCode"]) == 6 and o["MenuCode"].startswith(grup["MenuCode"]) and o.get("IsActive") is True:
-                yapraklar.append((tr_baslik(grup["MenuName"]), tr_baslik(o["MenuName"]), f"{kok}/#{o['MenuCode']}"))
+            if len(o["MenuCode"]) == 6 and o["MenuCode"].startswith(grup["MenuCode"]) and o.get("IsActive") is True \
+                    and o["MenuCode"] in BELSOFT_EKRANLARI:
+                yapraklar.append((tr_baslik(grup["MenuName"]), tr_baslik(o["MenuName"]),
+                                  f"{kok}/{BELSOFT_EKRANLARI[o['MenuCode']]}"))
     return _liste(yapraklar)
 
 

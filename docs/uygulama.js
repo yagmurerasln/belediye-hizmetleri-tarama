@@ -177,6 +177,18 @@ function belLink(slug, ad, q = "") {
 function hizLink(anahtar, baslik, q = "") {
   return `<a href="#/hizmet/${encodeURIComponent(anahtar)}">${vurgula(baslik ?? D.katalog.get(anahtar)?.baslik ?? anahtar, q)}</a>`;
 }
+// e-Belediye hizmetinin portaldaki ekranı (yalnız http/https adresler).
+const portalAdresi = (url) => (KAYNAK === "ebelediye" && /^https?:\/\//i.test(url ?? "") ? url : "");
+function portalLink(url, metin) {
+  return `<a href="${kacis(url)}" target="_blank" rel="noopener">${metin} ${ikon("dis")}<span class="gorunmez"> (portalda, yeni sekmede açılır)</span></a>`;
+}
+// Belediye sayfasındaki hizmet: e-Belediye'de adı portaldaki ekranı açar, yanındaki bağlantı bu hizmeti sunan
+// belediyeleri gösterir. e-Devlet'te (ya da adres yoksa) sitedeki hizmet sayfasına gider.
+function belediyeHizLink(h, q = "") {
+  const url = portalAdresi(h.url);
+  if (!url) return hizLink(h.anahtar, h.baslik, q);
+  return `${portalLink(url, vurgula(h.baslik, q))} <a class="soluk kucuk-yazi" href="#/hizmet/${encodeURIComponent(h.anahtar)}" title="Bu hizmeti sunan belediyeler">diğer belediyeler</a>`;
+}
 function iller() {
   return [...new Set(Object.values(D.durum.belediyeler).map((b) => b.il))].sort(trSirala.compare);
 }
@@ -712,7 +724,7 @@ function sayfaBelediye(slug) {
   const hCiz = () => {
     const q = kucuk(($("#h-arama")?.value ?? "").trim());
     const s = sirali.filter((h) => !q || kucuk(h.baslik).includes(q));
-    $("#h-liste").innerHTML = s.map((h) => `<li class="${grupSinifi(h.grup)}">${hizLink(h.anahtar, h.baslik, q)}${h.yeni
+    $("#h-liste").innerHTML = s.map((h) => `<li class="${grupSinifi(h.grup)}">${belediyeHizLink(h, q)}${h.yeni
       ? ` <span class="rozet HIZMET_EKLENDI" title="İlk görülme: ${tarih(h.ilk, true)}">yeni</span>` : ""}</li>`).join("")
       || `<li class="soluk">Eşleşen hizmet yok.</li>`;
   };
@@ -763,18 +775,20 @@ function sayfaHizmet(anahtar) {
   if (!k && !olaylar.length) { icerik.innerHTML = `<p class="bos">Hizmet bulunamadı.</p>`; return; }
   const sahip = (k?.belediyeler ?? []).map((slug) => {
     const b = belediye(slug);
-    return { slug, ad: b.ad, il: b.il, tur: TURLER[b.tur] ?? b.tur };
+    return { slug, ad: b.ad, il: b.il, tur: TURLER[b.tur] ?? b.tur, url: portalAdresi(b.hizmetler[anahtar]?.url) };
   });
+  const portalSutunu = sahip.some((b) => b.url);
   const baslik = k?.baslik ?? olaylar[0].baslik;
   icerik.innerHTML = `<div class="ekmek"><a href="#/hizmetler">Hizmetler</a></div>` +
     sayfaBaslik(`${kacis(baslik)} <span class="soluk baslik-ek">${sahip.length} belediyede</span>`) + `
     <div class="izgara">
       <div class="kart"><h2>Sunan belediyeler</h2>
         <div class="tablo-kap"><table id="tablo"><thead><tr><th data-sirala="ad">Belediye</th><th data-sirala="il">İl</th>
-          <th data-sirala="tur">Tür</th></tr></thead><tbody></tbody></table></div></div>
+          <th data-sirala="tur">Tür</th>${portalSutunu ? "<th>Portalda</th>" : ""}</tr></thead><tbody></tbody></table></div></div>
       ${olaylar.length ? `<div class="kart"><h2>Değişiklikler</h2>${olayListesi(olaylar)}</div>` : ""}
     </div>`;
-  siralanabilir($("#tablo"), sahip, (b) => `<tr><td>${belLink(b.slug, b.ad)}</td><td>${kacis(b.il)}</td><td>${kacis(b.tur)}</td></tr>`, ["ad", 1]);
+  siralanabilir($("#tablo"), sahip, (b) => `<tr><td>${belLink(b.slug, b.ad)}</td><td>${kacis(b.il)}</td><td>${kacis(b.tur)}</td>${portalSutunu
+    ? `<td>${b.url ? portalLink(b.url, "Aç") : ""}</td>` : ""}</tr>`, ["ad", 1]);
 }
 
 let karFiltre = "tumu";
