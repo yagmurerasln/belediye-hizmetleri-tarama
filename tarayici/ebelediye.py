@@ -175,7 +175,8 @@ async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = 
     if (ozel := await okuyucular.isaretli_oku(g, son_url, html)) is not None:
         return PortalSonucu(son_url, None, ozel.hizmetler, ozel.saglayici, ozel.neden), html
     bulunan = {h.anahtar: h for h in ea.hizmetler(html, son_url)}
-    for alt in ea.alt_sayfalar(html, son_url):
+    kok = ea.giris_sayfasi_koku(son_url)
+    for alt in ([kok] if kok else []) + ea.alt_sayfalar(html, son_url):
         try:
             alt_url, alt_html = await g.getir(alt)
         except Exception:  # noqa: BLE001 - alt sayfa okunamazsa ana sayfadakilerle yetinilir
@@ -188,7 +189,8 @@ async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = 
     if not bulunan:
         neden = ("portal JavaScript ile çalışıyor; hizmet listesi sayfada yok" if ea.js_ile_mi(html)
                  else "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)")
-    return PortalSonucu(son_url, None, sorted(bulunan.values(), key=lambda h: h.anahtar),
+    # Ana sayfadaki ve alt sayfadaki adları farklı tekrarlar ('Borç Sorgulama' / 'Borç Sorgulama ve Ödeme').
+    return PortalSonucu(son_url, None, sorted(ea.tekrarlari_birlestir(list(bulunan.values())), key=lambda h: h.anahtar),
                         ea.saglayici(html, son_url), neden), html
 
 
@@ -564,6 +566,18 @@ def _yaz(yol: Path, veri):
     yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", "utf-8")
 
 
+def _hizmet_surumunu_isle(durum: dict, yeni_durum: dict, olaylar: list[dict], zaman: str) -> list[dict]:
+    """Hizmet okuma kuralları değiştiyse (ea.HIZMET_SURUMU) belediyenin yeni kurallarla ilk okunduğu taramadaki
+    hizmet farkları okuma farkıdır: olay sayılmaz. Sürüm belediye başına tutulur; bu taramada okunamayan
+    belediye eski sürümde kalır ve okunduğu taramada sessizce güncellenir."""
+    eski = durum.get("belediyeler", {})
+    eski_kurallarla = {s for s, k in eski.items() if k.get("hizmet_surumu", 1) != ea.HIZMET_SURUMU}
+    for kayit in yeni_durum["belediyeler"].values():
+        if kayit.get("son_basarili_tarama") == zaman:
+            kayit["hizmet_surumu"] = ea.HIZMET_SURUMU
+    return [o for o in olaylar if not (o["tur"].startswith("HIZMET_") and o["belediye"] in eski_kurallarla)]
+
+
 def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict], baslangic: str,
            bastan: bool = False) -> dict:
     """bastan: ayrıştırıcı sürümü değişti; önceki durum ve olaylar taşınmaz, veri ilk tarama gibi baştan kurulur.
@@ -572,6 +586,7 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
     durum = {} if bastan else _oku(veri_dizini / "durum.json", {})
     ilk = not durum.get("belediyeler")
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc, ea.AYRISTIRICI_SURUMU)
+    olaylar = _hizmet_surumunu_isle(durum, yeni_durum, olaylar, sonuc.zaman)
     # Portalı hiç bulunamayan belediye her taramada "okunamadı" sayılmasın: hata yalnız daha önce okunmuş
     # (durumu korunan) belediyeler içindir. Diğerleri okunamayanlar.json'da listelenir.
     hatalar = [h for h in hatalar if h["belediye"] in yeni_durum["belediyeler"]]
