@@ -38,6 +38,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: alan adının içinde "ebelediye" geçen belediye sitesi ayrı e-Belediye portalı sanılıyordu; sitedeki
+  haber, proje ve ilan başlıkları hizmet diye listeleniyordu (Çanakkale Yenice: `yenicebelediyesi.bel.tr/galeri`).
+  Artık `ebelediye` etiketin başında ya da tireden sonra olmalı. Önceki adres doğrulamadan geçmez ve yeni portal
+  bulunamazsa kayıt silinir. Yenice'nin yanlış kaydı ve iki sahte olayı veriden çıkarıldı.
 - e-Belediye: genel okuyucu hizmet olmayan öğeleri de alıyordu (ör. Büyükçekmece). Artık alınmıyor: alt menüyü açan
   grup başlıkları ("Başvurular", "E-Beyanname", "Dilek Şikayet Talepleri"), bilgi sayfaları ("Ödeme Noktaları",
   "Hizmet Noktalarımız", "Dilekçe ve Formlar", "Telefon Rehberi", "Vergi Takvimi") ve aynı ekrana giden, adı

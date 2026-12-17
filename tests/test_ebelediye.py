@@ -709,3 +709,27 @@ def test_hizmet_surumu_degisince_okuma_farki_bildirilmez():
     assert yeni["belediyeler"]["a"]["hizmet_surumu"] == ea.HIZMET_SURUMU
     # Okunamayan belediye eski sürümde kalır; okunduğu taramada farkı yine bildirilmez.
     assert "hizmet_surumu" not in yeni["belediyeler"]["c"]
+
+
+def test_alan_adinin_icindeki_ebelediye_ayri_portal_sayilmaz():
+    # 'yenicebelediyesi' = 'yenic' + 'ebelediye' + 'si': belediyenin genel sitesidir (Çanakkale Yenice).
+    assert not ea.ayri_portal_mi("http://yenicebelediyesi.bel.tr/galeri")
+    assert not ea.portal_adresi_mi("http://yenicebelediyesi.bel.tr/galeri")
+    assert not ea.ayri_portal_mi("https://yenice-belediyesi.bel.tr/")
+    for u in ("https://ebelediye.x.bel.tr/", "https://e-belediye.x.bel.tr/", "https://ebelediyem.cubuk.bel.tr/",
+              "https://x-ebelediye.gov.tr/"):
+        assert ea.ayri_portal_mi(u), u
+
+
+def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    haberler = """<html><head><title>Yenice Belediyesi</title></head><body><h1>Yenice Belediyesi</h1>
+      <a href="/Detay/spor-tesisi-acilisi-yapildi.html">SPOR TESİSİ AÇILIŞI YAPILDI</a>
+      <a href="/ihale-ilanlari.html">İhale İlanları</a></body></html>"""
+    sayfalar = {"http://yenicebelediyesi.bel.tr/galeri": haberler}
+    kayit = _tek("canakkale-yenice-belediyesi", "Yenice Belediyesi", "Çanakkale")["canakkale-yenice-belediyesi"]
+    p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, sayfalar, onceki="http://yenicebelediyesi.bel.tr/galeri"))
+    assert not p.hizmetler and p.kaldir
+    # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
+    p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
+    assert not p.hizmetler and not p.kaldir

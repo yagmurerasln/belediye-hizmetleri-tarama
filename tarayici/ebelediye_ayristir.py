@@ -365,12 +365,17 @@ _PORTAL_YOL = re.compile(r"^(e-?belediye\w*|online-?islem\w*|e-?islem\w*|e-?hizm
                          r"hizli-?odeme\w*|e-?odeme\w*)$")
 
 
+_EBELEDIYE_ETIKET = re.compile(r"(^|-)e-?belediye")
+
+
 def ayri_portal_mi(url: str) -> bool:
     """Adres ayrı bir portal alan adında mı ('ebelediye.x.bel.tr' evet, 'www.x.bel.tr/e-belediye' hayır)?"""
     host = sunucu_adi(url).removeprefix("www.")
     etiketler = host.split(".")
     alt = etiketler[: -len(kayitli_alan(host).split("."))]
-    return any(_PORTAL_ALT_ALAN.match(e) for e in alt) or "ebelediye" in host.replace("-", "")
+    # "ebelediye" etiketin başında ya da tireden sonra olmalı ('ebelediye-x.com', 'x-ebelediye.gov.tr').
+    # Etiketin içinde geçmesi yetmez: 'yenic-ebelediye-si.bel.tr' belediyenin genel sitesidir.
+    return any(_PORTAL_ALT_ALAN.match(e) for e in alt) or any(_EBELEDIYE_ETIKET.search(e) for e in etiketler)
 
 
 def portal_adresi_mi(url: str) -> bool:

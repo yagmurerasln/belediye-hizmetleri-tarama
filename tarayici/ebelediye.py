@@ -334,8 +334,13 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         return None
 
     # Önceki taramada bulunan adres yeniden araştırılmaz (ayrı portal tercihi bulunurken uygulandı).
+    red_sayisi = len(reddedilen)
     if s := await dene(onceki, "onceki"):
         return s
+    # Önceki adres artık doğrulamadan geçmiyorsa (kurallar düzeldi; ör. belediyenin genel sitesi portal sanılmıştı)
+    # ve yeni portal bulunamazsa eski kayıt korunmaz, silinir: içindeki "hizmetler" haber ve ilan başlıklarıdır.
+    # Adres yalnız açılmadıysa (ağ hatası) kayıt korunur.
+    onceki_reddedildi = len(reddedilen) > red_sayisi
 
     # e-Devlet'teki "e-Belediye" hizmeti kurumun portalına yönlendirir. Çoğu kimlik doğrulama (e-Devlet girişi)
     # istediği için giriş sayfasına düşer; o zaman portal adresi buradan okunamaz, sonraki yollar denenir.
@@ -406,10 +411,12 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     if yedek:
         return yedek
     if ilk_okunamayan:
+        ilk_okunamayan.kaldir = onceki_reddedildi
         return ilk_okunamayan
     if reddedilen:
-        return PortalSonucu(neden="bulunan adres(ler) bu belediyeye ait görünmüyor: " + "; ".join(reddedilen[:3]))
-    return PortalSonucu(neden="e-Belediye portalı bulunamadı")
+        return PortalSonucu(neden="bulunan adres(ler) bu belediyeye ait görünmüyor: " + "; ".join(reddedilen[:3]),
+                            kaldir=onceki_reddedildi)
+    return PortalSonucu(neden="e-Belediye portalı bulunamadı", kaldir=onceki_reddedildi)
 
 
 def _portal_anahtari(url: str) -> str:

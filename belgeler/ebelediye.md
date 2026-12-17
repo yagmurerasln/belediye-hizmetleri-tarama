@@ -85,6 +85,10 @@ Sitenin içindeki e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) genellikle p
 sayfasıdır; hizmet yerine haber ve müdürlük adları okunur. Bu yüzden site içi sayfa yalnız ayrı portal bulunamazsa
 kullanılır. Bir kez bulunan adres sonraki taramalarda yeniden araştırılmaz.
 
+Ayrı alan adı, etiketin başındaki ya da tireden sonraki `ebelediye` / `e-belediye` ile tanınır
+(`ebelediye.x.bel.tr`, `x-ebelediye.gov.tr`). Etiketin içinde geçmesi yetmez: `yenicebelediyesi.bel.tr`
+(`yenic`+`ebelediye`+`si`) belediyenin genel sitesidir.
+
 Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres biliniyorsa elle girilir.
 
 3. Portalın ana sayfasındaki ve en fazla 3 alt sayfasındaki ("Online İşlemler", "Tüm Hizmetler"...) linkler ve
@@ -199,6 +203,8 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
   okunduğu taramada sahte olay üretmez. Kısmi tarama serbesttir.
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
+- Önceki adres açılıyor ama artık doğrulamadan geçmiyorsa (kurallar düzeltildi) ve yeni portal bulunamazsa
+  kayıt olay üretmeden silinir; yanlış adresten okunan liste korunmaz.
 - Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez. Bu
   denetim ayrıştırıcı sürümü değiştiğinde de yapılır.
 - Aynı portal iki belediyede bulunursa ikisine de yazılmaz; önceki taramalardan kalan kayıtları da silinir.
