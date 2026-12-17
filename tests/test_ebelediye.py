@@ -733,3 +733,30 @@ def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
     # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
     p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
     assert not p.hizmetler and not p.kaldir
+
+
+def test_adressiz_odeme_takvimi_karti_hizmet_degildir():
+    # Kartal ana sayfası: vergi türleri ve taksit tarihleri; kartlar bir ekran açmaz.
+    html = """<html><body>
+      <a class="list-group-item" href="javascript:;"><h5>Emlak Vergisi</h5>
+        <p>1. Taksit Son Ödeme Tarihi – 31 Mayıs 2. Taksit Son Ödeme Tarihi – 30 Kasım</p></a>
+      <a class="list-group-item" href="javascript:;"><h5>Eğlence Vergisi</h5><p>Her ayın 20’sinde peşin ödenir</p></a>
+      <a href="/Odeme/BorcOdeme">Borç Ödeme</a>
+      <button type="button">Emlak Vergisi Beyanı</button></body></html>"""
+    adlar = {h.baslik for h in ea.hizmetler(html, "https://e-belediye.kartal.bel.tr/")}
+    assert adlar == {"Borç Ödeme", "Emlak Vergisi Beyanı"}
+
+
+def test_ayni_ekrana_giden_tek_kelimelik_genel_ad_atilir():
+    H = ayristir.Hizmet
+    u = "https://e-belediye.kartal.bel.tr/Basvuru/Index"
+    kalan = ea.tekrarlari_birlestir([H("basvurular", "Başvurular", u), H("basvuru-sorgulama", "Başvuru Sorgulama", u)])
+    assert [h.anahtar for h in kalan] == ["basvuru-sorgulama"]
+    # Çok kelimeli adlar ayrı işlemlerdir (Çorlu).
+    v = "https://x.bel.tr/"
+    kalan = ea.tekrarlari_birlestir([H("ctv-beyan-basvurusu", "ÇTV Beyan Başvurusu", v),
+                                     H("ctv-beyan-basvuru-sorgulama", "ÇTV Beyan Başvuru Sorgulama", v)])
+    assert len(kalan) == 2
+    # Farklı ekrana gidiyorsa genel ad da kalır.
+    kalan = ea.tekrarlari_birlestir([H("basvurular", "Başvurular", u), H("basvuru-sorgulama", "Başvuru Sorgulama", v)])
+    assert len(kalan) == 2

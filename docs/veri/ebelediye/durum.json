@@ -19206,17 +19206,12 @@
    "kaynak": "onceki",
    "edevlet": "https://www.turkiye.gov.tr/kartal-belediyesi",
    "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-   "son_basarili_tarama": "2026-12-16T12:53:34+00:00",
+   "son_basarili_tarama": "2026-12-17T08:43:33+00:00",
    "hizmetler": {
     "basvuru-sorgulama": {
      "ilk_goruldu": "2026-12-15T20:53:24+00:00",
      "baslik": "Başvuru Sorgulama",
-     "url": "https://e-belediye.kartal.bel.tr/Basvuru/Index#basvuru-sorgulama"
-    },
-    "basvurular": {
-     "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-     "baslik": "Başvurular",
-     "url": "https://e-belediye.kartal.bel.tr/Basvuru/Index#basvurular"
+     "url": "https://e-belediye.kartal.bel.tr/Basvuru/Index"
     },
     "beyan-bildirimi-formu": {
      "ilk_goruldu": "2026-12-15T20:53:24+00:00",
@@ -19238,11 +19233,6 @@
      "baslik": "Borç Sorgulama ve Ödeme",
      "url": "https://e-belediye.kartal.bel.tr/Odeme/BorcSorgulama"
     },
-    "cevre-temizlik-vergisi": {
-     "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-     "baslik": "Çevre Temizlik Vergisi",
-     "url": "https://e-belediye.kartal.bel.tr/#cevre-temizlik-vergisi"
-    },
     "deri-giyim-aksesuar-yapimi": {
      "ilk_goruldu": "2026-12-16T12:53:34+00:00",
      "baslik": "Deri Giyim Aksesuar Yapımı",
@@ -19257,16 +19247,6 @@
      "ilk_goruldu": "2026-12-15T20:53:24+00:00",
      "baslik": "E-İmzalı Dilekçe Formu",
      "url": "https://e-belediye.kartal.bel.tr/Basvuru/EDilekce"
-    },
-    "eglence-vergisi": {
-     "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-     "baslik": "Eğlence Vergisi",
-     "url": "https://e-belediye.kartal.bel.tr/#eglence-vergisi"
-    },
-    "emlak-vergisi": {
-     "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-     "baslik": "Emlak Vergisi",
-     "url": "https://e-belediye.kartal.bel.tr/#emlak-vergisi"
     },
     "evrak-dogrulama": {
      "ilk_goruldu": "2026-12-15T20:53:24+00:00",
@@ -19283,11 +19263,6 @@
      "baslik": "Geçmiş Tahsilatlar",
      "url": "https://e-belediye.kartal.bel.tr/Odeme/Tahsilat"
     },
-    "harcamalara-katilim-payi": {
-     "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-     "baslik": "Harcamalara Katılım Payı",
-     "url": "https://e-belediye.kartal.bel.tr/#harcamalara-katilim-payi"
-    },
     "ihale-sonuclari": {
      "ilk_goruldu": "2026-12-15T20:53:24+00:00",
      "baslik": "İhale Sonuçları",
@@ -19303,20 +19278,10 @@
      "baslik": "İlan Reklam Tarifeleri",
      "url": "https://e-belediye.kartal.bel.tr/BilgiSorgulama/IlanReklamTarife"
     },
-    "ilan-reklam-vergisi": {
-     "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-     "baslik": "İlan Reklam Vergisi",
-     "url": "https://e-belediye.kartal.bel.tr/#ilan-reklam-vergisi"
-    },
     "ilanlar": {
      "ilk_goruldu": "2026-12-15T20:53:24+00:00",
      "baslik": "İlanlar",
      "url": "https://e-belediye.kartal.bel.tr/Karkam/Ilanlar"
-    },
-    "isgaliye-vergisi": {
-     "ilk_goruldu": "2026-12-15T20:53:24+00:00",
-     "baslik": "İşgaliye Vergisi",
-     "url": "https://e-belediye.kartal.bel.tr/#isgaliye-vergisi"
     },
     "masal-muzesi-pazar-atolyeleri-on-kayit-formu": {
      "ilk_goruldu": "2026-12-15T20:53:24+00:00",
@@ -19344,7 +19309,7 @@
      "url": "https://e-belediye.kartal.bel.tr/Basvuru/Index/Vergi Yapılandırma Formu"
     }
    },
-   "hizmet_surumu": 2
+   "hizmet_surumu": 3
   },
   "kas-belediyesi": {
    "ad": "Kaş Belediyesi",

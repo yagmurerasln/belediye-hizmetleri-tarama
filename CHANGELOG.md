@@ -38,6 +38,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: Kartal'da hizmet olmayan öğeler alınıyordu. Ana sayfadaki ödeme takvimi kartları ("Emlak Vergisi
+  1. Taksit Son Ödeme Tarihi – 31 Mayıs", "Eğlence Vergisi Her ayın 20'sinde peşin ödenir") ekran açmayan
+  (`javascript:;`) bilgi kartlarıdır; artık alınmıyor. Aynı ekrana giden tek kelimelik genel ad da ("Başvurular" +
+  "Başvuru Sorgulama", "Tahsilatlar" + "Tahsilat Sorgulama") tekrar sayılıyor. `HIZMET_SURUMU` 3 oldu: bu
+  düzeltmenin kaldırdığı öğeler "kaldırıldı" olayı üretmez. Kartal'ın kaydı yeni kurallarla yeniden okundu (27 → 20).
 - e-Belediye: alan adının içinde "ebelediye" geçen belediye sitesi ayrı e-Belediye portalı sanılıyordu; sitedeki
   haber, proje ve ilan başlıkları hizmet diye listeleniyordu (Çanakkale Yenice: `yenicebelediyesi.bel.tr/galeri`).
   Artık `ebelediye` etiketin başında ya da tireden sonra olmalı. Önceki adres doğrulamadan geçmez ve yeni portal

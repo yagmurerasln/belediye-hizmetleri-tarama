@@ -27,7 +27,9 @@ AYRISTIRICI_SURUMU = 3
 # Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
-HIZMET_SURUMU = 2
+# 3: adresi olmayan ödeme takvimi kartları ('Emlak Vergisi 1. Taksit Son Ödeme Tarihi...') ve aynı ekrana giden
+#    tek kelimelik genel adlar ('Başvurular' + 'Başvuru Sorgulama') atılır.
+HIZMET_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -55,6 +57,9 @@ SITE_ICI_DEGIL = (
     "meclis", "gundem", "festival", "baskan", "haber", "duyuru", "etkinlik", "toplanti", "kampanya", "ihale",
     "sonuc ilani", "gerekli belge", "nufus yapisi", "kurumsal", "idari yapi", "rehber", "encumen", "ilani",
 )
+# Adresi olmayan (javascript:;) bir kartın metninde bunlar geçiyorsa kart ödeme takvimidir, bir ekran açmaz
+# ('Emlak Vergisi 1. Taksit Son Ödeme Tarihi – 31 Mayıs', 'Eğlence Vergisi Her ayın 20'sinde peşin ödenir').
+_TAKVIM_IZI = re.compile(r"\b(son odeme tarihi|taksit|pesin odenir|her ayin)")
 # Tarih ya da yıl içeren, haber başlığına benzeyen metinler hizmet değildir ('01.06.2026 Tarihli ... İlanı').
 _HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\b(ocak|subat|mart|nisan|mayis|"
                         r"haziran|temmuz|agustos|eylul|ekim|kasim|aralik) (19|20)\d\d")
@@ -170,9 +175,20 @@ def _adres_ozu(url: str) -> str:
     return f"{p.scheme}://{p.netloc.lower()}{yol}?{p.query}#{spa_yolu}"
 
 
+def _genel_ad_mi(h: Hizmet, d: Hizmet) -> bool:
+    """h tek kelimelik genel bir ad ve d'de aynı kökle geçiyor mu? ('basvurular' / 'basvuru-sorgulama',
+    'tahsilatlar' / 'tahsilat-sorgulama'). Çok kelimeli adlara uygulanmaz: 'Beyan Başvurusu' ile
+    'Beyan Başvuru Sorgulama' ayrı işlemlerdir."""
+    if "-" in h.anahtar or "-" not in d.anahtar:
+        return False
+    w = h.anahtar
+    return any(min(len(w), len(v)) >= 4 and (w.startswith(v) or v.startswith(w)) for v in d.anahtar.split("-"))
+
+
 def tekrarlari_birlestir(liste: list[Hizmet]) -> list[Hizmet]:
     """Aynı ekrana giden ve adı diğerinin adını tümüyle içeren hizmetten biri atılır: 'Borç Sorgulama' ile
-    'Borç Sorgulama ve Ödeme' aynı adrese gidiyorsa ikincisi kalır. Adları farklı olanlar ('Hızlı Ödeme') kalır."""
+    'Borç Sorgulama ve Ödeme' aynı adrese gidiyorsa ikincisi kalır. Tek kelimelik genel ad da ('Başvurular')
+    aynı ekrana giden 'Başvuru Sorgulama' varken atılır. Adları farklı olanlar ('Hızlı Ödeme') kalır."""
     gruplar: dict[str, list[Hizmet]] = {}
     for h in liste:
         gruplar.setdefault(_adres_ozu(h.url), []).append(h)
@@ -180,8 +196,8 @@ def tekrarlari_birlestir(liste: list[Hizmet]) -> list[Hizmet]:
     for grup in gruplar.values():
         for h in grup:
             kelimeler = set(h.anahtar.split("-"))
-            if any(d.anahtar != h.anahtar and d.anahtar not in atilan and kelimeler < set(d.anahtar.split("-"))
-                   for d in grup):
+            if any(d.anahtar != h.anahtar and d.anahtar not in atilan
+                   and (kelimeler < set(d.anahtar.split("-")) or _genel_ad_mi(h, d)) for d in grup):
                 atilan.add(h.anahtar)
     return [h for h in liste if h.anahtar not in atilan]
 
@@ -281,7 +297,8 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
             continue
         href = (dugum.attributes.get("href") or "").strip()
         gercek_adres = href and not href.startswith(("#", "javascript:"))
-        if not gercek_adres and _menu_basligi_mi(dugum):
+        if not gercek_adres and (_menu_basligi_mi(dugum)
+                                 or _TAKVIM_IZI.search(sadelestir(dugum.text(separator=" ")))):
             continue
         if gercek_adres:
             url = urljoin(sayfa_url, href)
