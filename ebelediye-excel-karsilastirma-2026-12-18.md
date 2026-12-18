@@ -37,7 +37,7 @@ portalının hizmet sayısıyla doğrudan karşılaştırılamaz.
 | 2 | Yurt dışı IP engeli / zaman aşımı: Excel'deki ilçelerin 8'i, büyükşehirlerin 9'u okunamıyor | 7/10 | Açık |
 | 3 | Tekirdağ BŞB'nin elle girilen adresi ana sayfaya düşüyor, haber/ilan başlıkları hizmet sayılıyor | 6/10 | Açık |
 | 4 | Ayrı portalın alt sayfası kayıtlı kalınca tek hizmet okunuyor (Selçuklu) | 5/10 | **Düzeltildi, canlı doğrulandı** |
-| 5 | Excel'de hizmeti olan 4 ilçenin portalı bulunamıyor (İlkadım, Kadirli, Canik, Trabzon Ortahisar) | 5/10 | Açık |
+| 5 | Excel'de hizmeti olan 4 ilçenin portalı bulunamıyor (İlkadım, Kadirli, Canik, Trabzon Ortahisar) | 5/10 | Kısmen: 2 adres elle eklendi |
 | 6 | Site içi sayfalarda hizmet olmayan öğeler okunuyor (Meram, Alanya) | 4/10 | Açık |
 | 7 | Excel'in e-Belediye sayfaları otomatik karşılaştırılamıyor | 3/10 | Açık |
 
@@ -177,6 +177,23 @@ Samsun BŞB de bulunamadığı için il bazında bakışta eksik kalır.
 Canik için `e-belediye-hizmetleri` gibi yolların da "portal yolu" sayılması değerlendirilebilir. Ama bu
 kural gevşetilirse haber sayfaları geri gelebilir (bkz. `test_sitedeki_haber_linki_portal_sayilmaz`), önce
 `okunamayanlar.json`'daki benzer adreslere bakmak gerekir. Bu oturumdan bu sitelere erişim yok, doğrulayamadım.
+
+> **Güncelleme (18.12.2026):** Adresler kullanıcıdan alındı:
+> - **İlkadım:** `https://webportal.ilkadim.bel.tr/engine/saysis.php?szbrtys=Ddmbew` elle eklendi. Aynı yazılımı
+>   kullanan İskenderun'un (`engine/saysis.php`) adresi açılıyor ama genel ayrıştırıcı hizmet listesi bulamıyor.
+>   İlkadım'da da aynı sonuç çıkabilir. O zaman bu yazılım için bir okuyucu gerekir.
+> - **Trabzon Ortahisar:** `https://onlineislemler.trabzonortahisar.bel.tr/omis/#/anasayfa` elle eklendi. OMİS
+>   JavaScript ile çalışıyor ve henüz okuyucusu yok (Esenler de aynı yazılımda).
+> - **Canik:** sitenin "E-BELEDİYE" menüsünde Rayiç Sorgulama, E-Belediye Hizmetleri, e-Devlet Borç Ödeme,
+>   SMS ile Borç Ödeme, E-İmar Sorgulama, E-Belediye (İçişleri Bakanlığı, yani `belediye.gov.tr`),
+>   E-Belediye (BELBİS) ve Evrak Doğrulama var. Asıl portal büyük olasılıkla BELBİS linki, ama adresi ekran
+>   görüntüsünde görünmüyor.
+>
+> Üç site de bu oturumun sunucusunu engelliyor. İlkadım ve Ortahisar zaman aşımına uğruyor, Canik "The URL you
+> requested has been blocked" sayfası döndürüyor. Yani bu belediyeler de Bulgu 2'deki yurt dışı IP engeline
+> takılıyor. GitHub Actions'ta da açılmamaları beklenir. Elle girilen adres sayesinde `okunamayanlar.json`'da
+> "portal bulunamadı" yerine gerçek neden (bağlantı hatası) görünecek. Tarama Türkiye'deki bir sunucuda
+> çalıştırılırsa bu portallar doğrudan okunur.
 
 ## Bulgu 6: Site içi sayfalarda hizmet olmayan öğeler okunuyor (4/10, açık)
 
