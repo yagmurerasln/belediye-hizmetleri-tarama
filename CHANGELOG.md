@@ -10,7 +10,8 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   (`python -m tarayici.ebelediye --js`, `make ebelediye-js`). Sayfa başsız Chromium'da (Playwright) çizilip hizmetler
   çizilmiş HTML'den okunuyor. robots.txt kurallarına uyuluyor (`tarayici/robots.py`, RFC 9309): yasak sayfa açılmıyor,
   sayfanın yasak adreslere yaptığı alt istekler engelleniyor, Crawl-delay uygulanıyor; robots.txt okunamayan sunucu
-  taranmıyor. İsteğe bağlı bağımlılık: `requirements-js.txt`. Günlük iş akışı değişmedi.
+  taranmıyor. İsteğe bağlı bağımlılık: `requirements-js.txt`. Günlük e-Belediye iş akışı Chromium'u kurup `--js` ile
+  çalışıyor; kurulum başarısız olursa `--js` olmadan sürüyor. Elle başlatırken **js** kutusuyla kapatılabilir.
   Tek sayfa denemek için: `python -m tarayici.js_tarayici <adres>`. Ayrıntılar: `belgeler/ebelediye.md`.
 - Excel: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" de X alıyor (hücre ayrıca açık yeşile boyanıyor)
   ve satırı olmayan kuruma ait hizmet otomatik ekleniyor. Ana sayfada bu hizmetler "Kimlik Doğrulama Hizmetleri"nden

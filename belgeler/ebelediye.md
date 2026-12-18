@@ -141,8 +141,11 @@ yanıtı `tests/ornekler_ebelediye/` altına örnek olarak koyun, okuyucuyu ve b
 Yazılıma özel okuyucusu olmayan JavaScript portalları (BELSAŞ, DigiSmart, OMİS, CityPlus...) için son çare: sayfa
 başsız Chromium'da (Playwright) açılır, JavaScript çalışıp menü çizildikten sonra hizmetler çizilmiş HTML'den genel
 ayrıştırıcıyla okunur (`tarayici/js_tarayici.py`). Yalnız `--js` verilince ve yalnız diğer yolların hepsi boş
-döndüğünde, sayfada tek sayfa uygulaması izi olan (`js_ile_mi`) portallarda devreye girer; günlük iş akışında
-kapalıdır.
+döndüğünde, sayfada tek sayfa uygulaması izi olan (`js_ile_mi`) portallarda devreye girer.
+
+Günlük iş akışında (`ebelediye.yml`) açıktır: iş Playwright ve Chromium'u kurup taramayı `--js` ile çalıştırır.
+Kurulum başarısız olursa tarama `--js` olmadan sürer ve iş kaydına uyarı yazılır; o gün bu portallar okunamaz,
+önceki listeleri korunur. Elle başlatırken **js** kutusunun işareti kaldırılarak kapatılabilir.
 
 ```
 make kur-js                            # pip install -r requirements-js.txt && python -m playwright install chromium
@@ -252,6 +255,7 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 
 ## Zamanlama
 
-`.github/workflows/ebelediye.yml` günde bir kez (Türkiye saatiyle sabah) çalışır; elle de başlatılabilir
+`.github/workflows/ebelediye.yml` günde bir kez (Türkiye saatiyle sabah) çalışır, JavaScript portalları için
+Chromium kurar (`--js`); elle de başlatılabilir
 (**Actions → e-Belediye taraması → Run workflow**). e-Devlet taramasıyla aynı eşzamanlılık grubundadır, aynı anda
 çalışmazlar. Sitedeki **Şimdi tara** düğmesi yalnız e-Devlet taramasını başlatır.
