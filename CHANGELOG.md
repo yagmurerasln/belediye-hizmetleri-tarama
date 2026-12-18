@@ -95,6 +95,13 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   olayı üretilmiyor.
 
 ### Değişti
+- e-Belediye: portal artık adres biçimine (URL'ye) göre değil, sayfanın içeriğine göre tanınıyor. Aynı firmanın
+  portalını kullanan belediyelerde adresler birbirinden çok farklı olabildiği için (`ebelediye.x.bel.tr`,
+  `vatandas.x.bel.tr`, `x.bel.tr/e-belediye`, firmanın kendi sunucusu) adres kalıbına bakan kurallar silindi:
+  "portal adresine benzemiyor" reddi (`portal_adresi_mi`), alt alan adı / yol adı listeleri (`_PORTAL_ALT_ALAN`,
+  `_PORTAL_YOL`, `_EBELEDIYE_ETIKET`). Sitedeki linkten ya da e-Devlet'ten bulunan adres, içerik puanı
+  (`portal_mu`) eşiği geçerse ya da sayfada OLGU/Kent izi varsa kabul ediliyor. "Ayrı portal" artık adın değil
+  sunucunun belediye sitesinden farklı olmasıyla anlaşılıyor. Önceki taramada bulunan adresler aynen korunuyor.
 - Hizmet sayısı e-Devlet'teki gibi hesaplanıyor: Kimlik Doğrulama hizmetleri tek tek sayılıyor, Kuruma Ait
   İnternet Sitesi hizmetleri sayılmıyor (site, Excel çalışması, tarama özeti ve bildirimler). 14.12.2026'da kısa süre
   kullanılan "başlık başına 1" kuralıyla hesaplanmış tarama özetleri (`taramalar.json`, 7 kayıt) yeniden hesaplandı.

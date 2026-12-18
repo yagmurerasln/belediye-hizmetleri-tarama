@@ -372,6 +372,11 @@ def _bos_ise(o: Okuma | None) -> Okuma | None:
     return o
 
 
+def yazilim_izi_var(html: str) -> bool:
+    """Sayfada okuyucusu olan bir portal yazılımının (OLGU, Kent) izi var mı?"""
+    return _OLGU_IZI in html or _kent_izi(html)
+
+
 async def isaretli_oku(g, url: str, html: str) -> Okuma | None:
     """Sayfadaki izden tanınan yazılımlar. Tanınmazsa None (genel ayrıştırıcı kullanılır)."""
     if _OLGU_IZI in html:

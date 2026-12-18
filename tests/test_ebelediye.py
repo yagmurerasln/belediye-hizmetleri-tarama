@@ -136,7 +136,8 @@ def _sayfalar():
         "https://ebelediye.yildirim.bel.tr/online-islemler": ALT_SAYFA,
         # Nilüfer: e-Devlet'teki e-Belediye hizmeti portala yönlendirir.
         "https://www.turkiye.gov.tr/nilufer-belediyesi-ebelediye-1": EDEVLET_YONLENDIRME,
-        "https://online.nilufer.bel.tr/": "<html><body><a href='/borc'>Borç Ödeme</a></body></html>",
+        "https://online.nilufer.bel.tr/": "<html><head><title>Nilüfer Online İşlemler</title></head>"
+                                          "<body><a href='/borc'>Borç Ödeme</a></body></html>",
         # Kestel: portal JavaScript ile çalışıyor.
         "https://www.kestel.bel.tr": "<a href='https://e-belediye.kestel.bel.tr/'>e-Belediye</a>",
         "https://e-belediye.kestel.bel.tr/": '<html><body><div id="app"></div></body></html>',
@@ -227,21 +228,22 @@ def test_tek_belediye_taramasi_digerlerini_silmez(tmp_path, monkeypatch):
 
 # --- Yanlış portal adreslerinin elenmesi --------------------------------------------------------------------------
 
-@pytest.mark.parametrize("url, beklenen", [
-    ("https://ebelediye.yildirim.bel.tr/", True),
-    ("https://e-belediye.bursa-yenisehir.bel.tr", True),
-    ("https://online.sungurlu.bel.tr/ebelediye/login.xhtml", True),
-    ("https://www.cesme.bel.tr/e-belediye", True),
-    ("https://www.agli.bel.tr/e-belediye.php", True),
-    ("https://www.hacilar.bel.tr/hizmetler/online-islemler/29/", True),
-    ("https://www.tekirdag.bel.tr", False),                                     # sitenin ana sayfası
-    ("https://www.kizilkaya.bel.tr/evlendirme-hizmetleri/", False),             # 'e-hizmet' kelime içinde
-    ("https://www.bala.bel.tr/taziye-hizmetleri", False),
-    ("https://www.tekke.bel.tr/manset/arac-ve-makine-parkimizi-guclendirmeye-devam-ediyoruz/", False),
-    ("https://www.bandirma.bel.tr/sayfalar/evlendirme-hizmeti-icin-gerekli-belgeler", False),
-])
-def test_portal_adresi_mi(url, beklenen):
-    assert ea.portal_adresi_mi(url) is beklenen
+def test_ayri_portal_adrese_gore_degil_siteye_gore_anlasilir():
+    # Aynı firmanın portalı farklı adreslerde çalışır; yalnız sitenin sunucusuyla karşılaştırılır.
+    site = "https://www.x.bel.tr/"
+    for u in ("https://ebelediye.x.bel.tr/", "https://vatandas.x.bel.tr/", "https://x.ornekfirma.com.tr/kurum/12",
+              "https://ebelediyev2.x-bld.gov.tr/"):
+        assert ea.ayri_portal_mi(u, site), u
+    for u in ("https://www.x.bel.tr/e-belediye", "https://x.bel.tr/sayfa/online-islemler"):
+        assert not ea.ayri_portal_mi(u, site), u
+    assert ea.ayri_portal_mi("https://www.x.bel.tr/e-belediye", None)   # site bilinmiyorsa ayrı sayılır
+
+
+def test_portal_icerikten_taninir():
+    assert ea.portal_mu(PORTAL)
+    haber = """<html><head><title>Tekke Belediyesi</title></head><body><h1>Araç parkımızı güçlendiriyoruz</h1>
+      <a href="/haberler">Haberler</a><a href="/odeme">Online Ödeme</a></body></html>"""
+    assert not ea.portal_mu(haber)
 
 
 def test_alan_adi_belediyenin_mi():
@@ -283,8 +285,8 @@ def test_site_icindeki_portal_sayfasinda_menu_ve_alt_bilgi_okunmaz():
     html = """<header><a href="/imar-durumu">İmar Durumu</a></header><nav><a href="/cenaze">Cenaze İşlemleri</a></nav>
       <main><a href="https://ebelediye.x.bel.tr/borc">Borç Sorgulama</a></main>
       <footer><a href="/nikah">Nikah Başvurusu</a></footer>"""
-    assert [h.baslik for h in ea.hizmetler(html, "https://www.x.bel.tr/e-belediye")] == ["Borç Sorgulama"]
-    # Ayrı portal alan adında menü de okunur (portalların hizmet menüsü çoğunlukla <nav> içindedir).
+    assert [h.baslik for h in ea.hizmetler(html, "https://www.x.bel.tr/e-belediye", site_ici=True)] == ["Borç Sorgulama"]
+    # Ayrı portal sunucusunda menü de okunur (portalların hizmet menüsü çoğunlukla <nav> içindedir).
     assert len(ea.hizmetler(html, "https://ebelediye.x.bel.tr/")) == 4
 
 
@@ -372,18 +374,33 @@ async def _bul(slug, kayit, sayfalar, elle=None, onceki=None):
 def test_sitedeki_haber_linki_portal_sayilmaz(monkeypatch):
     monkeypatch.setattr(asyncio, "sleep", _hemen)
     site = """<h1>Tekke Belediyesi</h1>
-      <a href="/manset/e-hizmetler-icin-yeni-donem">e-Hizmetler için yeni dönem</a>"""
+      <a href="/e-belediye/e-hizmetler-icin-yeni-donem">e-Hizmetler için yeni dönem</a>"""
+    haber = """<html><head><title>Tekke Belediyesi</title></head><body><h1>e-Hizmetler için yeni dönem</h1>
+      <a href="/nikah">Nikah Başvurusu</a><a href="/imar">İmar Durumu</a></body></html>"""
     sayfalar = {"https://www.tekke.bel.tr": site,
-                "https://www.tekke.bel.tr/manset/e-hizmetler-icin-yeni-donem": PORTAL}
+                "https://www.tekke.bel.tr/e-belediye/e-hizmetler-icin-yeni-donem": haber}
     kayit = _tek("tekke-belediyesi", "Tekke Belediyesi", "Tokat")["tekke-belediyesi"]
     p = asyncio.run(_bul("tekke-belediyesi", kayit, sayfalar))
-    assert not p.hizmetler and "portal adresine benzemiyor" in p.neden
+    # Adresinde '/e-belediye' geçse de içeriği portal değil.
+    assert not p.hizmetler and "sayfa içeriği portala benzemiyor" in p.neden
+
+
+def test_portal_adresi_bicime_bakilmadan_icerikten_kabul_edilir(monkeypatch):
+    # Sitedeki "e-Belediye" linki, adı portala benzemeyen bir adrese (firmanın yazılımı) gidiyor.
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    adres = "https://kurum41.tekkebld.com.tr/Default.aspx"
+    site = f"<h1>Tekke Belediyesi</h1><a href='{adres}'>e-Belediye</a>"
+    portal = PORTAL.replace("Yıldırım", "Tekke").replace("ebelediye.yildirim.bel.tr", "kurum41.tekkebld.com.tr")
+    sayfalar = {"https://www.tekke.bel.tr": site, adres: portal}
+    kayit = _tek("tekke-belediyesi", "Tekke Belediyesi", "Tokat")["tekke-belediyesi"]
+    p = asyncio.run(_bul("tekke-belediyesi", kayit, sayfalar))
+    assert p.portal == adres and p.hizmetler
 
 
 def test_ayni_adli_ilcede_il_adi_aranir(monkeypatch):
     monkeypatch.setattr(asyncio, "sleep", _hemen)
     site = "<h1>Kepez Belediyesi</h1><p>Antalya</p><a href='https://e-belediye.kepez.bel.tr/'>e-Belediye</a>"
-    portal = "<a href='/borc'>Borç Sorgulama</a><a href='/odeme'>Online Ödeme</a>"
+    portal = "<title>e-Belediye</title><a href='/borc'>Borç Sorgulama</a><a href='/odeme'>Online Ödeme</a>"
     sayfalar = {"https://www.kepez.bel.tr": site, "https://e-belediye.kepez.bel.tr/": portal}
     antalya = {"ad": "Antalya Kepez Belediyesi", "il": "Antalya", "tur": "ilce", "hizmetler": {}}
     canakkale = {"ad": "Çanakkale Kepez Belediyesi", "il": "Çanakkale", "tur": "belde", "hizmetler": {}}
@@ -713,12 +730,7 @@ def test_hizmet_surumu_degisince_okuma_farki_bildirilmez():
 
 def test_alan_adinin_icindeki_ebelediye_ayri_portal_sayilmaz():
     # 'yenicebelediyesi' = 'yenic' + 'ebelediye' + 'si': belediyenin genel sitesidir (Çanakkale Yenice).
-    assert not ea.ayri_portal_mi("http://yenicebelediyesi.bel.tr/galeri")
-    assert not ea.portal_adresi_mi("http://yenicebelediyesi.bel.tr/galeri")
-    assert not ea.ayri_portal_mi("https://yenice-belediyesi.bel.tr/")
-    for u in ("https://ebelediye.x.bel.tr/", "https://e-belediye.x.bel.tr/", "https://ebelediyem.cubuk.bel.tr/",
-              "https://x-ebelediye.gov.tr/"):
-        assert ea.ayri_portal_mi(u), u
+    assert not ea.ayri_portal_mi("http://yenicebelediyesi.bel.tr/galeri", "http://www.yenicebelediyesi.bel.tr/")
 
 
 def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):

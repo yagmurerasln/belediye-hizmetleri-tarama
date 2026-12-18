@@ -259,18 +259,17 @@ def giris_sayfasi_koku(url: str) -> str | None:
     return f"{parca.scheme}://{parca.netloc}{m.group(1)}"
 
 
-def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
+def hizmetler(html: str, sayfa_url: str, site_ici: bool = False) -> list[Hizmet]:
     """Portal sayfasındaki hizmetler. Linkler ve düğmeler okunur; metni hizmete benzemeyenler atılır.
 
     Başka kurumlara (e-Devlet, sosyal medya) giden linkler alınmaz. Adresi olmayan düğmelerin ve aynı adrese giden
     birden çok hizmetin adresi, adı değişen hizmetin yanlış tanınmaması için '#anahtar' ile ayrılır.
 
-    Portal ayrı bir alan adında değil de belediye sitesinin bir sayfasındaysa ('www.x.bel.tr/e-belediye') sitenin
+    site_ici=True: portal ayrı bir sunucuda değil, belediye sitesinin bir sayfasında ('www.x.bel.tr/e-belediye'); sitenin
     üst menüsü, alt bilgisi ve yan sütunu (haberler, duyurular, tüm site menüsü) okunmaz; yalnız sayfa gövdesi okunur.
     """
     alan = kayitli_alan(sunucu_adi(sayfa_url))
     agac = _temiz_agac(html)
-    site_ici = not ayri_portal_mi(sayfa_url)
     if site_ici:
         for gereksiz in agac.css("header, footer, nav, aside, [role=navigation], [role=banner], [role=contentinfo]"):
             gereksiz.decompose()
@@ -355,39 +354,16 @@ def alan_adi_tahminleri(slug: str, il: str, tur: str) -> list[str]:
 PORTAL_ONEKLERI = ("ebelediye", "e-belediye", "e-islem", "eislem", "online", "onlineislem", "e-hizmet", "ebys",
                    "etahsilat", "e-tahsilat", "tahsilat", "eodeme", "vatandas", "webportal", "ebld", "ebelediyem")
 
-# Ayrı bir e-Belediye portalının alt alan adı ('ebelediye.x.bel.tr', 'online.x.bel.tr', 'e-belediye.x.bel.tr').
-_PORTAL_ALT_ALAN = re.compile(r"^(e-?belediye\w*|ebel|ebld|e-?islem\w*|online\w*|e-?hizmet\w*|ebys|e-?odeme|odeme|"
-                              r"e-?tahsilat|tahsilat|hizliodeme|e-?portal|portal|vatandas\w*|webportal|kentrehberi)$")
-# Belediye sitesinin içindeki e-Belediye sayfası: yol parçalarından biri tam olarak bunlardan biri olmalı.
-# ('/e-belediye', '/online-islemler', '/e-hizmetler', '/ebelediye.php'). 'evlendirme-hizmetleri' gibi kelime içinde
-# geçen eşleşmeler sayılmaz.
-_PORTAL_YOL = re.compile(r"^(e-?belediye\w*|online-?islem\w*|e-?islem\w*|e-?hizmet\w*|online-?hizmet\w*|"
-                         r"hizli-?odeme\w*|e-?odeme\w*)$")
 
+def ayri_portal_mi(url: str, site: str | None) -> bool:
+    """Adres belediye sitesinden ayrı bir sunucuda mı ('ebelediye.x.bel.tr' evet, 'www.x.bel.tr/e-belediye' hayır)?
 
-_EBELEDIYE_ETIKET = re.compile(r"(^|-)e-?belediye")
-
-
-def ayri_portal_mi(url: str) -> bool:
-    """Adres ayrı bir portal alan adında mı ('ebelediye.x.bel.tr' evet, 'www.x.bel.tr/e-belediye' hayır)?"""
-    host = sunucu_adi(url).removeprefix("www.")
-    etiketler = host.split(".")
-    alt = etiketler[: -len(kayitli_alan(host).split("."))]
-    # "ebelediye" etiketin başında ya da tireden sonra olmalı ('ebelediye-x.com', 'x-ebelediye.gov.tr').
-    # Etiketin içinde geçmesi yetmez: 'yenic-ebelediye-si.bel.tr' belediyenin genel sitesidir.
-    return any(_PORTAL_ALT_ALAN.match(e) for e in alt) or any(_EBELEDIYE_ETIKET.search(e) for e in etiketler)
-
-
-def portal_adresi_mi(url: str) -> bool:
-    """Adres bir e-Belediye portalına mı benziyor? Belediye sitesinin haber, duyuru, 'Evlendirme Hizmetleri' gibi
-    genel sayfaları ya da sitenin ana sayfası portal sayılmaz."""
-    if ayri_portal_mi(url):
+    Adresin biçimine (alt alan adının ya da yolun adına) bakılmaz: aynı firmanın portalı belediyeden belediyeye
+    farklı adreslerde çalışır. Yalnız sitenin sunucusuyla karşılaştırılır; site bilinmiyorsa ayrı sayılır.
+    """
+    if not site:
         return True
-    for parca in urlsplit(url).path.lower().split("/"):
-        parca = re.sub(r"\.(php|aspx?|html?|jsp|xhtml)$", "", parca)
-        if _PORTAL_YOL.match(parca):
-            return True
-    return False
+    return sunucu_adi(url).removeprefix("www.") != sunucu_adi(site).removeprefix("www.")
 
 
 def ad_cekirdegi(ad: str, il: str) -> str:
@@ -462,6 +438,13 @@ def portal_puani(html: str, url: str = "") -> int:
     return puan
 
 
+def portal_mu(html: str, url: str = "") -> bool:
+    """Sayfa içeriğine göre e-Belediye portalı mı? Menüsü JavaScript ile çizilen portallarda linkler sayfada
+    olmadığı için eşiğin bir altı yeterlidir."""
+    puan = portal_puani(html, url)
+    return puan >= PORTAL_ESIGI or (puan >= PORTAL_ESIGI - 1 and js_ile_mi(html))
+
+
 def alt_alan_linkleri(html: str, sayfa_url: str) -> list[str]:
     """Sayfadaki, aynı kurumun başka bir alt alan adına giden linklerin kök adresleri
     ('www.x.bel.tr' sayfasında 'https://vatandas.x.bel.tr/...' -> 'https://vatandas.x.bel.tr/')."""
@@ -490,7 +473,7 @@ _ALTYAPI = re.compile(r"^(www\d*|mail\d*|webmail|e?posta|smtp|imap|pop3?|mx\d*|n
 def crt_alt_alanlari(kayitlar: list[dict], alan: str, sinir: int = 15) -> list[str]:
     """crt.sh sertifika kayıtlarından alan adının alt alan adları ('%.nilufer.bel.tr' sorgusunun JSON yanıtı).
 
-    Adı portala benzeyenler (ebelediye., e-islem.) önce gelir; altyapı adları (mail., ftp.) atılır."""
+    Yaygın portal önekiyle başlayanlar (ebelediyev2., e-islem2.) önce gelir; altyapı adları (mail., ftp.) atılır."""
     hostlar: set[str] = set()
     for kayit in kayitlar:
         for ad in str(kayit.get("name_value", "")).lower().split():
@@ -500,4 +483,4 @@ def crt_alt_alanlari(kayitlar: list[dict], alan: str, sinir: int = 15) -> list[s
             if _ALTYAPI.match(ad.split(".")[0]):
                 continue
             hostlar.add(ad)
-    return sorted(hostlar, key=lambda h: (not ayri_portal_mi("https://" + h), h.count("."), h))[:sinir]
+    return sorted(hostlar, key=lambda h: (not h.startswith(PORTAL_ONEKLERI), h.count("."), h))[:sinir]

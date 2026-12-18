@@ -10,11 +10,12 @@ Portal adresi şu sırayla aranır (ilk hizmet okunabilen kullanılır):
   4. belediyenin sitesindeki "e-Belediye" linki (site: elle girilen > e-Devlet'te yazan > <ad>.bel.tr tahmini)
   5. alt alan adı adayları: sitedeki alt alan adı linkleri ve yaygın önekler (ebelediye., e-islem., online. ...)
   6. sertifika kayıtlarındaki (crt.sh) tüm alt alan adları
-  5 ve 6'da adres biçimine değil sayfanın içeriğine bakılır (ea.portal_puani): başlıkta "e-Belediye" ya da
-  "Online İşlemler", borç/beyan/tahakkuk gibi temel hizmetler, portal yazılımı izi, T.C. kimlik no ile giriş.
+  Adres biçimine bakılmaz (aynı firmanın portalı farklı adreslerde çalışır); sayfanın içeriğine bakılır
+  (ea.portal_puani): başlıkta "e-Belediye" ya da "Online İşlemler", borç/beyan/tahakkuk gibi temel hizmetler,
+  portal yazılımı izi, T.C. kimlik no ile giriş.
 
-Elle girilmeyen her adres doğrulanır: portala benzemeli, alan adı belediyenin olmalı, aynı adlı başka ilde belediye
-varsa il adı geçmeli. Aynı portal iki belediyede bulunursa hiçbirine yazılmaz.
+Elle girilmeyen her adres doğrulanır: içeriği portala benzemeli (önceki adres hariç), alan adı belediyenin olmalı,
+aynı adlı başka ilde belediye varsa il adı geçmeli. Aynı portal iki belediyede bulunursa hiçbirine yazılmaz.
 
 Çalıştırma:  python -m tarayici.ebelediye [--il bursa]
 """
@@ -168,20 +169,22 @@ class AltAlanBulucu:
         return hostlar
 
 
-async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = None) -> tuple[PortalSonucu, str]:
-    """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner. onceden: zaten indirilmiş ana sayfa."""
+async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = None,
+                       site: str | None = None) -> tuple[PortalSonucu, str]:
+    """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner. onceden: zaten indirilmiş ana sayfa.
+    site: belediyenin sitesi; portal sitenin bir sayfasıysa sitenin menüsü ve alt bilgisi okunmaz."""
     son_url, html = onceden or await g.getir(url)
     # Yazılımı tanınan portallar (menüsü JavaScript ile çizilenler) kendi menü verisinden okunur.
     if (ozel := await okuyucular.isaretli_oku(g, son_url, html)) is not None:
         return PortalSonucu(son_url, None, ozel.hizmetler, ozel.saglayici, ozel.neden), html
-    bulunan = {h.anahtar: h for h in ea.hizmetler(html, son_url)}
+    bulunan = {h.anahtar: h for h in ea.hizmetler(html, son_url, not ea.ayri_portal_mi(son_url, site))}
     kok = ea.giris_sayfasi_koku(son_url)
     for alt in ([kok] if kok else []) + ea.alt_sayfalar(html, son_url):
         try:
             alt_url, alt_html = await g.getir(alt)
         except Exception:  # noqa: BLE001 - alt sayfa okunamazsa ana sayfadakilerle yetinilir
             continue
-        for h in ea.hizmetler(alt_html, alt_url):
+        for h in ea.hizmetler(alt_html, alt_url, not ea.ayri_portal_mi(alt_url, site)):
             bulunan.setdefault(h.anahtar, h)
     neden = None
     if not bulunan and (ozel := await okuyucular.yoklayarak_oku(g, son_url, html)) is not None:
@@ -239,13 +242,13 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     """Belediyenin portalını bulur, gerçekten bu belediyeye ait olduğunu doğrular ve hizmetlerini okur.
 
     Elle girilmeyen her aday adres için:
-      - adres bir portala benzemeli (ayrı alan adı ya da '/e-belediye' gibi bir yol; haber sayfası değil),
+      - sayfa içeriği bir portala benzemeli (ea.portal_mu; haber sayfası, sitenin ana sayfası değil),
       - alan adı belediyenin olmalı (sitesiyle aynı alan adı ya da alan adında belediyenin adı),
       - aynı adda başka ilde de belediye varsa (Kepez, Hacılar) portalda ya da sitede il adı geçmeli.
 
-    Portal adresi her belediyede farklı olabildiği için adres biçimine değil içeriğe de bakılır: sitedeki alt alan
-    adı linkleri, yaygın önekler ve sertifika kayıtlarındaki alt alan adları içerik puanına (ea.portal_puani) göre
-    sıralanıp denenir.
+    Aynı firmanın portalı belediyeden belediyeye farklı adreslerde çalıştığı için adres biçimine bakılmaz; karar
+    sayfanın içeriğine göre verilir. Sitedeki alt alan adı linkleri, yaygın önekler ve sertifika kayıtlarındaki alt
+    alan adları içerik puanına (ea.portal_puani) göre sıralanıp denenir.
     """
     ad, il = kayit["ad"], kayit["il"]
     ayni_adli = _ayni_adli_var_mi(ad, il)
@@ -287,28 +290,31 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
                 site, site_sayfa, site_guvenilir = s[0], s, True
                 break
 
-    async def dene(url: str | None, kaynak: str, dogrula: bool = True, sekil: bool = True,
+    async def dene(url: str | None, kaynak: str, dogrula: bool = True, icerik: bool = True,
                    onceden: tuple[str, str] | None = None) -> PortalSonucu | None:
-        """sekil=False: adres biçimi denetlenmez (içerik puanıyla portal olduğu zaten anlaşılmış adaylar)."""
+        """icerik=False: sayfa içeriği denetlenmez (önceki taramada bulunan ya da içerik puanıyla portal olduğu
+        zaten anlaşılmış adaylar)."""
         nonlocal ilk_okunamayan
         if not url or url.rstrip("/") in denenen:
             return None
         denenen.add(url.rstrip("/"))
-        if dogrula and sekil and not ea.portal_adresi_mi(url):
-            reddedilen.append(f"{url}: portal adresine benzemiyor")
-            return None
         try:
-            s, html = await _portali_oku(g, url, onceden)
+            s, html = await _portali_oku(g, url, onceden, site if site_guvenilir else None)
         except Exception as e:  # noqa: BLE001
             hatalar.append(str(e))
+            return None
+        # Hizmet okunan sayfa içeriğine göre portal mı? (Haber sayfası, müdürlük sayfası değil.) Hiçbir şey okunamayan
+        # sayfa (boş JavaScript uygulaması) zaten kabul edilmez; yalnız "okunamayan portal" olarak yazılır.
+        if dogrula and icerik and s.hizmetler and \
+                not (ea.portal_mu(html, s.portal) or okuyucular.yazilim_izi_var(html)):
+            reddedilen.append(f"{s.portal}: sayfa içeriği portala benzemiyor")
             return None
         if dogrula:
             # Yönlendirmeden sonraki adres de denetlenir (ör. başka kurumun sitesine gidiyorsa).
             if not ea.alan_adi_belediyenin_mi(s.portal, ad, il, site if site_guvenilir else None):
                 reddedilen.append(f"{s.portal}: alan adı bu belediyenin değil")
                 return None
-            if site_sayfa and not ea.ayri_portal_mi(s.portal) and \
-                    _portal_anahtari(s.portal) == _portal_anahtari(site_sayfa[0]):
+            if site_sayfa and _portal_anahtari(s.portal) == _portal_anahtari(site_sayfa[0]):
                 reddedilen.append(f"{s.portal}: sitenin ana sayfası")
                 return None
             ayni_alan = site_guvenilir and ea.kayitli_alan(ea.sunucu_adi(s.portal)) == ea.kayitli_alan(ea.sunucu_adi(site))
@@ -328,14 +334,14 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     def kabul(s: PortalSonucu | None) -> PortalSonucu | None:
         """Ayrı portal hemen kabul edilir; site içi sayfa yedekte tutulur, arama sürer."""
         nonlocal yedek
-        if not s or ea.ayri_portal_mi(s.portal):
+        if not s or ea.ayri_portal_mi(s.portal, site if site_guvenilir else None):
             return s
         yedek = yedek or s
         return None
 
     # Önceki taramada bulunan adres yeniden araştırılmaz (ayrı portal tercihi bulunurken uygulandı).
     red_sayisi = len(reddedilen)
-    if s := await dene(onceki, "onceki"):
+    if s := await dene(onceki, "onceki", icerik=False):
         return s
     # Önceki adres artık doğrulamadan geçmiyorsa (kurallar düzeldi; ör. belediyenin genel sitesi portal sanılmıştı)
     # ve yeni portal bulunamazsa eski kayıt korunmaz, silinir: içindeki "hizmetler" haber ve ilan başlıklarıdır.
@@ -382,11 +388,10 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             kendi_alani = site_alan and ea.kayitli_alan(ea.sunucu_adi(son)) == site_alan
             if not kendi_alani and not ea.belediye_sayfasi_mi(html, ad, il, ayni_adli, son):
                 continue
-            puan = ea.portal_puani(html, son)
-            if puan >= ea.PORTAL_ESIGI or (puan >= 3 and ea.js_ile_mi(html)):
-                puanli.append((-puan, len(puanli), son, kaynak, html))
+            if ea.portal_mu(html, son):
+                puanli.append((-ea.portal_puani(html, son), len(puanli), son, kaynak, html))
         for _, _, son, kaynak, html in sorted(puanli)[:4]:
-            if s := kabul(await dene(son, kaynak, sekil=False, onceden=(son, html))):
+            if s := kabul(await dene(son, kaynak, icerik=False, onceden=(son, html))):
                 return s
         return None
 

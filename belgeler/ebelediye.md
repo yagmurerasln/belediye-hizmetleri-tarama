@@ -44,8 +44,10 @@ make ebelediye IL=bursa                # deneme; .yerel-veri/ebelediye/ altına 
 
 ### Portal içerikten tanınır
 
-Her belediyenin portal adresi farklı olabildiği için 5. ve 6. adımlarda adres biçimine bakılmaz; aday sayfanın
-**içeriği** puanlanır (`ebelediye_ayristir.portal_puani`) ve puanı yüksek olandan başlanarak hizmetler okunur:
+Portalın adresine bakarak karar verilmez: aynı firmanın portalını kullanan belediyelerde adresler birbirinden çok
+farklıdır (`ebelediye.x.bel.tr`, `vatandas.x.bel.tr`, `x.bel.tr/e-belediye`, firmanın kendi sunucusu). Elle
+girilmeyen ve önceki taramadan gelmeyen her adayda sayfanın **içeriği** puanlanır (`ebelediye_ayristir.portal_puani`);
+5. ve 6. adımlarda puanı yüksek olandan başlanarak hizmetler okunur:
 
 | İz | Puan |
 |---|---|
@@ -54,8 +56,10 @@ Her belediyenin portal adresi farklı olabildiği için 5. ve 6. adımlarda adre
 | Bilinen portal yazılımının izi (`SAGLAYICILAR`) | +2 |
 | T.C. kimlik no / vergi no ile giriş alanı | +1 |
 
-En az **4** puan gerekir (`PORTAL_ESIGI`). Belediyenin genel sitesinde de "Online Ödeme" linki olduğu için birkaç
-hizmet linki tek başına yetmez. Sitenin alan adı dışındaki adaylarda ayrıca sayfada belediyenin adı geçmelidir.
+En az **4** puan gerekir (`PORTAL_ESIGI`); menüsü JavaScript ile çizilen portallarda 3 puan yeter (`portal_mu`).
+Sayfada okuyucusu olan bir yazılımın (OLGU, Kent) izi varsa puana bakılmaz. Belediyenin genel sitesinde de
+"Online Ödeme" linki olduğu için birkaç hizmet linki tek başına yetmez. Hiç hizmet okunamayan sayfa (boş JavaScript
+uygulaması) portal olarak kabul edilmez, yalnız "okunamayan portal" olarak yazılır. Sitenin alan adı dışındaki adaylarda ayrıca sayfada belediyenin adı geçmelidir.
 
 crt.sh yanıtları `docs/veri/ebelediye/alt_alanlar.json` dosyasında 30 gün saklanır; bir taramada en fazla
 `--sertifika-sinir` (varsayılan 40) yeni alan adı sorgulanır, kalanlar sonraki günlere kalır. crt.sh askıda
@@ -73,21 +77,18 @@ su idaresinin sitesi, aynı adlı başka ildeki belediyenin portalı). Elle giri
 
 | Denetim | Geçen | Geçmeyen |
 |---|---|---|
-| Portala benziyor mu? Ayrı alan adı ya da yol parçası tam olarak `e-belediye`, `online-islemler`, `e-hizmet`... | `ebelediye.x.bel.tr`, `x.bel.tr/e-belediye` | `x.bel.tr/evlendirme-hizmetleri`, `x.bel.tr/manset/...`, `x.bel.tr` |
+| İçerik portala benziyor mu? ([içerik puanı](#portal-içerikten-tanınır); önceki adreste aranmaz) | başlığı "e-Belediye", borç/beyan/emlak hizmetleri olan sayfa | haber sayfası, "Evlendirme Hizmetleri" sayfası |
 | Alan adı belediyenin mi? Sitesiyle aynı alan adı ya da alan adında belediyenin adı | `e-belediye.bursa-yenisehir.bel.tr` | `belediye.gov.tr`, `onlineislem.aski.gov.tr` |
 | Aynı adda başka ilde belediye varsa portalda/sitede il adı geçiyor mu? | Antalya Kepez → `kepez.bel.tr` (sitede "Antalya") | Çanakkale Kepez → `kepez.bel.tr` |
 | Aynı portal başka bir belediyede de bulundu mu? | — | iki Hacılar aynı adrese çıkarsa ikisine de yazılmaz |
-
 | Adres sitenin ana sayfası mı? (ör. `ebelediye.x.bel.tr` ana sayfaya yönleniyorsa) | — | `www.tekirdag.bel.tr` |
 
-**Ayrı portal önceliklidir.** Portallar çoğunlukla ayrı bir alt alan adındadır (`ebelediye.adiyaman.bel.tr`).
+**Ayrı portal önceliklidir.** Portallar çoğunlukla belediye sitesinden ayrı bir sunucudadır
+(`ebelediye.adiyaman.bel.tr`). Ayrı olup olmadığı adın biçiminden değil, sunucunun sitenin sunucusundan farklı
+olmasından anlaşılır.
 Sitenin içindeki e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) genellikle portala link veren bir tanıtım
 sayfasıdır; hizmet yerine haber ve müdürlük adları okunur. Bu yüzden site içi sayfa yalnız ayrı portal bulunamazsa
 kullanılır. Bir kez bulunan adres sonraki taramalarda yeniden araştırılmaz.
-
-Ayrı alan adı, etiketin başındaki ya da tireden sonraki `ebelediye` / `e-belediye` ile tanınır
-(`ebelediye.x.bel.tr`, `x-ebelediye.gov.tr`). Etiketin içinde geçmesi yetmez: `yenicebelediyesi.bel.tr`
-(`yenic`+`ebelediye`+`si`) belediyenin genel sitesidir.
 
 Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres biliniyorsa elle girilir.
 
@@ -95,7 +96,7 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    düğmeler okunur. Metni bir belediye hizmetine benzeyenler (borç, ödeme, sorgulama, beyan, ruhsat, imar, nikah,
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
-   alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
+   sunucuda değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
