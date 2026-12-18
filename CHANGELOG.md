@@ -43,6 +43,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: önceki taramada site içi bir sayfa (ör. `fatih.bel.tr/.../online-islemler`) seçilen belediyelerde
+  ayrı portal artık her taramada yine aranıyor; önceden ilk gün seçilen sayfa kalıcı oluyordu (51 belediye).
+  Ayrı portalın alt sayfasından (Selçuklu `/FastPayment`) 2 ya da daha az hizmet okunursa ana sayfası da okunuyor.
+  Portal başka sunucuya geçtiğinde hizmet farkı olay sayılmıyor. Excel karşılaştırması:
+  `ebelediye-excel-karsilastirma-2026-12-18.md`.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
   iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri

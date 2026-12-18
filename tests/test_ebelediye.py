@@ -605,10 +605,47 @@ def test_site_ici_sayfa_yerine_ayri_portal_tercih_edilir():
     del sayfalar["https://ebelediye.adiyaman.bel.tr/"]
     p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar))
     assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "web-sitesi"
-    # Önceki taramada bulunan adres yeniden araştırılmadan kullanılır.
-    sayfalar["https://ebelediye.adiyaman.bel.tr/"] = PORTAL.replace("yildirim", "adiyaman")
+    # Önceki adres site içi sayfaysa ve ayrı portal hâlâ yoksa önceki sayfa kullanılmaya devam eder.
     p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://www.adiyaman.bel.tr/EBELEDIYE"))
     assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "onceki"
+    # Ayrı portal sonradan bulunursa (o gün açılmamış olabilir; Fatih) site içi sayfanın yerine o alınır.
+    sayfalar["https://ebelediye.adiyaman.bel.tr/"] = PORTAL.replace("yildirim", "adiyaman").replace("Yıldırım", "Adıyaman")
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://www.adiyaman.bel.tr/EBELEDIYE"))
+    assert p.portal == "https://ebelediye.adiyaman.bel.tr/"
+    # Önceki adres ayrı portalsa yeniden araştırılmaz.
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://ebelediye.adiyaman.bel.tr/"))
+    assert p.portal == "https://ebelediye.adiyaman.bel.tr/" and p.kaynak == "onceki"
+
+
+def test_ayri_portalin_alt_sayfasi_yerine_ana_sayfasi_okunur():
+    # Selçuklu: önceki adres hızlı ödeme ekranı (tek hizmet); portalın ana sayfasında menünün tamamı var.
+    hizli = """<html><body><form><input name="tc"><button>Sorgula</button></form></body></html>"""
+    ana = """<html><head><title>Selçuklu Belediyesi e-Belediye</title></head><body>
+      <a href="/FastPayment">Hızlı Ödeme</a><a href="/Payment/TahsilatList">Borç Sorgulama / Ödeme</a>
+      <a href="/Emlak/RayicBedel">Arsa Birim Değerleri</a><a href="/BelgeDogrula">Belge Doğrulama</a></body></html>"""
+    sayfalar = {"https://ebelediye.selcuklu.bel.tr/FastPayment": hizli, "https://ebelediye.selcuklu.bel.tr/": ana}
+    kayit = _tek("selcuklu-belediyesi", "Selçuklu Belediyesi", "Konya")["selcuklu-belediyesi"]
+    p = asyncio.run(_bul("selcuklu-belediyesi", kayit, sayfalar,
+                         onceki="https://ebelediye.selcuklu.bel.tr/FastPayment"))
+    assert p.portal == "https://ebelediye.selcuklu.bel.tr/" and p.kaynak == "onceki"
+    assert len(p.hizmetler) >= 3
+    # Ana sayfa açılmazsa alt sayfadaki hizmetlerle yetinilir.
+    del sayfalar["https://ebelediye.selcuklu.bel.tr/"]
+    p = asyncio.run(_bul("selcuklu-belediyesi", kayit, sayfalar,
+                         onceki="https://ebelediye.selcuklu.bel.tr/FastPayment"))
+    assert p.portal == "https://ebelediye.selcuklu.bel.tr/FastPayment" and len(p.hizmetler) == 1
+
+
+def test_portal_baska_sunucuya_gecince_hizmet_farki_bildirilmez():
+    eski = {"belediyeler": {"a": {"url": "https://www.a.bel.tr/e-belediye"},
+                            "b": {"url": "https://ebelediye.b.bel.tr/"},
+                            "c": {"url": "https://ebelediye.c.bel.tr/Giris"}}}
+    yeni = {"belediyeler": {"a": {"url": "https://ebelediye.a.bel.tr/"},
+                            "b": {"url": "https://ebelediye.b.bel.tr/"},
+                            "c": {"url": "https://ebelediye.c.bel.tr/"}}}
+    olaylar = [{"tur": "HIZMET_EKLENDI", "belediye": "a"}, {"tur": "HIZMET_KALDIRILDI", "belediye": "a"},
+               {"tur": "HIZMET_EKLENDI", "belediye": "b"}, {"tur": "HIZMET_EKLENDI", "belediye": "c"}]
+    assert ebelediye._portal_degisimini_isle(eski, yeni, olaylar) == olaylar[2:]
 
 
 def test_sitenin_ana_sayfasi_portal_sayilmaz():

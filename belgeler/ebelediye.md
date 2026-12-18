@@ -63,7 +63,7 @@ kalırsa günlük iş süre sınırını aşmasın diye sorgular toplam `--serti
 Her taramanın özetinde (`taramalar.json` → `bulunma_yollari`) portalların hangi yoldan bulunduğu yazılır; sertifika
 kayıtları işe yaramıyorsa sınır düşürülebilir ya da `0` yapılabilir. crt.sh'e yalnız
 belediyenin alan adı (ör. `nilufer.bel.tr`) gönderilir. Portalı bir kez bulunan belediye sonraki taramalarda
-doğrudan önceki adresten okunur; bu adımlara inmez.
+doğrudan önceki adresten okunur; bu adımlara inmez (önceki adres site içi bir sayfaysa inilir, bkz. aşağıda).
 
 ### Adres doğrulama
 
@@ -83,7 +83,12 @@ su idaresinin sitesi, aynı adlı başka ildeki belediyenin portalı). Elle giri
 **Ayrı portal önceliklidir.** Portallar çoğunlukla ayrı bir alt alan adındadır (`ebelediye.adiyaman.bel.tr`).
 Sitenin içindeki e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) genellikle portala link veren bir tanıtım
 sayfasıdır; hizmet yerine haber ve müdürlük adları okunur. Bu yüzden site içi sayfa yalnız ayrı portal bulunamazsa
-kullanılır. Bir kez bulunan adres sonraki taramalarda yeniden araştırılmaz.
+kullanılır. Bir kez bulunan ayrı portal sonraki taramalarda yeniden araştırılmaz. Önceki adres site içi bir sayfaysa
+yedekte tutulur ve ayrı portal her taramada yine aranır (ilk gün açılmamış olabilir); bulunursa o alınır. Portal
+başka bir sunucuya geçtiği taramada eski ve yeni hizmet listesinin farkı olay sayılmaz.
+
+Ayrı portalın bir alt sayfasından (ör. `/FastPayment` hızlı ödeme ekranı) en fazla 2 hizmet okunursa portalın ana
+sayfası da okunur; daha çok hizmet veriyorsa o kullanılır (`ALT_SAYFA_HIZMET_SINIRI`).
 
 Ayrı alan adı, etiketin başındaki ya da tireden sonraki `ebelediye` / `e-belediye` ile tanınır
 (`ebelediye.x.bel.tr`, `x-ebelediye.gov.tr`). Etiketin içinde geçmesi yetmez: `yenicebelediyesi.bel.tr`
