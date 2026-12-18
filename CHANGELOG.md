@@ -38,6 +38,13 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
+  Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
+  iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri
+  Sorgulama" X'leri yanlış adlı satırda kalmış, Kayseri, Balıkesir ve Van BŞ'de hizmet "Borç İşlemleri"ne geçtiği
+  halde eski X silinmemişti. Artık başka belediyeler hizmeti eski adla sunuyorsa ya da yeni adın kendi satırı varsa
+  satır adı değişmez, yalnız o belediyenin X'i taşınır. Çalışma dosyası düzeltildi (kayıtlar "Otomatik
+  Güncellemeler" sayfasında).
 - e-Belediye: alan adının içinde "ebelediye" geçen belediye sitesi ayrı e-Belediye portalı sanılıyordu; sitedeki
   haber, proje ve ilan başlıkları hizmet diye listeleniyordu (Çanakkale Yenice: `yenicebelediyesi.bel.tr/galeri`).
   Artık `ebelediye` etiketin başında ya da tireden sonra olmalı. Önceki adres doğrulamadan geçmez ve yeni portal

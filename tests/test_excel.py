@@ -273,6 +273,10 @@ def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     evrak = _satir(bs0, "Evrak Takibi")
     eski_baslik = bs0.cell(1, bursa_sutun).value
 
+    # e-Devlet hizmetin adını bütün belediyelerde değiştirdi (yalnız birinde değişirse satır adı değişmez)
+    for b in durum.values():
+        if "e-imar" in b["hizmetler"]:
+            b["hizmetler"]["e-imar-plus"] = {**b["hizmetler"].pop("e-imar"), "baslik": "e-İmar Plus"}
     bbb = durum["bursa-buyuksehir-belediyesi"]["hizmetler"]
     bbb.pop("evrak-takibi", None)
     baslik_sayisi = ayristir.hizmet_sayisi(h.get("grup") for h in bbb.values())
@@ -287,6 +291,30 @@ def test_ad_degisikligi_ve_buyuksehir_basligi(ortam):
     assert bs.cell(1, bursa_sutun).value == eski_baslik.rsplit(" ", 1)[0] + f" {baslik_sayisi}"
     # Ad değişikliği tüm matris sayfalarında satır adına yansır
     assert _satir(wb[ANA], "e-İmar Plus") and _satir(bs, "e-İmar Plus")
+
+
+def test_tek_belediyede_ad_degisirse_ortak_satir_adi_degismez(ortam):
+    """Konak'ta "Tahsilat Bilgileri Sorgulama" -> "Borç İşlemleri" (09.11.2026): satır diğer belediyelerin de
+    satırıdır ve "Borç İşlemleri"nin kendi satırı vardır; yalnız Konak'ın X'i taşınır, satır adı aynı kalır."""
+    dosya, durum, esleme = ortam
+    ana0 = openpyxl.load_workbook(dosya)[ANA]
+    tahsilat, borc = _satir(ana0, "Tahsilat Bilgileri Sorgulama"), _satir(ana0, "Borç İşlemleri")
+    konak = durum["konak-belediyesi"]["hizmetler"]
+    konak.pop("borc-islemleri", None)
+    wb = openpyxl.load_workbook(dosya, keep_vba=True)
+    wb[ANA][f"S{tahsilat}"].value, wb[ANA][f"S{borc}"].value = "X", None
+    wb.save(dosya)
+    konak["borc-islemleri"] = {"baslik": "Borç İşlemleri", "url": "#", "ilk_goruldu": "t"}
+    assert any("tahsilat-bilgileri-sorgulama" in durum[s]["hizmetler"] for s in ("pursaklar-belediyesi",
+                                                                                 "atakum-belediyesi"))
+    excel.guncelle(dosya, [_olay("HIZMET_ADI_DEGISTI", "konak-belediyesi", "borc-islemleri", "Borç İşlemleri",
+                                 eski_anahtar="tahsilat-bilgileri-sorgulama", eski="Tahsilat Bilgileri Sorgulama",
+                                 yeni="Borç İşlemleri")], durum, esleme)
+    wb = openpyxl.load_workbook(dosya)
+    for ad in (ANA, IKI, BS):
+        adlar = [str(wb[ad].cell(r, 1).value or "").strip() for r in range(1, wb[ad].max_row + 1)]
+        assert adlar.count("Borç İşlemleri") == 1 and "Tahsilat Bilgileri Sorgulama" in adlar
+    assert wb[ANA][f"S{tahsilat}"].value is None and wb[ANA][f"S{borc}"].value == "X"
 
 
 def test_son_degisiklikler_boyanir_sonraki_guncellemede_silinir(ortam):

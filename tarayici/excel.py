@@ -419,6 +419,20 @@ class Guncelleyici:
     def _ad_degistir(self, s: MatrisSayfasi, o: dict, yapilan: set):
         r = s.satir(o["eski_anahtar"])
         if r is None or (s.ws.title, o["eski_anahtar"]) in yapilan:
+            if r is None and o["belediye"] in s.sutunlar:
+                self._ekle(s, o)
+            return
+        # Satır ortaktır: ad yalnız bir belediyede değiştiyse (başka belediyeler hizmeti eski adla sunmaya devam
+        # ediyorsa) ya da yeni adın zaten kendi satırı varsa satırın adı değiştirilmez; yalnız bu belediyenin X'i yeni
+        # satıra taşınır. (09.11.2026: Konak'ta "Tahsilat Bilgileri Sorgulama" -> "Borç İşlemleri" olunca satır herkes
+        # için yeniden adlandırılmış, iki "Borç İşlemleri" satırı oluşmuştu.)
+        yeni_r = s.satir(o["anahtar"])
+        eskiyi_kullanan = any(o["eski_anahtar"] in self.bel.durum[sl]["hizmetler"]
+                              for sl in s.sutunlar if sl != o["belediye"])
+        if (yeni_r is not None and yeni_r != r) or eskiyi_kullanan:
+            if o["belediye"] in s.sutunlar:
+                self._kaldir(s, {**o, "anahtar": o["eski_anahtar"], "baslik": o.get("eski", o["baslik"])})
+                self._ekle(s, o)
             return
         yapilan.add((s.ws.title, o["eski_anahtar"]))
         hucre = s.ws.cell(r, 1)
