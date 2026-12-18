@@ -33,10 +33,10 @@ portalının hizmet sayısıyla doğrudan karşılaştırılamaz.
 
 | # | Bulgu | Önem | Durum |
 |---|---|---|---|
-| 1 | Site içi sayfa bir kez seçilince ayrı portal bir daha aranmıyor (Fatih; 51 belediye) | 7/10 | **Düzeltildi** |
+| 1 | Site içi sayfa bir kez seçilince ayrı portal bir daha aranmıyor (51 belediye; Fatih örneği) | 7/10 | **Düzeltildi** |
 | 2 | Yurt dışı IP engeli / zaman aşımı: Excel'deki ilçelerin 8'i, büyükşehirlerin 9'u okunamıyor | 7/10 | Açık |
 | 3 | Tekirdağ BŞB'nin elle girilen adresi ana sayfaya düşüyor, haber/ilan başlıkları hizmet sayılıyor | 6/10 | Açık |
-| 4 | Ayrı portalın alt sayfası kayıtlı kalınca tek hizmet okunuyor (Selçuklu) | 5/10 | **Düzeltildi** |
+| 4 | Ayrı portalın alt sayfası kayıtlı kalınca tek hizmet okunuyor (Selçuklu) | 5/10 | **Düzeltildi, canlı doğrulandı** |
 | 5 | Excel'de hizmeti olan 4 ilçenin portalı bulunamıyor (İlkadım, Kadirli, Canik, Trabzon Ortahisar) | 5/10 | Açık |
 | 6 | Site içi sayfalarda hizmet olmayan öğeler okunuyor (Meram, Alanya) | 4/10 | Açık |
 | 7 | Excel'in e-Belediye sayfaları otomatik karşılaştırılamıyor | 3/10 | Açık |
@@ -76,6 +76,13 @@ Ayrı portal adresi önceden kayıtlıysa yeniden aranmıyor. Portal başka bir 
 listenin farkı "hizmet eklendi/kaldırıldı" olayı sayılmıyor (`_portal_degisimini_isle`). Böylece 51 belediyenin
 geçişi sahte bildirim yağmuruna dönüşmüyor. Testler:
 `test_site_ici_sayfa_yerine_ayri_portal_tercih_edilir`, `test_portal_baska_sunucuya_gecince_hizmet_farki_bildirilmez`.
+
+> **Canlı kontrol (Fatih):** `ebelediye.fatih.bel.tr/` ve `.../Giris/Index/?returnURL=/Borc/Index` artık
+> `www.turkiye.gov.tr/fatih-belediyesi` adresine yönleniyor. Fatih kendi portalını kapatmış, e-Belediye işlemleri
+> e-Devlet'e taşınmış. Sitedeki tek "Başvur" linki de bu yüzden e-Devlet'e çıkıyor. Fatih e-Belediye taramasından
+> çıkarıldı (`ebelediye_adresleri.json`: `"fatih-belediyesi": null`). Kayıt bir sonraki taramada olay
+> üretmeden silinir, Fatih'in hizmetleri e-Devlet kaynağında izlenmeye devam eder. Düzeltme yine gerekli:
+> kalan 50 site içi kayıttan ayrı portalı olanlar (ör. Alanya → `webportal.alanya.bel.tr`) bu kuraldan yararlanır.
 
 ## Bulgu 2: Yurt dışı IP engeli / zaman aşımı (7/10, açık)
 
@@ -145,7 +152,10 @@ Selçuklu'nun bütün hizmetleri "bizde var, onlarda yok" tarafında çıkar.
 **Yapılırsa kazanç:** Ayrı portalın alt sayfasından 2 ya da daha az hizmet okunursa portalın ana sayfası da
 okunuyor. Ana sayfa aynı sunucudaysa ve daha çok hizmet veriyorsa o kullanılıyor, açılmazsa alt sayfadakiler
 korunuyor. Elle girilen adreslere dokunulmuyor. Test: `test_ayri_portalin_alt_sayfasi_yerine_ana_sayfasi_okunur`.
-Selçuklu'nun ana sayfasını bu oturumdan açamadım (ağ izni yok). Etkisi bir sonraki taramada görülecek.
+**Canlı kontrol (Selçuklu):** `/FastPayment` → 1 hizmet ("Sorgula"). Kök adres → 8 hizmet: Belge Doğrula,
+e-Beyanname, E-Dilekçe, Hızlı Ödeme, İhaleler, İmar, Ödeme, Rayiçler ve Tarifeler. Bir sonraki taramada
+Selçuklu'nun kaydı bu 8 hizmetle güncellenir. Adres aynı sunucuda kaldığı için fark "hizmet eklendi" olayı
+olarak görünür.
 
 ## Bulgu 5: Excel'de hizmeti olan 4 ilçenin portalı bulunamıyor (5/10, açık)
 
@@ -217,6 +227,7 @@ rapor olarak (Excel'e yazmadan) yapılırsa elle düzenlenen sayfaya dokunmadan 
   - `dene`: ayrı portalın alt sayfasından ≤ `ALT_SAYFA_HIZMET_SINIRI` (2) hizmet okunursa ana sayfa da okunuyor
     (Bulgu 4).
   - `_portal_degisimini_isle`: portal başka sunucuya geçince hizmet farkı olay sayılmıyor.
+- `tarayici/ebelediye_adresleri.json`: `"fatih-belediyesi": null` (portal e-Devlet'e yönleniyor).
 - `tests/test_ebelediye.py`: bir test güncellendi, iki test eklendi. `pytest` 180 test geçiyor, `ruff check`
   temiz.
 
