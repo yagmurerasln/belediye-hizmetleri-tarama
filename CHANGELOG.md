@@ -6,6 +6,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- Excel: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" de X alıyor (hücre ayrıca açık yeşile boyanıyor)
+  ve satırı olmayan kuruma ait hizmet otomatik ekleniyor. Ana sayfada bu hizmetler "Kimlik Doğrulama Hizmetleri"nden
+  sonra kendi başlıkları altında; Kimlik Doğrulama hizmetleri de e-Devlet kategorisi sorgulanmadan kendi başlığı
+  altına ekleniyor. Çalışma dosyası eşitlendi: 7 yeni satır (Kariyer Ofisi, KEÇMEK, Kent Bilgi Sistemi, e-Belediye
+  Hizmetleri, Numarataj Kayıt Formu, İmar Durumu Sorgulama…), 26 X eklendi, mevcut X'lerin hiçbiri silinmedi.
 - e-Belediye: menüsü JavaScript ile çizilen dört portal yazılımı için okuyucu (OLGU, Kent Yazılım, Sampaş, Belsoft;
   `tarayici/ebelediye_okuyucular.py`). Daha önce "portal JavaScript ile çalışıyor" diye okunamayan bu portalların
   hizmetleri, portalın menüyü aldığı yerden okunuyor. Ayrıntılar: `belgeler/ebelediye.md#yazılıma-özel-okuyucular`.
@@ -38,6 +43,13 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
+  Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
+  iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri
+  Sorgulama" X'leri yanlış adlı satırda kalmış, Kayseri, Balıkesir ve Van BŞ'de hizmet "Borç İşlemleri"ne geçtiği
+  halde eski X silinmemişti. Artık başka belediyeler hizmeti eski adla sunuyorsa ya da yeni adın kendi satırı varsa
+  satır adı değişmez, yalnız o belediyenin X'i taşınır. Çalışma dosyası düzeltildi (kayıtlar "Otomatik
+  Güncellemeler" sayfasında).
 - e-Belediye: alan adının içinde "ebelediye" geçen belediye sitesi ayrı e-Belediye portalı sanılıyordu; sitedeki
   haber, proje ve ilan başlıkları hizmet diye listeleniyordu (Çanakkale Yenice: `yenicebelediyesi.bel.tr/galeri`).
   Artık `ebelediye` etiketin başında ya da tireden sonra olmalı. Önceki adres doğrulamadan geçmez ve yeni portal
