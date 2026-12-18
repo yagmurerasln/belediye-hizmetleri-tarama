@@ -1,5 +1,97 @@
 [
  {
+  "baslangic": "2026-12-18T07:11:03+00:00",
+  "bitis": "2026-12-18T08:25:42+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 508,
+  "hizmet_sayisi": 5752,
+  "olay_sayisi": 16,
+  "hata_sayisi": 18,
+  "hatalar": [
+   {
+    "belediye": "baglar-belediyesi",
+    "hata": "https://ebelediye.baglar.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "boyabat-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tavsanli-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "burdur-kemer-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "lapseki-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mihaliccik-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "dogansehir-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "puturge-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://78.188.226.11: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "dargecit-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.dargecit.bel.tr/haber/cizre-belediyesi-toplantisi: portal adresine benzemiyor; https://www.dargecit.bel.tr/haber/haber/cizre-belediyesi-toplantisi: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "persembe-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "guneysu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "iyidere-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "usak-ulubey-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kazanci-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "yaygin-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "azatli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 773,
+  "okunamayan_portal_sayisi": 145,
+  "bulunma_yollari": {
+   "onceki": 416,
+   "elle": 70,
+   "web-sitesi": 4
+  }
+ },
+ {
   "baslangic": "2026-12-16T12:53:34+00:00",
   "bitis": "2026-12-16T14:08:16+00:00",
   "ilk_tarama": false,
