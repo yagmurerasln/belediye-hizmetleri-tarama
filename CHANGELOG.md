@@ -6,6 +6,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- Excel: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" de X alıyor (hücre ayrıca açık yeşile boyanıyor)
+  ve satırı olmayan kuruma ait hizmet otomatik ekleniyor. Ana sayfada bu hizmetler "Kimlik Doğrulama Hizmetleri"nden
+  sonra kendi başlıkları altında; Kimlik Doğrulama hizmetleri de e-Devlet kategorisi sorgulanmadan kendi başlığı
+  altına ekleniyor. Çalışma dosyası eşitlendi: 7 yeni satır (Kariyer Ofisi, KEÇMEK, Kent Bilgi Sistemi, e-Belediye
+  Hizmetleri, Numarataj Kayıt Formu, İmar Durumu Sorgulama…), 26 X eklendi, mevcut X'lerin hiçbiri silinmedi.
 - e-Belediye: menüsü JavaScript ile çizilen dört portal yazılımı için okuyucu (OLGU, Kent Yazılım, Sampaş, Belsoft;
   `tarayici/ebelediye_okuyucular.py`). Daha önce "portal JavaScript ile çalışıyor" diye okunamayan bu portalların
   hizmetleri, portalın menüyü aldığı yerden okunuyor. Ayrıntılar: `belgeler/ebelediye.md#yazılıma-özel-okuyucular`.
