@@ -36,6 +36,7 @@ import httpx
 from . import ebelediye_ayristir as ea
 from . import ebelediye_okuyucular as okuyucular
 from . import fark, turler
+from . import js_tarayici as jst
 from .calistir import KULLANICI_AJANI, ozet_yazdir
 from .metin import sadelestir
 
@@ -53,6 +54,7 @@ class PortalSonucu:
     saglayici: str | None = None
     neden: str | None = None           # hizmet okunamadıysa nedeni
     kaldir: bool = False               # önceki kayıt da silinsin (elle devre dışı ya da iki belediyede bulundu)
+    js: bool = False                   # hizmetler sayfa tarayıcıda (Chromium) çizilerek okundu
 
 
 class Getirici:
@@ -61,6 +63,7 @@ class Getirici:
 
     def __init__(self, es_zamanli: int, transport: httpx.AsyncBaseTransport | None = None):
         self.sinir = asyncio.Semaphore(es_zamanli)
+        self.js: jst.JsGetirici | None = None  # --js ile açılır; JavaScript portalları tarayıcıda çizilir
         self.http = httpx.AsyncClient(
             timeout=httpx.Timeout(20, connect=8), follow_redirects=True, transport=transport,
             headers={"User-Agent": KULLANICI_AJANI, "Accept-Language": "tr-TR,tr;q=0.9",
@@ -186,6 +189,19 @@ async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = 
     neden = None
     if not bulunan and (ozel := await okuyucular.yoklayarak_oku(g, son_url, html)) is not None:
         return PortalSonucu(son_url, None, ozel.hizmetler, ozel.saglayici, ozel.neden), html
+    if not bulunan and ea.js_ile_mi(html) and g.js is not None:
+        # Son çare: sayfa Chromium'da çizilir (robots.txt'ye uyularak; bkz. tarayici/js_tarayici.py).
+        try:
+            js_url, js_html = await g.js.getir(son_url)
+        except jst.RobotsEngeli as e:
+            return PortalSonucu(son_url, None, [], ea.saglayici(html, son_url),
+                                f"portal JavaScript ile çalışıyor; tarayıcıyla taranmadı: {e}"), html
+        except Exception:  # noqa: BLE001 - çizilemezse aşağıdaki "JavaScript ile çalışıyor" nedeni yazılır
+            pass
+        else:
+            if js_bulunan := ea.hizmetler(js_html, js_url):
+                return PortalSonucu(js_url, None, sorted(ea.tekrarlari_birlestir(js_bulunan), key=lambda h: h.anahtar),
+                                    ea.saglayici(js_html, js_url) or ea.saglayici(html, son_url), js=True), js_html
     if not bulunan:
         neden = ("portal JavaScript ile çalışıyor; hizmet listesi sayfada yok" if ea.js_ile_mi(html)
                  else "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)")
@@ -513,10 +529,18 @@ def _detsis_ekle(liste: dict, detsis: list[dict]) -> None:
 
 async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: int,
                zaman: str, transport=None, il_tamami: bool = True, alt_alan_onbellegi: dict | None = None,
-               sertifika_sinir: int = 0, sertifika_sure: float = 15 * 60) -> tuple[fark.TaramaSonucu, list[dict]]:
+               sertifika_sinir: int = 0, sertifika_sure: float = 15 * 60,
+               js_es_zamanli: int = 0) -> tuple[fark.TaramaSonucu, list[dict]]:
     """alt_alan_onbellegi: crt.sh yanıtları (yerinde güncellenir); sertifika_sinir: bu taramadaki yeni sorgu sınırı;
-    sertifika_sure: crt.sh sorgularının toplam süre bütçesi (saniye)."""
+    sertifika_sure: crt.sh sorgularının toplam süre bütçesi (saniye); js_es_zamanli: 0'dan büyükse JavaScript ile
+    çalışan ve başka yolla okunamayan portallar Chromium'da bu kadar sayfa aynı anda açılarak çizilir."""
     g = Getirici(es_zamanli, transport)
+    if js_es_zamanli > 0:
+        try:
+            g.js = await jst.JsGetirici(jst.RobotsDenetcisi(g.http), es_zamanli=js_es_zamanli).__aenter__()
+        except BaseException:
+            await g.kapat()
+            raise
     bulucu = AltAlanBulucu(g, alt_alan_onbellegi if alt_alan_onbellegi is not None else {}, sertifika_sinir, zaman,
                            sertifika_sure)
     onceki = onceki_durum.get("belediyeler", {})
@@ -529,6 +553,8 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
             return slug, kayit, p
         sonuclar = await asyncio.gather(*(bir(s, k) for s, k in belediyeler.items()))
     finally:
+        if g.js is not None:
+            await g.js.kapat()
         await g.kapat()
 
     # Aynı portal birden çok belediyede bulunduysa (ör. iki ildeki Kepez ya da Hacılar) hangisinin olduğu
@@ -550,7 +576,7 @@ async def tara(belediyeler: dict, elle: dict, onceki_durum: dict, es_zamanli: in
     for slug, k, p in sonuclar:
         tur = k.get("tur") or turler.tur_belirle(k["il"], k["ad"])
         if p.hizmetler:
-            ek = {"kaynak": p.kaynak, "saglayici": p.saglayici, "edevlet": k.get("url")}
+            ek = {"kaynak": p.kaynak, "saglayici": p.saglayici, "edevlet": k.get("url"), "okuma": "js" if p.js else None}
             bel_sonuclari.append(fark.BelediyeSonucu(slug, k["ad"], k["il"], tur, p.portal, p.hizmetler,
                                                      ek={a: d for a, d in ek.items() if d}))
         else:
@@ -613,6 +639,7 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
         "okunamayan_portal_sayisi": sum(1 for o in okunamayanlar if o["portal"]),
         # Bu taramada portalların nasıl bulunduğu (ör. sertifika kayıtları işe yarıyor mu?)
         "bulunma_yollari": dict(Counter(b.ek.get("kaynak") for b in sonuc.belediyeler if b.hizmetler)),
+        "js_ile_okunan": sum(1 for b in sonuc.belediyeler if b.hizmetler and b.ek.get("okuma") == "js"),
     }
     _yaz(veri_dizini / "durum.json", yeni_durum)
     _yaz(veri_dizini / "olaylar.json", tum_olaylar)
@@ -637,6 +664,10 @@ def main(argv: list[str] | None = None) -> int:
                         "alt_alanlar.json'da 30 gün saklanır.")
     p.add_argument("--sertifika-sure", type=int, default=15,
                    help="crt.sh sorgularının bu taramadaki toplam süre bütçesi (dakika)")
+    p.add_argument("--js", type=int, nargs="?", const=2, default=0, metavar="N",
+                   help="JavaScript ile çalışan ve başka yolla okunamayan portalları Chromium'da çizerek oku "
+                        "(robots.txt'ye uyulur; aynı anda N sayfa, varsayılan 2). Playwright gerekir: "
+                        "pip install -r requirements-js.txt && python -m playwright install chromium")
     p.add_argument("--olay-dosyasi", type=Path, help="Bu taramada bulunan değişiklikleri bu dosyaya yaz")
     a = p.parse_args(argv)
 
@@ -670,10 +701,15 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(liste)} belediyenin e-Belediye portalı taranıyor…", file=sys.stderr)
     onbellek_yolu = a.veri_dizini / "alt_alanlar.json"
     alt_alanlar = _oku(onbellek_yolu, {})
-    sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum, a.es_zamanli, baslangic,
-                                             il_tamami=not a.belediye, alt_alan_onbellegi=alt_alanlar,
-                                             sertifika_sinir=a.sertifika_sinir,
-                                             sertifika_sure=a.sertifika_sure * 60))
+    try:
+        sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum, a.es_zamanli, baslangic,
+                                                 il_tamami=not a.belediye, alt_alan_onbellegi=alt_alanlar,
+                                                 sertifika_sinir=a.sertifika_sinir,
+                                                 sertifika_sure=a.sertifika_sure * 60,
+                                                 js_es_zamanli=a.js))
+    except jst.JsTarayiciYok as e:
+        print(f"--js kullanılamıyor: {e}", file=sys.stderr)
+        return 1
     a.veri_dizini.mkdir(parents=True, exist_ok=True)
     _yaz(onbellek_yolu, dict(sorted(alt_alanlar.items())))
 
@@ -688,6 +724,8 @@ def main(argv: list[str] | None = None) -> int:
     ozet_yazdir({**ozet, "haric_tutulan_belde_sayisi": 0})
     print(f"- Portalı bulunamayan: {ozet['portalsiz_sayisi']}, portalı olup hizmeti okunamayan: "
           f"{ozet['okunamayan_portal_sayisi']}")
+    if a.js:
+        print(f"- Tarayıcıda (JavaScript) çizilerek okunan: {ozet['js_ile_okunan']}")
     print("- Bulunma yolları: " + ", ".join(f"{k}: {v}" for k, v in sorted(ozet["bulunma_yollari"].items())))
     if a.olay_dosyasi:
         _yaz(a.olay_dosyasi, ozet["olaylar"])

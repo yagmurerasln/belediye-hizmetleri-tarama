@@ -1,0 +1,4 @@
+-r requirements.txt
+# JavaScript ile çizilen portallar için (python -m tarayici.ebelediye --js). Kurduktan sonra:
+#   python -m playwright install chromium
+playwright==1.66.0
