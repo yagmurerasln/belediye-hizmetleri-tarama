@@ -27,7 +27,8 @@ AYRISTIRICI_SURUMU = 3
 # Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
-HIZMET_SURUMU = 2
+# 3: başvuru gruplarında tek tek formlar yerine grubun başlığı alınır ('Kültür, Sanat ve Sosyal İşler Başvuruları').
+HIZMET_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -161,6 +162,46 @@ def _menu_basligi_mi(dugum) -> bool:
     return False
 
 
+# Başvuru grubu başlığı: 'Kültür, Sanat ve Sosyal İşler Başvuruları', 'Kreş Başvuruları'. Altındaki tek tek
+# başvurular ('Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu', 'Nakış Kursu') dönemlik etkinlik ve kurs formlarıdır;
+# hizmet olarak yalnız grubun başlığı alınır.
+# Yalnız konusu yazan alt gruplar: tek başına 'Başvurular' üst menüdür, altında kalıcı hizmetler olabilir
+# ('Bilgi Edinme Başvurusu', 'Emlak Vergisi Bildirim Başvurusu').
+_BASVURU_GRUBU = re.compile(r"\S \bbasvurulari$")
+# Bir linkler grubunun başlığını taşıyabilecek (kendisi link olmayan) öğeler.
+_TARIH = re.compile(r"\b\d{1,2}[./-]\d{1,2}[./-](19|20)?\d\d\b")
+_GRUP_BASLIGI = "h2, h3, h4, h5, h6, legend, dt, .dropdown-header, [class*=header], [class*=baslik], [class*=title]"
+
+
+def basvuru_grubu_mu(baslik: str | None) -> bool:
+    """Menü/grup başlığı bir başvuru grubu mu ('Kreş Başvuruları' evet; 'Başvurular', 'Başvuru Sorgulama' hayır)?"""
+    return bool(baslik) and bool(_BASVURU_GRUBU.search(sadelestir(baslik)))
+
+
+def _basvuru_gruplari(agac) -> list[tuple[str, list]]:
+    """Başvuru grubu başlıkları ve altındaki linkler/düğmeler. Grup, başlıktan sonra gelen kardeş öğelerdir;
+    başka bir grup başlığında biter ('<small class="dropdown-header">Kreş Başvuruları</small><a>..</a><a>..</a>'
+    ya da '<h4>Kreş Başvuruları</h4><ul><li><a>..</a></li></ul>')."""
+    gruplar = []
+    for baslik in agac.css(_GRUP_BASLIGI):
+        if baslik.tag in ("a", "button") or baslik.css_first("a, button") is not None:
+            continue
+        metin = bosluk_temizle(baslik.text(separator=" "))
+        if not basvuru_grubu_mu(metin):
+            continue
+        ogeler = []
+        kardes = baslik.next
+        while kardes is not None:
+            if kardes.tag != "-text":
+                if kardes.css_matches(_GRUP_BASLIGI) and kardes.tag not in ("a", "button"):
+                    break
+                ogeler += [kardes] if kardes.tag in ("a", "button") else list(kardes.css("a, button"))
+            kardes = kardes.next
+        if ogeler:
+            gruplar.append((metin, ogeler))
+    return gruplar
+
+
 def _adres_ozu(url: str) -> str:
     """Aynı ekranı gösteren adresleri eşlemek için: '/Borc/Index/' == '/Borc/Index'. '#/yol' gibi tek sayfa
     uygulaması yolları ekranı belirlediği için korunur."""
@@ -274,7 +315,21 @@ def hizmetler(html: str, sayfa_url: str, site_ici: bool = False) -> list[Hizmet]
         for gereksiz in agac.css("header, footer, nav, aside, [role=navigation], [role=banner], [role=contentinfo]"):
             gereksiz.decompose()
     bulunan: dict[str, Hizmet] = {}
+    # Başvuru grubundaki formlar başka yerde (alt bilgideki kısayollar) aynı adresle tekrar geçse de alınmaz.
+    grupta: set[int] = set()
+    grup_adresleri: set[str] = set()
+    for baslik, ogeler in _basvuru_gruplari(agac):
+        grupta.update(o.mem_id for o in ogeler)
+        grup_adresleri.update(urljoin(sayfa_url, h) for o in ogeler
+                              if (h := (o.attributes.get("href") or "").strip()) and not h.startswith(("#", "javascript:")))
+        if hizmet_metni_mi(baslik, site_ici) and (anahtar := hizmet_anahtari(baslik)) and anahtar not in bulunan:
+            bulunan[anahtar] = Hizmet(anahtar, baslik, f"{sayfa_url.split('#')[0]}#{anahtar}")
     for dugum in agac.css("a, button, [role=menuitem]"):
+        if dugum.mem_id in grupta:
+            continue
+        # Başvuru tarihi yazan link dönemlik bir başvurudur ('Bebek Akademisi  Başvuru Tarihi: 08.12.2025 - ...').
+        if _TARIH.search(dugum.text(separator=" ")):
+            continue
         metin = _metin(dugum)
         if not hizmet_metni_mi(metin, site_ici):
             continue
@@ -284,6 +339,8 @@ def hizmetler(html: str, sayfa_url: str, site_ici: bool = False) -> list[Hizmet]
             continue
         if gercek_adres:
             url = urljoin(sayfa_url, href)
+            if url in grup_adresleri:
+                continue
             parca = urlsplit(url)
             if parca.scheme not in ("http", "https"):
                 continue

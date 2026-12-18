@@ -98,6 +98,14 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
    sunucuda değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
+
+   **Başvuru grupları:** "Kültür, Sanat ve Sosyal İşler Başvuruları", "Kreş Başvuruları" gibi konusu yazan bir grup
+   başlığının altındaki başvurular dönemlik etkinlik, kurs ve ön kayıt formlarıdır ("Masal Müzesi Pazar Atölyeleri
+   Ön Kayıt Formu"). Bunların yerine yalnız grubun başlığı hizmet olarak alınır; adresi sayfanın kendisi + `#anahtar`
+   olur. Aynı formların sayfanın başka bir yerinde (alt bilgi kısayolları) aynı adresle geçen linkleri ve metninde
+   tarih yazan ("Başvuru Tarihi: 08.12.2025 - 31.12.2025") linkler de alınmaz. Kural bütün portallarda geçerlidir;
+   menü okuyucularında da üst menüsü böyle bir grup olan öğelerin yerine grubun adı yazılır. Tek başına
+   "Başvurular" üst menüdür, altında kalıcı hizmetler olabilir ("Bilgi Edinme Başvurusu"); bu kurala girmez.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
 

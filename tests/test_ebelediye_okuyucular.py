@@ -248,3 +248,10 @@ def test_tarayici_olgu_paketini_html_istemeden_indirir():
         return ic.handle_request(istek)
     p = _portali_oku("https://e-hizmet.korkuteli.bel.tr/", httpx.MockTransport(yanit))
     assert p.saglayici == "OLGU" and len(p.hizmetler) == len(KORKUTELI)
+
+
+def test_menu_okuyucusunda_basvuru_grubunun_adi_alinir():
+    h = ok._liste([("Kreş Başvuruları", "Kreş Ön Kayıt Formu", "https://x/1"),
+                           ("Kreş Başvuruları", "Yaz Okulu Ön Kayıt Formu", "https://x/2"),
+                           ("Emlak Vergisi", "Beyan", "https://x/3")])
+    assert [x.baslik for x in h] == ["Emlak Vergisi - Beyan", "Kreş Başvuruları"]

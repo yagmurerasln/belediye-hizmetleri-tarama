@@ -745,3 +745,32 @@ def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
     # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
     p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
     assert not p.hizmetler and not p.kaldir
+
+
+def test_basvuru_grubunda_yalniz_grup_basligi_alinir():
+    # Kartal: 'Başvuru İşlemleri' menüsünde gruplar; tek tek dönemlik formlar hizmet sayılmaz.
+    html = """<html><body><div class="dropdown-menu">
+      <a class="dropdown-item" href="/Basvuru/Index">Başvuru Sorgulama</a>
+      <div class="dropdown-col"><small class="dropdown-header">Kültür, Sanat ve Sosyal İşler Başvuruları</small>
+        <a class="dropdown-item" href="/Basvuru/Index/Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu">Masal Müzesi Pazar
+          Atölyeleri Ön Kayıt Formu</a>
+        <a class="dropdown-item" href="/Basvuru/Index/Nakış Kursu">Nakış Kursu Başvurusu</a></div>
+      <div class="dropdown-col"><small class="dropdown-header">Kreş Başvuruları</small>
+        <a class="dropdown-item" href="/Basvuru/Index/Kreş Ön Kayıt Formu">Kreş Ön Kayıt Formu</a></div>
+    </div>
+    <div class="list-group"><a href="/Basvuru/Index/BebekAkademisi"><h5>Bebek Akademisi - Başvuru Formu</h5>
+      <small>Başvuru Tarihi: 08.12.2025 - 31.12.2025</small></a></div>
+    <footer><ul><li><a href="/Basvuru/Index/Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu">Masal Müzesi Pazar
+      Atölyeleri Ön Kayıt Formu</a></li><li><a href="/Odeme/BorcOdeme">Borç Ödeme</a></li></ul></footer>
+    </body></html>"""
+    h = ea.hizmetler(html, "https://e-belediye.kartal.bel.tr/")
+    assert sorted(x.baslik for x in h) == ["Başvuru Sorgulama", "Borç Ödeme", "Kreş Başvuruları",
+                                           "Kültür, Sanat ve Sosyal İşler Başvuruları"]
+    adres = {x.baslik: x.url for x in h}
+    assert adres["Kreş Başvuruları"] == "https://e-belediye.kartal.bel.tr/#kres-basvurulari"
+
+
+def test_basvuru_grubu_basligi():
+    assert ea.basvuru_grubu_mu("Kadın ve Aile Hizmetleri Başvuruları")
+    assert not ea.basvuru_grubu_mu("Başvurular")   # üst menü; altında kalıcı hizmetler olabilir
+    assert not ea.basvuru_grubu_mu("Başvuru Sorgulama") and not ea.basvuru_grubu_mu(None)
