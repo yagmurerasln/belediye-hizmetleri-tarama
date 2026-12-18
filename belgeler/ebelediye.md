@@ -95,7 +95,17 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    düğmeler okunur. Metni bir belediye hizmetine benzeyenler (borç, ödeme, sorgulama, beyan, ruhsat, imar, nikah,
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
-   alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
+   alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz;
+   orada ayrıca "... Yapıldı", "... Kavuşuyor" gibi fiille biten ve tümü büyük harfle yazılmış uzun haber
+   başlıkları da alınmaz.
+   Hizmet kelimesi içerse de vatandaşa açık bir işlem olmayanlar atılır (`KURUM_ICI`; yazılıma özel okuyucular da
+   aynı listeyi kullanır): hesap ekranları ("E-Posta Doğrulama Linki", "Cep Telefonu Doğrulama"), personel, kurum
+   ve yönetim ekranları ("Personel Portalı", "Paydaş Kurum Sistemi", "Tapu Dairesi Girişi", "Kullanıcı Yönetimi"),
+   bilgi sayfaları ("Stratejik Plan", "Vefat İlanları", "Nöbetçi Eczaneler"), form düğmeleri ("Kodu Doğrula",
+   "TC No İle Sorgula") ve birim adları ("Zabıta Müdürlüğü"). Portalın kendi ana sayfasına ve başka bir belediyenin
+   alan adına giden linkler de alınmaz (büyükşehir sayfasındaki ilçe portalları). Addaki ikon yazıları
+   ("credit_card", "chevron_right"), kart açıklamaları ("Hızlı Ödeme" altındaki "Online & Güvenli"), "Hizmete Git"
+   ve baştaki/sondaki `|` gibi ayraçlar temizlenir.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.

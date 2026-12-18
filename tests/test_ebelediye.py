@@ -267,6 +267,66 @@ def test_haber_ve_ilan_basliklari_hizmet_sayilmaz(metin):
     assert not ea.hizmet_metni_mi(metin, site_ici=True)
 
 
+@pytest.mark.parametrize("metin", [
+    "E-Posta Doğrulama Linki", "Cep Telefonu Doğrulama", "Sms İle Doğrulama Kodu Gönder", "Kodu Doğrula", "Doğrula",
+    "Personel Portalı", "Paydaş Kurum Sistemi", "Tapu Dairesi Girişi", "Tapu Giriş", "Kullanıcı Yönetimi",
+    "Menü Ayarları", "E Bordro İşlemleri", "İK İşlemleri", "İzin Başvuru", "Stratejik Plan", "Vefat İlanları",
+    "Nöbetçi Eczaneler", "Çöp Toplama Saatleri", "Su Kesintileri", "Erişilebilirlik Beyanı", "TC No İle Sorgula",
+    "Toplam Tutarı Öde", "Makbuz Test", "Sayfa yapısını kapat", "Sorgulama İşlemleri", "Zabıta Müdürlüğü",
+    "Zabıta Amirliği", "Zabıta Karakolları", "online.kiraz.bel.tr", "E-Belediye Online Ödemelerinizi Yapabilirsiniz",
+    "Otopark Yönetmenliği", "Harcıraha Esas Tekirdağ'dan Diğer İllere Ücret Tarifesi",
+])
+def test_hesap_personel_ve_bilgi_sayfalari_hizmet_sayilmaz(metin):
+    assert not ea.hizmet_metni_mi(metin)
+
+
+@pytest.mark.parametrize("metin", [
+    "Belge Doğrulama", "E-İmza Doğrulama", "Kazı İzin Başvurusu", "Tapu Harcı Sorgulama", "Borçlarınız",
+    "Kentsel Dönüşüm Müdürlüğü Randevu Sistemi", "Vefat ve Defin", "Sicil Sorgulama", "Su Abone İşlemleri",
+    "Nikah Cüzdanı Ücreti Ödeme",
+])
+def test_benzer_adli_gercek_hizmetler_alinir(metin):
+    assert ea.hizmet_metni_mi(metin) and ea.hizmet_metni_mi(metin, site_ici=True)
+
+
+@pytest.mark.parametrize("metin", [
+    "HALK OYUNLARI BÖLGE BİRİNCİLİĞİ YARIŞMALARI FATSA’DA YAPILDI", "Sulama göletimiz su toplamaya başladı",
+    "KURTULUŞ MAHALLESİ HAL BÖLGESİNDE YOLLAR KONFORA KAVUŞUYOR", "Araç Kiralama Hizmeti Alınacaktır",
+    "MEZARLIKLAR MÜDÜRLÜĞÜ VE HACI ERGÜN GÜRBÜZ CAMİİ", "KURUM İÇİ ZABITA MEMURU ALIMI BAŞVURU LİSTESİ",
+])
+def test_site_ici_sayfada_haber_basliklari_alinmaz(metin):
+    assert not ea.hizmet_metni_mi(metin, site_ici=True)
+
+
+def test_ikon_aciklama_ve_ayrac_addan_temizlenir():
+    html = """<a href="/odeme"><span class="material-icons">credit_card</span> Hızlı Ödeme
+        <span class="material-icons">chevron_right</span></a>
+      <a href="/kurs"><i class="material-symbols-outlined">school</i>Kurs Başvurusu</a>
+      <a href="/borc"><span>Borç Sorgulama</span><small>Online &amp; Güvenli</small></a>
+      <a href="/yapilandirma">Yapılandırma Başvurusu <p>Borçlarınızı yapılandırmak için online başvuru yapın.</p></a>
+      <a href="/ruhsat">| İşyeri Ruhsatı</a><a href="/tahsilat">Tahsilat Listesi |</a>
+      <a href="/imar">İmar Durumu Hizmete Git</a>"""
+    assert sorted(h.baslik for h in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")) == sorted([
+        "Borç Sorgulama", "Hızlı Ödeme", "Kurs Başvurusu", "İmar Durumu", "İşyeri Ruhsatı", "Tahsilat Listesi",
+        "Yapılandırma Başvurusu"])
+    # Ikon öğesi tanınmasa da metinde kalan ligatür adları atılır.
+    assert ea._baslik_temizle("work_outline İş Başvurusu open_in_new") == "İş Başvurusu"
+    assert ea._baslik_temizle("verified Evrak Doğrula open_in_new") == "Evrak Doğrula"
+
+
+def test_portal_ana_sayfasina_ve_baska_belediyeye_giden_linkler_alinmaz():
+    html = """<a href="/ebelediye/pages/main/index.xhtml">Borç Sorgulama İşlemleri</a>
+      <a href="/ebelediye/">Online Ödeme</a>
+      <a href="/ebelediye/pages/user/borcListesi.xhtml">Borç Listesi</a>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://online.x.bel.tr/ebelediye/")] == ["Borç Listesi"]
+    html = """<a href="https://ebelediye.merkezefendi.bel.tr/">İlçe Belediyeleri Ödeme — Merkezefendi</a>
+      <a href="https://ebelediye.denizli.bel.tr/odeme">Büyükşehir Ödeme</a>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://e-hizmet.denizli.bel.tr/")] == ["Büyükşehir Ödeme"]
+    # Aynı belediyenin başka alan adı ('muratpasa-bld.gov.tr' ve 'muratpasa.bel.tr') kabul edilir.
+    html = """<a href="https://ebelediye.muratpasa.bel.tr/nikah">Nikah Başvurusu</a>"""
+    assert len(ea.hizmetler(html, "https://ebelediyev2.muratpasa-bld.gov.tr/")) == 1
+
+
 def test_ayri_portalda_ihale_ve_encumen_hizmettir():
     assert ea.hizmet_metni_mi("İhaleler") and ea.hizmet_metni_mi("Meclis/Encümen Kararları")
     assert not ea.hizmet_metni_mi("01.06.2026 Tarihli Meclis Gündemi İlanı")   # tarih her yerde elenir

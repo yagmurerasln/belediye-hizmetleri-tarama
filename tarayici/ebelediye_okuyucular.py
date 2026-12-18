@@ -31,7 +31,7 @@ from datetime import datetime
 from urllib.parse import urljoin, urlsplit
 
 from .ayristir import Hizmet, hizmet_anahtari
-from .ebelediye_ayristir import js_ile_mi
+from .ebelediye_ayristir import js_ile_mi, kurum_ici_mi
 from .metin import bosluk_temizle, kucult, sadelestir
 
 
@@ -61,7 +61,9 @@ def _kok(url: str) -> str:
 
 def _hizmet_mi(baslik: str) -> bool:
     s = sadelestir(baslik)
-    return bool(s) and not any(d in s for d in MENU_DISI)
+    # Personel, kurum ve yönetim ekranları ('Personel Portalı', 'Paydaş Kurum Sistemi', 'Kullanıcı Yönetimi') da
+    # menüde gelir; genel ayrıştırıcıyla aynı liste (ebelediye_ayristir.KURUM_ICI) kullanılır.
+    return bool(s) and not any(d in s for d in MENU_DISI) and not kurum_ici_mi(s)
 
 
 def _liste(yapraklar: list[tuple[str | None, str, str]]) -> list[Hizmet]:

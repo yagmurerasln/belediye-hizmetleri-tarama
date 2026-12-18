@@ -38,7 +38,7 @@ def _sozluk_onbellegi_temiz():
 
 KORKUTELI = [
     "Arsa m2 Değeri Sorgulama", "Arsa m2 Değerleri", "Aşınma Payı İndirim Oranları", "Belge Doğrulama",
-    "Bina Maliyetleri", "Borç Ödeme", "Kira Sözleşmelerim", "Ödemelerim", "Paydaş Kurum Sistemi",
+    "Bina Maliyetleri", "Borç Ödeme", "Kira Sözleşmelerim", "Ödemelerim",
     "Yapılandırma Başvurusu", "Çevre Temizlik Vergisi - Bildirimlerim", "Çevre Temizlik Vergisi - Tarife",
     "Emlak Vergisi - Bildirimlerim", "İlan Reklam Vergisi - Beyanlarım",
 ]
@@ -54,6 +54,8 @@ def test_olgu_menusu_etkin_ogeleri_ve_baglantilari_okur():
     borc = next(x for x in h if x.baslik == "Borç Ödeme")
     assert borc.url == "https://e-hizmet.korkuteli.bel.tr/#/modules/ortak/borclar"
     assert len({x.url for x in h}) == len(h)
+    # 'window.Links' içindeki 'Paydaş Kurum Sistemi' kurumlara açık bir giriştir, vatandaş hizmeti değildir.
+    assert not any("Paydaş" in x.baslik for x in h)
 
 
 def test_olgu_sozlugu_html_etiketlerini_temizler():
@@ -102,6 +104,16 @@ def test_sampas_pasif_ve_yayini_bitmis_ogeler_atilir():
             o["yayinlanmaBitisTarihi"] = "2020-01-01T00:00:00"
     basliklar = _basliklar(ok.sampas_hizmetleri(veri, "https://ebelediyem.cubuk.bel.tr/"))
     assert "Meclis Kararları" not in basliklar and "Encümen Kararları" not in basliklar
+
+
+def test_sampas_yonetim_paneli_menusu_hizmet_sayilmaz():
+    veri = copy.deepcopy(_json("sampas-cubuk.json"))
+    yaprak = next(o for o in veri["data"] if o["menuAdi"] == "Meclis Kararları")
+    sq = max(o["sqId"] for o in veri["data"])
+    for i, ad in enumerate(["Admin İşlemleri - Duyurular", "Kullanıcı Yönetimi", "Menü Ayarları", "E Bordro İşlemleri",
+                            "İK İşlemleri", "İzin Başvuru"], 1):
+        veri["data"].append({**yaprak, "sqId": sq + i, "menuAdi": ad, "sayfaLink": f"/yonetim/{i}"})
+    assert _basliklar(ok.sampas_hizmetleri(veri, "https://ebelediyem.cubuk.bel.tr/")) == sorted(CUBUK)
 
 
 @pytest.mark.parametrize("veri", [{"success": False, "data": []}, {"data": [{"ad": "x"}]}, [], "<html>"])

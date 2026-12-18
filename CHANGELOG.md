@@ -38,6 +38,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: hizmet olmayan kayıtlar artık alınmıyor (yaklaşık 380 kayıt; `inceleme-yanlis-hizmetler-2026-12-18.md`).
+  Ulakbel'deki "E-Posta Doğrulama Linki" ve "Cep Telefonu Doğrulama", OLGU'daki "Personel Portalı" ve "Paydaş Kurum
+  Sistemi", Sampaş'taki yönetim paneli menüsü, "Tapu Dairesi Girişi", bilgi sayfaları, form düğmeleri, birim adları,
+  site içi sayfalardaki haber başlıkları, portal ana sayfasına ve başka belediyelere giden linkler atılıyor. Hizmet
+  adlarından ikon yazıları, kart açıklamaları ve `|` artıkları temizleniyor. `HIZMET_SURUMU` 3 oldu; bu yüzden ilk
+  taramadaki farklar "hizmet kaldırıldı" olayı olarak bildirilmiyor.
 - e-Belediye: alan adının içinde "ebelediye" geçen belediye sitesi ayrı e-Belediye portalı sanılıyordu; sitedeki
   haber, proje ve ilan başlıkları hizmet diye listeleniyordu (Çanakkale Yenice: `yenicebelediyesi.bel.tr/galeri`).
   Artık `ebelediye` etiketin başında ya da tireden sonra olmalı. Önceki adres doğrulamadan geçmez ve yeni portal

@@ -27,7 +27,9 @@ AYRISTIRICI_SURUMU = 3
 # Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
-HIZMET_SURUMU = 2
+# 3: hesap, personel, kurum ve yönetim ekranları, bilgi sayfaları, düğmeler, portal ana sayfasına ve başka
+#    belediyelere giden linkler atılır; ikon yazısı, kart açıklaması ve '|' gibi artıklar addan temizlenir.
+HIZMET_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -49,6 +51,42 @@ HIZMET_DEGIL = (
     "odeme noktalari", "odeme noktalarimiz", "hizmet noktalari", "hizmet noktalarimiz", "telefon rehberi",
     "vergi takvimi", "dilekce ve formlar",
 )
+# Vatandaşa açık bir işlem olmayan ekranlar: hesap ayarları, personel ve kurum girişleri, yönetim paneli, bilgi
+# sayfaları ve form düğmeleri. Hem genel ayrıştırıcı hem yazılıma özel okuyucular (MENU_DISI) kullanır.
+KURUM_ICI = (
+    # Hesap ekranları ve doğrulama düğmeleri ('dogrula' kökü 'Belge Doğrulama' içindir)
+    "e posta dogrulama", "eposta dogrulama", "telefon dogrulama", "telefonu dogrulama", "dogrulama kodu", "kodu dogrula", "dogrulama linki",
+    "dogrula ve", "guvenle gonder", "toplam tutari ode", "borc sorgulamaya basla",
+    # Personel, kurum ve yönetim ekranları
+    "personel portal", "personel giris", "paydas kurum", "tapu dairesi giris", "tapu giris", "hakedis",
+    "admin islem", "kullanici yonetimi", "menu ayarlari", "web sabit bilgi", "bordro",
+    "izin talep islem", "makbuz test",
+    # Bilgi sayfaları
+    "stratejik plan", "vefat ilan", "vefat edenler", "nobetci eczane", "toplama saatleri", "bugun evlenenler",
+    "su kesinti", "erisilebilirlik", "odenek cetveli", "sayfa yapisi", "kullanim kilavuzu", "basvuru kilavuzu",
+    "basvuru klavuzu", "yonetmeligi", "yonetmenligi", "politika belgesi", "e belediye uygulamasi",
+)
+# Yalnız adın tamamı buysa hizmet olmayanlar ('İzin Başvuru' personel izni; 'Kazı İzin Başvurusu' hizmettir).
+KURUM_ICI_TAM = frozenset({
+    "izin basvuru", "ik islemleri", "dogrula", "basvur", "sorgula", "sorgulama islemleri", "gerekli belgeler",
+})
+_SORGU_DUGMESI = re.compile(r"^(tc|t c|vergi|kisi kodu|unvan|ad soyad|sicil) (no )?ile sorgula$")
+# Kurum adı: 'Zabıta Müdürlüğü', 'Zabıta Amirliği', 'Zabıta Karakolları' bir hizmet değil, birimdir.
+_BIRIM_ADI = re.compile(r"(mudurlugu|amirligi|memurlugu|karakollari|baskanligi)( gerekli (belge|evrak)\w*)?$")
+# Link metni yerine yazılmış alan adı ('online.kiraz.bel.tr').
+_ALAN_ADI_METNI = re.compile(r"^(https?://)?[\w-]+(\.[\w-]+)+\.(tr|com|net|org)(/\S*)?$", re.I)
+# Okuyucuya hitap eden cümle ('Online Ödemelerinizi Yapabilirsiniz').
+_CUMLE_IZI = re.compile(r"\w+(abilirsiniz|ebilirsiniz)$|\b(yapin|yapiniz|tiklayin|tiklayiniz)$")
+# Site içi sayfadaki haber başlıkları: geçmiş/gelecek zaman fiiliyle biten ('... Yapıldı', '... Kavuşuyor',
+# '... Alınacaktır') ya da tümü büyük harfle yazılmış uzun başlıklar.
+_HABER_FIILI = re.compile(r"\w{2,}(ildi|ildu|ndi|ndu|ladi|ledi|yor|acaktir|ecektir|mistir|mustur)$")
+
+
+def kurum_ici_mi(s: str) -> bool:
+    """Sadeleştirilmiş ad vatandaşa açık bir işlem değil mi (hesap, personel, yönetim ekranı, bilgi sayfası)?"""
+    return s in KURUM_ICI_TAM or any(d in s for d in KURUM_ICI) or bool(_SORGU_DUGMESI.match(s))
+
+
 # Portal belediye sitesinin bir sayfasındaysa sitenin haber, duyuru, meclis/ihale ilanı ve bilgi sayfaları da
 # sayfada olur; bunlar orada hizmet sayılmaz. Ayrı portallarda 'İhaleler', 'Encümen Kararları' gerçek hizmettir.
 SITE_ICI_DEGIL = (
@@ -56,7 +94,7 @@ SITE_ICI_DEGIL = (
     "sonuc ilani", "gerekli belge", "nufus yapisi", "kurumsal", "idari yapi", "rehber", "encumen", "ilani",
 )
 # Tarih ya da yıl içeren, haber başlığına benzeyen metinler hizmet değildir ('01.06.2026 Tarihli ... İlanı').
-_HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\b(ocak|subat|mart|nisan|mayis|"
+_HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\w[’']\w|\b(ocak|subat|mart|nisan|mayis|"
                         r"haziran|temmuz|agustos|eylul|ekim|kasim|aralik) (19|20)\d\d")
 EN_COK_KELIME = 8
 # Portalın hizmet listesini içerebilecek alt sayfalar.
@@ -108,6 +146,11 @@ def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
         return False
     if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
         return False
+    if kurum_ici_mi(s) or _BIRIM_ADI.search(s) or _ALAN_ADI_METNI.match(metin.strip()) or _CUMLE_IZI.search(s):
+        return False
+    if site_ici and (len(s.split()) >= 3 and _HABER_FIILI.search(s) or
+                     len(s.split()) >= 5 and metin == metin.upper()):
+        return False
     kelimeler = s.split()
     return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
 
@@ -117,14 +160,39 @@ _BASLIK_OGESI = "h1, h2, h3, h4, h5, h6, strong, b, [class*=title], [class*=basl
 
 
 # Link metnine eklenen erişilebilirlik ve sayaç ekleri: 'Online Ödeme ↗ (yeni sekmede açılır)', 'Nikâh Hizmetleri 2'.
-_METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3})\s*$", re.I)
+# 'Online Ödeme Hizmete Git' gibi düğme yazıları da atılır.
+_METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3}|\s+hizmete git)\s*$", re.I)
+# Baştaki ve sondaki ayraç artıkları: '| İşyeri Ruhsatı', 'Hızlı Tahsilat |'.
+_AYRAC = " |•·-–—*"
+# İkon yazı tipi (Material Icons) ligatürleri; ikon öğesi tanınamadıysa metinde 'chevron_right' olarak kalır.
+_IKON_LIGATURU = re.compile(r"(?<!\S)[a-z]+(?:_[a-z]+)+(?!\S)")
+# Alt çizgisiz ikon adları yalnız başta ya da sonda ve küçük harfle yazılmışsa atılır ('school Kurs Başvurusu').
+_IKON_ADI = re.compile(r"^(?:(?:home|search|login|logout|business|description|favorite|school|verified|payments?|"
+                       r"receipt|person|info|event|gavel|apartment|map|place|help|mail|phone|work|article|assignment|"
+                       r"account_circle|pets|park|delete|build|construction|attach_money|chevron_right|"
+                       r"arrow_forward)\s+)+(?=\S)|(?<=\S)(?:\s+(?:chevron_right|arrow_forward|launch))+$")
 
 
 def _baslik_temizle(metin: str) -> str:
+    metin = bosluk_temizle(_IKON_ADI.sub("", bosluk_temizle(_IKON_LIGATURU.sub(" ", metin))))
     onceki = None
     while metin and metin != onceki:
-        onceki, metin = metin, _METIN_EKI.sub("", metin).strip()
+        onceki, metin = metin, _METIN_EKI.sub("", metin).strip().strip(_AYRAC)
     return metin
+
+
+# Kart linklerinde başlığın altındaki açıklama ('Hızlı Ödeme' + 'Online & Güvenli').
+_ACIKLAMA_OGESI = "p, small, [class*=desc], [class*=aciklama], [class*=subtitle], [class*=text-muted]"
+
+
+def _aciklamasiz(dugum, tum: str) -> str | None:
+    """Düğümün metni, açıklama öğelerinin metni çıkarılarak. Açıklama yoksa ya da geriye bir şey kalmazsa None."""
+    kalan = tum
+    for a in dugum.css(_ACIKLAMA_OGESI):
+        if (t := bosluk_temizle(a.text(separator=" "))) and t in kalan:
+            kalan = kalan.replace(t, " ", 1)
+    kalan = bosluk_temizle(kalan)
+    return kalan if kalan and kalan != tum else None
 
 
 def _metin(dugum) -> str:
@@ -132,6 +200,8 @@ def _metin(dugum) -> str:
     if len(tum.split()) > 4 and (b := dugum.css_first(_BASLIK_OGESI)) is not None:
         if baslik := bosluk_temizle(b.text(separator=" ")):
             return _baslik_temizle(baslik)
+    if len(tum.split()) > 2 and (kalan := _aciklamasiz(dugum, tum)):
+        return _baslik_temizle(kalan)
     return _baslik_temizle(tum
                            or bosluk_temizle(dugum.attributes.get("title") or "")
                            or bosluk_temizle(dugum.attributes.get("aria-label") or ""))
@@ -188,7 +258,9 @@ def tekrarlari_birlestir(liste: list[Hizmet]) -> list[Hizmet]:
 
 def _temiz_agac(html: str):
     agac = HTMLParser(html)
-    for gereksiz in agac.css("script, style, noscript, template"):
+    # İkonlar da atılır: ikon yazı tipleri adı metin olarak taşır ('credit_card Hızlı Ödeme chevron_right').
+    for gereksiz in agac.css("script, style, noscript, template, svg, mat-icon, [class*=material-icons], "
+                             "[class*=material-symbols], i[class*=icon], i[class*=fa-]"):
         gereksiz.decompose()
     return agac
 
@@ -259,6 +331,33 @@ def giris_sayfasi_koku(url: str) -> str | None:
     return f"{parca.scheme}://{parca.netloc}{m.group(1)}"
 
 
+def _kurum_etiketi(alan: str) -> str:
+    """'muratpasa-bld.gov.tr' -> 'muratpasa', 'muratpasa.bel.tr' -> 'muratpasa'."""
+    return re.sub(r"-?(bld|bel|belediyesi)$", "", alan.split(".")[0]).replace("-", "")
+
+
+def _ayni_kurum(link_alani: str, portal_alani: str) -> bool:
+    """Link aynı belediyenin mi? Aynı kayıtlı alan adı ya da aynı belediye adıyla başka alan adı
+    ('ebelediyev2.muratpasa-bld.gov.tr' portalında 'ebelediye.muratpasa.bel.tr'). Büyükşehir sayfasındaki ilçe
+    belediyelerinin portalları ('denizli.bel.tr' sayfasında 'ebelediye.merkezefendi.bel.tr') bu belediyenin değildir."""
+    return link_alani == portal_alani or _kurum_etiketi(link_alani) == _kurum_etiketi(portal_alani)
+
+
+_ANA_SAYFA_YOLU = re.compile(r"/((pages/)?main/)?(index|default|anasayfa|home|main)(\.\w+)?$", re.I)
+
+
+def _ana_sayfa_mi(url: str, sayfa_url: str) -> bool:
+    """Link portalın kendi ana sayfasına mı gidiyor? ('Sorgulama İşlemleri' -> '/ebelediye/pages/main/index.xhtml')"""
+    link, sayfa = urlsplit(url), urlsplit(sayfa_url)
+    if link.netloc.lower() != sayfa.netloc.lower() or link.query or (link.fragment.startswith("/") and
+                                                                      link.fragment.strip("/")):
+        return False
+    yol = link.path.rstrip("/")
+    sayfa_yolu = sayfa.path.rstrip("/")
+    kok = _ANA_SAYFA_YOLU.sub("", sayfa_yolu)
+    return yol in (sayfa_yolu, kok) or _ANA_SAYFA_YOLU.sub("", yol) == kok and _ANA_SAYFA_YOLU.search(yol) is not None
+
+
 def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
     """Portal sayfasındaki hizmetler. Linkler ve düğmeler okunur; metni hizmete benzemeyenler atılır.
 
@@ -289,7 +388,7 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
             if parca.scheme not in ("http", "https"):
                 continue
             host = (parca.hostname or "").lower()
-            if _dis_site_mi(host) or (kayitli_alan(host) != alan and not host.endswith(".bel.tr")):
+            if _dis_site_mi(host) or not _ayni_kurum(kayitli_alan(host), alan) or _ana_sayfa_mi(url, sayfa_url):
                 continue
         else:
             url = sayfa_url.split("#")[0]
