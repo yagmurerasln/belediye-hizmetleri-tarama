@@ -1,5 +1,58 @@
 [
  {
+  "baslangic": "2026-12-18T13:27:17+00:00",
+  "bitis": "2026-12-18T14:43:21+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 509,
+  "hizmet_sayisi": 5740,
+  "olay_sayisi": 39,
+  "hata_sayisi": 8,
+  "hatalar": [
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tavsanli-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "golpazari-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "puturge-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://78.188.226.11: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "persembe-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "iyidere-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kazanci-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 764,
+  "okunamayan_portal_sayisi": 143,
+  "bulunma_yollari": {
+   "onceki": 427,
+   "elle": 71,
+   "web-sitesi": 2,
+   "tahmin": 1
+  }
+ },
+ {
   "baslangic": "2026-12-18T07:11:03+00:00",
   "bitis": "2026-12-18T08:25:42+00:00",
   "ilk_tarama": false,
