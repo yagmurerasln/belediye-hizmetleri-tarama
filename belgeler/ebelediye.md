@@ -96,6 +96,9 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
    alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
+   Adresi olmayan (`javascript:;`) ve metninde "son ödeme tarihi", "taksit", "peşin ödenir" geçen ödeme takvimi
+   kartları alınmaz. Aynı ekrana giden tekrarlardan biri atılır: adı diğerinin içinde kalan ("Borç Sorgulama" +
+   "Borç Sorgulama ve Ödeme") ya da tek kelimelik genel ad ("Başvurular" + "Başvuru Sorgulama").
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
