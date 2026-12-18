@@ -11,6 +11,10 @@ on:
         description: "Sadece bu il(ler)i tara (boşluk ile ayırın, örn: bursa ankara). Boş = tümü"
         required: false
         default: ""
+      js:
+        description: "JavaScript ile çalışan portalları Chromium'da çizerek oku (--js; robots.txt'ye uyulur)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -37,12 +41,28 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # --js için Playwright ve Chromium. Kurulum başarısız olursa tarama --js olmadan sürer (o gün JavaScript
+      # portalları okunamaz; önceki listeleri korunur). Zamanlanmış çalışmada her zaman açıktır.
+      - name: Chromium kur (--js)
+        id: chromium
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.js != 'false'
+        continue-on-error: true
+        run: |
+          pip install -r requirements-js.txt
+          python -m playwright install --with-deps chromium
+
       - name: Tara
         env:
           IL: ${{ github.event.inputs.il }}
+          CHROMIUM: ${{ steps.chromium.outcome }}
         run: |
           ARG=""
           for i in $IL; do ARG="$ARG --il $i"; done
+          if [ "$CHROMIUM" = "success" ]; then
+            ARG="$ARG --js"
+          elif [ "$CHROMIUM" = "failure" ]; then
+            echo "::warning::Chromium kurulamadı; tarama --js olmadan yapılıyor (JavaScript portalları bu kez okunmaz)."
+          fi
           python -m tarayici.ebelediye $ARG
 
       - name: Sonuçları kaydet

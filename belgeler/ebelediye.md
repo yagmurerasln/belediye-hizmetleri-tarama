@@ -136,6 +136,48 @@ aynı olan sabit ekranlar uygulamanın içindedir ve okunmaz.
 Yeni bir yazılım eklemek için: portalın menüyü aldığı isteği tarayıcının geliştirici araçlarında (Ağ sekmesi) bulun,
 yanıtı `tests/ornekler_ebelediye/` altına örnek olarak koyun, okuyucuyu ve beklenen listeyi içeren testi yazın.
 
+## Tarayıcıyla çizme (`--js`)
+
+Yazılıma özel okuyucusu olmayan JavaScript portalları (BELSAŞ, DigiSmart, OMİS, CityPlus...) için son çare: sayfa
+başsız Chromium'da (Playwright) açılır, JavaScript çalışıp menü çizildikten sonra hizmetler çizilmiş HTML'den genel
+ayrıştırıcıyla okunur (`tarayici/js_tarayici.py`). Yalnız `--js` verilince ve yalnız diğer yolların hepsi boş
+döndüğünde, sayfada tek sayfa uygulaması izi olan (`js_ile_mi`) portallarda devreye girer.
+
+Günlük iş akışında (`ebelediye.yml`) açıktır: iş Playwright ve Chromium'u kurup taramayı `--js` ile çalıştırır.
+Kurulum başarısız olursa tarama `--js` olmadan sürer ve iş kaydına uyarı yazılır; o gün bu portallar okunamaz,
+önceki listeleri korunur. Elle başlatırken **js** kutusunun işareti kaldırılarak kapatılabilir.
+
+```
+make kur-js                            # pip install -r requirements-js.txt && python -m playwright install chromium
+make ebelediye-js IL=adana             # deneme; .yerel-veri/ebelediye/ altına yazar
+python -m tarayici.ebelediye --js      # tüm belediyeler; aynı anda 2 sayfa (--js 4: 4 sayfa)
+python -m tarayici.js_tarayici https://ebelediye.ornek.bel.tr/ --html cizilmis.html   # tek sayfa denemesi
+```
+
+Chromium Playwright'ın indirdiği yerde değilse yolu `JS_TARAYICI_YOLU` ortam değişkeniyle verilir.
+
+**robots.txt'ye uyulur** (`tarayici/robots.py`, [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309)):
+
+| Durum | Ne yapılır |
+|---|---|
+| Sayfa `Disallow` ile yasak | Sayfa hiç açılmaz; `okunamayanlar.json`'a "robots.txt taramaya izin vermiyor" yazılır |
+| Sayfanın kendi istekleri (betik, XHR/fetch, iframe) yasak adrese gidiyor | O istek tarayıcıda engellenir, sunucuya ulaşmaz |
+| Yönlendirme sonrası adres yasak | Çizilen sayfa kullanılmaz |
+| `Crawl-delay` var | Aynı sunucuda iki sayfa arasında o kadar beklenir (en çok 60 sn); yoksa 1 sn |
+| robots.txt 404 (yok) | Her yere izin var |
+| robots.txt 401/403, 5xx, zaman aşımı | Sunucu taranmaz ("robots.txt okunamadı") |
+
+Kurallar tarayıcının ürün adına (`BelediyeHizmetleriTarama`) uyan gruptan, yoksa `User-agent: *` grubundan alınır;
+en uzun kural geçerlidir, `*` ve `$` desteklenir. Resim, yazı tipi ve video indirilmez. Kullanıcı ajanı projenin adını
+taşır; giriş yapılmaz, form doldurulmaz, CAPTCHA geçilmez.
+
+Tarayıcıyla okunan belediyenin kaydına `"okuma": "js"` yazılır; tarama özetinde `js_ile_okunan` sayısı vardır.
+`--js` bir taramada verilip sonrakinde verilmezse bu portallar o taramada okunamaz; önceki liste korunur, hata
+yazılır. Bu yüzden `--js` ya hep ya hiç kullanılmalıdır.
+
+**Not:** robots.txt denetimi yalnız `--js` ile açılan tarayıcı için yapılır. Portal bulma ve httpx ile yapılan
+olağan okuma (`Getirici`) robots.txt'ye bakmaz.
+
 ## DETSİS listesini güncelleme
 
 DETSİS'ten alınan belediye listesi (CSV, `;` ile ayrılmış: `birim_id`, `ad`, `web`, `il`, `ilce`, ...) şu komutla
@@ -184,7 +226,8 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 
 - **JavaScript ile çalışan portallar** (tek sayfa uygulamaları) hizmet listesini HTML'de vermez. OLGU, Kent,
   Sampaş ve Belsoft [yazılıma özel okuyucularla](#yazılıma-özel-okuyucular) okunur; diğerleri (BELSAŞ, DigiSmart,
-  OMİS, CityPlus...) "portal JavaScript ile çalışıyor" nedeniyle `okunamayanlar.json`'a yazılır.
+  OMİS, CityPlus...) "portal JavaScript ile çalışıyor" nedeniyle `okunamayanlar.json`'a yazılır;
+  bunlar [`--js`](#tarayıcıyla-çizme---js) ile Chromium'da çizilerek okunabilir.
 - Hizmetleri yalnız **giriş yaptıktan sonra** gösteren portallar okunamaz.
 - Hizmet adları portal yazılımına göre değişir ("Borç Sorgulama" / "Borç Ödeme"); belediyeler arası
   karşılaştırma e-Devlet'teki kadar düzgün değildir.
@@ -212,6 +255,7 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 
 ## Zamanlama
 
-`.github/workflows/ebelediye.yml` günde bir kez (Türkiye saatiyle sabah) çalışır; elle de başlatılabilir
+`.github/workflows/ebelediye.yml` günde bir kez (Türkiye saatiyle sabah) çalışır, JavaScript portalları için
+Chromium kurar (`--js`); elle de başlatılabilir
 (**Actions → e-Belediye taraması → Run workflow**). e-Devlet taramasıyla aynı eşzamanlılık grubundadır, aynı anda
 çalışmazlar. Sitedeki **Şimdi tara** düğmesi yalnız e-Devlet taramasını başlatır.

@@ -6,6 +6,13 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- e-Belediye: JavaScript ile çizilen ve yazılıma özel okuyucusu olmayan portallar için tarayıcı
+  (`python -m tarayici.ebelediye --js`, `make ebelediye-js`). Sayfa başsız Chromium'da (Playwright) çizilip hizmetler
+  çizilmiş HTML'den okunuyor. robots.txt kurallarına uyuluyor (`tarayici/robots.py`, RFC 9309): yasak sayfa açılmıyor,
+  sayfanın yasak adreslere yaptığı alt istekler engelleniyor, Crawl-delay uygulanıyor; robots.txt okunamayan sunucu
+  taranmıyor. İsteğe bağlı bağımlılık: `requirements-js.txt`. Günlük e-Belediye iş akışı Chromium'u kurup `--js` ile
+  çalışıyor; kurulum başarısız olursa `--js` olmadan sürüyor. Elle başlatırken **js** kutusuyla kapatılabilir.
+  Tek sayfa denemek için: `python -m tarayici.js_tarayici <adres>`. Ayrıntılar: `belgeler/ebelediye.md`.
 - Excel: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler" de X alıyor (hücre ayrıca açık yeşile boyanıyor)
   ve satırı olmayan kuruma ait hizmet otomatik ekleniyor. Ana sayfada bu hizmetler "Kimlik Doğrulama Hizmetleri"nden
   sonra kendi başlıkları altında; Kimlik Doğrulama hizmetleri de e-Devlet kategorisi sorgulanmadan kendi başlığı
