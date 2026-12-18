@@ -1,6 +1,17 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-18T15:09:10+00:00",
+  "onceki": "2026-12-18T08:54:32+00:00",
+  "belediye": "yalova-belediyesi",
+  "belediye_adi": "Yalova Belediyesi",
+  "il": "Yalova",
+  "anahtar": "elektronik-belge-yonetim-sistemi-evrak-dogrulama",
+  "baslik": "Elektronik Belge Yönetim Sistemi Evrak Doğrulama",
+  "url": "https://www.turkiye.gov.tr/yalova-belediyesi-ebys"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-17T15:14:10+00:00",
   "onceki": "2026-12-17T08:57:29+00:00",
   "belediye": "erzincan-belediyesi",
