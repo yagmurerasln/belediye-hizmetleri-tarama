@@ -95,12 +95,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   olayı üretilmiyor.
 
 ### Değişti
-- e-Belediye (tüm portallar): "<konu> Başvuruları" başlıklı başvuru gruplarında tek tek formlar yerine yalnız grubun
-  başlığı hizmet sayılıyor ("Kültür, Sanat ve Sosyal İşler Başvuruları" alınır; "Masal Müzesi Pazar Atölyeleri Ön
-  Kayıt Formu" alınmaz). Bu formların aynı adresle başka yerde (alt bilgi) geçen linkleri ve "Başvuru Tarihi:
-  gg.aa.yyyy" gibi tarih yazan dönemlik başvuru linkleri de alınmıyor. Menü okuyucularında (OLGU, Kent, Sampaş,
-  Belsoft) üst menüsü böyle bir grup olan öğelerin yerine grubun adı yazılıyor. Tek başına "Başvurular" üst menüsü
-  bu kurala girmez. `HIZMET_SURUMU` 3: geçişteki farklar olay sayılmaz.
+- e-Belediye (tüm portallar): hizmet olmayan başlıklar genel kurallarla eleniyor. Katalog gruplarında ("<konu>
+  Başvuruları", "Meslek Kursları") tek tek formlar yerine grubun başlığı, haber/ilan/duyuru gruplarında hiçbir öğe
+  alınmıyor; haber cümleleri (-yor, -acaktır, -ldı), kart açıklamaları ("… için tıklayın"), tarih yazan linkler,
+  dönemlik etkinlik/kurs formları (ön kayıt, atölye, gezi, yarışma...) ve ikon adları ("credit_card") eleniyor.
+  Menü okuyucularında da aynı kurallar geçerli. `HIZMET_SURUMU` 4: geçişteki farklar olay sayılmaz.
 - e-Belediye: portal artık adres biçimine (URL'ye) göre değil, sayfanın içeriğine göre tanınıyor. Aynı firmanın
   portalını kullanan belediyelerde adresler birbirinden çok farklı olabildiği için (`ebelediye.x.bel.tr`,
   `vatandas.x.bel.tr`, `x.bel.tr/e-belediye`, firmanın kendi sunucusu) adres kalıbına bakan kurallar silindi:

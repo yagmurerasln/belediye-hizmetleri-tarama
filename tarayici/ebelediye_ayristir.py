@@ -28,7 +28,9 @@ AYRISTIRICI_SURUMU = 3
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
 # 3: başvuru gruplarında tek tek formlar yerine grubun başlığı alınır ('Kültür, Sanat ve Sosyal İşler Başvuruları').
-HIZMET_SURUMU = 3
+# 4: genel kurallar: katalog grupları (başvurular, kurslar, etkinlikler...) başlıkla, haber/ilan grupları hiç
+#    alınmaz; haber cümlesi, kart açıklaması, dönemlik etkinlik/kurs ve ikon adları elenir.
+HIZMET_SURUMU = 4
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -57,9 +59,26 @@ SITE_ICI_DEGIL = (
     "sonuc ilani", "gerekli belge", "nufus yapisi", "kurumsal", "idari yapi", "rehber", "encumen", "ilani",
 )
 # Tarih ya da yıl içeren, haber başlığına benzeyen metinler hizmet değildir ('01.06.2026 Tarihli ... İlanı').
-_HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\b(ocak|subat|mart|nisan|mayis|"
+_HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\w['’]\w|\b(ocak|subat|mart|nisan|mayis|"
                         r"haziran|temmuz|agustos|eylul|ekim|kasim|aralik) (19|20)\d\d")
 EN_COK_KELIME = 8
+
+# Cümle gibi biten metinler hizmet adı değildir (sadeleştirilmiş son kelime):
+#  - haber/ilan cümlesi: 'Yollar Konfora Kavuşuyor', 'Fatsa'da Yapıldı', 'Araç Kiralama Hizmeti Alınacaktır'
+#  - kart açıklaması / çağrı: 'Güncel vefat ilanları için tıklayın', 'Online başvuru yapabilirsiniz'
+_CUMLE_SONU = re.compile(r"(iyor|uyor|yor|yoruz|yorlar|acak|ecek|acaktir|ecektir|ildi|uldu|lendi|landi|ladi|ledi|"
+                         r"tiklayin|tiklayiniz|yapin|yapiniz|indirin|indiriniz|abilirsiniz|ebilirsiniz)$")
+# Dönemlik (tek seferlik) etkinlik, kurs ve kayıt formları: kalıcı bir belediye hizmeti değildir. Böyle formlar bir
+# grubun altındaysa ('Kültür, Sanat ve Sosyal İşler Başvuruları') grubun başlığı hizmet olarak alınır.
+_TEK_SEFERLIK = re.compile(r"\bon kayit|\batolye|\byarisma|\bfestival|\bkonser|\bgezi(si|leri)?\b|\bsenlig|"
+                           r"\bturnuva|\bseminer|\bsergi|\bkamp(i|lari)?\b|\bkursu\b|\bkurslari\b")
+
+
+def tek_seferlik_mi(metin: str) -> bool:
+    """Dönemlik etkinlik/kurs formu ya da haber/açıklama cümlesi mi?"""
+    s = sadelestir(metin)
+    son = s.split()[-1] if s else ""
+    return bool(_TEK_SEFERLIK.search(s) or _CUMLE_SONU.search(son))
 # Portalın hizmet listesini içerebilecek alt sayfalar.
 ALT_SAYFA = re.compile(r"\b(online|e) (islem|hizmet)|tum hizmet|hizmetler$|islemler$|e belediye", re.I)
 # e-Belediye linkini tanımak için (adres ve metin).
@@ -100,14 +119,20 @@ def _dis_site_mi(host: str) -> bool:
     return any(host == d or host.endswith("." + d) for d in DIS_SITE)
 
 
-def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
-    """Link metni bir hizmet adına benziyor mu? site_ici: portal belediye sitesinin bir sayfasında (daha sıkı)."""
+def hizmet_metni_mi(metin: str, site_ici: bool = False, grup_basligi: bool = False) -> bool:
+    """Link metni bir hizmet adına benziyor mu? site_ici: portal belediye sitesinin bir sayfasında (daha sıkı).
+    grup_basligi: katalog grubunun başlığı ('Meslek Kursları'); yapısından tanındığı için hizmet kelimesi aranmaz
+    ve dönemlik etkinlik kuralı uygulanmaz."""
     s = sadelestir(metin)
     if not 3 <= len(s) <= 90 or len(s.split()) > EN_COK_KELIME or s.isdigit():
         return False
     if _HABER_IZI.search(kucult(metin).translate(_ASCII_HARF)) or _HABER_IZI.search(s):
         return False
     if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
+        return False
+    if grup_basligi:
+        return not _CUMLE_SONU.search(s.split()[-1])
+    if tek_seferlik_mi(metin):
         return False
     kelimeler = s.split()
     return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
@@ -118,7 +143,8 @@ _BASLIK_OGESI = "h1, h2, h3, h4, h5, h6, strong, b, [class*=title], [class*=basl
 
 
 # Link metnine eklenen erişilebilirlik ve sayaç ekleri: 'Online Ödeme ↗ (yeni sekmede açılır)', 'Nikâh Hizmetleri 2'.
-_METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3})\s*$", re.I)
+_METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3}|\s(hizmete git|devamı|incele))\s*$",
+                        re.I)
 
 
 def _baslik_temizle(metin: str) -> str:
@@ -130,7 +156,10 @@ def _baslik_temizle(metin: str) -> str:
 
 def _metin(dugum) -> str:
     tum = bosluk_temizle(dugum.text(separator=" "))
-    if len(tum.split()) > 4 and (b := dugum.css_first(_BASLIK_OGESI)) is not None:
+    # Kartta başlık + açıklama varsa ('Talep ve Öneri' + 'Sizi Dinliyoruz') başlık alınır.
+    sade = sadelestir(tum).split()
+    uzun = len(sade) > 4 or bool(sade and _CUMLE_SONU.search(sade[-1]))
+    if uzun and (b := dugum.css_first(_BASLIK_OGESI)) is not None:
         if baslik := bosluk_temizle(b.text(separator=" ")):
             return _baslik_temizle(baslik)
     return _baslik_temizle(tum
@@ -162,32 +191,41 @@ def _menu_basligi_mi(dugum) -> bool:
     return False
 
 
-# Başvuru grubu başlığı: 'Kültür, Sanat ve Sosyal İşler Başvuruları', 'Kreş Başvuruları'. Altındaki tek tek
-# başvurular ('Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu', 'Nakış Kursu') dönemlik etkinlik ve kurs formlarıdır;
-# hizmet olarak yalnız grubun başlığı alınır.
-# Yalnız konusu yazan alt gruplar: tek başına 'Başvurular' üst menüdür, altında kalıcı hizmetler olabilir
-# ('Bilgi Edinme Başvurusu', 'Emlak Vergisi Bildirim Başvurusu').
-_BASVURU_GRUBU = re.compile(r"\S \bbasvurulari$")
-# Bir linkler grubunun başlığını taşıyabilecek (kendisi link olmayan) öğeler.
+# Bir linkler grubunun başlığına göre grubun ne olduğu (sadeleştirilmiş başlık):
+#  - katalog: konusu yazan başvuru/kurs/etkinlik/form grubu ('Kültür, Sanat ve Sosyal İşler Başvuruları',
+#    'Kreş Başvuruları', 'Meslek Kursları'). Altındaki tek tek öğeler ('Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu',
+#    'Nakış Kursu') dönemliktir; hizmet olarak yalnız grubun başlığı alınır.
+#  - haber: haber, duyuru, ilan, etkinlik listesi ('Güncel İlanlar', 'İhale İlanları', 'Vefat Edenler'). Altındaki
+#    başlıklar hizmet değildir, hiçbiri alınmaz.
+# Tek başına 'Başvurular' üst menüdür, altında kalıcı hizmetler olabilir ('Bilgi Edinme Başvurusu'); katalog sayılmaz.
+_KATALOG_GRUBU = re.compile(r"\S \b(basvurulari|kurslari|atolyeleri|etkinlikleri|egitimleri|programlari|formlari)$")
+_HABER_GRUBU = re.compile(r"(^|\s)(haberler|haberleri|duyurular|duyurulari|ilanlar|ilanlari|etkinlikler|vefat edenler|"
+                          r"vefat ilanlari|basin bultenleri|son eklenenler)$")
 _TARIH = re.compile(r"\b\d{1,2}[./-]\d{1,2}[./-](19|20)?\d\d\b")
+# Bir linkler grubunun başlığını taşıyabilecek (kendisi link olmayan) öğeler.
 _GRUP_BASLIGI = "h2, h3, h4, h5, h6, legend, dt, .dropdown-header, [class*=header], [class*=baslik], [class*=title]"
 
 
-def basvuru_grubu_mu(baslik: str | None) -> bool:
-    """Menü/grup başlığı bir başvuru grubu mu ('Kreş Başvuruları' evet; 'Başvurular', 'Başvuru Sorgulama' hayır)?"""
-    return bool(baslik) and bool(_BASVURU_GRUBU.search(sadelestir(baslik)))
+def grup_turu(baslik: str | None) -> str | None:
+    """Grup başlığına göre 'katalog', 'haber' ya da None (sıradan grup: öğeleri tek tek okunur)."""
+    s = sadelestir(baslik or "")
+    if _KATALOG_GRUBU.search(s):
+        return "katalog"
+    if _HABER_GRUBU.search(s):
+        return "haber"
+    return None
 
 
-def _basvuru_gruplari(agac) -> list[tuple[str, list]]:
-    """Başvuru grubu başlıkları ve altındaki linkler/düğmeler. Grup, başlıktan sonra gelen kardeş öğelerdir;
-    başka bir grup başlığında biter ('<small class="dropdown-header">Kreş Başvuruları</small><a>..</a><a>..</a>'
-    ya da '<h4>Kreş Başvuruları</h4><ul><li><a>..</a></li></ul>')."""
+def _gruplar(agac) -> list[tuple[str, str, list]]:
+    """(başlık, tür, öğeler): katalog ya da haber grubu başlıkları ve altındaki linkler/düğmeler. Grup, başlıktan
+    sonra gelen kardeş öğelerdir; başka bir grup başlığında biter ('<small class="dropdown-header">Kreş
+    Başvuruları</small><a>..</a><a>..</a>' ya da '<h4>Güncel İlanlar</h4><ul><li><a>..</a></li></ul>')."""
     gruplar = []
     for baslik in agac.css(_GRUP_BASLIGI):
         if baslik.tag in ("a", "button") or baslik.css_first("a, button") is not None:
             continue
         metin = bosluk_temizle(baslik.text(separator=" "))
-        if not basvuru_grubu_mu(metin):
+        if not (tur := grup_turu(metin)):
             continue
         ogeler = []
         kardes = baslik.next
@@ -198,7 +236,7 @@ def _basvuru_gruplari(agac) -> list[tuple[str, list]]:
                 ogeler += [kardes] if kardes.tag in ("a", "button") else list(kardes.css("a, button"))
             kardes = kardes.next
         if ogeler:
-            gruplar.append((metin, ogeler))
+            gruplar.append((metin, tur, ogeler))
     return gruplar
 
 
@@ -229,7 +267,8 @@ def tekrarlari_birlestir(liste: list[Hizmet]) -> list[Hizmet]:
 
 def _temiz_agac(html: str):
     agac = HTMLParser(html)
-    for gereksiz in agac.css("script, style, noscript, template"):
+    # İkon yazı tiplerinin adları metin olarak durur ('credit_card Hızlı Ödeme chevron_right').
+    for gereksiz in agac.css("script, style, noscript, template, [class*=material-icons], [class*=material-symbols]"):
         gereksiz.decompose()
     return agac
 
@@ -315,19 +354,23 @@ def hizmetler(html: str, sayfa_url: str, site_ici: bool = False) -> list[Hizmet]
         for gereksiz in agac.css("header, footer, nav, aside, [role=navigation], [role=banner], [role=contentinfo]"):
             gereksiz.decompose()
     bulunan: dict[str, Hizmet] = {}
-    # Başvuru grubundaki formlar başka yerde (alt bilgideki kısayollar) aynı adresle tekrar geçse de alınmaz.
+    # Katalog ve haber gruplarındaki öğeler başka yerde (alt bilgideki kısayollar) aynı adresle tekrar geçse de
+    # alınmaz. Katalog grubunun yerine başlığı alınır.
     grupta: set[int] = set()
     grup_adresleri: set[str] = set()
-    for baslik, ogeler in _basvuru_gruplari(agac):
+    for baslik, tur, ogeler in _gruplar(agac):
         grupta.update(o.mem_id for o in ogeler)
         grup_adresleri.update(urljoin(sayfa_url, h) for o in ogeler
                               if (h := (o.attributes.get("href") or "").strip()) and not h.startswith(("#", "javascript:")))
-        if hizmet_metni_mi(baslik, site_ici) and (anahtar := hizmet_anahtari(baslik)) and anahtar not in bulunan:
+        if tur != "katalog":
+            continue
+        if hizmet_metni_mi(baslik, site_ici, grup_basligi=True) and (anahtar := hizmet_anahtari(baslik)) \
+                and anahtar not in bulunan:
             bulunan[anahtar] = Hizmet(anahtar, baslik, f"{sayfa_url.split('#')[0]}#{anahtar}")
     for dugum in agac.css("a, button, [role=menuitem]"):
         if dugum.mem_id in grupta:
             continue
-        # Başvuru tarihi yazan link dönemlik bir başvurudur ('Bebek Akademisi  Başvuru Tarihi: 08.12.2025 - ...').
+        # Tarih yazan link dönemlik bir başvuru ya da haberdir ('Bebek Akademisi  Başvuru Tarihi: 08.12.2025 - ...').
         if _TARIH.search(dugum.text(separator=" ")):
             continue
         metin = _metin(dugum)

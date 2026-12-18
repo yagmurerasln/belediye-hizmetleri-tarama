@@ -99,13 +99,24 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    sunucuda değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
 
-   **Başvuru grupları:** "Kültür, Sanat ve Sosyal İşler Başvuruları", "Kreş Başvuruları" gibi konusu yazan bir grup
-   başlığının altındaki başvurular dönemlik etkinlik, kurs ve ön kayıt formlarıdır ("Masal Müzesi Pazar Atölyeleri
-   Ön Kayıt Formu"). Bunların yerine yalnız grubun başlığı hizmet olarak alınır; adresi sayfanın kendisi + `#anahtar`
-   olur. Aynı formların sayfanın başka bir yerinde (alt bilgi kısayolları) aynı adresle geçen linkleri ve metninde
-   tarih yazan ("Başvuru Tarihi: 08.12.2025 - 31.12.2025") linkler de alınmaz. Kural bütün portallarda geçerlidir;
-   menü okuyucularında da üst menüsü böyle bir grup olan öğelerin yerine grubun adı yazılır. Tek başına
-   "Başvurular" üst menüdür, altında kalıcı hizmetler olabilir ("Bilgi Edinme Başvurusu"); bu kurala girmez.
+   **Hizmet olmayan başlıklar (bütün portallarda):**
+
+   | Kural | Örnek (alınmaz) | Ne olur |
+   |---|---|---|
+   | **Katalog grubu**: konusu yazan başvuru/kurs/etkinlik/eğitim/program/form grubu ("<konu> Başvuruları", "Meslek Kursları") | grubun altındaki "Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu", "Nakış Kursu" | yalnız grubun başlığı alınır ("Kültür, Sanat ve Sosyal İşler Başvuruları"); adresi sayfa + `#anahtar` |
+   | **Haber grubu**: "Haberler", "Duyurular", "İlanlar", "İhale İlanları", "Etkinlikler", "Vefat Edenler" başlıklı grup | "Taşınmaz Kiralama İhalesi" | grubun hiçbir öğesi alınmaz |
+   | Grubun öğesine başka yerden (alt bilgi kısayolları) aynı adresle verilen link | — | alınmaz |
+   | Metninde tarih geçen link | "Bebek Akademisi  Başvuru Tarihi: 08.12.2025 - 31.12.2025" | alınmaz |
+   | Cümle gibi biten metin: haber fiili (-yor, -acak/-ecektir, -ldı/-landı) ya da çağrı (tıklayın, yapın, -abilirsiniz) | "…Yollar Konfora Kavuşuyor", "Araç Kiralama Hizmeti Alınacaktır", "…için tıklayın" | alınmaz; kartta ayrı bir başlık öğesi varsa yalnız başlık alınır ("Talep ve Öneri" + "Sizi Dinliyoruz") |
+   | Dönemlik etkinlik/kurs: ön kayıt, atölye, yarışma, festival, konser, gezi, şenlik, turnuva, seminer, sergi, kamp, "… Kursu" | "KONYA MEVLANA KÜLTÜR GEZİLERİ BAŞVURU FORMU" | alınmaz |
+   | Kesme işaretli özel ad eki (haber başlığı izi) | "…FATSA'DA YAPILDI" | alınmaz |
+   | İkon yazı tipi adları ve "Hizmete Git" gibi ekler | "credit_card Hızlı Ödeme chevron_right" | "Hızlı Ödeme" olarak okunur |
+
+   Tek başına "Başvurular" üst menüdür, altında kalıcı hizmetler olabilir ("Bilgi Edinme Başvurusu"); katalog
+   sayılmaz. "Kurs Başvurusu", "Kreş Başvurusu" gibi genel adlar elenmez. Menü okuyucularında (OLGU, Kent, Sampaş,
+   Belsoft) aynı kurallar üst menünün adına göre uygulanır. Kurallar `tarayici/ebelediye_ayristir.py`'dedir
+   (`grup_turu`, `tek_seferlik_mi`).
+
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
 

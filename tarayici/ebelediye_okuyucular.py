@@ -31,7 +31,7 @@ from datetime import datetime
 from urllib.parse import urljoin, urlsplit
 
 from .ayristir import Hizmet, hizmet_anahtari
-from .ebelediye_ayristir import basvuru_grubu_mu, js_ile_mi
+from .ebelediye_ayristir import grup_turu, js_ile_mi, tek_seferlik_mi
 from .metin import bosluk_temizle, kucult, sadelestir
 
 
@@ -66,12 +66,16 @@ def _hizmet_mi(baslik: str) -> bool:
 
 def _liste(yapraklar: list[tuple[str | None, str, str]]) -> list[Hizmet]:
     """yapraklar: (üst menü adı, ad, adres). Aynı ad iki menüde geçiyorsa ('Bildirimlerim' hem Emlak hem ÇTV
-    altında) ya da ad tek kelimeyse ('Tarife', 'Beyanlarım') üst menünün adı eklenir. Üst menü bir başvuru grubuysa
-    ('Kreş Başvuruları') yaprakların yerine yalnız grubun adı alınır. Aynı adrese giden
+    altında) ya da ad tek kelimeyse ('Tarife', 'Beyanlarım') üst menünün adı eklenir. Üst menü bir katalog grubuysa
+    ('Kreş Başvuruları') yaprakların yerine yalnız grubun adı alınır; haber/ilan grubundakiler ve dönemlik
+    etkinlik/kurs öğeleri alınmaz. Aynı adrese giden
     hizmetlerin adresine '#anahtar' eklenir."""
-    yapraklar = [(u, bosluk_temizle(a), adres) for u, a, adres in yapraklar if _hizmet_mi(a)]
-    # Başvuru grubundaki tek tek formlar yerine grubun adı alınır ('Kreş Başvuruları' altındaki 'Kreş Ön Kayıt Formu').
-    yapraklar = [(None, bosluk_temizle(u), adres) if basvuru_grubu_mu(u) else (u, a, adres) for u, a, adres in yapraklar]
+    # Katalog grubundaki tek tek öğeler yerine grubun adı alınır ('Kreş Başvuruları' altındaki 'Kreş Ön Kayıt Formu');
+    # haber/ilan grubundakiler hiç alınmaz (ebelediye_ayristir.grup_turu).
+    yapraklar = [(None, bosluk_temizle(u), adres) if grup_turu(u) == "katalog" else (u, a, adres)
+                 for u, a, adres in yapraklar if grup_turu(u) != "haber"]
+    yapraklar = [(u, bosluk_temizle(a), adres) for u, a, adres in yapraklar
+                 if _hizmet_mi(a) and (u is None and grup_turu(a) or not tek_seferlik_mi(a))]
     sayi = Counter(sadelestir(a) for _, a, _ in yapraklar)
     bulunan: dict[str, Hizmet] = {}
     for ust, ad, adres in yapraklar:

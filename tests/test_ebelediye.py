@@ -770,7 +770,48 @@ def test_basvuru_grubunda_yalniz_grup_basligi_alinir():
     assert adres["Kreş Başvuruları"] == "https://e-belediye.kartal.bel.tr/#kres-basvurulari"
 
 
-def test_basvuru_grubu_basligi():
-    assert ea.basvuru_grubu_mu("Kadın ve Aile Hizmetleri Başvuruları")
-    assert not ea.basvuru_grubu_mu("Başvurular")   # üst menü; altında kalıcı hizmetler olabilir
-    assert not ea.basvuru_grubu_mu("Başvuru Sorgulama") and not ea.basvuru_grubu_mu(None)
+def test_grup_turu():
+    assert ea.grup_turu("Kadın ve Aile Hizmetleri Başvuruları") == "katalog"
+    assert ea.grup_turu("Meslek Kursları") == "katalog"
+    assert ea.grup_turu("Güncel İlanlar") == ea.grup_turu("İhale İlanları") == ea.grup_turu("Duyurular") == "haber"
+    assert ea.grup_turu("Başvurular") is None   # üst menü; altında kalıcı hizmetler olabilir
+    assert ea.grup_turu("Başvuru Sorgulama") is None and ea.grup_turu(None) is None
+
+
+@pytest.mark.parametrize("metin", [
+    "HALK OYUNLARI BÖLGE BİRİNCİLİĞİ YARIŞMALARI FATSA’DA YAPILDI",
+    "KURTULUŞ MAHALLESİ HAL BÖLGESİNDE YOLLAR KONFORA KAVUŞUYOR",
+    "Sulama göletimiz su toplamaya başladı",
+    "Araç Kiralama Hizmeti Alınacaktır",
+    "VEFAT EDENLER Güncel vefat ilanları için tıklayın",
+    "KONYA MEVLANA KÜLTÜR GEZİLERİ BAŞVURU FORMU",
+    "Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu",
+    "Nakış Kursu Başvurusu",
+    "Harcıraha Esas Tekirdağ'dan Diğer İllere Ücret Tarifesi",
+])
+def test_haber_ve_donemlik_basliklar_hizmet_sayilmaz(metin):
+    assert not ea.hizmet_metni_mi(metin)
+
+
+@pytest.mark.parametrize("metin", [
+    "Kurs Başvurusu", "Adres Bilgileriniz", "Kredi Kartı ile Borç Ödeme", "e-İmar Sorgulama — Merkezefendi",
+    "Su Kredisi Yükleme", "Vergi Affı", "Kreş Başvurusu", "Evde Temizlik Hizmeti",
+])
+def test_kalici_hizmetler_elenmez(metin):
+    assert ea.hizmet_metni_mi(metin)
+
+
+def test_haber_grubu_ve_ikon_adlari():
+    html = """<html><body>
+      <h4>Güncel İlanlar</h4><ul><li><a href="/ilan/1">İmar Planı Değişikliği İlanı</a></li>
+        <li><a href="/ilan/2">Taşınmaz Kiralama İhalesi</a></li></ul>
+      <h4>Online İşlemler</h4><ul>
+        <li><a href="/odeme"><span class="material-icons">credit_card</span> Hızlı Ödeme
+          <span class="material-icons">chevron_right</span></a></li>
+        <li><a href="/imar">İmar Durumu Hizmete Git</a></li></ul></body></html>"""
+    assert sorted(x.baslik for x in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")) == ["Hızlı Ödeme", "İmar Durumu"]
+
+
+def test_kartta_aciklama_cumlesi_varsa_baslik_alinir():
+    html = '<a href="/talep"><h3>Talep ve Öneri</h3><p>Sizi Dinliyoruz</p></a>'
+    assert [x.baslik for x in ea.hizmetler(html, "https://ebelediye.x.bel.tr/")] == ["Talep ve Öneri"]
