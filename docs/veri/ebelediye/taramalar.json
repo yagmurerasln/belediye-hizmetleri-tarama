@@ -1,5 +1,79 @@
 [
  {
+  "baslangic": "2026-12-19T06:57:44+00:00",
+  "bitis": "2026-12-19T08:00:56+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 515,
+  "hizmet_sayisi": 5792,
+  "olay_sayisi": 15,
+  "hata_sayisi": 13,
+  "hatalar": [
+   {
+    "belediye": "akdeniz-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "ipsala-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "susurluk-belediyesi",
+    "hata": "https://e-hizmet.susurluk.bel.tr/#/home: ConnectTimeout: "
+   },
+   {
+    "belediye": "tavsanli-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "urgup-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "meric-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "persembe-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "iyidere-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kazanci-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "kavakli-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kavakli.bel.tr/turist-mahallesi-belediyemiz-konut-alaninin-belediye-hizmet-alani-bha-imar-plan-degisikligi/246/: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kutahya-yenikent-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 767,
+  "okunamayan_portal_sayisi": 139,
+  "bulunma_yollari": {
+   "onceki": 422,
+   "elle": 71,
+   "web-sitesi": 8,
+   "tahmin": 1
+  },
+  "js_ile_okunan": 5
+ },
+ {
   "baslangic": "2026-12-18T13:27:17+00:00",
   "bitis": "2026-12-18T14:43:21+00:00",
   "ilk_tarama": false,

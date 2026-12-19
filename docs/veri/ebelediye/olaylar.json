@@ -1,5 +1,162 @@
 [
  {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": null,
+  "belediye": "aydincik-belediyesi",
+  "belediye_adi": "Aydıncık Belediyesi",
+  "il": "Mersin",
+  "hizmet_sayisi": 15
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": null,
+  "belediye": "battalgazi-belediyesi",
+  "belediye_adi": "Battalgazi Belediyesi",
+  "il": "Malatya",
+  "hizmet_sayisi": 3
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": null,
+  "belediye": "eyyubiye-belediyesi",
+  "belediye_adi": "Eyyübiye Belediyesi",
+  "il": "Şanlıurfa",
+  "hizmet_sayisi": 13
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "kartal-belediyesi",
+  "belediye_adi": "Kartal Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "masal-muzesi-pazar-atolyeleri-on-kayit-formu",
+  "baslik": "Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu",
+  "url": "https://e-belediye.kartal.bel.tr/Basvuru/Index/Masal Müzesi Pazar Atölyeleri Ön Kayıt Formu",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": null,
+  "belediye": "ordu-buyuksehir-belediyesi",
+  "belediye_adi": "Ordu Büyükşehir Belediyesi",
+  "il": "Ordu",
+  "hizmet_sayisi": 4
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": null,
+  "belediye": "hanak-belediyesi",
+  "belediye_adi": "Hanak Belediyesi",
+  "il": "Ardahan",
+  "hizmet_sayisi": 4
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "pinarhisar-belediyesi",
+  "belediye_adi": "Pınarhisar Belediyesi",
+  "il": "Kırklareli",
+  "anahtar": "arsa-rayic",
+  "baslik": "Arsa Rayiç",
+  "url": "https://ebelediye.pinarhisar.bel.tr/ebelediye/sorgulama/borcSorgulama.xhtml;jsessionid=TQn0ikYAUHJ6Hrg4vE98DVqx.pinarhisar#arsa-rayic"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "pinarhisar-belediyesi",
+  "belediye_adi": "Pınarhisar Belediyesi",
+  "il": "Kırklareli",
+  "anahtar": "evrak-sorgula",
+  "baslik": "Evrak Sorgula",
+  "url": "https://ebelediye.pinarhisar.bel.tr/ebelediye/sorgulama/borcSorgulama.xhtml;jsessionid=TQn0ikYAUHJ6Hrg4vE98DVqx.pinarhisar#evrak-sorgula"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "pinarhisar-belediyesi",
+  "belediye_adi": "Pınarhisar Belediyesi",
+  "il": "Kırklareli",
+  "anahtar": "arsa-rayic-sorgulama",
+  "baslik": "Arsa Rayiç Sorgulama",
+  "url": "https://ebelediye.pinarhisar.bel.tr/ebelediye/bilgilendirme/arsaRayic.xhtml;jsessionid=peYMZZvLXSOKCuEf57H0vOD7yjOX5YogSDedyAvN.pinarhisarbwebsrvr760",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "pinarhisar-belediyesi",
+  "belediye_adi": "Pınarhisar Belediyesi",
+  "il": "Kırklareli",
+  "anahtar": "beyanlarim",
+  "baslik": "Beyanlarım",
+  "url": "https://ebelediye.pinarhisar.bel.tr/ebelediye/kullanici/emlakCevreBeyan.xhtml;jsessionid=peYMZZvLXSOKCuEf57H0vOD7yjOX5YogSDedyAvN.pinarhisarbwebsrvr760",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "pinarhisar-belediyesi",
+  "belediye_adi": "Pınarhisar Belediyesi",
+  "il": "Kırklareli",
+  "anahtar": "borc-bilgisi",
+  "baslik": "Borç Bilgisi",
+  "url": "https://ebelediye.pinarhisar.bel.tr/ebelediye/sorgulama/borcSorgulama.xhtml;jsessionid=peYMZZvLXSOKCuEf57H0vOD7yjOX5YogSDedyAvN.pinarhisarbwebsrvr760?pageType=logged",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "pinarhisar-belediyesi",
+  "belediye_adi": "Pınarhisar Belediyesi",
+  "il": "Kırklareli",
+  "anahtar": "ebys-evrak-sorgulama",
+  "baslik": "EBYS Evrak Sorgulama",
+  "url": "https://ebelediye.pinarhisar.bel.tr/ebelediye/genel/ebelediye.xhtml",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": "2026-12-18T13:27:17+00:00",
+  "belediye": "pinarhisar-belediyesi",
+  "belediye_adi": "Pınarhisar Belediyesi",
+  "il": "Kırklareli",
+  "anahtar": "meclis-encumen-kararlari",
+  "baslik": "Meclis/Encümen Kararları",
+  "url": "https://ebelediye.pinarhisar.bel.tr/ebelediye/bilgilendirme/meclisEncumen.xhtml;jsessionid=peYMZZvLXSOKCuEf57H0vOD7yjOX5YogSDedyAvN.pinarhisarbwebsrvr760",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": null,
+  "belediye": "adiyaman-pinarbasi-belediyesi",
+  "belediye_adi": "Pınarbaşı Belediyesi",
+  "il": "Adıyaman",
+  "hizmet_sayisi": 11
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-19T06:57:44+00:00",
+  "onceki": null,
+  "belediye": "bogazici-belediyesi",
+  "belediye_adi": "Boğaziçi Belediyesi",
+  "il": "Düzce",
+  "hizmet_sayisi": 10
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-18T13:27:17+00:00",
   "onceki": "2026-12-18T07:11:03+00:00",
