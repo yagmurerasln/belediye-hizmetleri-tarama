@@ -1,5 +1,114 @@
 [
  {
+  "baslangic": "2026-12-20T07:05:03+00:00",
+  "bitis": "2026-12-20T08:08:24+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 517,
+  "hizmet_sayisi": 5799,
+  "olay_sayisi": 15,
+  "hata_sayisi": 22,
+  "hatalar": [
+   {
+    "belediye": "bayramic-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bogazliyan-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://bogazliyan.bel.tr/haberler/online-odeme-ve-e-belediye-hizmetleri-hayirli-olsun: portal adresine benzemiyor; https://bogazliyan.bel.tr/proje/baskan-cosar-bogazliyan-icin-yeni-yatirim-ve-hizmet-mujdesi-verdi/8: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "boyabat-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "esenkoy-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "ipsala-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "karatas-belediyesi",
+    "hata": "https://e-hizmet.karatas.bel.tr/#/home: ConnectTimeout: "
+   },
+   {
+    "belediye": "silifke-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.silifke.bel.tr/haber/silifke-belediyesi-aralik-ayi-meclis-toplantisi-gerceklestirildi-2026-12-10-1: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "soke-belediyesi",
+    "hata": "https://ebelediye.soke.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "susurluk-belediyesi",
+    "hata": "https://e-hizmet.susurluk.bel.tr/#/home: ConnectTimeout: "
+   },
+   {
+    "belediye": "tavsanli-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "tunceli-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.tunceli.bel.tr/duyuru/tunceli-merkez-koylerine-hizmet-goturme-birligi-ihale-ilani: portal adresine benzemiyor; http://www.tunceli.bel.tr/duyuru/tunceli-il-ozel-idaresi-merkez-koylerine-hizmet-goturme-birligi-ihale-ilani-duzeltme: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "bigadic-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "burdur-kemer-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "meric-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mihaliccik-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "dargecit-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.dargecit.bel.tr/haber/cizre-belediyesi-toplantisi: portal adresine benzemiyor; https://www.dargecit.bel.tr/haber/haber/cizre-belediyesi-toplantisi: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "persembe-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "iyidere-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "yaygin-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "azatli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 777,
+  "okunamayan_portal_sayisi": 136,
+  "bulunma_yollari": {
+   "onceki": 422,
+   "elle": 69,
+   "web-sitesi": 4
+  },
+  "js_ile_okunan": 5
+ },
+ {
   "baslangic": "2026-12-19T06:57:44+00:00",
   "bitis": "2026-12-19T08:00:56+00:00",
   "ilk_tarama": false,

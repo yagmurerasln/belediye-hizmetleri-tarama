@@ -183,6 +183,13 @@
    "sub.cungus.bel.tr"
   ]
  },
+ "deliilyas.bel.tr": {
+  "tarih": "2026-12-20T07:05:03+00:00",
+  "alt_alanlar": [
+   "cpcalendars.deliilyas.bel.tr",
+   "cpcontacts.deliilyas.bel.tr"
+  ]
+ },
  "dicle.bel.tr": {
   "tarih": "2026-12-15T07:41:23+00:00",
   "alt_alanlar": [
@@ -257,6 +264,12 @@
  "gerger.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
+ },
+ "hakkari.bel.tr": {
+  "tarih": "2026-12-20T07:05:03+00:00",
+  "alt_alanlar": [
+   "e-odeme.hakkari.bel.tr"
+  ]
  },
  "hamur.bel.tr": {
   "tarih": "2026-12-16T08:35:29+00:00",
