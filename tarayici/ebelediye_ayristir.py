@@ -13,7 +13,7 @@ Ağ erişimi yoktur; yalnız HTML üzerinde çalışır, bu yüzden kolay test e
 """
 
 import re
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urljoin, urlsplit
 
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
@@ -27,15 +27,17 @@ AYRISTIRICI_SURUMU = 3
 # Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
-HIZMET_SURUMU = 2
+# 3: 'Nöbetçi Eczane' ve 'Tarifeler' hizmet sayılır; bitişik yazılan ('OdemeNoktalari') ve 'Ödeme Yöntemleri' bilgi
+#    sayfaları atılır; giriş sayfasından açılan ekranlar ('/Giris?returnURL=/Borc') ekranın kendisiyle eşlenir.
+HIZMET_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
     "abone", "arsa", "basvur", "belge", "beyan", "borc", "cenaze", "ceza", "cevre", "defin", "dilekce", "dogrula",
-    "ecrimisil", "emlak", "encumen", "evlen", "evrak", "fatura", "harc", "ihale", "ihbar", "ilan", "imar",
+    "eczane", "ecrimisil", "emlak", "encumen", "evlen", "evrak", "fatura", "harc", "ihale", "ihbar", "ilan", "imar",
     "insaat", "isyeri", "iskan", "kira", "makbuz", "mezar", "nikah", "numarataj", "odeme", "ode", "otopark",
     "parsel", "randevu", "rayic", "reklam", "rehber", "ruhsat", "sayac", "sikayet", "sorgu", "tahakkuk", "tahsilat",
-    "tahsis", "talep", "tebligat", "temizlik", "tapu", "vergi", "yapi", "zabita",
+    "tahsis", "talep", "tarife", "tebligat", "temizlik", "tapu", "vergi", "yapi", "zabita",
 )
 # Kısa olduğu için yalnız tam kelime olarak eşleşenler ('su' -> 'Su Faturası', ama 'sure' değil).
 HIZMET_KELIMELERI = {"su", "ada", "plan", "adres", "hal", "pazar", "harita"}
@@ -47,13 +49,14 @@ HIZMET_DEGIL = (
     "google play", "tumunu gor", "devamini oku", "detay",
     # Bilgi sayfaları: hizmet kelimesi içerir ama bir işlem değildir.
     "odeme noktalari", "odeme noktalarimiz", "hizmet noktalari", "hizmet noktalarimiz", "telefon rehberi",
-    "vergi takvimi", "dilekce ve formlar",
+    "vergi takvimi", "dilekce ve formlar", "odeme yontem",
 )
 # Portal belediye sitesinin bir sayfasındaysa sitenin haber, duyuru, meclis/ihale ilanı ve bilgi sayfaları da
 # sayfada olur; bunlar orada hizmet sayılmaz. Ayrı portallarda 'İhaleler', 'Encümen Kararları' gerçek hizmettir.
 SITE_ICI_DEGIL = (
     "meclis", "gundem", "festival", "baskan", "haber", "duyuru", "etkinlik", "toplanti", "kampanya", "ihale",
     "sonuc ilani", "gerekli belge", "nufus yapisi", "kurumsal", "idari yapi", "rehber", "encumen", "ilani",
+    "canli yayin",
 )
 # Tarih ya da yıl içeren, haber başlığına benzeyen metinler hizmet değildir ('01.06.2026 Tarihli ... İlanı').
 _HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\b(ocak|subat|mart|nisan|mayis|"
@@ -106,7 +109,10 @@ def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
         return False
     if _HABER_IZI.search(kucult(metin).translate(_ASCII_HARF)) or _HABER_IZI.search(s):
         return False
-    if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
+    # Bitişik yazılmış adlar da yakalanır ('OdemeNoktalari' -> 'odemenoktalari').
+    bitisik = s.replace(" ", "")
+    if any(d in s or d.replace(" ", "") in bitisik for d in HIZMET_DEGIL) or \
+            (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
         return False
     kelimeler = s.split()
     return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
@@ -120,7 +126,12 @@ _BASLIK_OGESI = "h1, h2, h3, h4, h5, h6, strong, b, [class*=title], [class*=basl
 _METIN_EKI = re.compile(r"\s*(\((yeni|ayrı) (sekme|pencere)[^)]*\)|[↗↘→›»]+|\s\d{1,3})\s*$", re.I)
 
 
+# Görünmeyen dolgu karakterleri ('Vergi Borcu Ödemeㅤㅤㅤ': Hangul dolgusu, Braille boşluğu, varyasyon seçicileri).
+_GORUNMEZ = re.compile("[\u3164\u2800\u115f\u1160\uffa0\u200b-\u200d\u2060\ufe00-\ufe0f]+")
+
+
 def _baslik_temizle(metin: str) -> str:
+    metin = _GORUNMEZ.sub("", metin).strip()
     onceki = None
     while metin and metin != onceki:
         onceki, metin = metin, _METIN_EKI.sub("", metin).strip()
@@ -161,13 +172,27 @@ def _menu_basligi_mi(dugum) -> bool:
     return False
 
 
+_DONUS_PARAMETRESI = ("returnurl", "return_url", "returnto", "redirect", "redirecturl", "next")
+
+
 def _adres_ozu(url: str) -> str:
     """Aynı ekranı gösteren adresleri eşlemek için: '/Borc/Index/' == '/Borc/Index'. '#/yol' gibi tek sayfa
-    uygulaması yolları ekranı belirlediği için korunur."""
+    uygulaması yolları ekranı belirlediği için korunur. Giriş sayfasından açılan ekran ('/Giris/Index/?returnURL=
+    /Borc/Index') ekranın kendisiyle aynı sayılır."""
     p = urlsplit(url)
-    yol = p.path.rstrip("/") or "/"
+    yol, sorgu = p.path, p.query
+    if _GIRIS_YOLU.match(p.path):
+        donus = next((d for a, d in parse_qsl(p.query) if a.lower() in _DONUS_PARAMETRESI and d.startswith("/")), None)
+        if donus:
+            yol, sorgu = urlsplit(donus).path, urlsplit(donus).query
+    yol = yol.rstrip("/") or "/"
     spa_yolu = p.fragment if p.fragment.startswith("/") and p.fragment.strip("/") else ""
-    return f"{p.scheme}://{p.netloc.lower()}{yol}?{p.query}#{spa_yolu}"
+    return f"{p.scheme}://{p.netloc.lower()}{yol}?{sorgu}#{spa_yolu}"
+
+
+def ayni_ekran_mi(a: str, b: str) -> bool:
+    """İki adres aynı ekranı mı gösteriyor ('#anahtar' ekleri ve giriş yönlendirmesi yok sayılır)."""
+    return _adres_ozu(a) == _adres_ozu(b)
 
 
 def tekrarlari_birlestir(liste: list[Hizmet]) -> list[Hizmet]:
@@ -259,7 +284,7 @@ def giris_sayfasi_koku(url: str) -> str | None:
     return f"{parca.scheme}://{parca.netloc}{m.group(1)}"
 
 
-def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
+def hizmetler(html: str, sayfa_url: str, secici: str | None = None) -> list[Hizmet]:
     """Portal sayfasındaki hizmetler. Linkler ve düğmeler okunur; metni hizmete benzemeyenler atılır.
 
     Başka kurumlara (e-Devlet, sosyal medya) giden linkler alınmaz. Adresi olmayan düğmelerin ve aynı adrese giden
@@ -267,21 +292,26 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
 
     Portal ayrı bir alan adında değil de belediye sitesinin bir sayfasındaysa ('www.x.bel.tr/e-belediye') sitenin
     üst menüsü, alt bilgisi ve yan sütunu (haberler, duyurular, tüm site menüsü) okunmaz; yalnız sayfa gövdesi okunur.
+
+    secici: belediye sitesindeki bir hizmet listesi sayfası (ek sayfa, bkz. ebelediye_adresleri.json 'ek_sayfalar')
+    okunurken yalnız bu CSS seçicisine uyan linkler okunur. Bu linklerden sitenin kendi sayfalarına gidenler
+    ('İhale İlanları', 'Nikah İşlemleri') bilgi sayfasıdır, alınmaz; yalnız başka bir sisteme (portal, başvuru
+    sitesi) gidenler hizmet sayılır.
     """
     alan = kayitli_alan(sunucu_adi(sayfa_url))
     agac = _temiz_agac(html)
-    site_ici = not ayri_portal_mi(sayfa_url)
-    if site_ici:
+    site_ici = secici is not None or not ayri_portal_mi(sayfa_url)
+    if site_ici and secici is None:
         for gereksiz in agac.css("header, footer, nav, aside, [role=navigation], [role=banner], [role=contentinfo]"):
             gereksiz.decompose()
     bulunan: dict[str, Hizmet] = {}
-    for dugum in agac.css("a, button, [role=menuitem]"):
+    for dugum in agac.css(secici or "a, button, [role=menuitem]"):
         metin = _metin(dugum)
         if not hizmet_metni_mi(metin, site_ici):
             continue
         href = (dugum.attributes.get("href") or "").strip()
         gercek_adres = href and not href.startswith(("#", "javascript:"))
-        if not gercek_adres and _menu_basligi_mi(dugum):
+        if not gercek_adres and (secici is not None or _menu_basligi_mi(dugum)):
             continue
         if gercek_adres:
             url = urljoin(sayfa_url, href)
@@ -290,6 +320,8 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
                 continue
             host = (parca.hostname or "").lower()
             if _dis_site_mi(host) or (kayitli_alan(host) != alan and not host.endswith(".bel.tr")):
+                continue
+            if secici is not None and host == sunucu_adi(sayfa_url):
                 continue
         else:
             url = sayfa_url.split("#")[0]

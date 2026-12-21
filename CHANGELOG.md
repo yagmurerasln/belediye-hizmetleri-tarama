@@ -6,6 +6,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- e-Belediye: `ebelediye_adresleri.json`'a `ek_sayfalar` alanı. Belediye sitesindeki "Online Hizmetler" gibi bir
+  sayfadan (yalnız verilen CSS seçicisine uyan linkler) portalda olmayan hizmetler de okunuyor; sitenin kendi bilgi
+  sayfaları, başka kurumlar ve portalda zaten olan ekranlar alınmıyor. Ek sayfa okunamazsa belediye okunamamış
+  sayılıyor, önceki listesi korunuyor. İlk kullanım Bahçelievler: Müteahhit Sorgulama, Online Başvuru, Dijital İmar
+  Başvuru, Kurs Başvurusu eklenecek. Ayrıntılar: `belgeler/ebelediye.md#ek-sayfalar`.
+- e-Belediye: "Nöbetçi Eczane" ve "Tarifeler" hizmet sayılıyor (önceden kelime listesinde olmadığı için atılıyordu).
 - e-Belediye: JavaScript ile çizilen ve yazılıma özel okuyucusu olmayan portallar için tarayıcı
   (`python -m tarayici.ebelediye --js`, `make ebelediye-js`). Sayfa başsız Chromium'da (Playwright) çizilip hizmetler
   çizilmiş HTML'den okunuyor. robots.txt kurallarına uyuluyor (`tarayici/robots.py`, RFC 9309): yasak sayfa açılmıyor,
@@ -50,6 +56,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: bitişik yazılan bilgi sayfaları (`OdemeNoktalari`, 13 belediyede) ve "Ödeme Yöntemleri" /
+  "Alternatif Ödeme Yöntemleri" (7 belediyede) artık hizmet sayılmıyor. Giriş sayfası üzerinden açılan ekran
+  (`/Giris/Index/?returnURL=/Borc/Index`) ekranın kendisiyle aynı sayılıyor; görünmez dolgu karakterleri
+  (`Vergi Borcu Ödemeㅤㅤ`) hizmet adından siliniyor. Hizmet okuma sürümü 3: her belediyenin yeni kurallarla ilk
+  okunduğu taramadaki farklar olay sayılmıyor.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
   iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri

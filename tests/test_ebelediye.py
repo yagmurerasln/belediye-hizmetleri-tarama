@@ -733,3 +733,112 @@ def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
     # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
     p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
     assert not p.hizmetler and not p.kaldir
+
+
+# --- Hizmet sürümü 3: eczane/tarife, bitişik bilgi sayfaları, giriş yönlendirmesi, ek sayfalar ----------------
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Nöbetçi Eczane", True), ("Tarifeler", True),
+    ("OdemeNoktalari", False), ("Ödeme Noktaları", False), ("Alternatif Ödeme Yöntemleri", False),
+    ("Ödeme Yöntemlerimiz", False),
+])
+def test_hizmet_surumu_3_kurallari(metin, beklenen):
+    assert ea.hizmet_metni_mi(metin) is beklenen
+
+
+def test_gorunmez_dolgu_karakterleri_temizlenir():
+    assert ea._baslik_temizle("Vergi Borcu Ödeme\u3164\u3164\u3164") == "Vergi Borcu Ödeme"
+    assert ea._baslik_temizle("Online Başvuru\ufe0e\ufe0e\u2800") == "Online Başvuru"
+
+
+@pytest.mark.parametrize("a, b, beklenen", [
+    ("https://e.x.bel.tr/Giris/Index/?returnURL=/Borc/Index", "https://e.x.bel.tr/Borc/Index/#hizli-odeme", True),
+    ("https://e.x.bel.tr/Giris/Index/?returnURL=/Tarife/Listele/", "https://e.x.bel.tr/Borc/Index/", False),
+    ("https://e.x.bel.tr/Borc/Index", "https://e.y.bel.tr/Borc/Index", False),
+    ("https://e.x.bel.tr/App/#/borc", "https://e.x.bel.tr/App/#/beyan", False),
+])
+def test_ayni_ekran_mi(a, b, beklenen):
+    assert ea.ayni_ekran_mi(a, b) is beklenen
+
+
+# Belediye sitesindeki 'Online Hizmetler' sayfası (Bahçelievler'in yapısına benzer, sadeleştirilmiş).
+ONLINE_HIZMETLER = """<html><body>
+<header><a href="https://www.x.istanbul/haberler">Haberler</a>
+  <a href="https://kampanya.x.bel.tr/basvuru">Kampanya Başvurusu</a></header>
+<div class="nav-mobile__sticky-list"><ul>
+  <li><a href="https://dijital.x.bel.tr/login"><h3 class="title">Dijital İmar Başvuru</h3></a></li>
+  <li><a href="https://ebelediye.x.bel.tr/Giris/Index/?returnURL=/Tarife/Listele/"><h3>Tarifeler</h3></a></li>
+  <li><a href="https://odeme.x.bel.tr/"><h3>Ödeme Yöntemlerimiz</h3></a></li>
+</ul></div>
+<ul>
+ <li><div class="boxes-card"><a href="https://muteahhitsorgu.x.bel.tr"><h3 class="title">MÜTEAHHİT SORGULAMA</h3></a></div></li>
+ <li><div class="boxes-card"><a href="https://ebelediye.x.bel.tr/Giris/Index/?returnURL=/Borc/Index">
+   <h3 class="title">Vergi Borcu Ödeme\u3164\u3164</h3></a></div></li>
+ <li><div class="boxes-card"><a href="https://ebelediye.x.bel.tr/NobetciEczane/Index/"><h3>Nöbetçi Eczane</h3></a></div></li>
+ <li><div class="boxes-card"><a href="https://www.x.istanbul/ihaleler"><h3>İhale İlanları</h3></a></div></li>
+ <li><div class="boxes-card"><a href="https://www.x.istanbul/sayfa/nikah-islemleri"><h3>Nikah İşlemleri</h3></a></div></li>
+ <li><div class="boxes-card"><a href="https://video.x.bel.tr/#/Nikah-Kameralari"><h3>Nikah Canlı Yayını</h3></a></div></li>
+ <li><div class="boxes-card"><a href="https://www.cimer.gov.tr/"><h3>Bilgi Edinme</h3></a></div></li>
+</ul></body></html>"""
+EK_SAYFA = {"url": "https://www.x.istanbul/sayfalar/genel-islemler",
+            "secici": ".boxes-card a[href], .nav-mobile__sticky-list a[href]"}
+
+
+def test_ek_sayfada_yalniz_seciciye_uyan_ve_baska_sisteme_giden_linkler_okunur():
+    h = {x.baslik: x.url for x in ea.hizmetler(ONLINE_HIZMETLER, EK_SAYFA["url"], EK_SAYFA["secici"])}
+    # Seçici dışındaki üst menü okunmaz; sitenin kendi sayfaları (İhale, Nikah İşlemleri) bilgi sayfasıdır;
+    # canlı yayın ve ödeme yöntemleri hizmet değildir; e-Devlet/CİMER gibi başka kurumlar alınmaz.
+    assert set(h) == {"Dijital İmar Başvuru", "Tarifeler", "MÜTEAHHİT SORGULAMA", "Vergi Borcu Ödeme",
+                      "Nöbetçi Eczane"}
+
+
+def _ek_sayfa_oku(sayfalar: dict[str, str], portal_hizmetleri: list) -> ebelediye.PortalSonucu:
+    async def calis():
+        g = ebelediye.Getirici(4, _transport(sayfalar))
+        try:
+            s = ebelediye.PortalSonucu("https://ebelediye.x.bel.tr/", "onceki", list(portal_hizmetleri))
+            return await ebelediye.ek_sayfalari_oku(g, s, [EK_SAYFA])
+        finally:
+            await g.kapat()
+    return asyncio.run(calis())
+
+
+PORTAL_HIZMETLERI = [
+    ayristir.Hizmet("borc-bilgileri", "Borç Bilgileri", "https://ebelediye.x.bel.tr/Borc/Index/"),
+    ayristir.Hizmet("nobetci-eczane", "Nöbetçi Eczane", "https://ebelediye.x.bel.tr/NobetciEczane/Index/"),
+]
+
+
+def test_ek_sayfa_portalda_olmayan_ekranlari_ekler():
+    p = _ek_sayfa_oku({EK_SAYFA["url"]: ONLINE_HIZMETLER}, PORTAL_HIZMETLERI)
+    # 'Vergi Borcu Ödeme' portalın Borç ekranına gider (giriş yönlendirmesiyle): eklenmez. Nöbetçi Eczane
+    # portalda zaten var.
+    assert [h.baslik for h in p.hizmetler] == ["Borç Bilgileri", "Dijital İmar Başvuru", "MÜTEAHHİT SORGULAMA",
+                                               "Nöbetçi Eczane", "Tarifeler"]
+    assert p.portal == "https://ebelediye.x.bel.tr/" and p.neden is None
+
+
+@pytest.mark.parametrize("sayfalar", [{}, {EK_SAYFA["url"]: "<html><body>Bakımdayız</body></html>"}])
+def test_ek_sayfa_okunamazsa_belediye_okunamamis_sayilir(sayfalar):
+    # Ek sayfa açılmazsa ya da yapısı değişip seçici bir şey bulmazsa eksik liste yazılmaz (sahte 'kaldırıldı'
+    # olayı üretirdi); belediye okunamamış sayılır, önceki durumu korunur.
+    p = _ek_sayfa_oku(sayfalar, PORTAL_HIZMETLERI)
+    assert p.hizmetler == [] and "ek sayfa" in p.neden
+
+
+def test_portal_bul_elle_kayittaki_ek_sayfalari_okur():
+    portal = """<html><body><a href="/Borc/Index/">Borç Bilgileri</a>
+      <a href="/Beyan/Index/">Beyanlarım</a></body></html>"""
+    sayfalar = {"https://ebelediye.x.bel.tr/": portal, EK_SAYFA["url"]: ONLINE_HIZMETLER}
+    kayit = {"ad": "X Belediyesi", "il": "İstanbul", "tur": "ilce", "hizmetler": {}}
+    elle = {"x-belediyesi": {"ek_sayfalar": [EK_SAYFA]}}
+
+    async def bul():
+        g = ebelediye.Getirici(4, _transport(sayfalar))
+        try:
+            return await ebelediye.portal_bul(g, "x-belediyesi", kayit, elle, "https://ebelediye.x.bel.tr/")
+        finally:
+            await g.kapat()
+    p = asyncio.run(bul())
+    assert {h.baslik for h in p.hizmetler} == {"Borç Bilgileri", "Beyanlarım", "Dijital İmar Başvuru",
+                                               "MÜTEAHHİT SORGULAMA", "Nöbetçi Eczane", "Tarifeler"}

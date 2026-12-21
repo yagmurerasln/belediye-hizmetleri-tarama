@@ -1,5 +1,5 @@
 {
- "_aciklama": "e-Belediye portalı otomatik bulunamayan ya da yanlış bulunan belediyeler için elle adres. Anahtar: e-Devlet'teki kısa ad (örn. yildirim-belediyesi). Değer: portal adresi (metin); null verilirse belediye atlanır. Ayrıca {\"portal\": ..., \"site\": ..., \"ad\": ..., \"il\": ...} biçimi kullanılabilir: 'site' belediyenin resmi sitesidir (portal oradan aranır), 'ad' ve 'il' e-Devlet'te olmayan bir belde belediyesini listeye ekler. Elle girilen portal doğrulanmadan kullanılır. Ayrıntılar: belgeler/ebelediye.md",
+ "_aciklama": "e-Belediye portalı otomatik bulunamayan ya da yanlış bulunan belediyeler için elle adres. Anahtar: e-Devlet'teki kısa ad (örn. yildirim-belediyesi). Değer: portal adresi (metin); null verilirse belediye atlanır. Ayrıca {\"portal\": ..., \"site\": ..., \"ad\": ..., \"il\": ...} biçimi kullanılabilir: 'site' belediyenin resmi sitesidir (portal oradan aranır), 'ad' ve 'il' e-Devlet'te olmayan bir belde belediyesini listeye ekler. Elle girilen portal doğrulanmadan kullanılır. 'ek_sayfalar': [{\"url\": ..., \"secici\": ...}] belediye sitesindeki hizmet listesi sayfalarını ('Online Hizmetler') da okur; yalnız seçiciye uyan ve başka bir sisteme giden linkler, portalda olmayan ekranlar eklenir. Ayrıntılar: belgeler/ebelediye.md",
  "acipayam-belediyesi": "https://ebelediye.acipayam.bel.tr/#/home",
  "adiyaman-belediyesi": "https://ebelediye.adiyaman.bel.tr/anasayfa",
  "akhisar-belediyesi": "https://webportal.akhisar.bel.tr/web/guest/2",
@@ -20,6 +20,14 @@
  "aydin-yenipazar-belediyesi": "https://e-hizmet.yenipazar.bel.tr/#/home",
  "aziziye-belediyesi": "https://webportal.aziziye.bel.tr/web/guest/2",
  "bagcilar-belediyesi": "https://ebelediye.bagcilar.bel.tr/ebelediye",
+ "bahcelievler-belediyesi": {
+  "ek_sayfalar": [
+   {
+    "url": "https://www.bahcelievler.istanbul/sayfalar/genel-islemler",
+    "secici": ".boxes-card a[href], .nav-mobile__sticky-list a[href]"
+   }
+  ]
+ },
  "baglar-belediyesi": "https://ebelediye.baglar.bel.tr/anasayfa",
  "balcova-belediyesi": "https://e-belediye.balcova.bel.tr/ebelediye/",
  "balikesir-edremit-belediyesi": "https://e-belediye.edremit.bel.tr/",

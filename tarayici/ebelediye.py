@@ -252,6 +252,43 @@ def _elle_kayit(deger) -> dict:
 
 async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: str | None,
                      alt_alan_bul: AltAlanBulucu | None = None) -> PortalSonucu:
+    """Portalı bulup okur (_portal_bul_ve_oku); belediyenin elle girilen ek sayfaları varsa onlardaki hizmetleri ekler."""
+    s = await _portal_bul_ve_oku(g, slug, kayit, elle, onceki, alt_alan_bul)
+    ek_sayfalar = _elle_kayit(elle[slug]).get("ek_sayfalar") if slug in elle else None
+    if not ek_sayfalar or not s.hizmetler:
+        return s
+    return await ek_sayfalari_oku(g, s, ek_sayfalar)
+
+
+async def ek_sayfalari_oku(g: Getirici, s: PortalSonucu, ek_sayfalar: list[dict]) -> PortalSonucu:
+    """Belediye sitesindeki hizmet listesi sayfalarını ('Online Hizmetler') okuyup portalın hizmetlerine ekler.
+
+    Yalnız 'secici'ye uyan linkler okunur (ea.hizmetler). Portaldaki bir hizmetle aynı ekrana giden link eklenmez
+    ('Vergi Borcu Ödeme' -> portalın Borç ekranı); yalnız portalda olmayan ekranlar ('Müteahhit Sorgulama') eklenir.
+    Bir ek sayfa okunamazsa (açılmazsa ya da seçici hiçbir hizmet bulmazsa) belediye bu taramada okunamamış sayılır:
+    önceki durumu korunur. Yoksa o sayfadan gelen hizmetler sahte 'kaldırıldı' olayı üretirdi."""
+    eklenen = list(s.hizmetler)
+    for sayfa in ek_sayfalar:
+        url, secici = sayfa["url"], sayfa["secici"]
+        try:
+            son, html = await g.getir(url)
+        except Exception as e:  # noqa: BLE001
+            return PortalSonucu(s.portal, s.kaynak, [], s.saglayici, f"ek sayfa okunamadı ({url}): {e}")
+        bulunan = ea.hizmetler(html, son, secici)
+        if not bulunan:
+            return PortalSonucu(s.portal, s.kaynak, [], s.saglayici,
+                                f"ek sayfada hizmet bulunamadı ({url}); sayfanın yapısı değişmiş olabilir: {secici}")
+        anahtarlar = {h.anahtar for h in eklenen}
+        for h in bulunan:
+            if h.anahtar not in anahtarlar and not any(ea.ayni_ekran_mi(h.url, m.url) for m in eklenen):
+                eklenen.append(h)
+                anahtarlar.add(h.anahtar)
+    s.hizmetler = sorted(eklenen, key=lambda h: h.anahtar)
+    return s
+
+
+async def _portal_bul_ve_oku(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: str | None,
+                             alt_alan_bul: AltAlanBulucu | None = None) -> PortalSonucu:
     """Belediyenin portalını bulur, gerçekten bu belediyeye ait olduğunu doğrular ve hizmetlerini okur.
 
     Elle girilmeyen her aday adres için:

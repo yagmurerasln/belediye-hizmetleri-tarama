@@ -96,7 +96,11 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
    alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
-   Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
+   "Ödeme Noktaları", "Ödeme Yöntemleri" gibi bilgi sayfaları bitişik yazılsa da (`OdemeNoktalari`) alınmaz.
+   Giriş sayfasından açılan ekran (`/Giris/Index/?returnURL=/Borc/Index`) ekranın kendisiyle (`/Borc/Index`) aynı
+   sayılır. Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
+   Belediye sitesinde ayrıca bir hizmet listesi sayfası varsa ([ek sayfalar](#ek-sayfalar)) oradaki hizmetler de
+   eklenir.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
 
@@ -219,8 +223,32 @@ Otomatik bulunamayan ya da yanlış bulunan portal için `tarayici/ebelediye_adr
 - `ad` + `il`: e-Devlet'te ve `ilceler.json`'da olmayan (belde) belediyeyi listeye ekler.
 - `null`: belediye taranmaz. Daha önce otomatik bulunmuş (yanlış) bir portal varsa bir sonraki taramada verisi de
   silinir; bunun için "Belediye çıkarıldı" bildirimi gönderilmez.
+- `ek_sayfalar`: aşağıya bakın.
 
 Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde görünür).
+
+### Ek sayfalar
+
+Bazı belediyeler hizmetlerin bir kısmını portalda değil, sitelerindeki bir "Online Hizmetler" sayfasında ayrı
+sistemlere linkle verir (Bahçelievler: Müteahhit Sorgulama, Online Başvuru, Dijital İmar). Böyle bir sayfa
+`ek_sayfalar` ile eklenir; portal yine her zamanki gibi bulunup okunur:
+
+```json
+"bahcelievler-belediyesi": {"ek_sayfalar": [{
+  "url": "https://www.bahcelievler.istanbul/sayfalar/genel-islemler",
+  "secici": ".boxes-card a[href], .nav-mobile__sticky-list a[href]"
+}]}
+```
+
+- Yalnız `secici`ye (CSS seçicisi) uyan linkler okunur; sitenin haberleri, menüsü ve alt bilgisi okunmaz. Seçiciyi
+  bulmak için sayfayı tarayıcıda açıp hizmet kartına sağ tıklayın → *İncele*.
+- Hizmet kelimesi geçmeyen linkler, başka kurumlar (CİMER, e-Devlet), **sitenin kendi sayfaları** ("İhale İlanları",
+  "Nikah İşlemleri" gibi bilgi sayfaları) ve canlı yayınlar alınmaz; yalnız başka bir sisteme giden linkler hizmettir.
+- Portaldaki bir hizmetle aynı ekrana giden link eklenmez ("Vergi Borcu Ödeme" → portalın Borç ekranı); yalnız
+  portalda olmayan ekranlar eklenir.
+- Ek sayfa açılmazsa ya da seçici hiçbir hizmet bulmazsa (sayfanın yapısı değiştiyse) belediye o taramada
+  **okunamamış** sayılır ve önceki listesi korunur; neden `okunamayanlar.json`'a yazılır. Böylece sayfa geçici olarak
+  açılmadığında sahte "hizmet kaldırıldı" olayları oluşmaz. Seçici bozulduysa güncellenmelidir.
 
 ## Sınırlar
 
