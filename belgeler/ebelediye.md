@@ -57,7 +57,7 @@ Her belediyenin portal adresi farklı olabildiği için 5. ve 6. adımlarda adre
 En az **4** puan gerekir (`PORTAL_ESIGI`). Belediyenin genel sitesinde de "Online Ödeme" linki olduğu için birkaç
 hizmet linki tek başına yetmez. Sitenin alan adı dışındaki adaylarda ayrıca sayfada belediyenin adı geçmelidir.
 
-crt.sh yanıtları `docs/veri/ebelediye/alt_alanlar.json` dosyasında 30 gün saklanır; bir taramada en fazla
+crt.sh yanıtları `onbellek/ebelediye/alt_alanlar.json` dosyasında 30 gün saklanır (sitede yayınlanmaz: belediyelerin yönetim adreslerini de içerir); bir taramada en fazla
 `--sertifika-sinir` (varsayılan 40) yeni alan adı sorgulanır, kalanlar sonraki günlere kalır. crt.sh askıda
 kalırsa günlük iş süre sınırını aşmasın diye sorgular toplam `--sertifika-sure` dakikayla (varsayılan 15) sınırlıdır.
 Her taramanın özetinde (`taramalar.json` → `bulunma_yollari`) portalların hangi yoldan bulunduğu yazılır; sertifika
@@ -198,8 +198,10 @@ ile yazılır (açılmazsa tarayıcı `http`'yi dener); `www@mut.bel.tr` gibi ya
 | `durum.json` | Portalı okunan belediyeler: portal adresi (`url`), bulunma yolu (`kaynak`), yazılım (`saglayici`), e-Devlet sayfası (`edevlet`), hizmetler |
 | `olaylar.json` | Değişiklikler (e-Devlet'tekiyle aynı biçim) |
 | `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi` |
-| `alt_alanlar.json` | crt.sh'ten öğrenilen alt alan adları (30 gün önbellek) |
 | `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
+
+crt.sh önbelleği (`alt_alanlar.json`) bu klasörde değil, sitede yayınlanmayan `onbellek/ebelediye/` altındadır
+(`--onbellek-dizini`). Eski yerde dosya kalmışsa ilk taramada oraya taşınır.
 
 Okuma hataları, hatanın nedeni, portalın bulunma yolu ve tarama hata sayıları sitede gösterilmez (son kullanıcıya
 yönelik değildir); bunlar için yukarıdaki dosyalara ve GitHub Actions kayıtlarına bakılır. Sitede yalnız portalın

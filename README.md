@@ -106,6 +106,7 @@ make site                # http://localhost:8000
 │   └── ilceler.json          # belde ayıklama için il/ilçe listesi
 ├── docs/                     # GitHub Pages sitesi (derleme adımı yok)
 │   └── veri/                 # tarama sonuçları (iş akışı yazar; elle düzenlemeyin)
+├── onbellek/                 # tarayıcının iç önbelleği, ör. crt.sh alt alan adları (sitede yayınlanmaz)
 ├── excel/                    # Excel çalışma dosyası ve ad eşleştirme tablosu (sitede yayınlanmaz)
 ├── n8n/                      # n8n iş akışı: e-posta ve "Şimdi tara"
 ├── sunucu/                   # Docker ile kendi sunucunuzda çalıştırma

@@ -144,6 +144,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   (ham hata metinleriyle), taramalardaki "okunamadı" sayıları/listeleri ve süzgeci, portal "Bulunma yolu",
   okunamayan belediye sayfasındaki geliştirici notu, GitHub Actions talimatları. Ayrıntılar veri dosyalarında ve
   Actions kayıtlarında duruyor. İnceleme: `site-inceleme-raporu-2026-12-21.md`.
+- Site: crt.sh alt alan adı önbelleği (`alt_alanlar.json`) artık sitede yayınlanmıyor; `docs/veri/ebelediye/`
+  yerine `onbellek/ebelediye/` altında (`--onbellek-dizini`). Dosyada belediyelerin `admin`, `panel`, `webmail` gibi
+  yönetim adresleri de vardı. Eski yerdeki dosya ilk taramada taşınır. Not: dosya git geçmişinde durmaya devam eder.
 
 ## [1.0.0] - 2026-11-20
 

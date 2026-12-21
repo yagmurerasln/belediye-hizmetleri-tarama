@@ -13,10 +13,11 @@ hataları, geliştirici talimatları, iç yöntem bilgisi ve sunucu ayrıntılar
   `excel/` klasörü sitede yayınlanmıyor.
 - Dış kaynaktan gelen metinler `kacis()` ile kaçışlanıyor. Yeni bir XSS riski görülmedi.
 - Bulgu 1–6 bu dalda düzeltildi (`claude/focused-galileo-47qjcv`). Bulgu 7–11 için karar gerekiyor; kod değiştirilmedi.
+  Bulgu 1 kullanıcı onayıyla düzeltildi (21.12.2026).
 
 | # | Bulgu | Önem | Durum |
 |---|-------|------|-------|
-| 1 | `docs/veri/ebelediye/alt_alanlar.json` belediyelerin iç alt alan adlarını herkese açık yayınlıyor | 7/10 | **Karar bekliyor** |
+| 1 | `docs/veri/ebelediye/alt_alanlar.json` belediyelerin iç alt alan adlarını herkese açık yayınlıyor | 7/10 | Düzeltildi (onayla) |
 | 2 | e-Belediye Belediyeler sayfasında ham hata metinleriyle "okunamayan 918 belediye" tablosu | 5/10 | Düzeltildi |
 | 3 | Taramalar sayfası, tarama şeridi ve tarama ayrıntısında "okunamayan sayfa" sayıları ve listeleri | 4/10 | Düzeltildi |
 | 4 | Okunamayan belediye sayfasında geliştirici notu (`tarayici/ebelediye_adresleri.json`) ve ham hata metni | 4/10 | Düzeltildi |
@@ -33,7 +34,7 @@ Ayrıca istenen değişiklik de yapıldı: hizmet türü süzgeci (Normal / Kiml
 
 ---
 
-## 1. `alt_alanlar.json` belediyelerin iç alt alan adlarını yayınlıyor (7/10, karar bekliyor)
+## 1. `alt_alanlar.json` belediyelerin iç alt alan adlarını yayınlıyor (7/10, düzeltildi)
 
 **Tespit:** e-Belediye tarayıcısı, crt.sh sertifika kayıtlarından öğrendiği alt alan adlarını önbellek olarak
 `docs/veri/ebelediye/alt_alanlar.json` dosyasına yazıyor (`tarayici/ebelediye.py:702`). `docs/` klasörünün tamamı
@@ -58,7 +59,15 @@ kurumu zor durumda bırakır.
 **Yapılırsa ne kazanç olacak:** Önbellek yayınlanmayan bir klasöre (örneğin depo kökünde `onbellek/`) taşınırsa
 dosya siteden kalkar. Tarayıcı bu önbelleği okumaya ve yazmaya devam eder; yalnız `tarayici/ebelediye.py:702`'deki
 yol ve `.github/workflows/ebelediye.yml`'deki `git add` satırı değişir. Site, toplanmış hedef listesi yayınlayan bir
-kaynak olmaktan çıkar. Değişiklik tarama akışına dokunduğu için onayınız olmadan yapılmadı.
+kaynak olmaktan çıkar.
+
+**Yapılan:** Önbellek `onbellek/ebelediye/alt_alanlar.json`'a taşındı (`git mv`). Tarayıcıya `--onbellek-dizini`
+seçeneği eklendi (varsayılan `onbellek/ebelediye`). `.github/workflows/ebelediye.yml` artık `docs/veri/ebelediye` ile
+birlikte `onbellek` klasörünü de kaydediyor. Değişiklik ana dala alınmadan önce çalışan bir tarama dosyayı eski yere
+yeniden yazarsa, sonraki tarama onu yeni yere taşıyıp eski yerdekini siler. Bu durum `test_alt_alan_onbellegi_sitede_yayinlanmaz`
+testiyle doğrulandı. `make ebelediye` yerel denemesi önbelleği `.yerel-veri/ebelediye-onbellek/` altına yazıyor.
+**Kalan:** Dosyanın eski sürümleri git geçmişinde duruyor. Depo gizli olduğu için bunlar siteden erişilemez; geçmişi
+temizlemek (geçmişi yeniden yazmak) gerekmiyor.
 
 ## 2. e-Belediye Belediyeler sayfasında okunamayanlar tablosu (5/10, düzeltildi)
 

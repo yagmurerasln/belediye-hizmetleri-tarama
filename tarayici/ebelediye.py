@@ -652,6 +652,9 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m tarayici.ebelediye",
                                 description="Belediyelerin e-Belediye portallarındaki hizmetleri tarar.")
     p.add_argument("--veri-dizini", type=Path, default=Path("docs/veri/ebelediye"))
+    # Önbellek sitede yayınlanmaz: crt.sh'ten öğrenilen alt alan adları belediyelerin yönetim adreslerini de içerir.
+    p.add_argument("--onbellek-dizini", type=Path, default=Path("onbellek/ebelediye"),
+                   help="Tarayıcının iç önbelleği (alt_alanlar.json); docs/ altında olmamalı, sitede yayınlanmaz")
     p.add_argument("--belediye-listesi", type=Path, default=Path("docs/veri/durum.json"),
                    help="Belediye listesinin alınacağı e-Devlet tarama durumu")
     p.add_argument("--elle-adresler", type=Path, default=ELLE_ADRESLER)
@@ -699,8 +702,11 @@ def main(argv: list[str] | None = None) -> int:
 
     baslangic = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     print(f"{len(liste)} belediyenin e-Belediye portalı taranıyor…", file=sys.stderr)
-    onbellek_yolu = a.veri_dizini / "alt_alanlar.json"
-    alt_alanlar = _oku(onbellek_yolu, {})
+    onbellek_yolu = a.onbellek_dizini / "alt_alanlar.json"
+    eski_yol = a.veri_dizini / "alt_alanlar.json"  # eski yer: sitede yayınlanıyordu; varsa bir kez taşınır
+    alt_alanlar = _oku(onbellek_yolu, None)
+    if alt_alanlar is None:
+        alt_alanlar = _oku(eski_yol, {})
     try:
         sonuc, okunamayanlar = asyncio.run(tara(liste, elle, durum, a.es_zamanli, baslangic,
                                                  il_tamami=not a.belediye, alt_alan_onbellegi=alt_alanlar,
@@ -711,7 +717,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"--js kullanılamıyor: {e}", file=sys.stderr)
         return 1
     a.veri_dizini.mkdir(parents=True, exist_ok=True)
+    a.onbellek_dizini.mkdir(parents=True, exist_ok=True)
     _yaz(onbellek_yolu, dict(sorted(alt_alanlar.items())))
+    eski_yol.unlink(missing_ok=True)
 
     # Toplu erişim sorununda (ör. yurt dışı IP engeli, ağ kesintisi) veri bozulmasın.
     okunan = sum(1 for b in sonuc.belediyeler if b.hizmetler)

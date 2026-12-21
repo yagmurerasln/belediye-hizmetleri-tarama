@@ -161,7 +161,8 @@ def _calistir(tmp_path, sayfalar, monkeypatch, *ek):
     monkeypatch.setattr(ebelediye, "belediye_listesi",
                         lambda e, el: {s: k for s, k in _GERCEK_LISTE(e, el).items() if k["il"] == "Bursa"})
     monkeypatch.setattr(asyncio, "sleep", _hemen)
-    return ebelediye.main(["--veri-dizini", str(tmp_path / "veri"), "--belediye-listesi", str(liste),
+    return ebelediye.main(["--veri-dizini", str(tmp_path / "veri"), "--onbellek-dizini", str(tmp_path / "onbellek"),
+                           "--belediye-listesi", str(liste),
                            "--elle-adresler", str(elle), *ek])
 
 
@@ -203,6 +204,18 @@ def test_uctan_uca(tmp_path, monkeypatch):
     assert "nilufer-belediyesi" in durum and durum["nilufer-belediyesi"]["son_hata"]
     tarama = json.loads((veri / "taramalar.json").read_text("utf-8"))[0]
     assert [h["belediye"] for h in tarama["hatalar"]] == ["nilufer-belediyesi"]
+
+
+def test_alt_alan_onbellegi_sitede_yayinlanmaz(tmp_path, monkeypatch):
+    """crt.sh önbelleği docs/ (veri dizini) altına değil önbellek dizinine yazılır; eski yerdeki dosya taşınır."""
+    veri = tmp_path / "veri"
+    veri.mkdir()
+    eski = {"ornek.bel.tr": {"tarih": "2026-12-20T00:00:00+00:00", "alt_alanlar": ["panel.ornek.bel.tr"]}}
+    (veri / "alt_alanlar.json").write_text(json.dumps(eski), "utf-8")
+    assert _calistir(tmp_path, _sayfalar(), monkeypatch, "--sertifika-sinir", "0") == 0
+    assert not (veri / "alt_alanlar.json").exists()
+    yeni = json.loads((tmp_path / "onbellek" / "alt_alanlar.json").read_text("utf-8"))
+    assert yeni["ornek.bel.tr"] == eski["ornek.bel.tr"]
 
 
 def test_elle_adres_ve_devre_disi(tmp_path, monkeypatch):
