@@ -56,6 +56,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   yönlendirmesini "sayfa bulunamadı" olarak tanıyor ve adın başına il eklenmiş adresi deniyor. Kayıt eski anahtarla
   sürüyor, bu yüzden belediye "kaldırıldı/eklendi" sayılmıyor ve Excel'de değişiklik olmuyor. İki adres de yoksa
   hata açıkça "sayfa bulunamadı" olarak yazılıyor.
+- Aynı hatanın ters hâli Çanakkale/Ayvacık'ı bozmuştu: 15 Aralık'ta il sayfası `/canakkale-ayvacik-belediyesi`
+  adresine bağlanmaya başladı (sayfa `/ayvacik-belediyesi`'nde). 404 sayfası hata sayılmadığı için Ayvacık
+  "çıkarıldı" (12 hizmet), "Çanakkale Ayvacık" 0 hizmetle "eklendi" sayıldı ve Excel'in "bölgeler" tablolarında
+  sayısı 12 → 0 yazıldı. Tarayıcı artık baştaki il atılmış adresi de deniyor; ilk taramada 12 hizmet yeniden
+  "eklendi" olarak bildirilecek ve Excel'deki sayı 0 → 12 düzelecek.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
   iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri

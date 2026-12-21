@@ -600,3 +600,31 @@ def test_yonlendirilen_404_sayfasi_hata_olarak_kaydedilir(sunucu, tmp_path):
     tarama = json.loads((veri / "taramalar.json").read_text("utf-8"))[0]
     hata = next(h["hata"] for h in tarama["hatalar"] if h["belediye"] == "yildirim-belediyesi")
     assert "sayfa bulunamadı" in hata and "bursa-yildirim-belediyesi" in hata
+
+
+def test_il_onekli_bozuk_baglantida_onek_atilmis_adres_denenir(sunucu, tmp_path):
+    """Çanakkale/Ayvacık olayı: il sayfası /canakkale-ayvacik-belediyesi adresine bağlanıyor, sayfa /ayvacik-belediyesi'nde."""
+    taban, kok = sunucu
+    s = (kok / "bursa-belediyeleri.html").read_text("utf-8")
+    assert 'href="/yildirim-belediyesi"' in s
+    (kok / "bursa-belediyeleri.html").write_text(s.replace('href="/yildirim-belediyesi"',
+                                                           'href="/bursa-yildirim-belediyesi"'), "utf-8")
+    (kok / "bursa-yildirim-belediyesi.tasindi").touch()
+    veri = tmp_path / "veri"
+    assert main(["--veri-dizini", str(veri), "--taban-url", taban, "--bekleme", "0", "--il", "bursa"]) == 0
+    tarama = json.loads((veri / "taramalar.json").read_text("utf-8"))[0]
+    assert not any("yildirim" in h["belediye"] for h in tarama["hatalar"])
+    b = json.loads((veri / "durum.json").read_text("utf-8"))["belediyeler"]["bursa-yildirim-belediyesi"]
+    assert len(b["hizmetler"]) == 7 and b["url"].endswith("/yildirim-belediyesi")
+
+
+@pytest.mark.parametrize(("slug", "il", "beklenen"), [
+    ("gonen-belediyesi", "balikesir", "balikesir-gonen-belediyesi"),
+    ("canakkale-ayvacik-belediyesi", "canakkale", "ayvacik-belediyesi"),
+    ("kirikkale-belediyesi", "kirikkale", None),
+    ("bursa-buyuksehir-belediyesi", "bursa", None),
+    ("gonen-belediyesi", None, None),
+])
+def test_alternatif_adres(slug, il, beklenen):
+    from tarayici.calistir import _alternatif_adres
+    assert _alternatif_adres(slug, il) == beklenen

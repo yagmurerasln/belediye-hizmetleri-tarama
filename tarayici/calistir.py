@@ -84,19 +84,29 @@ async def _il_tara(ist: Istemci, il_slug: str, il_adi: str):
     return il_adi, ayristir.belediye_linkleri(html)
 
 
-def _il_onekli_adres(slug: str, il_slug: str | None) -> str | None:
-    """'gonen-belediyesi' + 'balikesir' -> 'balikesir-gonen-belediyesi' (adın başında il yoksa)."""
-    if not il_slug or slug.startswith(f"{il_slug}-"):
+def _alternatif_adres(slug: str, il_slug: str | None) -> str | None:
+    """İl sayfasındaki adres bulunamazsa denenecek adres: adın başına il eklenir ya da baştaki il atılır.
+
+    'gonen-belediyesi' + 'balikesir' -> 'balikesir-gonen-belediyesi'
+    'canakkale-ayvacik-belediyesi' + 'canakkale' -> 'ayvacik-belediyesi'
+    """
+    if not il_slug:
         return None
-    return f"{il_slug}-{slug}"
+    onek = f"{il_slug}-"
+    if not slug.startswith(onek):
+        return onek + slug
+    kalan = slug.removeprefix(onek)
+    # 'bursa-buyuksehir-belediyesi', 'kirikkale-belediyesi' gibi adlarda il, adın kendisidir.
+    return kalan if kalan.endswith("-belediyesi") and kalan != "belediyesi" and not kalan.startswith("buyuksehir-") else None
 
 
 async def _belediye_tara(ist: Istemci, slug: str, ad: str, il: str, il_slug: str | None = None) -> fark.BelediyeSonucu:
     """Belediyenin 'Tüm Hizmetler' sayfasını okur.
 
-    İl sayfasındaki bağlantı bazen eski adrese gider ve bu adres e-Devlet'te 404 verir (örn. Balıkesir'deki
-    '/gonen-belediyesi' adresi; sayfa '/balikesir-gonen-belediyesi' adresine taşındı). Böyle bir durumda adın
-    başına il eklenmiş adres denenir. Kayıt eski anahtarla (slug) sürer, böylece belediye "kaldırıldı/eklendi"
+    İl sayfasındaki bağlantı bazen yanlış adrese gider ve bu adres e-Devlet'te 404 verir. Balıkesir'deki
+    '/gonen-belediyesi' bağlantısının sayfası '/balikesir-gonen-belediyesi' adresinde; Çanakkale'deki
+    '/canakkale-ayvacik-belediyesi' bağlantısının sayfası ise '/ayvacik-belediyesi' adresinde. Böyle bir durumda
+    adın başına il eklenmiş (ya da baştaki il atılmış) adres denenir. Kayıt eski anahtarla (slug) sürer, böylece belediye "kaldırıldı/eklendi"
     sayılmaz; yalnız 'url' alanı gerçek adresi gösterir.
     """
     sayfa = slug
@@ -104,7 +114,7 @@ async def _belediye_tara(ist: Istemci, slug: str, ad: str, il: str, il_slug: str
         try:
             html = await ist.getir(f"/{slug}?belediye=TumHizmetler")
         except SayfaYok:
-            sayfa = _il_onekli_adres(slug, il_slug)
+            sayfa = _alternatif_adres(slug, il_slug)
             if sayfa is None:
                 raise
             try:
