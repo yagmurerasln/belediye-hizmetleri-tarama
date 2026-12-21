@@ -6,6 +6,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- Site: hizmet listelerine hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
+  seçeneklerde adetleriyle. Belediye sayfası, Hizmetler, Karşılaştır ve "Tüm belediyelerle" görünümlerinde var; seçim
+  sayfalar arasında korunuyor, Excel'e aktarma süzülmüş listeyi alıyor. Ayrı başlıklı hizmet olmayan listelerde
+  (ör. e-Belediye) süzgeç gösterilmiyor.
 - e-Belediye: JavaScript ile çizilen ve yazılıma özel okuyucusu olmayan portallar için tarayıcı
   (`python -m tarayici.ebelediye --js`, `make ebelediye-js`). Sayfa başsız Chromium'da (Playwright) çizilip hizmetler
   çizilmiş HTML'den okunuyor. robots.txt kurallarına uyuluyor (`tarayici/robots.py`, RFC 9309): yasak sayfa açılmıyor,
