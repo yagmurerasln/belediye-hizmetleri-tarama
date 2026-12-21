@@ -147,6 +147,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 - Site: crt.sh alt alan adı önbelleği (`alt_alanlar.json`) artık sitede yayınlanmıyor; `docs/veri/ebelediye/`
   yerine `onbellek/ebelediye/` altında (`--onbellek-dizini`). Dosyada belediyelerin `admin`, `panel`, `webmail` gibi
   yönetim adresleri de vardı. Eski yerdeki dosya ilk taramada taşınır. Not: dosya git geçmişinde durmaya devam eder.
+- Site: gereksiz yazılar: "(e-Devlet'in hizmet sayısına girmez)" ve hizmet sayısındaki ipucu, "Aramak için / tuşuna
+  basın" (kısayol çalışmaya devam ediyor), e-Belediye'de portal adresinin nasıl bulunduğunu anlatan alt bilgi,
+  "sayfadaki firma adından tahmin edilir" ipuçları, "son taramada okunamadı" rozeti, "Tüm belediyelerle"
+  karşılaştırmasındaki iç çalışma notları ("Su ve kanalizasyon hizmet standardı", "Kaldırılıp Borç İşlemleri altında
+  birleştiriliyor") ve bunların renkleri.
 
 ## [1.0.0] - 2026-11-20
 

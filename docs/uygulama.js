@@ -28,7 +28,7 @@ const KAYNAKLAR = {
     aciklama: "Belediyelerin kendi e-Belediye portallarındaki hizmetler",
     acDugme: "e-Belediye portalını aç",
     not: "Veriler belediyelerin kendi e-Belediye portallarından okunur. Portal yazılımları farklı olduğundan hizmet adları belediyeden belediyeye değişebilir. Resmî site değildir.",
-    alt: "Belediyelerin e-Belediye portalları günde bir kez taranır. Portal adresi e-Devlet'teki yönlendirmeden, belediyenin sitesinden ya da alan adından bulunur.",
+    alt: "Belediyelerin e-Belediye portalları günde bir kez taranır.",
     tanitim: "Belediyelerin kendi e-Belediye portallarına eklediği, kaldırdığı ve adını değiştirdiği hizmetler, günde bir taramayla.",
     topluKim: "portal yazılımı", olayAdlari: { BELEDIYE_EKLENDI: "Portal eklendi" },
   },
@@ -110,7 +110,6 @@ function sonucSatiri(kap, adet, birim, filtreVar, temizle) {
   kap.innerHTML = `<span>${sayi(adet)} ${birim}</span>${filtreVar ? `<button type="button" class="bag-dugme">Filtreleri temizle</button>` : ""}`;
   kap.querySelector("button")?.addEventListener("click", temizle);
 }
-const KISAYOL = `<span class="kisayol-ipucu soluk kucuk-yazi">Aramak için <kbd class="kisayol">/</kbd> tuşuna basın</span>`;
 
 function secim() {
   try { return JSON.parse(localStorage.getItem(SECIM_ANAHTARI)) || []; } catch { return []; }
@@ -197,41 +196,13 @@ function secenekler(liste, secili, bos) {
     `<option value="${kacis(d)}"${d === secili ? " selected" : ""}>${kacis(e)}</option>`).join("");
 }
 
-/* Ayrı renkle gösterilen hizmet grupları. Anahtar: e-Devlet adından üretilen hizmet anahtarı.
-   veriden: grup, tarayıcının hizmete yazdığı "grup" alanından gelir (e-Devlet'teki ayrı başlıklar). Bu başlıkların
-   altındaki hizmetler e-Devlet'in "N e-hizmet" sayısına şöyle girer: Kimlik Doğrulama tek tek, Kuruma Ait hiç (hizmetSayisi). */
+/* Ayrı renkle gösterilen hizmet grupları: e-Devlet'teki ayrı başlıklar (tarayıcının hizmete yazdığı "grup" alanı).
+   Bu başlıkların altındaki hizmetler e-Devlet'in "N e-hizmet" sayısına şöyle girer: Kimlik Doğrulama tek tek,
+   Kuruma Ait hiç (hizmetSayisi). */
 const HIZMET_GRUPLARI = {
-  kimlik: {
-    ad: "Kimlik Doğrulama Hizmetleri",
-    excelRenk: "FFE4DFEC",
-    veriden: true,
-    anahtarlar: [],
-  },
-  kurum: {
-    ad: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler (e-Devlet'in hizmet sayısına girmez)",
-    excelRenk: "FFE2EFDA",
-    veriden: true,
-    anahtarlar: [],
-  },
-  su: {
-    ad: "Su ve kanalizasyon hizmet standardı",
-    excelRenk: "FFDDEBF7",
-    anahtarlar: ["abonelik-bilgileri-sorgulama", "borc-bilgileri-sorgulama-ve-odeme", "fatura-bilgileri-sorgulama",
-      "baraj-doluluk-oranlari", "su-analiz-raporu", "ariza-ve-bakim-bilgisi-sorgulama",
-      "yeni-abonelik-abonelik-devri-isim-degisikligi-basvurusu-ve-takibi", "abonelik-sozlesme-feshi-basvurusu",
-      "abonelige-bagli-ariza-basvurusu", "borc-yapilandirma-basvurusu", "fatura-itiraz-basvurusu",
-      "sayacin-tuketim-endeks-beyani", "su-aboneligi-sorgulama", "su-faturasi-sorgulama"],
-  },
-  tahsilat: {
-    ad: "Kaldırılıp Borç İşlemleri altında birleştiriliyor (Tahsilat / Tahakkuk)",
-    excelRenk: "FFFCE4D6",
-    anahtarlar: ["tahsilat-bilgileri-sorgulama", "tahakkuk-bilgileri-sorgulama"],
-  },
+  kimlik: { ad: "Kimlik Doğrulama Hizmetleri", excelRenk: "FFE4DFEC" },
+  kurum: { ad: "Kuruma Ait İnternet Sitesi Üzerinden Sunulan Hizmetler", excelRenk: "FFE2EFDA" },
 };
-const hizmetGrubu = (anahtar) => Object.keys(HIZMET_GRUPLARI).find((g) => HIZMET_GRUPLARI[g].anahtarlar.includes(anahtar))
-  ?? D.katalog?.get(anahtar)?.grup ?? "";
-/* Yalnız e-Devlet'teki ayrı başlıktan gelen grup (kimlik, kurum). Belediye, hizmet ve karşılaştırma listeleri bunu kullanır;
-   su/tahsilat gibi elle tanımlı gruplar yalnız "Tüm belediyelerle" karşılaştırmasında renklendirilir. */
 const baslikGrubu = (anahtar) => D.katalog?.get(anahtar)?.grup ?? "";
 /* gruplar: açıklamada gösterilecek gruplar (varsayılan: hepsi). */
 const grupAciklamasi = (gruplar = Object.keys(HIZMET_GRUPLARI)) => gruplar.length ? `<p class="grup-aciklama">${gruplar.map((g) =>
@@ -495,7 +466,7 @@ function sayfaAna() {
   const bulgu = ekl || kal
     ? `Son 30 günde ${sayi(ekl)} hizmet eklendi, ${kal ? `${sayi(kal)} hizmet kaldırıldı` : "hiçbiri kaldırılmadı"}.`
     : "Son 30 günde hizmet eklenmedi ya da kaldırılmadı.";
-  icerik.innerHTML = sayfaBaslik("Son değişiklikler", KISAYOL, bulgu) + tanitimKarti() + taramaSeridi() + `
+  icerik.innerHTML = sayfaBaslik("Son değişiklikler", "", bulgu) + tanitimKarti() + taramaSeridi() + `
     <div class="ozet" role="group" aria-label="Özet">
       <a class="ozet-hucre" href="#/belediyeler"><span class="etiket">${KAYNAK === "ebelediye" ? "Portalı okunan belediye" : "İzlenen belediye"}</span><span class="sayi">${sayi(D.belediyeSayisi)}</span></a>
       <a class="ozet-hucre" href="#/hizmetler"><span class="etiket">Hizmet kaydı</span><span class="sayi">${sayi(toplamHizmet)}</span></a>
@@ -593,13 +564,13 @@ function sayfaBelediyeler() {
   const yazilimlar = [...new Set(tum.map((b) => b.yazilim).filter(Boolean))].sort(trSirala.compare);
   if (!eb) belDurum.yazilim = "";
 
-  icerik.innerHTML = sayfaBaslik("Belediyeler", KISAYOL) + `
+  icerik.innerHTML = sayfaBaslik("Belediyeler") + `
     <div class="kart">
       <div class="suzgec">
         <input type="search" id="f-arama" placeholder="Belediye ara" value="${kacis(belDurum.arama)}" aria-label="Belediye ara">
         <select id="f-il" aria-label="İl">${secenekler(iller().map((i) => [i, i]), belDurum.il, "Tüm iller")}</select>
         <select id="f-tur" aria-label="Tür">${secenekler(Object.entries(TURLER), belDurum.tur, "Tüm türler")}</select>
-        ${eb && yazilimlar.length ? `<select id="f-yazilim" aria-label="Portal yazılımı" title="Portal yazılımı (sayfadaki firma adından tahmin edilir)">${
+        ${eb && yazilimlar.length ? `<select id="f-yazilim" aria-label="Portal yazılımı">${
           secenekler([...yazilimlar.map((y) => [y, y]), ["-", "Bilinmeyen"]], belDurum.yazilim, "Tüm yazılımlar")}</select>` : ""}
       </div>
       <div class="sonuc-satiri" id="bel-sonuc"></div>
@@ -637,8 +608,7 @@ function portalBilgisi(b) {
   if (KAYNAK !== "ebelediye") return "";
   const host = (() => { try { return new URL(b.url).host; } catch { return b.url; } })();
   return `<p class="portal-bilgi"><span>Portal: <b>${kacis(host)}</b></span>
-    ${b.saglayici ? `<span title="Sayfadaki firma adından tahmin edilir">Yazılım: <b>${kacis(b.saglayici)}</b></span>` : ""}
-    ${b.son_hata ? `<span class="rozet gri" title="Son başarısız deneme: ${tarih(b.son_hata, true)}">son taramada okunamadı; önceki liste gösteriliyor</span>` : ""}</p>`;
+    ${b.saglayici ? `<span>Yazılım: <b>${kacis(b.saglayici)}</b></span>` : ""}</p>`;
 }
 
 /* Seçili kaynakta olmayan belediye: e-Belediye'de portalı bulunamamış/okunamamış olabilir. */
@@ -663,8 +633,6 @@ function sayfaBelediye(slug) {
   }));
   const hSayi = hizmetSayisi(b);
   const varOlanGruplar = Object.keys(HIZMET_GRUPLARI).filter((g) => hizmetler.some((h) => h.grup === g));
-  const sayiAciklama = hSayi !== hizmetler.length
-    ? ` title="${hizmetler.length} kayıt; Kuruma Ait İnternet Sitesi hizmetleri e-Devlet'in hizmet sayısına girmez"` : "";
   const olaylar = D.olaylar.filter((o) => o.belediye === slug);
   const ayniTur = Object.values(D.durum.belediyeler).filter((x) => x.tur === b.tur);
   const eksik = [...D.katalog.values()].filter((k) => !(k.anahtar in b.hizmetler))
@@ -673,12 +641,12 @@ function sayfaBelediye(slug) {
 
   const diger = KAYNAK === "edevlet" ? "ebelediye" : "edevlet";
   icerik.innerHTML = `<div class="ekmek"><a href="#/belediyeler">Belediyeler</a> › ${kacis(b.il)}</div>` +
-    sayfaBaslik(`${kacis(b.ad)} <span class="soluk baslik-ek"${sayiAciklama}>${kacis(b.il)} · ${hSayi} hizmet</span>`,
+    sayfaBaslik(`${kacis(b.ad)} <span class="soluk baslik-ek">${kacis(b.il)} · ${hSayi} hizmet</span>`,
       `<div class="suzgec"><a class="dugme ikincil" href="${kacis(b.url)}" target="_blank" rel="noopener">${K().acDugme} ${ikon("dis")}<span class="gorunmez"> (yeni sekmede açılır)</span></a>
        <button type="button" class="dugme ikincil" data-kaynak-gec="${diger}">${KAYNAKLAR[diger].ad} hizmetleri</button>
        <a class="dugme kirmizi" href="#/karsilastir?ana=${encodeURIComponent(slug)}">Karşılaştır</a></div>`) + portalBilgisi(b) + `
     <div class="izgara">
-      <div class="kart"><h2>Hizmetler <span class="soluk baslik-ek"${sayiAciklama}>(${hSayi})</span></h2>
+      <div class="kart"><h2>Hizmetler <span class="soluk baslik-ek">(${hSayi})</span></h2>
         ${grupAciklamasi(varOlanGruplar)}
         ${hizmetler.length > 8 ? `<div class="suzgec"><input type="search" id="h-arama" placeholder="Bu belediyenin hizmetlerinde ara" aria-label="Hizmetlerde ara"></div>` : ""}
         <ul class="duz-liste" id="h-liste"></ul>
@@ -715,7 +683,7 @@ function sayfaHizmetler() {
   const turSecici = grupSecici("f-grup", tum.map((h) => h.grup), hizDurum.grup);
   if (!turSecici) hizDurum.grup = ""; // e-Belediye'de ayrı başlık yok
   const varOlanGruplar = Object.keys(HIZMET_GRUPLARI).filter((g) => tum.some((h) => h.grup === g));
-  icerik.innerHTML = sayfaBaslik("Hizmetler", `<div class="suzgec">${KISAYOL}<button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button></div>`) + `
+  icerik.innerHTML = sayfaBaslik("Hizmetler", `<div class="suzgec"><button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button></div>`) + `
     <div class="kart">
       <div class="suzgec">
         <input type="search" id="f-arama" placeholder="Hizmet ara" value="${kacis(hizDurum.arama)}" aria-label="Hizmet ara">
@@ -955,7 +923,7 @@ function tumBelediyelerleKarsilastir(ana) {
       if (!sahip.length) continue;
       const ilde = k.belediyeler.filter((s) => belediye(s).il === anaB.il).length;
       satirlar.push({ anahtar: k.anahtar, baslik: k.baslik, sayi: sahip.length, sahip,
-        oran: Math.round((sahip.length / kume.size) * 1000) / 10, ilde, turkiye: k.sayi, grup: hizmetGrubu(k.anahtar) });
+        oran: Math.round((sahip.length / kume.size) * 1000) / 10, ilde, turkiye: k.sayi, grup: baslikGrubu(k.anahtar) });
     }
     return { kumeBoyu: kume.size, satirlar };
   };
