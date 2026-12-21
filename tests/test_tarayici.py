@@ -205,6 +205,18 @@ def test_belediye_sadece_il_listesi_okunduysa_cikarilir():
 class _Sunucu(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         yol = self.path.split("?")[0].strip("/")
+        if (Path(self.directory) / f"{yol}.tasindi").exists():
+            # e-Devlet kaldırılan adresleri 200 kodlu /404.html sayfasına yönlendirir.
+            self.send_response(302)
+            self.send_header("Location", "/404.html")
+            self.end_headers()
+            return
+        if yol == "404.html":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write("<html><body>Sayfa bulunamadı</body></html>".encode())
+            return
         dosya = Path(self.directory) / f"{yol}.html"
         if not dosya.exists():
             self.send_error(404)
@@ -554,3 +566,37 @@ def test_belediye_web_sitesi_detsis_linkini_almaz():
     assert ayristir.belediye_web_sitesi('<a href="https://detsis.gov.tr">https://detsis.gov.tr</a>') is None
     html = '<a href="https://detsis.gov.tr/">DETSIS</a><a href="http://www.akyurt.bel.tr">http://www.akyurt.bel.tr</a>'
     assert ayristir.belediye_web_sitesi(html) == "http://www.akyurt.bel.tr"
+
+
+def test_tasinan_belediye_sayfasi_il_onekli_adresten_okunur(sunucu, tmp_path):
+    """Balıkesir/Gönen olayı: il sayfası eski adrese bağlanıyor, o adres /404.html'e yönleniyor."""
+    taban, kok = sunucu
+    veri = tmp_path / "veri"
+    arg = ["--veri-dizini", str(veri), "--taban-url", taban, "--bekleme", "0", "--il", "bursa"]
+    assert main(arg) == 0
+    once = json.loads((veri / "durum.json").read_text("utf-8"))["belediyeler"]["yildirim-belediyesi"]
+
+    # Sayfa /bursa-yildirim-belediyesi adresine taşınıyor; il sayfası hâlâ eski adrese bağlı.
+    (kok / "bursa-yildirim-belediyesi.html").write_bytes((kok / "yildirim-belediyesi.html").read_bytes())
+    (kok / "yildirim-belediyesi.html").unlink()
+    (kok / "yildirim-belediyesi.tasindi").touch()
+
+    assert main(arg + ["--olay-dosyasi", str(tmp_path / "yeni.json")]) == 0
+    tarama = json.loads((veri / "taramalar.json").read_text("utf-8"))[0]
+    assert not any(h["belediye"] == "yildirim-belediyesi" for h in tarama["hatalar"])
+    sonra = json.loads((veri / "durum.json").read_text("utf-8"))["belediyeler"]["yildirim-belediyesi"]
+    assert sonra["hizmetler"].keys() == once["hizmetler"].keys()
+    assert sonra["url"].endswith("/bursa-yildirim-belediyesi")
+    assert json.loads((tmp_path / "yeni.json").read_text("utf-8")) == []  # belediye kaldırıldı/eklendi sayılmaz
+
+
+def test_yonlendirilen_404_sayfasi_hata_olarak_kaydedilir(sunucu, tmp_path):
+    """Yeni adres de yoksa 404 sayfası 'hizmeti olmayan sayfa' gibi okunmaz; açık bir hata yazılır."""
+    taban, kok = sunucu
+    (kok / "yildirim-belediyesi.html").unlink()
+    (kok / "yildirim-belediyesi.tasindi").touch()
+    veri = tmp_path / "veri"
+    assert main(["--veri-dizini", str(veri), "--taban-url", taban, "--bekleme", "0", "--il", "bursa"]) == 0
+    tarama = json.loads((veri / "taramalar.json").read_text("utf-8"))[0]
+    hata = next(h["hata"] for h in tarama["hatalar"] if h["belediye"] == "yildirim-belediyesi")
+    assert "sayfa bulunamadı" in hata and "bursa-yildirim-belediyesi" in hata

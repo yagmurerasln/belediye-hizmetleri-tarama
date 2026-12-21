@@ -50,6 +50,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- Taşınan belediye sayfası "hiç hizmet bulunamadı" hatası veriyordu (Balıkesir/Gönen, 9 Aralık'tan beri her
+  taramada). e-Devlet'in il sayfası eski `/gonen-belediyesi` adresine bağlanıyor, bu adres 200 kodlu `/404.html`
+  sayfasına yönleniyor; sayfa `/balikesir-gonen-belediyesi` adresine taşınmış. Tarayıcı artık `/404.html`
+  yönlendirmesini "sayfa bulunamadı" olarak tanıyor ve adın başına il eklenmiş adresi deniyor. Kayıt eski anahtarla
+  sürüyor, bu yüzden belediye "kaldırıldı/eklendi" sayılmıyor ve Excel'de değişiklik olmuyor. İki adres de yoksa
+  hata açıkça "sayfa bulunamadı" olarak yazılıyor.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
   iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri
