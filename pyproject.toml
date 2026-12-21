@@ -11,8 +11,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0", "ruff==0.17.6"]
-js = ["playwright==1.66.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+js = ["playwright==1.66.1"]
 
 [tool.setuptools]
 packages = ["tarayici"]
