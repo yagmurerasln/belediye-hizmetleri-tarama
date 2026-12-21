@@ -149,6 +149,7 @@ main.kap { width: 100%; max-width: 1240px; padding: 32px 40px 48px; outline: non
 #tarama-durumu:empty { display: none; }
 .alt { max-width: 1240px; width: 100%; padding: 24px 40px 32px; color: var(--soluk); font-size: .8125rem; border-top: 1px solid var(--cizgi); }
 .alt b { color: var(--metin); font-weight: 600; font-size: .9375rem; display: block; margin-bottom: 2px; }
+.alt .hazirlayan { margin: 10px 0 0; font-size: .75rem; }
 
 /* ---------- Sayfa başlığı ---------- */
 .sayfa-baslik { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 20px; }

@@ -6,6 +6,7 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- Site: alt bilgiye hazırlayan bilgisi (ad, üniversite, bölüm).
 - Site: Hizmetler sayfasına hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
   seçeneklerde adetleriyle; Excel'e aktarma süzülmüş listeyi alıyor. e-Belediye'de (ayrı başlık yok) gösterilmiyor.
 - e-Belediye: JavaScript ile çizilen ve yazılıma özel okuyucusu olmayan portallar için tarayıcı
