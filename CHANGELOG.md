@@ -6,6 +6,8 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
+- Site: Hizmetler sayfasına hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
+  seçeneklerde adetleriyle; Excel'e aktarma süzülmüş listeyi alıyor. e-Belediye'de (ayrı başlık yok) gösterilmiyor.
 - e-Belediye: JavaScript ile çizilen ve yazılıma özel okuyucusu olmayan portallar için tarayıcı
   (`python -m tarayici.ebelediye --js`, `make ebelediye-js`). Sayfa başsız Chromium'da (Playwright) çizilip hizmetler
   çizilmiş HTML'den okunuyor. robots.txt kurallarına uyuluyor (`tarayici/robots.py`, RFC 9309): yasak sayfa açılmıyor,
@@ -136,6 +138,15 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ### Düzeltildi
 - Excel testleri canlı veriye bağımlıydı; gerçek taramada değişen hücreler testleri bozuyordu. Testler artık
   dosyanın kopyasını bilinen bir başlangıç durumuna getirerek çalışıyor.
+
+### Kaldırıldı
+- Site: son kullanıcıya yönelik olmayan teknik bilgiler: e-Belediye Belediyeler sayfasındaki okunamayanlar tablosu
+  (ham hata metinleriyle), taramalardaki "okunamadı" sayıları/listeleri ve süzgeci, portal "Bulunma yolu",
+  okunamayan belediye sayfasındaki geliştirici notu, GitHub Actions talimatları. Ayrıntılar veri dosyalarında ve
+  Actions kayıtlarında duruyor. İnceleme: `site-inceleme-raporu-2026-12-21.md`.
+- Site: crt.sh alt alan adı önbelleği (`alt_alanlar.json`) artık sitede yayınlanmıyor; `docs/veri/ebelediye/`
+  yerine `onbellek/ebelediye/` altında (`--onbellek-dizini`). Dosyada belediyelerin `admin`, `panel`, `webmail` gibi
+  yönetim adresleri de vardı. Eski yerdeki dosya ilk taramada taşınır. Not: dosya git geçmişinde durmaya devam eder.
 
 ## [1.0.0] - 2026-11-20
 

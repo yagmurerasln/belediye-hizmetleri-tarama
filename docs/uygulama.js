@@ -236,6 +236,17 @@ const baslikGrubu = (anahtar) => D.katalog?.get(anahtar)?.grup ?? "";
 /* gruplar: açıklamada gösterilecek gruplar (varsayılan: hepsi). */
 const grupAciklamasi = (gruplar = Object.keys(HIZMET_GRUPLARI)) => gruplar.length ? `<p class="grup-aciklama">${gruplar.map((g) =>
   `<span><span class="grup-isaret ${g}" aria-hidden="true"></span>${kacis(HIZMET_GRUPLARI[g].ad)}</span>`).join("")}</p>` : "";
+/* Hizmetler sayfasındaki hizmet türü süzgeci (e-Devlet başlığına göre): normal, Kimlik Doğrulama, Kuruma Ait.
+   g: baslikGrubu değeri ("", "kimlik", "kurum"). */
+const GRUP_SUZGECI = [["normal", "Normal hizmetler"], ["kimlik", "Kimlik Doğrulama"], ["kurum", "Kuruma Ait"]];
+const grupUyar = (g, secim) => !secim || (secim === "normal" ? !g : g === secim);
+/* gruplar: listedeki satırların baslikGrubu değerleri. Listede ayrı başlıklı hizmet yoksa (ör. e-Belediye) süzgeç gösterilmez. */
+function grupSecici(id, gruplar, secim) {
+  if (!gruplar.some((g) => g === "kimlik" || g === "kurum")) return "";
+  const say = (d) => gruplar.filter((g) => (d === "normal" ? !g : g === d)).length;
+  return `<select id="${id}" aria-label="Hizmet türü">${secenekler(GRUP_SUZGECI.map(([d, e]) => [d, `${e} (${say(d)})`]),
+    secim, `Tüm hizmetler (${gruplar.length})`)}</select>`;
+}
 const grupSinifi = (g) => (g ? ` grup-${g}" title="${kacis(HIZMET_GRUPLARI[g].ad)}` : "");
 /* Belediyenin e-Devlet'teki "N e-hizmet" sayısı: 'Kimlik Doğrulama' hizmetleri tek tek sayılır, 'Kuruma Ait İnternet
    Sitesi' hizmetleri sayılmaz (e-Devlet il sayfalarıyla doğrulandı). Grup bilgisi olmayan (e-Belediye) veride kayıt sayısıdır. */
@@ -543,7 +554,7 @@ function sayfaAna() {
 }
 
 /* Tarama şeridi: son taramaların her biri bir çubuk. Boy = o taramada bulunan değişiklik sayısı;
-   altındaki nokta = okunamayan sayfa. Çubuğa tıklayınca o tarama açılır. */
+   Çubuğa tıklayınca o tarama açılır. */
 const SERIT_ADET = 60;
 function taramaSeridi() {
   const son = D.taramalar.slice(0, SERIT_ADET).reverse();
@@ -556,8 +567,8 @@ function taramaSeridi() {
   const gunler = Math.max(1, Math.round((new Date(son.at(-1).baslangic) - new Date(son[0].baslangic)) / 864e5));
   const cubuk = son.map((t, i) => {
     const yuzde = n[i] ? Math.max(8, Math.round((Math.sqrt(n[i]) / Math.sqrt(enCok)) * 100)) : 2;
-    const metin = `${tarih(t.baslangic, true)} · ${n[i] ? `${n[i]} değişiklik` : "değişiklik yok"}${t.hata_sayisi ? ` · ${t.hata_sayisi} sayfa okunamadı` : ""}`;
-    return `<a href="${taramaLinki(t)}" class="${n[i] ? "var" : ""}${t.hata_sayisi ? " hata" : ""}" aria-label="${metin}">
+    const metin = `${tarih(t.baslangic, true)} · ${n[i] ? `${n[i]} değişiklik` : "değişiklik yok"}`;
+    return `<a href="${taramaLinki(t)}" class="${n[i] ? "var" : ""}" aria-label="${metin}">
       <span class="cubuk" style="height:${yuzde}%"></span><span class="serit-ipucu" aria-hidden="true">${metin}</span></a>`;
   }).join("");
   return `<section class="kart serit-kart" aria-labelledby="serit-baslik">
@@ -565,8 +576,7 @@ function taramaSeridi() {
       <p>${gunler} günde ${sayi(degisen)} taramada toplam ${sayi(toplam)} değişiklik bulundu</p></div>
     <div class="serit">${cubuk}</div>
     <div class="serit-eksen"><span>${tarih(son[0].baslangic)}</span><span>${tarih(son.at(-1).baslangic)}</span></div>
-    <div class="serit-anahtar"><span><i class="k-var"></i>Değişiklik bulunan tarama</span><span><i class="k-yok"></i>Değişiklik yok</span>${
-      son.some((t) => t.hata_sayisi) ? `<span><i class="k-hata"></i>Okunamayan sayfa var</span>` : ""}</div>
+    <div class="serit-anahtar"><span><i class="k-var"></i>Değişiklik bulunan tarama</span><span><i class="k-yok"></i>Değişiklik yok</span></div>
   </section>`;
 }
 
@@ -598,7 +608,7 @@ function sayfaBelediyeler() {
         ${eb ? `<th data-sirala="yazilim">Yazılım</th>` : ""}
         <th data-sirala="sayi" class="sag">Hizmet</th><th data-sirala="son" class="sag">Son değişiklik</th></tr></thead>
         <tbody></tbody></table></div>
-    </div>${eb ? okunamayanKarti() : ""}`;
+    </div>`;
 
   const suz = () => {
     const q = kucuk(belDurum.arama.trim());
@@ -619,21 +629,15 @@ function sayfaBelediyeler() {
     $("#" + id)?.addEventListener("input", (e) => { belDurum[alan] = e.target.value; guncelle(suz()); sonuc(); });
   }
   sonuc();
-  if (eb) okunamayanlariKur();
 }
 
 /* ---------- e-Belediye'ye özgü bölümler ---------- */
-const KAYNAK_YOLU = { elle: "elle girilen adres", onceki: "önceki taramada bulunan adres",
-  "e-devlet": "e-Devlet'teki e-Belediye yönlendirmesi", "web-sitesi": "belediyenin internet sitesindeki link", tahmin: "alan adı tahmini",
-  sertifika: "sertifika kayıtlarındaki alt alan adı" };
-
-/* Belediye sayfasında portal adresi, yazılımı ve adresin nasıl bulunduğu (yalnız e-Belediye). */
+/* Belediye sayfasında portal adresi ve yazılımı (yalnız e-Belediye). */
 function portalBilgisi(b) {
   if (KAYNAK !== "ebelediye") return "";
   const host = (() => { try { return new URL(b.url).host; } catch { return b.url; } })();
   return `<p class="portal-bilgi"><span>Portal: <b>${kacis(host)}</b></span>
     ${b.saglayici ? `<span title="Sayfadaki firma adından tahmin edilir">Yazılım: <b>${kacis(b.saglayici)}</b></span>` : ""}
-    ${b.kaynak ? `<span>Bulunma yolu: ${kacis(KAYNAK_YOLU[b.kaynak] ?? b.kaynak)}</span>` : ""}
     ${b.son_hata ? `<span class="rozet gri" title="Son başarısız deneme: ${tarih(b.son_hata, true)}">son taramada okunamadı; önceki liste gösteriliyor</span>` : ""}</p>`;
 }
 
@@ -643,40 +647,12 @@ function belediyeYok(slug) {
   const diger = KAYNAK === "edevlet" ? "ebelediye" : "edevlet";
   icerik.innerHTML = `<div class="ekmek"><a href="#/belediyeler">Belediyeler</a></div>` + (o
     ? sayfaBaslik(`${kacis(o.ad)} <span class="soluk baslik-ek">${kacis(o.il)}</span>`) + `<div class="kart">
-        <h2>e-Belediye hizmetleri okunamadı</h2>
-        <p>${kacis(o.neden ?? "")}${o.portal ? ` · Portal: <a href="${kacis(o.portal)}" target="_blank" rel="noopener">${kacis(o.portal)}</a>` : ""}</p>
-        <p class="soluk kucuk-yazi">Portal adresi biliniyorsa <code>tarayici/ebelediye_adresleri.json</code> dosyasına eklenebilir.</p>
+        <h2>e-Belediye hizmetleri gösterilemiyor</h2>
+        <p>${o.portal ? `Bu belediyenin e-Belediye portalındaki hizmet listesi okunamadı. Portal: <a href="${kacis(o.portal)}" target="_blank" rel="noopener">${kacis(o.portal.replace(/^https?:\/\//, ""))}</a>`
+          : "Bu belediyenin e-Belediye portalı bulunamadı."}</p>
         <button type="button" class="dugme ikincil" data-kaynak-gec="edevlet">e-Devlet hizmetlerini gör</button></div>`
     : `<div class="kart bos"><p>Bu belediye ${K().ad} verilerinde yok.</p>
         <button type="button" class="dugme ikincil" data-kaynak-gec="${diger}">${KAYNAKLAR[diger].ad} verilerine bak</button></div>`);
-}
-
-const okuDurum = { arama: "", neden: "" };
-function okunamayanKarti() {
-  const n = D.okunamayanlar.length;
-  if (!n) return "";
-  const portalsiz = D.okunamayanlar.filter((o) => !o.portal).length;
-  return `<details class="kart" id="okunamayan-karti"><summary><b>Hizmetleri okunamayan ${sayi(n)} belediye</b>
-      <span class="soluk"> · ${sayi(portalsiz)} belediyenin portalı bulunamadı, ${sayi(n - portalsiz)} portalın hizmet listesi okunamadı</span></summary>
-    <div class="suzgec" style="margin-top:12px">
-      <input type="search" id="o-arama" placeholder="Belediye ara" aria-label="Okunamayan belediyelerde ara">
-      <select id="o-neden" aria-label="Durum">${secenekler([["portalsiz", "Portalı bulunamayanlar"], ["okunamayan", "Portalı olup okunamayanlar"]], okuDurum.neden, "Tümü")}</select>
-    </div>
-    <div class="tablo-kap"><table id="o-tablo"><thead><tr><th data-sirala="ad">Belediye</th><th data-sirala="il">İl</th>
-      <th data-sirala="portal">Portal</th><th data-sirala="neden">Neden</th></tr></thead><tbody></tbody></table></div></details>`;
-}
-function okunamayanlariKur() {
-  if (!$("#o-tablo")) return;
-  const suz = () => {
-    const q = kucuk(okuDurum.arama.trim());
-    return D.okunamayanlar.filter((o) => (!q || kucuk(`${o.ad} ${o.il}`).includes(q)) &&
-      (!okuDurum.neden || (okuDurum.neden === "portalsiz" ? !o.portal : !!o.portal))).map((o) => ({ ...o, portal: o.portal ?? "" }));
-  };
-  const guncelle = siralanabilir($("#o-tablo"), suz(), (o) => `<tr><td>${kacis(o.ad)}</td><td>${kacis(o.il)}</td>
-    <td class="kirp">${o.portal ? `<a href="${kacis(o.portal)}" target="_blank" rel="noopener">${kacis(o.portal.replace(/^https?:\/\//, ""))}</a>` : "—"}</td>
-    <td class="soluk kucuk-yazi">${kacis(o.neden ?? "")}</td></tr>`, ["il", 1], 50);
-  $("#o-arama").addEventListener("input", (e) => { okuDurum.arama = e.target.value; guncelle(suz()); });
-  $("#o-neden").addEventListener("input", (e) => { okuDurum.neden = e.target.value; guncelle(suz()); });
 }
 
 function sayfaBelediye(slug) {
@@ -732,15 +708,18 @@ function sayfaBelediye(slug) {
   hCiz();
 }
 
-const hizDurum = { arama: "", nadir: false };
+const hizDurum = { arama: "", nadir: false, grup: "" };
 
 function sayfaHizmetler() {
   const tum = [...D.katalog.values()].map((k) => ({ anahtar: k.anahtar, baslik: k.baslik, sayi: k.sayi, grup: baslikGrubu(k.anahtar) }));
+  const turSecici = grupSecici("f-grup", tum.map((h) => h.grup), hizDurum.grup);
+  if (!turSecici) hizDurum.grup = ""; // e-Belediye'de ayrı başlık yok
   const varOlanGruplar = Object.keys(HIZMET_GRUPLARI).filter((g) => tum.some((h) => h.grup === g));
   icerik.innerHTML = sayfaBaslik("Hizmetler", `<div class="suzgec">${KISAYOL}<button class="dugme ikincil" id="excel">${ikon("indir")} Excel'e aktar</button></div>`) + `
     <div class="kart">
       <div class="suzgec">
         <input type="search" id="f-arama" placeholder="Hizmet ara" value="${kacis(hizDurum.arama)}" aria-label="Hizmet ara">
+        ${turSecici}
         <label title="En fazla 5 belediyede bulunan, özgün hizmetler"><input type="checkbox" id="f-nadir"${hizDurum.nadir ? " checked" : ""}> Yalnız az belediyede olanlar (≤ 5)</label>
       </div>
       <div class="sonuc-satiri" id="hiz-sonuc"></div>
@@ -750,17 +729,18 @@ function sayfaHizmetler() {
     </div>`;
   const suz = () => {
     const q = kucuk(hizDurum.arama.trim());
-    return tum.filter((h) => (!hizDurum.nadir || h.sayi <= 5) && (!q || kucuk(h.baslik).includes(q)));
+    return tum.filter((h) => (!hizDurum.nadir || h.sayi <= 5) && grupUyar(h.grup, hizDurum.grup) && (!q || kucuk(h.baslik).includes(q)));
   };
   const guncelle = siralanabilir($("#tablo"), suz(), (h) => `<tr class="${grupSinifi(h.grup)}"><td>${hizLink(h.anahtar, h.baslik, kucuk(hizDurum.arama.trim()))}</td>
       <td class="sag">${h.sayi}</td></tr>`, ["sayi", -1], 50);
-  const sonuc = () => sonucSatiri($("#hiz-sonuc"), suz().length, "hizmet", hizDurum.arama || hizDurum.nadir, () => {
-    Object.assign(hizDurum, { arama: "", nadir: false });
-    $("#f-arama").value = ""; $("#f-nadir").checked = false;
+  const sonuc = () => sonucSatiri($("#hiz-sonuc"), suz().length, "hizmet", hizDurum.arama || hizDurum.nadir || hizDurum.grup, () => {
+    Object.assign(hizDurum, { arama: "", nadir: false, grup: "" });
+    $("#f-arama").value = ""; $("#f-nadir").checked = false; if ($("#f-grup")) $("#f-grup").value = "";
     guncelle(suz()); sonuc();
   });
   $("#f-arama").addEventListener("input", (e) => { hizDurum.arama = e.target.value; guncelle(suz()); sonuc(); });
   $("#f-nadir").addEventListener("change", (e) => { hizDurum.nadir = e.target.checked; guncelle(suz()); sonuc(); });
+  $("#f-grup")?.addEventListener("change", (e) => { hizDurum.grup = e.target.value; guncelle(suz()); sonuc(); });
   sonuc();
   $("#excel").addEventListener("click", () => {
     const s = suz();
@@ -1065,7 +1045,7 @@ function degisiklikRozetleri(t, o) {
 
 const tarDurum = { donem: "", filtre: "", boyut: 20, sayfa: 1 };
 const TARAMA_FILTRELERI = [["", "Tüm taramalar"], ["degisiklik", "Değişiklik olanlar"], ["eklendi", "Hizmet eklenenler"],
-  ["kaldirildi", "Hizmet kaldırılanlar"], ["hata", "Okunamayan sayfa olanlar"]];
+  ["kaldirildi", "Hizmet kaldırılanlar"]];
 
 function sayfaTaramalar() {
   const olayHaritasi = new Map();
@@ -1097,12 +1077,11 @@ function sayfaTaramalar() {
     const f = tarDurum.filtre;
     const s = tum.filter((x) => (!sinir || x.t.baslangic >= sinir) && (
       !f || (f === "degisiklik" && x.o.length) || (f === "eklendi" && x.c.eklendi) ||
-      (f === "kaldirildi" && x.c.kaldirildi) || (f === "hata" && x.t.hata_sayisi)));
+      (f === "kaldirildi" && x.c.kaldirildi)));
     tarDurum.sayfa = Math.min(tarDurum.sayfa, Math.max(1, Math.ceil(s.length / tarDurum.boyut)));
     const parca = s.slice((tarDurum.sayfa - 1) * tarDurum.boyut, tarDurum.sayfa * tarDurum.boyut);
     $("#taramalar tbody").innerHTML = parca.map(({ t, o }) => `<tr class="tik-satir" data-href="${taramaLinki(t)}" tabindex="0">
-        <td><a href="${taramaLinki(t)}">${tarih(t.baslangic, true)}</a>${t.hata_sayisi
-          ? ` <span class="rozet gri" title="Okunamayan sayfa">${t.hata_sayisi} okunamadı</span>` : ""}</td>
+        <td><a href="${taramaLinki(t)}">${tarih(t.baslangic, true)}</a></td>
         <td>${degisiklikRozetleri(t, o)}</td>
         <td class="sag">${sayi(t.belediye_sayisi)}</td><td class="sag">${sayi(t.hizmet_sayisi)}</td></tr>`).join("")
       || `<tr><td colspan="4" class="bos">Bu filtrelere uyan tarama yok.</td></tr>`;
@@ -1149,9 +1128,7 @@ function sayfaTarama(baslangic) {
         .map(([d, e, n, r]) => `<button type="button" class="ozet-hucre" data-tf="${d}"><span class="etiket">${e}</span><span class="sayi${n && r ? " " + r : ""}">${sayi(n)}</span></button>`).join("")}
     </div>
     <div class="kart"><div class="suzgec"><input type="search" id="t-arama" placeholder="Belediye veya hizmet ara" aria-label="Ara"></div>
-      <div id="t-liste"></div></div>` : `<div class="kart bos">Bu taramada değişiklik yok.</div>`) +
-    (t.hata_sayisi ? `<div class="kart"><h2>Okunamayan sayfalar</h2>
-      <ul class="kucuk-yazi">${t.hatalar.map((h) => `<li>${belediye(h.belediye) ? belLink(h.belediye) : kacis(h.belediye)}</li>`).join("")}</ul></div>` : "");
+      <div id="t-liste"></div></div>` : `<div class="kart bos">Bu taramada değişiklik yok.</div>`);
   if (!olaylar.length) return;
 
   const grup = { eklendi: ["HIZMET_EKLENDI", "BELEDIYE_EKLENDI"], kaldirildi: ["HIZMET_KALDIRILDI", "BELEDIYE_CIKARILDI"], degisti: ["HIZMET_ADI_DEGISTI"] };
@@ -1188,7 +1165,7 @@ function tanitimiKur() {
 function sayfaBos() {
   icerik.innerHTML = sayfaBaslik("Henüz veri yok") + (KAYNAK === "ebelediye"
     ? `<div class="kart bos"><p>e-Belediye taraması henüz yapılmadı. İlk tarama tamamlandığında belediyelerin e-Belediye portallarındaki
-        hizmetler burada görünecek.</p><p class="soluk kucuk-yazi">GitHub'da <b>Actions → e-Belediye taraması → Run workflow</b> ile başlatılabilir.</p>
+        hizmetler burada görünecek.</p>
         <button type="button" class="dugme ikincil" data-kaynak-gec="edevlet">e-Devlet verilerine dön</button></div>`
     : `<div class="kart bos">İlk tarama tamamlandığında bilgiler burada görünecek.</div>`);
 }
@@ -1235,7 +1212,7 @@ async function taramayiBekle(onceki) {
   dugme.disabled = false;
   dugme.textContent = "Şimdi tara";
   durumGoster("hata", `<span>Tarama ${BEKLEME_SINIRI_DK} dakikada tamamlanmadı veya veri değişmedi.
-    Ayrıntılar için Taramalar sayfasına ya da GitHub Actions kayıtlarına bakın.</span>`);
+    Daha sonra tekrar deneyin.</span>`);
 }
 
 function taramaButonunuKur(url) {

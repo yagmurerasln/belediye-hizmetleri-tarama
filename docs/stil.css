@@ -191,14 +191,12 @@ main.kap { width: 100%; max-width: 1240px; padding: 32px 40px 48px; outline: non
 .serit a { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 100%; text-decoration: none; border-radius: 2px 2px 0 0; }
 .serit a .cubuk { display: block; width: 100%; max-width: 14px; min-height: 2px; background: var(--cok-soluk); border-radius: 2px 2px 0 0; }
 .serit a.var .cubuk { background: var(--veri); }
-.serit a.hata::after { content: ""; position: absolute; bottom: -9px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--degisti); }
 @media (hover: hover) { .serit a:hover { background: var(--kart-hover); } .serit a:hover .cubuk { background: var(--metin); } }
 .serit-eksen { display: flex; justify-content: space-between; margin-top: 6px; font-size: .75rem; color: var(--soluk); font-variant-numeric: tabular-nums; }
 .serit-anahtar { display: flex; gap: 6px 16px; flex-wrap: wrap; margin-top: 10px; font-size: .75rem; color: var(--soluk); }
 .serit-anahtar i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
 .serit-anahtar .k-var { background: var(--veri); }
 .serit-anahtar .k-yok { background: var(--cok-soluk); }
-.serit-anahtar .k-hata { background: var(--degisti); border-radius: 50%; }
 .serit-ipucu { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; white-space: nowrap; pointer-events: none;
   background: var(--ana); color: var(--ana-uzeri); font-size: .75rem; padding: 5px 8px; border-radius: var(--r-kontrol); opacity: 0; }
 .serit a:hover .serit-ipucu, .serit a:focus-visible .serit-ipucu { opacity: 1; }

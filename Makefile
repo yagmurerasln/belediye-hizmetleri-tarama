@@ -30,10 +30,10 @@ tara-hepsi: ## Tüm illerin deneme taraması; sonuç .yerel-veri/ altına yazıl
 	$(PYTHON) -m tarayici --veri-dizini .yerel-veri
 
 ebelediye: ## Tek il için e-Belediye portal taraması (örn. make ebelediye IL=bursa); sonuç .yerel-veri/ebelediye/ altına yazılır
-	$(PYTHON) -m tarayici.ebelediye --veri-dizini .yerel-veri/ebelediye --il $(IL)
+	$(PYTHON) -m tarayici.ebelediye --veri-dizini .yerel-veri/ebelediye --onbellek-dizini .yerel-veri/ebelediye-onbellek --il $(IL)
 
 ebelediye-js: ## e-Belediye taraması; JavaScript portalları Chromium'da çizilir, robots.txt'ye uyulur (önce make kur-js)
-	$(PYTHON) -m tarayici.ebelediye --veri-dizini .yerel-veri/ebelediye --il $(IL) --js
+	$(PYTHON) -m tarayici.ebelediye --veri-dizini .yerel-veri/ebelediye --onbellek-dizini .yerel-veri/ebelediye-onbellek --il $(IL) --js
 
 site: ## Siteyi yerelde açar: http://localhost:8000
 	$(PYTHON) -m http.server -d docs 8000
