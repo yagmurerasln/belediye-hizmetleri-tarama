@@ -201,6 +201,10 @@ ile yazılır (açılmazsa tarayıcı `http`'yi dener); `www@mut.bel.tr` gibi ya
 | `alt_alanlar.json` | crt.sh'ten öğrenilen alt alan adları (30 gün önbellek) |
 | `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
 
+Okuma hataları, hatanın nedeni, portalın bulunma yolu ve tarama hata sayıları sitede gösterilmez (son kullanıcıya
+yönelik değildir); bunlar için yukarıdaki dosyalara ve GitHub Actions kayıtlarına bakılır. Sitede yalnız portalın
+bulunamadığı ya da hizmet listesinin okunamadığı, teknik ayrıntı olmadan belirtilir.
+
 ## Elle adres girme
 
 Otomatik bulunamayan ya da yanlış bulunan portal için `tarayici/ebelediye_adresleri.json`:

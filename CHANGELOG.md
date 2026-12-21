@@ -6,10 +6,8 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Eklendi
-- Site: hizmet listelerine hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
-  seçeneklerde adetleriyle. Belediye sayfası, Hizmetler, Karşılaştır ve "Tüm belediyelerle" görünümlerinde var; seçim
-  sayfalar arasında korunuyor, Excel'e aktarma süzülmüş listeyi alıyor. Ayrı başlıklı hizmet olmayan listelerde
-  (ör. e-Belediye) süzgeç gösterilmiyor.
+- Site: Hizmetler sayfasına hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
+  seçeneklerde adetleriyle; Excel'e aktarma süzülmüş listeyi alıyor. e-Belediye'de (ayrı başlık yok) gösterilmiyor.
 - e-Belediye: JavaScript ile çizilen ve yazılıma özel okuyucusu olmayan portallar için tarayıcı
   (`python -m tarayici.ebelediye --js`, `make ebelediye-js`). Sayfa başsız Chromium'da (Playwright) çizilip hizmetler
   çizilmiş HTML'den okunuyor. robots.txt kurallarına uyuluyor (`tarayici/robots.py`, RFC 9309): yasak sayfa açılmıyor,
@@ -140,6 +138,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ### Düzeltildi
 - Excel testleri canlı veriye bağımlıydı; gerçek taramada değişen hücreler testleri bozuyordu. Testler artık
   dosyanın kopyasını bilinen bir başlangıç durumuna getirerek çalışıyor.
+
+### Kaldırıldı
+- Site: son kullanıcıya yönelik olmayan teknik bilgiler: e-Belediye Belediyeler sayfasındaki okunamayanlar tablosu
+  (ham hata metinleriyle), taramalardaki "okunamadı" sayıları/listeleri ve süzgeci, portal "Bulunma yolu",
+  okunamayan belediye sayfasındaki geliştirici notu, GitHub Actions talimatları. Ayrıntılar veri dosyalarında ve
+  Actions kayıtlarında duruyor. İnceleme: `site-inceleme-raporu-2026-12-21.md`.
 
 ## [1.0.0] - 2026-11-20
 
