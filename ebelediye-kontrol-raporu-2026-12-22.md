@@ -23,6 +23,9 @@ Altyapı sağlıklı; sorunlar **veri kalitesinde**. Aşağıdaki bulgular ciddi
 
 ## 1. Hizmet olaylarının %90'ı gerçek değişiklik değil, portal adresinin değişmesinden doğuyor
 
+> **Durum (22.12): düzeltildi** — ayrı portal açılmazsa site içi sayfaya geçilmiyor; adres değişip liste büyük ölçüde
+> başka olduğunda hizmet farkı olay sayılmıyor (`adresi_degisen`). Geçmiş taramalarda denendi: 157 olaydan 104'ü elenirdi.
+
 **Tespit:** `olaylar.json`'daki 145 hizmet olayının (75 eklendi, 69 kaldırıldı, 1 ad değişti) **131'i** yalnız 7
 belediye-gününden geliyor. Bunların çoğunda aynı taramada portal adresi değişmiş:
 
@@ -64,6 +67,9 @@ hiç oluşmazdı. Sonuçta olay listesi gerçek değişikliklerden oluşur ve e-
 ---
 
 ## 2. Ilgaz kaydı yanlış bir sayfaya ("Nikah İşlemleri") takılı kaldı
+
+> **Durum (22.12): düzeltildi** — Ilgaz elle girildi; ayrıca önceki adresi site içi sayfa olan belediyelerde (şu an 52)
+> ayrı portal her taramada yine aranıyor.
 
 **Tespit:** `durum.json`'da Ilgaz'ın adresi şu an
 `https://www.ilgaz.bel.tr/EBelediye/Nikahİşlemleri/tabid/18690/Default.aspx`, `kaynak: onceki`. Belgelerde
