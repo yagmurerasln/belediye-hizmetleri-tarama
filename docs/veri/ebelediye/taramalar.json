@@ -1,5 +1,183 @@
 [
  {
+  "baslangic": "2026-12-22T13:47:04+00:00",
+  "bitis": "2026-12-22T14:41:34+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 549,
+  "hizmet_sayisi": 6055,
+  "olay_sayisi": 73,
+  "hata_sayisi": 19,
+  "hatalar": [
+   {
+    "belediye": "ardahan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bahcelievler-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bogazliyan-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://bogazliyan.bel.tr/haberler/online-odeme-ve-e-belediye-hizmetleri-hayirli-olsun: portal adresine benzemiyor; https://bogazliyan.bel.tr/proje/baskan-cosar-bogazliyan-icin-yeni-yatirim-ve-hizmet-mujdesi-verdi/8: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "enez-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://enez.bel.tr/ilcemiz-yeni-mahalle-588-ada-11-12-13-14-parseller-belediye-hizmet-alani-plan-tadilati-konulu-ilan_19205.html: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "esenkoy-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "eyyubiye-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eyyubiye.bel.tr/kategori/15/1/park-bahce-hizmetleri: portal adresine benzemiyor; https://www.eyyubiye.bel.tr/icerik/3385/40/eyyubiye-belediye-baskani-mehmet-kustan-uc-aylar-ve-regaib-kandili-mesaji: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "gumuscay-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.gumuscay.bel.tr/tr/cenaze: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kutahya-tavsanli-belediyesi",
+    "hata": "https://e-hizmet.tavsanli.bel.tr/#/home: ReadError: "
+   },
+   {
+    "belediye": "menderes-belediyesi",
+    "hata": "https://e-belediye.menderes.bel.tr/ebelediye/: ConnectTimeout: "
+   },
+   {
+    "belediye": "mengen-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://mengen.bel.tr/hizmetlerimiz/evlendirme-hizmetleri: portal adresine benzemiyor; https://mengen.bel.tr/hizmetlerimiz/itfaiye-hizmetleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "silifke-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.silifke.bel.tr/haber/silifke-belediyesi-aralik-ayi-meclis-toplantisi-gerceklestirildi-2026-12-10-1: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "soke-belediyesi",
+    "hata": "https://ebelediye.soke.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "kargi-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://kargi.bel.tr/ihale/ihale-ilani-kargi-koylere-hizmet-goturme-birligi-baskanligi: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "buldan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "dalaman-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kazanci-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "zonguldak-persembe-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://zonguldakpersembe.bel.tr/kurumsal/cenaze-islemleri: portal adresine benzemiyor"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 710,
+  "okunamayan_portal_sayisi": 168,
+  "bulunma_yollari": {
+   "onceki": 423,
+   "elle": 106,
+   "web-sitesi": 1
+  },
+  "js_ile_okunan": 4
+ },
+ {
+  "baslangic": "2026-12-22T07:56:41+00:00",
+  "bitis": "2026-12-22T09:04:00+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 519,
+  "hizmet_sayisi": 5831,
+  "olay_sayisi": 27,
+  "hata_sayisi": 15,
+  "hatalar": [
+   {
+    "belediye": "ardahan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bogazliyan-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://bogazliyan.bel.tr/haberler/online-odeme-ve-e-belediye-hizmetleri-hayirli-olsun: portal adresine benzemiyor; https://bogazliyan.bel.tr/proje/baskan-cosar-bogazliyan-icin-yeni-yatirim-ve-hizmet-mujdesi-verdi/8: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "esenkoy-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "eyyubiye-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eyyubiye.bel.tr/kategori/15/1/park-bahce-hizmetleri: portal adresine benzemiyor; https://www.eyyubiye.bel.tr/icerik/3385/40/eyyubiye-belediye-baskani-mehmet-kustan-uc-aylar-ve-regaib-kandili-mesaji: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "gumuscay-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.gumuscay.bel.tr/tr/cenaze: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kutahya-tavsanli-belediyesi",
+    "hata": "https://e-hizmet.tavsanli.bel.tr/#/home: ReadError: "
+   },
+   {
+    "belediye": "mengen-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://mengen.bel.tr/hizmetlerimiz/evlendirme-hizmetleri: portal adresine benzemiyor; https://mengen.bel.tr/hizmetlerimiz/itfaiye-hizmetleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "oguzeli-belediyesi",
+    "hata": "https://e-hizmet.oguzeli.bel.tr/#/home: ConnectTimeout: "
+   },
+   {
+    "belediye": "silifke-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.silifke.bel.tr/haber/silifke-belediyesi-aralik-ayi-meclis-toplantisi-gerceklestirildi-2026-12-10-1: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "soke-belediyesi",
+    "hata": "https://ebelediye.soke.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "buldan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kazanci-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "zonguldak-persembe-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://zonguldakpersembe.bel.tr/kurumsal/cenaze-islemleri: portal adresine benzemiyor"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 765,
+  "okunamayan_portal_sayisi": 139,
+  "bulunma_yollari": {
+   "onceki": 431,
+   "elle": 70,
+   "web-sitesi": 3
+  },
+  "js_ile_okunan": 4
+ },
+ {
   "baslangic": "2026-12-21T07:53:02+00:00",
   "bitis": "2026-12-21T09:03:25+00:00",
   "ilk_tarama": false,
