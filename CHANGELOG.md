@@ -15,6 +15,8 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sayfasına takılı kalmıştı.
 
 ### Eklendi
+- e-Belediye deneme taraması (`.github/workflows/ebelediye-deneme.yml`): tarayıcı değiştirilen geliştirme dallarında
+  gerçek verinin kopyası üzerinde, commit yapmadan tarar; üretilecek olayları ve hataları iş kaydında gösterir.
 - Site: alt bilgiye hazırlayan bilgisi (ad, üniversite, bölüm).
 - Site: Hizmetler sayfasına hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
   seçeneklerde adetleriyle; Excel'e aktarma süzülmüş listeyi alıyor. e-Belediye'de (ayrı başlık yok) gösterilmiyor.

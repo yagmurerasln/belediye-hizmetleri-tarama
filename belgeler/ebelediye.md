@@ -273,3 +273,8 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 Chromium kurar (`--js`); elle de başlatılabilir
 (**Actions → e-Belediye taraması → Run workflow**). e-Devlet taramasıyla aynı eşzamanlılık grubundadır, aynı anda
 çalışmazlar. Sitedeki **Şimdi tara** düğmesi yalnız e-Devlet taramasını başlatır.
+
+**Deneme taraması:** `.github/workflows/ebelediye-deneme.yml`, e-Belediye tarayıcısı değiştirilen geliştirme
+dallarında (push ile) ya da elle başlatılınca o daldaki kodla, gerçek verinin kopyası üzerinde tarama yapar. Veri
+değiştirmez, commit yapmaz; üretilecek olaylar, hatalar ve adresi değişen belediyeler iş kaydında (`OLAY`, `HATA`,
+`ADRESI_DEGISEN` satırları) ve indirilebilir dosyada görünür. JavaScript portalları (`--js`) bu denemede okunmaz.
