@@ -31,6 +31,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   `tarayici/ebelediye_okuyucular.py`). Daha önce "portal JavaScript ile çalışıyor" diye okunamayan bu portalların
   hizmetleri, portalın menüyü aldığı yerden okunuyor. Ayrıntılar: `belgeler/ebelediye.md#yazılıma-özel-okuyucular`.
 - e-Belediye: 40 ilde elle bulunan 168 portal adresi `ebelediye_adresleri.json`'a eklendi.
+- e-Belediye: otomatik bulunamayan 26 belediyenin adresi `ebelediye_adresleri.json`'a elle girildi (4 büyükşehir, 16 il,
+  6 ilçe): 19'u portal adresi, 5'i portalın aranacağı site (`site`), Osmaniye ve Samsat devre dışı (`null`).
+  Sarıçam'ın hizmet listesi okunamayan portalı, sitedeki e-Belediye sayfasıyla değiştirildi.
 - Sitede e-Belediye kaynağında belediye sayfasındaki hizmet adı, portaldaki o ekranı yeni sekmede açar; yanındaki
   "diğer belediyeler" bağlantısı hizmeti sunan belediyeleri gösterir. Hizmet sayfasındaki belediye tablosuna
   "Portalda" sütunu eklendi.
