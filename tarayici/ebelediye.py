@@ -628,7 +628,7 @@ def _hizmet_surumunu_isle(durum: dict, yeni_durum: dict, olaylar: list[dict], za
 
 
 def _adres_degisimini_isle(durum: dict, yeni_durum: dict, olaylar: list[dict]) -> tuple[list[dict], list[str]]:
-    """Portal adresi değişen ve eski hizmetlerinin yarısından azı yeni listede kalan belediyede (ör. site içi
+    """Portal adresi değişen ve iki listenin büyük ölçüde farklı olduğu belediyede (ör. site içi
     sayfadan ayrı portala geçildi, elle adres girildi) iki liste farklı sayfalardan okunmuştur; aradaki fark
     belediyenin hizmet değişikliği değil, okuma farkıdır: olay sayılmaz. Bu belediyeler tarama özetinde listelenir.
 
@@ -640,7 +640,10 @@ def _adres_degisimini_isle(durum: dict, yeni_durum: dict, olaylar: list[dict]) -
         if not (e.get("url") and k.get("url")) or _portal_anahtari(e["url"]) == _portal_anahtari(k["url"]):
             return False
         eski_h, yeni_h = set(e.get("hizmetler", {})), set(k.get("hizmetler", {}))
-        return len(eski_h & yeni_h) * 2 < len(eski_h)
+        # Ortak hizmetler eski ya da yeni listenin yarısından azsa liste başka sayfadan okunmuştur (Bayraklı: site
+        # sayfasındaki 8 hizmetten asıl portaldaki 19 hizmete geçildi; eskilerin 5'i yeni listede de vardı).
+        ortak = len(eski_h & yeni_h)
+        return ortak * 2 < len(eski_h) or ortak * 2 < len(yeni_h)
 
     degisen = sorted(s for s, k in yeni_durum["belediyeler"].items() if (e := eski.get(s)) and baska_sayfa(e, k))
     return [o for o in olaylar if not (o["tur"].startswith("HIZMET_") and o["belediye"] in degisen)], degisen

@@ -256,7 +256,7 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
   Önceki adres ayrı bir portalsa o gün site içi sayfaya geçilmez ("önceki portal okunamadı"): geçici bir hatada iyi
   liste daha kötüsüyle değiştirilir, ertesi gün tersine döner ve her ikisinde de bütün hizmetler sahte
   "kaldırıldı/eklendi" olayı olurdu (Ilgaz, 20–21.12.2026). Başka bir ayrı portal bulunursa ona geçilir.
-- Portal adresi değişen ve eski hizmetlerinin yarısından azı yeni listede kalan belediyede iki liste farklı
+- Portal adresi değişen ve ortak hizmetleri eski ya da yeni listenin yarısından az olan belediyede iki liste farklı
   sayfalardan okunmuştur; o taramadaki hizmet farkları olay sayılmaz. Bu belediyeler tarama özetinde
   (`taramalar.json` → `adresi_degisen`) listelenir. Adres değişip liste büyük ölçüde aynı kalıyorsa (aynı portal başka
   alt alan adından açılıyor) olaylar korunur.

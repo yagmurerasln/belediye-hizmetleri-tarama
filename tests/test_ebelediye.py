@@ -758,18 +758,23 @@ def test_portal_adresi_degisince_hizmet_farki_bildirilmez():
         "b": {"url": "https://ebelediye.b.bel.tr/", "hizmetler": h},
         "c": {"url": "https://ebelediye.c.bel.tr/", "hizmetler": h},
         "e": {"url": "https://keos.e.bel.tr/", "hizmetler": h},
+        "f": {"url": "https://www.f.bel.tr/e-belediye", "hizmetler": {**h, "eski": {}}},
     }}
     yeni = {"belediyeler": {"a": {"url": "https://ebelediye.a.bel.tr/", "hizmetler": h},
                             "b": {"url": "https://ebelediye.b.bel.tr", "hizmetler": h},  # yalnız '/' farklı
                             "c": {"url": "https://ebelediye.c.bel.tr/", "hizmetler": h},
                             "d": {"url": "https://ebelediye.d.bel.tr/", "hizmetler": h},
                             # Atakum: aynı portal başka alt alan adından açıldı, liste aynı; olaylar korunur.
-                            "e": {"url": "https://interaktif.e.bel.tr/", "hizmetler": {**h, "yeni": {}}}}}
+                            "e": {"url": "https://interaktif.e.bel.tr/", "hizmetler": {**h, "yeni": {}}},
+                            # Bayraklı: site sayfasından asıl portala geçildi; eskilerin çoğu kaldı ama yeni liste
+                            # çok daha büyük: fark okuma farkıdır.
+                            "f": {"url": "https://e-hizmet.f.bel.tr/",
+                                  "hizmetler": {**h, **{f"y{i}": {} for i in range(10)}}}}}
     olaylar = [{"tur": "HIZMET_EKLENDI", "belediye": "a"}, {"tur": "HIZMET_KALDIRILDI", "belediye": "a"},
                {"tur": "HIZMET_EKLENDI", "belediye": "b"}, {"tur": "BELEDIYE_EKLENDI", "belediye": "d"},
-               {"tur": "HIZMET_EKLENDI", "belediye": "e"}]
+               {"tur": "HIZMET_EKLENDI", "belediye": "e"}, {"tur": "HIZMET_EKLENDI", "belediye": "f"}]
     kalan, degisen = ebelediye._adres_degisimini_isle(eski, yeni, olaylar)
-    assert kalan == olaylar[2:] and degisen == ["a"]
+    assert kalan == olaylar[2:5] and degisen == ["a", "f"]
 
 
 def test_alan_adinin_icindeki_ebelediye_ayri_portal_sayilmaz():

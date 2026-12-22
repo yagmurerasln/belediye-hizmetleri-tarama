@@ -8,7 +8,7 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ### Düzeltildi
 - e-Belediye: portal adresi değiştiğinde bütün hizmetler sahte "kaldırıldı/eklendi" olayı oluyordu (16–21.12
   arasındaki 145 hizmet olayının 131'i 7 toplu değişimdendi). Ayrı portal geçici olarak açılmadığında artık site içi
-  sayfaya geçilmiyor, önceki liste korunuyor. Adres değişip liste büyük ölçüde başka olduğunda o taramadaki hizmet
+  sayfaya geçilmiyor, önceki liste korunuyor. Adres değişip iki liste büyük ölçüde farklı olduğunda (ortak hizmetler eski ya da yeni listenin yarısından az) o taramadaki hizmet
   farkları olay sayılmıyor (özet: `adresi_degisen`). Önceki adres site içi sayfaysa ayrı portal her taramada yine
   aranıyor. Geçmiş taramalarda denendi: 157 hizmet olayından 104'ü sahte olarak elenirdi.
 - e-Belediye: Ilgaz'ın portalı elle girildi (`online.ilgaz.bel.tr/ebelediye/`); kayıt sitedeki "Nikah İşlemleri"
