@@ -11,8 +11,9 @@ ise en uzun (en özel) kuralın geçerli olmasını ister. Bu yüzden kurallar b
   varsayılan bekleme uygulanır.
 
 robots.txt okunamazsa:
-- 404 ve diğer 4xx: dosya yok sayılır, her yere izin var (RFC 9309).
-- 401 / 403: temkinli davranılır, sunucunun hiçbir sayfası taranmaz (urllib.robotparser ile aynı).
+- 4xx (401 ve 403 dahil): dosya yok sayılır, her yere izin var (RFC 9309, 2.3.1.3: 400-499 "erişilemez" demektir
+  ve tarayıcı her kaynağa erişebilir; Google da böyle davranır). Bazı portal yazılımları oturum açılmamış her isteğe,
+  robots.txt dahil, 401 döndürür; bu bir tarama yasağı değildir. Sayfanın kendisi açılmıyorsa zaten okunamaz.
 - 5xx, zaman aşımı, bağlantı hatası: sunucu geçici olarak hiç taranmaz (RFC 9309: "tamamen yasak" sayılır).
 Kurallar bir çalıştırma boyunca önbellekte tutulur (RFC 9309 en fazla 24 saat önerir; taramalar daha kısadır).
 """
@@ -158,8 +159,6 @@ class RobotsDenetcisi:
                                     timeout=httpx.Timeout(15, connect=8), follow_redirects=True)
         except httpx.HTTPError as e:
             return Kurallar(hepsi_yasak=True, neden=f"robots.txt okunamadı ({e.__class__.__name__}); sunucu taranmadı")
-        if y.status_code in (401, 403):
-            return Kurallar(hepsi_yasak=True, neden=f"robots.txt erişimi reddedildi (HTTP {y.status_code}); sunucu taranmadı")
         if 400 <= y.status_code < 500:
             return Kurallar()
         if y.status_code >= 300:  # 5xx ya da çözülemeyen yönlendirme

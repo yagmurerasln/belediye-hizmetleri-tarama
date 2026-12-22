@@ -82,8 +82,8 @@ def _denetci(yanitlar: dict[str, httpx.Response | Exception], sayac: list | None
 @pytest.mark.parametrize(("yanit", "izinli"), [
     (httpx.Response(404), True),
     (httpx.Response(410), True),
-    (httpx.Response(403), False),
-    (httpx.Response(401), False),
+    (httpx.Response(403), True),
+    (httpx.Response(401), True),
     (httpx.Response(503), False),
     (httpx.ConnectTimeout("zaman aşımı"), False),
 ])

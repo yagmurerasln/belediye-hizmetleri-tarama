@@ -164,8 +164,8 @@ Chromium Playwright'ın indirdiği yerde değilse yolu `JS_TARAYICI_YOLU` ortam 
 | Sayfanın kendi istekleri (betik, XHR/fetch, iframe) yasak adrese gidiyor | O istek tarayıcıda engellenir, sunucuya ulaşmaz |
 | Yönlendirme sonrası adres yasak | Çizilen sayfa kullanılmaz |
 | `Crawl-delay` var | Aynı sunucuda iki sayfa arasında o kadar beklenir (en çok 60 sn); yoksa 1 sn |
-| robots.txt 404 (yok) | Her yere izin var |
-| robots.txt 401/403, 5xx, zaman aşımı | Sunucu taranmaz ("robots.txt okunamadı") |
+| robots.txt 4xx (404 yok, 401/403 dahil) | Her yere izin var (RFC 9309) |
+| robots.txt 5xx, zaman aşımı | Sunucu taranmaz ("robots.txt okunamadı") |
 
 Kurallar tarayıcının ürün adına (`BelediyeHizmetleriTarama`) uyan gruptan, yoksa `User-agent: *` grubundan alınır;
 en uzun kural geçerlidir, `*` ve `$` desteklenir. Resim, yazı tipi ve video indirilmez. Kullanıcı ajanı projenin adını

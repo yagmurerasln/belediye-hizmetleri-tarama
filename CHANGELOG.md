@@ -5,6 +5,12 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 
 ## [Yayınlanmamış]
 
+### Değişti
+- robots.txt 401/403 döndüren sunucular artık RFC 9309'a göre "robots.txt yok" sayılıyor (her yere izin var);
+  önceden hiç taranmıyordu. Oturum açılmamış her isteğe 401 döndüren portal yazılımları yüzünden 21 e-Belediye
+  portalı ("robots.txt erişimi reddedildi (HTTP 401)") JavaScript tarayıcısıyla okunamıyordu. 5xx ve zaman aşımında
+  sunucu yine taranmıyor.
+
 ### Eklendi
 - Site: alt bilgiye hazırlayan bilgisi (ad, üniversite, bölüm).
 - Site: Hizmetler sayfasına hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
