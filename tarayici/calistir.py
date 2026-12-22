@@ -28,6 +28,14 @@ class ErisimYok(RuntimeError):
     """e-Devlet sitesine hiç ulaşılamıyor (bakım, kesinti veya engel)."""
 
 
+class SayfaYok(RuntimeError):
+    """Sayfa e-Devlet'te yok: HTTP 404 ya da e-Devlet'in '/404.html' sayfasına yönlendirme.
+
+    e-Devlet kaldırılan adresleri 200 kodlu '/404.html' sayfasına yönlendirir; bu sayfa normal sayfa gibi
+    okunursa belediye "hiç hizmeti yok" görünür. Bu yüzden yönlendirme de 'sayfa yok' sayılır.
+    """
+
+
 class Istemci:
     """Sunucuyu yormayan, hata durumunda tekrar deneyen HTTP istemcisi."""
 
@@ -50,6 +58,8 @@ class Istemci:
                     if yanit.status_code in (429, 500, 502, 503, 504):
                         raise httpx.HTTPStatusError(f"HTTP {yanit.status_code}", request=yanit.request,
                                                     response=yanit)
+                    if yanit.status_code == 404 or yanit.url.path.rstrip("/").endswith("/404.html"):
+                        raise SayfaYok(f"{yol}: sayfa bulunamadı (e-Devlet 404)")
                     yanit.raise_for_status()
                     if self.html_dizini:
                         dosya = self.html_dizini / (re.sub(r"[^\w.-]+", "_", yol.strip("/")) or "index")
@@ -74,17 +84,53 @@ async def _il_tara(ist: Istemci, il_slug: str, il_adi: str):
     return il_adi, ayristir.belediye_linkleri(html)
 
 
-async def _belediye_tara(ist: Istemci, slug: str, ad: str, il: str) -> fark.BelediyeSonucu:
-    url = f"{VARSAYILAN_TABAN}/{slug}"
+def _alternatif_adres(slug: str, il_slug: str | None) -> str | None:
+    """İl sayfasındaki adres bulunamazsa denenecek adres: adın başına il eklenir ya da baştaki il atılır.
+
+    'gonen-belediyesi' + 'balikesir' -> 'balikesir-gonen-belediyesi'
+    'canakkale-ayvacik-belediyesi' + 'canakkale' -> 'ayvacik-belediyesi'
+    """
+    if not il_slug:
+        return None
+    onek = f"{il_slug}-"
+    if not slug.startswith(onek):
+        return onek + slug
+    kalan = slug.removeprefix(onek)
+    # 'bursa-buyuksehir-belediyesi', 'kirikkale-belediyesi' gibi adlarda il, adın kendisidir.
+    return kalan if kalan.endswith("-belediyesi") and kalan != "belediyesi" and not kalan.startswith("buyuksehir-") else None
+
+
+async def _belediye_tara(ist: Istemci, slug: str, ad: str, il: str, il_slug: str | None = None) -> fark.BelediyeSonucu:
+    """Belediyenin 'Tüm Hizmetler' sayfasını okur.
+
+    İl sayfasındaki bağlantı bazen yanlış adrese gider ve bu adres e-Devlet'te 404 verir. Balıkesir'deki
+    '/gonen-belediyesi' bağlantısının sayfası '/balikesir-gonen-belediyesi' adresinde; Çanakkale'deki
+    '/canakkale-ayvacik-belediyesi' bağlantısının sayfası ise '/ayvacik-belediyesi' adresinde. Böyle bir durumda
+    adın başına il eklenmiş (ya da baştaki il atılmış) adres denenir. Kayıt eski anahtarla (slug) sürer, böylece belediye "kaldırıldı/eklendi"
+    sayılmaz; yalnız 'url' alanı gerçek adresi gösterir.
+    """
+    sayfa = slug
     try:
-        html = await ist.getir(f"/{slug}?belediye=TumHizmetler")
+        try:
+            html = await ist.getir(f"/{slug}?belediye=TumHizmetler")
+        except SayfaYok:
+            sayfa = _alternatif_adres(slug, il_slug)
+            if sayfa is None:
+                raise
+            try:
+                html = await ist.getir(f"/{sayfa}?belediye=TumHizmetler")
+            except SayfaYok as e:
+                raise SayfaYok(f"/{slug} ve /{sayfa}: sayfa bulunamadı (e-Devlet 404)") from e
     except Exception as e:  # noqa: BLE001 - her türlü hata kaydedilip tarama sürmeli
-        return fark.BelediyeSonucu(slug, ad or slug, il, turler.tur_belirle(il, ad or slug), url, None, str(e))
+        return fark.BelediyeSonucu(slug, ad or slug, il, turler.tur_belirle(il, ad or slug),
+                                   f"{VARSAYILAN_TABAN}/{slug}", None, str(e))
+    if sayfa != slug:
+        print(f"{slug}: il sayfasındaki adres bulunamadı, /{sayfa} adresinden okundu", file=sys.stderr)
     ad = ad or ayristir.belediye_adi(html) or slug.replace("-", " ").title()
     web = ayristir.belediye_web_sitesi(html)
-    return fark.BelediyeSonucu(slug, ad, il, turler.tur_belirle(il, ad), url,
+    return fark.BelediyeSonucu(slug, ad, il, turler.tur_belirle(il, ad), f"{VARSAYILAN_TABAN}/{sayfa}",
                                # web her taramada yazılır: bulunamazsa eski (yanlış olabilecek) değer kalmasın.
-                               ayristir.hizmetler(html, slug), ek={"web": web})
+                               ayristir.hizmetler(html, sayfa), ek={"web": web})
 
 
 async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, bekleme: float,
@@ -130,7 +176,7 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
         if ilk is not None:
             il_sonuclari.insert(0, ilk)
         taranan_iller: set[str] = set()
-        hedefler: list[tuple[str, str, str]] = []
+        hedefler: list[tuple[str, str, str, str]] = []
         for (il_slug, il_adi), sonuc in zip(iller.items(), il_sonuclari, strict=False):
             if isinstance(sonuc, Exception):
                 hatalar.append({"belediye": f"{il_slug}-belediyeleri", "hata": str(sonuc)})
@@ -141,7 +187,7 @@ async def tara(taban: str, il_filtresi: set[str] | None, es_zamanli: int, beklem
                 if tur == turler.BELDE and not belde_dahil:
                     haric.append({"belediye": b_slug, "ad": b_ad, "il": il_adi})
                     continue
-                hedefler.append((b_slug, b_ad, il_adi))
+                hedefler.append((b_slug, b_ad, il_adi, il_slug))
 
         if not il_filtresi and len(taranan_iller) < 70:
             raise RuntimeError(f"Sadece {len(taranan_iller)} ilin sayfası okunabildi; "
