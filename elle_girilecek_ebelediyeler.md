@@ -52,7 +52,7 @@ Durum: 87 adres girildi, 8 `null`, 540 bekliyor.
 | 38 | `egirdir-belediyesi` | Eğirdir Belediyesi | Isparta | İlçe | 13 | http://egirdir.bel.tr/ | Sadece tahsilat görebildim |
 | 39 | `bunyan-belediyesi` | Bünyan Belediyesi | Kayseri | İlçe | 13 | https://bunyan.bel.tr/ | E-belediye butonu altında |
 | 40 | `kayseri-hacilar-belediyesi` | Kayseri Hacılar Belediyesi | Kayseri | İlçe | 13 |  |  |
-| 41 | `cumra-belediyesi` | Çumra Belediyesi | Konya | İlçe | 13 | https://hacilar.bel.tr/hizmetler/vergi-borcu-odeme/29/ | E-devlete yönlendiriyor |
+| 41 | `cumra-belediyesi` | Çumra Belediyesi | Konya | İlçe | 13 | https://cumra.bel.tr/ebelediye |  |
 | 42 | `fatsa-belediyesi` | Fatsa Belediyesi | Ordu | İlçe | 13 | https://www.fatsa.bel.tr/ | E-belediye butonu altında |
 | 43 | `adapazari-belediyesi` | Adapazarı Belediyesi | Sakarya | İlçe | 13 | https://www.adapazari.bel.tr/hizmetler |  |
 | 44 | `kapakli-belediyesi` | Kapaklı Belediyesi | Tekirdağ | İlçe | 13 | https://www.kapakli.bel.tr/hizmetlerimiz/e-belediye-1681468198 | E-devlete yönlendiriyor |
