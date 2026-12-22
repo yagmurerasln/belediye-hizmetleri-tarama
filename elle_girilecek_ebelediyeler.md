@@ -8,67 +8,67 @@ Her bölüm, belediyenin **e-Devlet'teki hizmet sayısına** göre çoktan aza s
 
 Elle adres girilmesi gereken asıl liste. Küçük beldelerin çoğunda e-Belediye hiç olmayabilir; öyleyse `null` girin.
 
-Durum: 50 adres girildi, 6 `null`, 579 bekliyor.
+Durum: 87 adres girildi, 8 `null`, 540 bekliyor.
 
 | # | Kısa ad (JSON anahtarı) | Belediye | İl | Tür | e-Devlet hizmet | Adres | Not |
 |--:|---|---|---|---|--:|---|---|
 | 1 | `silivri-belediyesi` | Silivri Belediyesi | İstanbul | İlçe | 31 | https://ebys.silivri.bel.tr/ebelediye |  |
 | 2 | `beylikduzu-belediyesi` | Beylikdüzü Belediyesi | İstanbul | İlçe | 30 | https://ebys.beylikduzu.bel.tr/ebelediye |  |
-| 3 | `develi-belediyesi` | Develi Belediyesi | Kayseri | İlçe | 22 |  |  |
+| 3 | `develi-belediyesi` | Develi Belediyesi | Kayseri | İlçe | 22 | https://ebelediye.develi.bel.tr/ |  |
 | 4 | `bitlis-belediyesi` | Bitlis Belediyesi | Bitlis | İl | 18 | https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=425221a4-b39a-42f3-a17e-9831442cf2f8 |  |
-| 5 | `arac-belediyesi` | Araç Belediyesi | Kastamonu | İlçe | 18 |  |  |
+| 5 | `arac-belediyesi` | Araç Belediyesi | Kastamonu | İlçe | 18 | https://www.arac.bel.tr/ | E-belediye butonu altında |
 | 6 | `tuzla-belediyesi` | Tuzla Belediyesi | İstanbul | İlçe | 18 | https://ebelediye.tuzla.bel.tr/ |  |
-| 7 | `ulus-belediyesi` | Ulus Belediyesi | Bartın | İlçe | 17 |  |  |
-| 8 | `bulancak-belediyesi` | Bulancak Belediyesi | Giresun | İlçe | 17 |  |  |
-| 9 | `sarkisla-belediyesi` | Şarkışla Belediyesi | Sivas | İlçe | 17 |  |  |
-| 10 | `cayiralan-belediyesi` | Çayıralan Belediyesi | Yozgat | İlçe | 17 |  |  |
+| 7 | `ulus-belediyesi` | Ulus Belediyesi | Bartın | İlçe | 17 | https://www.ulus.bel.tr/ | E-belediye butonu altında |
+| 8 | `bulancak-belediyesi` | Bulancak Belediyesi | Giresun | İlçe | 17 | https://www.bulancak.bel.tr/ | Üstte e-imar vb var(?) |
+| 9 | `sarkisla-belediyesi` | Şarkışla Belediyesi | Sivas | İlçe | 17 | https://sarkisla.bel.tr/ | Online işlemler altında |
+| 10 | `cayiralan-belediyesi` | Çayıralan Belediyesi | Yozgat | İlçe | 17 | https://www.cayiralan.bel.tr/ | E-devlete yönlendiriyor |
 | 11 | `siirt-belediyesi` | Siirt Belediyesi | Siirt | İl | 16 | https://www.siirt.bel.tr/ | Online ödeme altında birkaç hizmet var |
-| 12 | `ayranci-belediyesi` | Ayrancı Belediyesi | Karaman | İlçe | 16 |  |  |
-| 13 | `agli-belediyesi` | Ağlı Belediyesi | Kastamonu | İlçe | 16 |  |  |
-| 14 | `korfez-belediyesi` | Körfez Belediyesi | Kocaeli | İlçe | 16 |  |  |
-| 15 | `omerli-belediyesi` | Ömerli Belediyesi | Mardin | İlçe | 16 |  |  |
-| 16 | `akdagmadeni-belediyesi` | Akdağmadeni Belediyesi | Yozgat | İlçe | 16 |  |  |
+| 12 | `ayranci-belediyesi` | Ayrancı Belediyesi | Karaman | İlçe | 16 | https://www.ayranci.bel.tr/hizmetler | Hizmetlerimiz altında |
+| 13 | `agli-belediyesi` | Ağlı Belediyesi | Kastamonu | İlçe | 16 | https://www.agli.bel.tr/e-belediye.php | Sayfa güncelleniyor |
+| 14 | `korfez-belediyesi` | Körfez Belediyesi | Kocaeli | İlçe | 16 | https://www.korfez.bel.tr/e-belediye |  |
+| 15 | `omerli-belediyesi` | Ömerli Belediyesi | Mardin | İlçe | 16 | http://www.omerli.bel.tr/ | Hizmetler butonunda tıklanmıyor |
+| 16 | `akdagmadeni-belediyesi` | Akdağmadeni Belediyesi | Yozgat | İlçe | 16 | https://www.akdagmadeni.bel.tr/ | Sadece borç sorgulama ve ödeme butonu var |
 | 17 | `kadikoy-belediyesi` | Kadıköy Belediyesi | İstanbul | İlçe | 16 | https://eybs.kadikoy.bel.tr/ebelediye |  |
 | 18 | `usak-belediyesi` | Uşak Belediyesi | Uşak | İl | 15 | https://ebelediyem.usak.bel.tr/anasayfa |  |
-| 19 | `aglasun-belediyesi` | Ağlasun Belediyesi | Burdur | İlçe | 15 |  |  |
-| 20 | `baskil-belediyesi` | Baskil Belediyesi | Elazığ | İlçe | 15 |  |  |
-| 21 | `palu-belediyesi` | Palu Belediyesi | Elazığ | İlçe | 15 |  |  |
-| 22 | `tosya-belediyesi` | Tosya Belediyesi | Kastamonu | İlçe | 15 |  |  |
-| 23 | `eregli-belediyesi` | Ereğli Belediyesi | Konya | İlçe | 15 |  |  |
-| 24 | `anamur-belediyesi` | Anamur Belediyesi | Mersin | İlçe | 15 |  |  |
+| 19 | `aglasun-belediyesi` | Ağlasun Belediyesi | Burdur | İlçe | 15 | `null` |  |
+| 20 | `baskil-belediyesi` | Baskil Belediyesi | Elazığ | İlçe | 15 | https://www.baskil.bel.tr/ | Hizmetler butonu altında |
+| 21 | `palu-belediyesi` | Palu Belediyesi | Elazığ | İlçe | 15 | https://www.palu.bel.tr/ | E-belediye butonu altında |
+| 22 | `tosya-belediyesi` | Tosya Belediyesi | Kastamonu | İlçe | 15 | https://tosya.bel.tr/ | E-devlete yönlendiriyor |
+| 23 | `eregli-belediyesi` | Ereğli Belediyesi | Konya | İlçe | 15 | https://www.eregli.bel.tr/ | Borç ödeme adı altında |
+| 24 | `anamur-belediyesi` | Anamur Belediyesi | Mersin | İlçe | 15 | https://anamur.bel.tr/e-belediye/ |  |
 | 25 | `bolu-belediyesi` | Bolu Belediyesi | Bolu | İl | 14 | https://ebelediye.bolu.bel.tr/web/guest/2 |  |
 | 26 | `yozgat-belediyesi` | Yozgat Belediyesi | Yozgat | İl | 14 | https://yozgat.bel.tr/ | E-Belediye altında az hizmet |
-| 27 | `kartepe-belediyesi` | Kartepe Belediyesi | Kocaeli | İlçe | 14 |  |  |
-| 28 | `altinordu-belediyesi` | Altınordu Belediyesi | Ordu | İlçe | 14 |  |  |
-| 29 | `kadirli-belediyesi` | Kadirli Belediyesi | Osmaniye | İlçe | 14 |  |  |
-| 30 | `akyazi-belediyesi` | Akyazı Belediyesi | Sakarya | İlçe | 14 |  |  |
-| 31 | `kocaali-belediyesi` | Kocaali Belediyesi | Sakarya | İlçe | 14 |  |  |
-| 32 | `trabzon-ortahisar-belediyesi` | Trabzon Ortahisar Belediyesi | Trabzon | İlçe | 14 |  |  |
+| 27 | `kartepe-belediyesi` | Kartepe Belediyesi | Kocaeli | İlçe | 14 | https://kartepe.bel.tr/icerik/e-hizmet |  |
+| 28 | `altinordu-belediyesi` | Altınordu Belediyesi | Ordu | İlçe | 14 | https://www.altinordu.bel.tr/ | E-vatandaş butonu altında |
+| 29 | `kadirli-belediyesi` | Kadirli Belediyesi | Osmaniye | İlçe | 14 | https://ebelediye.kadirli.bel.tr/anasayfa |  |
+| 30 | `akyazi-belediyesi` | Akyazı Belediyesi | Sakarya | İlçe | 14 | https://www.akyazi.bel.tr/ | Hizmetler butonu altında |
+| 31 | `kocaali-belediyesi` | Kocaali Belediyesi | Sakarya | İlçe | 14 | https://www.kocaali.bel.tr/index.php#ebelediye |  |
+| 32 | `trabzon-ortahisar-belediyesi` | Trabzon Ortahisar Belediyesi | Trabzon | İlçe | 14 | https://onlineislemler.trabzonortahisar.bel.tr/omis/#/anasayfa |  |
 | 33 | `uskudar-belediyesi` | Üsküdar Belediyesi | İstanbul | İlçe | 14 | https://ebelediye.uskudar.bel.tr/ |  |
-| 34 | `tasoluk-belediyesi` | Taşoluk Belediyesi | Afyonkarahisar | Belde | 14 |  |  |
+| 34 | `tasoluk-belediyesi` | Taşoluk Belediyesi | Afyonkarahisar | Belde | 14 | https://tasoluk.bel.tr/hizmetler |  |
 | 35 | `afyonkarahisar-belediyesi` | Afyonkarahisar Belediyesi | Afyonkarahisar | İl | 13 | https://ebelediye.afyon.bel.tr/anasayfa |  |
-| 36 | `hamur-belediyesi` | Hamur Belediyesi | Ağrı | İlçe | 13 |  |  |
-| 37 | `bilecik-sogut-belediyesi` | Bilecik Söğüt Belediyesi | Bilecik | İlçe | 13 |  |  |
-| 38 | `egirdir-belediyesi` | Eğirdir Belediyesi | Isparta | İlçe | 13 |  |  |
-| 39 | `bunyan-belediyesi` | Bünyan Belediyesi | Kayseri | İlçe | 13 |  |  |
+| 36 | `hamur-belediyesi` | Hamur Belediyesi | Ağrı | İlçe | 13 | `null` |  |
+| 37 | `bilecik-sogut-belediyesi` | Bilecik Söğüt Belediyesi | Bilecik | İlçe | 13 | https://sogut.bel.tr/ | E-devlete yönlendiriyor |
+| 38 | `egirdir-belediyesi` | Eğirdir Belediyesi | Isparta | İlçe | 13 | http://egirdir.bel.tr/ | Sadece tahsilat görebildim |
+| 39 | `bunyan-belediyesi` | Bünyan Belediyesi | Kayseri | İlçe | 13 | https://bunyan.bel.tr/ | E-belediye butonu altında |
 | 40 | `kayseri-hacilar-belediyesi` | Kayseri Hacılar Belediyesi | Kayseri | İlçe | 13 |  |  |
-| 41 | `cumra-belediyesi` | Çumra Belediyesi | Konya | İlçe | 13 |  |  |
-| 42 | `fatsa-belediyesi` | Fatsa Belediyesi | Ordu | İlçe | 13 |  |  |
-| 43 | `adapazari-belediyesi` | Adapazarı Belediyesi | Sakarya | İlçe | 13 |  |  |
-| 44 | `kapakli-belediyesi` | Kapaklı Belediyesi | Tekirdağ | İlçe | 13 |  |  |
+| 41 | `cumra-belediyesi` | Çumra Belediyesi | Konya | İlçe | 13 | https://hacilar.bel.tr/hizmetler/vergi-borcu-odeme/29/ | E-devlete yönlendiriyor |
+| 42 | `fatsa-belediyesi` | Fatsa Belediyesi | Ordu | İlçe | 13 | https://www.fatsa.bel.tr/ | E-belediye butonu altında |
+| 43 | `adapazari-belediyesi` | Adapazarı Belediyesi | Sakarya | İlçe | 13 | https://www.adapazari.bel.tr/hizmetler |  |
+| 44 | `kapakli-belediyesi` | Kapaklı Belediyesi | Tekirdağ | İlçe | 13 | https://www.kapakli.bel.tr/hizmetlerimiz/e-belediye-1681468198 | E-devlete yönlendiriyor |
 | 45 | `beyoglu-belediyesi` | Beyoğlu Belediyesi | İstanbul | İlçe | 13 | https://beyoglu.bel.tr/e-belediye/ |  |
-| 46 | `deliilyas-belediyesi` | Deliilyas Belediyesi | Sivas | Belde | 13 |  |  |
-| 47 | `gurcayir-belediyesi` | Gürçayır Belediyesi | Sivas | Belde | 13 |  |  |
+| 46 | `deliilyas-belediyesi` | Deliilyas Belediyesi | Sivas | Belde | 13 | https://www.deliilyas.bel.tr/ | Online işlemler butonlarıyla. (e-devlet hizmetleri) |
+| 47 | `gurcayir-belediyesi` | Gürçayır Belediyesi | Sivas | Belde | 13 | https://gurcayir.bel.tr/ | E-devlete yönlendiriyor |
 | 48 | `batman-belediyesi` | Batman Belediyesi | Batman | İl | 12 | https://ebelediye.batman.bel.tr/tahsilat/login |  |
 | 49 | `kutahya-belediyesi` | Kütahya Belediyesi | Kütahya | İl | 12 | https://www.kutahya.bel.tr/m/ebelediye.asp |  |
 | 50 | `kizilcahamam-belediyesi` | Kızılcahamam Belediyesi | Ankara | İlçe | 12 | https://kizilcahamam.bel.tr/ | E-belediye butonu altında |
-| 51 | `yenicaga-belediyesi` | Yeniçağa Belediyesi | Bolu | İlçe | 12 |  |  |
-| 52 | `golhisar-belediyesi` | Gölhisar Belediyesi | Burdur | İlçe | 12 |  |  |
-| 53 | `kesan-belediyesi` | Keşan Belediyesi | Edirne | İlçe | 12 |  |  |
+| 51 | `yenicaga-belediyesi` | Yeniçağa Belediyesi | Bolu | İlçe | 12 | https://www.yenicaga.bel.tr/ | İçişleri bakanlığına yönlendiriyor |
+| 52 | `golhisar-belediyesi` | Gölhisar Belediyesi | Burdur | İlçe | 12 | https://www.golhisar.bel.tr/ | E-devlete yönlendiriyor |
+| 53 | `kesan-belediyesi` | Keşan Belediyesi | Edirne | İlçe | 12 | https://www.kesan.bel.tr/ | E-devlete yönlendiriyor |
 | 54 | `maltepe-belediyesi` | Maltepe Belediyesi | İstanbul | İlçe | 12 | https://ebys.maltepe.bel.tr/ebelediye |  |
 | 55 | `menderes-belediyesi` | Menderes Belediyesi | İzmir | İlçe | 12 | https://e-belediye.menderes.bel.tr/ebelediye/ |  |
-| 56 | `caydegirmeni-belediyesi` | Çaydeğirmeni Belediyesi | Zonguldak | Belde | 12 |  |  |
-| 57 | `tillo-belediyesi` | Tillo Belediyesi | Siirt | İlçe | 11 |  |  |
+| 56 | `caydegirmeni-belediyesi` | Çaydeğirmeni Belediyesi | Zonguldak | Belde | 12 | https://caydegirmeni.bel.tr/ | Hizmetler butonu altında |
+| 57 | `tillo-belediyesi` | Tillo Belediyesi | Siirt | İlçe | 11 | https://tillo.bel.tr/ | E-belediye butonu altında |
 | 58 | `ergene-belediyesi` | Ergene Belediyesi | Tekirdağ | İlçe | 11 |  |  |
 | 59 | `duzce-belediyesi` | Düzce Belediyesi | Düzce | İl | 10 | https://ebelediye.duzce.bel.tr/webportal/index.php |  |
 | 60 | `elazig-belediyesi` | Elazığ Belediyesi | Elazığ | İl | 10 | https://www.elazig.bel.tr/e-belediye/ |  |
