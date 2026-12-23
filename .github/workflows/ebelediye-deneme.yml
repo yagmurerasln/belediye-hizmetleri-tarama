@@ -2,7 +2,7 @@ name: e-Belediye deneme taraması
 
 # e-Belediye tarayıcısında değişiklik yapılan geliştirme dallarında, gerçek verinin kopyası üzerinde deneme taraması
 # yapar: o daldaki kodla hangi olayların üretileceğini, hangi portalların okunamayacağını gösterir. Veri değiştirmez,
-# commit yapmaz. Sonuç iş kaydında (özet, "OLAY" ve "HATA" satırları) ve indirilebilir dosyada (artifact) bulunur.
+# commit yapmaz. Sonuç iş kaydında (özet, "OLAY", "HATA" ve "ADRES" satırları) ve indirilebilir dosyada (artifact) bulunur.
 on:
   # Yeni iş akışı varsayılan dalda olmadan elle başlatılamadığı için geliştirme dallarında push ile de çalışır.
   push:
@@ -59,6 +59,13 @@ jobs:
           for h in ozet["hatalar"]:
               print("HATA\t" + h["belediye"] + "\t" + h["hata"])
           print("ADRESI_DEGISEN\t" + ", ".join(ozet.get("adresi_degisen", [])))
+          # Portal adresi değişen her belediye (eski -> yeni, yeni adresin nasıl bulunduğu); portal eklenen/kaldırılan da.
+          eski = json.load(open(os.path.join("docs", "veri", "ebelediye", "durum.json")))["belediyeler"]
+          yeni = json.load(open(os.path.join(d, "veri", "durum.json")))["belediyeler"]
+          for slug in sorted(set(eski) | set(yeni)):
+              e, y = eski.get(slug, {}), yeni.get(slug, {})
+              if e.get("url") != y.get("url"):
+                  print("ADRES\t" + "\t".join([slug, e.get("url") or "-", y.get("url") or "-", y.get("kaynak") or "-"]))
           PY
 
       - uses: actions/upload-artifact@v7
