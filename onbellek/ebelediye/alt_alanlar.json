@@ -118,6 +118,10 @@
    "cpcontacts.beykoy.bel.tr"
   ]
  },
+ "bilecikyenipazar.gov.tr": {
+  "tarih": "2026-12-23T07:50:23+00:00",
+  "alt_alanlar": []
+ },
  "bozova.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -465,6 +469,12 @@
    "cpcontacts.mihalgazi.bel.tr"
   ]
  },
+ "mutki.bel.tr": {
+  "tarih": "2026-12-23T07:50:23+00:00",
+  "alt_alanlar": [
+   "gucluiyilik.mutki.bel.tr"
+  ]
+ },
  "nazimiye.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
@@ -667,6 +677,12 @@
    "vergi.vanedremit.bel.tr"
   ]
  },
+ "yahyali.bel.tr": {
+  "tarih": "2026-12-23T07:50:23+00:00",
+  "alt_alanlar": [
+   "ebys.yahyali.bel.tr"
+  ]
+ },
  "yalihuyuk.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
@@ -679,6 +695,10 @@
    "cpcontacts.yazihan.bel.tr",
    "dogrulama.yazihan.bel.tr"
   ]
+ },
+ "yedisu.bel.tr": {
+  "tarih": "2026-12-23T07:50:23+00:00",
+  "alt_alanlar": []
  },
  "yesilli.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",

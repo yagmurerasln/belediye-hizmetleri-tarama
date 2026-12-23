@@ -1,5 +1,50 @@
 [
  {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-23T07:50:23+00:00",
+  "onceki": "2026-12-22T13:47:04+00:00",
+  "belediye": "gebze-belediyesi",
+  "belediye_adi": "Gebze Belediyesi",
+  "il": "Kocaeli",
+  "anahtar": "gebze-de-241-hektar-alanda-imar-uygulamasi",
+  "baslik": "Gebze’de 241 Hektar Alanda İmar Uygulaması",
+  "url": "https://www.gebze.bel.tr/haber/gebze-de-241-hektar-alanda-imar-uygulamasi_7505.html",
+  "ilk_goruldu": "2026-12-21T07:53:02+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-23T07:50:23+00:00",
+  "onceki": "2026-12-22T13:47:04+00:00",
+  "belediye": "kizilcahamam-belediyesi",
+  "belediye_adi": "Kızılcahamam Belediyesi",
+  "il": "Ankara",
+  "anahtar": "kapali-hali-saha-yapim-isi",
+  "baslik": "Kapalı Halı Saha Yapım İşi",
+  "url": "https://kizilcahamam.bel.tr/ProjeDetayi/Kapali-Hali-Saha-Yapim-Isi/156",
+  "ilk_goruldu": "2026-12-22T13:47:04+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-23T07:50:23+00:00",
+  "onceki": "2026-12-22T13:47:04+00:00",
+  "belediye": "kizilcahamam-belediyesi",
+  "belediye_adi": "Kızılcahamam Belediyesi",
+  "il": "Ankara",
+  "anahtar": "karagol-cevre-duzenlemesi-ve-sosyal-alanlari",
+  "baslik": "Karagöl Çevre Düzenlemesi ve Sosyal Alanları",
+  "url": "https://kizilcahamam.bel.tr/ProjeDetayi/Karagol-Cevre-Duzenlemesi-ve-Sosyal-Alanlari/157",
+  "ilk_goruldu": "2026-12-22T13:47:04+00:00"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-23T07:50:23+00:00",
+  "onceki": null,
+  "belediye": "tarsus-belediyesi",
+  "belediye_adi": "Tarsus Belediyesi",
+  "il": "Mersin",
+  "hizmet_sayisi": 4
+ },
+ {
   "tur": "BELEDIYE_EKLENDI",
   "tespit": "2026-12-22T13:47:04+00:00",
   "onceki": null,
