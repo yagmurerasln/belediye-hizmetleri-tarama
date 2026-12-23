@@ -53,6 +53,11 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: içerik puanıyla bulunan ve adresi portala benzemeyen portallar (`interaktif.atakum.bel.tr`,
+  `keos.atakum.bel.tr`, `bilimp.tarsus.bel.tr`) her taramada "portal adresine benzemiyor" diye reddedilip yeniden
+  aranıyordu; Atakum'un adresi her gün iki alt alan adı arasında değişiyordu, arama bir gün başarısız olsa kayıt
+  silinecekti. Önceki adresin sayfası hâlâ portal puanı alıyorsa adres biçimi denetlenmiyor, adres yeniden
+  aranmadan kullanılıyor. Puanı düşük eski adresler (haber/galeri sayfası) eskisi gibi reddediliyor.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
   iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri

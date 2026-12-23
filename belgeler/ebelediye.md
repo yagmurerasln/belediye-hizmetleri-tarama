@@ -85,6 +85,15 @@ Sitenin içindeki e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) genellikle p
 sayfasıdır; hizmet yerine haber ve müdürlük adları okunur. Bu yüzden site içi sayfa yalnız ayrı portal bulunamazsa
 kullanılır. Bir kez bulunan adres sonraki taramalarda yeniden araştırılmaz.
 
+**Önceki taramanın adresi.** İçerik puanıyla bulunan portalların adresi çoğu zaman portala benzemez
+(`interaktif.atakum.bel.tr`, `keos.atakum.bel.tr`, `bilimp.tarsus.bel.tr`). Önceki adresin sayfası hâlâ portal
+puanı alıyorsa (`ea.portal_puani` ≥ `PORTAL_ESIGI`; JavaScript ile çizilen sayfada ≥ 3) ve alan adı sitenin alan
+adıysa ya da sayfada belediyenin adı geçiyorsa "portala benziyor mu?" denetimi atlanır; diğer denetimler (alan adı,
+sitenin ana sayfası, aynı adlı belediye) yine yapılır. Puanı düşük sayfa (eski, gevşek kurallarla kabul edilmiş
+`yenicebelediyesi.bel.tr/galeri` gibi bir haber/galeri sayfası) biçim denetiminden geçmezse reddedilir; yeni portal
+bulunamazsa eski kayıt silinir. Önceki kaydın `kaynak` alanına bakılmaz: yeniden kullanılan adresin kaynağı `onceki`
+olur, ilk nasıl bulunduğu kayıtta kalmaz.
+
 Ayrı alan adı, etiketin başındaki ya da tireden sonraki `ebelediye` / `e-belediye` ile tanınır
 (`ebelediye.x.bel.tr`, `x-ebelediye.gov.tr`). Etiketin içinde geçmesi yetmez: `yenicebelediyesi.bel.tr`
 (`yenic`+`ebelediye`+`si`) belediyenin genel sitesidir.

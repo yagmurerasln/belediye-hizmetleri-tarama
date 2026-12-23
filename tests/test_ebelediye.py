@@ -572,6 +572,33 @@ def test_sitede_linki_olan_farkli_adli_portal_icerikten_taninir(monkeypatch):
     assert p.portal == "https://vatandas2.ornek.bel.tr/" and p.kaynak == "web-sitesi" and len(p.hizmetler) == 4
 
 
+def test_icerikten_bulunmus_onceki_portal_yeniden_aranmadan_kullanilir(monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    # Atakum: içerik puanıyla bulunan 'interaktif.' ve 'keos.' adresleri portala benzemez. Önceki adres biçim
+    # denetimiyle reddedilseydi her gün yeniden aranır, kayıt iki adres arasında gidip gelirdi.
+    site = GENEL_SITE + "<a href='https://keos.ornek.bel.tr/'>KEOS</a>"
+    sayfalar = {"https://www.ornek.bel.tr": site, "https://interaktif.ornek.bel.tr/": ORNEK_PORTAL,
+                "https://keos.ornek.bel.tr/": ORNEK_PORTAL}
+    assert not ea.portal_adresi_mi("https://interaktif.ornek.bel.tr/")
+    istenen: list[str] = []
+    tasima = _transport(sayfalar)
+
+    def yanit(istek: httpx.Request):
+        istenen.append(str(istek.url))
+        return tasima.handle_request(istek)
+    kayit = {"ad": "Örnek Belediyesi", "il": "Bursa", "tur": "belde", "hizmetler": {}}
+
+    async def bul():
+        g = ebelediye.Getirici(4, httpx.MockTransport(yanit))
+        try:
+            return await ebelediye.portal_bul(g, "ornek-belediyesi", kayit, {}, "https://interaktif.ornek.bel.tr/")
+        finally:
+            await g.kapat()
+    p = asyncio.run(bul())
+    assert p.portal == "https://interaktif.ornek.bel.tr/" and p.kaynak == "onceki" and len(p.hizmetler) == 4
+    assert not any("keos." in u for u in istenen)
+
+
 def test_sertifika_kayitlarindan_alt_alan_adi_bulunur(tmp_path, monkeypatch):
     monkeypatch.setattr(asyncio, "sleep", _hemen)
     sayfalar = {"https://www.ornek.bel.tr": GENEL_SITE, "https://ebelediyev2.ornek.bel.tr/": ORNEK_PORTAL,

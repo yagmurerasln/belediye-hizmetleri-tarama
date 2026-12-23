@@ -350,8 +350,20 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         return None
 
     # Önceki taramada bulunan adres yeniden araştırılmaz (ayrı portal tercihi bulunurken uygulandı).
+    # İçerik puanıyla bulunmuş portalların adresi çoğu zaman portala benzemez (interaktif.atakum.bel.tr,
+    # keos.atakum.bel.tr); adres biçimi denetlenseydi her taramada reddedilip yeniden aranırdı. Bu yüzden önceki
+    # adresin sayfası hâlâ portal puanı alıyorsa biçim denetlenmez; diğer doğrulamalar (alan adı, sitenin ana
+    # sayfası, aynı adlı belediye) yine yapılır. Puanı düşükse (eski, gevşek kurallarla kabul edilmiş haber ya da
+    # galeri sayfası) biçim denetimi uygulanır ve adres reddedilir. Önceki kaydın "kaynak"ına bakılmaz: yeniden
+    # kullanılan adresin kaynağı "onceki" olur, ilk nasıl bulunduğu bilinmez.
     red_sayisi = len(reddedilen)
-    if s := await dene(onceki, "onceki"):
+    onceki_sayfa = None
+    if onceki and not ea.portal_adresi_mi(onceki) and (r := await sayfa(onceki)):
+        son, html = r
+        kendi_alani = site_guvenilir and ea.kayitli_alan(ea.sunucu_adi(son)) == ea.kayitli_alan(ea.sunucu_adi(site))
+        if _icerikten_portal_mi(html, son) and (kendi_alani or ea.belediye_sayfasi_mi(html, ad, il, ayni_adli, son)):
+            onceki_sayfa = r
+    if s := await dene(onceki, "onceki", sekil=onceki_sayfa is None, onceden=onceki_sayfa):
         return s
     # Önceki adres artık doğrulamadan geçmiyorsa (kurallar düzeldi; ör. belediyenin genel sitesi portal sanılmıştı)
     # ve yeni portal bulunamazsa eski kayıt korunmaz, silinir: içindeki "hizmetler" haber ve ilan başlıklarıdır.
@@ -398,9 +410,8 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             kendi_alani = site_alan and ea.kayitli_alan(ea.sunucu_adi(son)) == site_alan
             if not kendi_alani and not ea.belediye_sayfasi_mi(html, ad, il, ayni_adli, son):
                 continue
-            puan = ea.portal_puani(html, son)
-            if puan >= ea.PORTAL_ESIGI or (puan >= 3 and ea.js_ile_mi(html)):
-                puanli.append((-puan, len(puanli), son, kaynak, html))
+            if _icerikten_portal_mi(html, son):
+                puanli.append((-ea.portal_puani(html, son), len(puanli), son, kaynak, html))
         for _, _, son, kaynak, html in sorted(puanli)[:4]:
             if s := kabul(await dene(son, kaynak, sekil=False, onceden=(son, html))):
                 return s
@@ -433,6 +444,12 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         return PortalSonucu(neden="bulunan adres(ler) bu belediyeye ait görünmüyor: " + "; ".join(reddedilen[:3]),
                             kaldir=onceki_reddedildi)
     return PortalSonucu(neden="e-Belediye portalı bulunamadı", kaldir=onceki_reddedildi)
+
+
+def _icerikten_portal_mi(html: str, url: str) -> bool:
+    """Sayfa içeriğine göre portal mı? (JavaScript ile çizilen portallarda menü boş geldiği için eşik düşüktür.)"""
+    puan = ea.portal_puani(html, url)
+    return puan >= ea.PORTAL_ESIGI or (puan >= 3 and ea.js_ile_mi(html))
 
 
 def _portal_anahtari(url: str) -> str:
