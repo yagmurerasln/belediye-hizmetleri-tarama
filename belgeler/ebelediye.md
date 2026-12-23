@@ -85,6 +85,9 @@ Sitenin içindeki e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) genellikle p
 sayfasıdır; hizmet yerine haber ve müdürlük adları okunur. Bu yüzden site içi sayfa yalnız ayrı portal bulunamazsa
 kullanılır. Bir kez bulunan ayrı portal sonraki taramalarda yeniden araştırılmaz. Önceki adres site içi bir sayfaysa
 ayrı portal her taramada yine aranır; bulunursa ona geçilir, bulunamazsa site içi sayfa kullanılmaya devam eder.
+İçerik puanıyla bulunan ve adresi biçimce portala benzemeyen portallar (`interaktif.atakum.bel.tr`) sonraki
+taramalarda adres biçimine değil yine içeriğe göre doğrulanır (portal puanı ya da yazılıma özel okuyucunun menüyü
+tanıması) ve ayrı portal sayılır; her gün reddedilip baştan aranmaz.
 
 Ayrı alan adı, etiketin başındaki ya da tireden sonraki `ebelediye` / `e-belediye` ile tanınır
 (`ebelediye.x.bel.tr`, `x-ebelediye.gov.tr`). Etiketin içinde geçmesi yetmez: `yenicebelediyesi.bel.tr`

@@ -6,6 +6,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 ## [Yayınlanmamış]
 
 ### Düzeltildi
+- e-Belediye: içerik puanıyla bulunan, adresi portala benzemeyen portallar (Atakum `interaktif.` / `keos.`) her
+  taramada "portal adresine benzemiyor" diye reddedilip baştan aranıyordu; adres her gün değişiyordu. Önceki adres
+  artık içerikten doğrulanıyor ve ayrı portal sayılıyor.
 - e-Belediye: portal adresi değiştiğinde bütün hizmetler sahte "kaldırıldı/eklendi" olayı oluyordu (16–21.12
   arasındaki 145 hizmet olayının 131'i 7 toplu değişimdendi). Ayrı portal geçici olarak açılmadığında artık site içi
   sayfaya geçilmiyor, önceki liste korunuyor. Adres değişip iki liste büyük ölçüde farklı olduğunda (ortak hizmetler eski ya da yeni listenin yarısından az) o taramadaki hizmet

@@ -799,3 +799,27 @@ def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
     # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
     p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
     assert not p.hizmetler and not p.kaldir
+
+
+def test_icerikle_bulunan_portal_sonraki_taramada_yeniden_aranmaz(monkeypatch):
+    # Atakum: portal içerik puanıyla 'interaktif.' / 'keos.' alt alan adında bulunmuştu; adres biçimce portala
+    # benzemediği için her taramada reddedilip baştan aranıyor, adres her gün değişiyordu.
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    onceki = "https://interaktif.yildirim.bel.tr/"
+    assert not ea.portal_adresi_mi(onceki)
+    sayfalar = {onceki: PORTAL, "https://keos.yildirim.bel.tr/": PORTAL}
+    kayit = _tek("yildirim-belediyesi", "Yıldırım Belediyesi", "Bursa")["yildirim-belediyesi"]
+    p = asyncio.run(_bul("yildirim-belediyesi", kayit, sayfalar, onceki=onceki))
+    assert p.portal == onceki and p.kaynak == "onceki" and p.hizmetler
+    # Ayrı portal sayılır: geçici olarak açılmazsa site içi sayfaya geçilmez, önceki liste korunur.
+    site_ici = """<html><body><h1>Yıldırım Belediyesi e-Belediye</h1>
+      <a href="/borc">Borç Sorgulama</a><a href="/odeme">Online Ödeme</a></body></html>"""
+    sayfalar = {"https://www.yildirim.bel.tr/": SITE.replace("https://ebelediye.yildirim.bel.tr/", "/e-belediye"),
+                "https://www.yildirim.bel.tr/e-belediye": site_ici}
+    kayit_site = {**kayit, "web": "https://www.yildirim.bel.tr/"}
+    p = asyncio.run(_bul("yildirim-belediyesi", kayit_site, sayfalar, onceki=onceki))
+    assert not p.hizmetler and not p.kaldir and "önceki portal okunamadı" in p.neden
+    # İçeriği portal olmayan (haber) sayfa önceki adres olsa da reddedilir.
+    haber = "<html><head><title>Yıldırım Belediyesi</title></head><body><a href='/imar'>İmar Durumu</a></body></html>"
+    p = asyncio.run(_bul("yildirim-belediyesi", kayit, {onceki: haber}, onceki=onceki))
+    assert not p.hizmetler and p.kaldir
