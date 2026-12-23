@@ -53,6 +53,9 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: Gebze'nin hizmetleri sayfanın kendi JSON dosyasından okunuyor. "Başvur" gibi düğmelerde hizmet adı
+  bağlantının `title` alanından alınıyor (Fatih). Akşehir, Fatih, Gebze, Karabiga ve Kazancı'nın adresleri elle eklendi;
+  e-Belediye düğmesi yalnız e-Devlet'e giden Boyabat, Tillo ve Ulus devre dışı bırakıldı.
 - e-Belediye: Hizmetler listesinde hizmet olmayan kayıtlar (menü sekmeleri, e-posta/telefon doğrulama, personel ve
   kurum girişleri, haberler, ilanlar, müdürlük sayfaları) atılıyor; bozuk adlar düzeltiliyor ve aynı hizmetin farklı
   yazımları tek satırda toplanıyor (`tarayici/ebelediye_temizle.py`). Kayıtlı veri ve olaylar da ilk taramada

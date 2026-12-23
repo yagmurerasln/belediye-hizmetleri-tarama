@@ -86,6 +86,7 @@ ES_ADLAR = {
     "Defin İşlemleri": ("defin islemlerini",),
     "Destek Kart Başvurusu": ("hizmet destek kart basvurusu",),
     "Ramazan Kart Başvurusu": ("hizmet ramazan kart basvurusu",),
+    "E-Proje": ("e proje elektronik proje kayit ve arsiv sistemi",),
     "Engelsiz Evde Temizlik Hizmeti": ("hizmet engelsiz evde temizlik hizmeti",),
 }
 _ORTAK_AD = {y: ad for ad, yazimlar in ES_ADLAR.items() for y in (*yazimlar, sadelestir(ad))}
@@ -141,11 +142,11 @@ _DEGIL = re.compile(
     r"telefonu dogrulama|e posta dogrulama|dogrulama kod|kodu dogrula|^dogrula ve |guvenle gonder|"
     r"^(ad soyad|kisi kodu|tc no|unvan|vergi no) ile sorgula|"
     # yönetici, personel ve kurum girişleri (vatandaşa açık değil)
-    r"^admin |kullanici yonetimi|menu ayarlari|web sabit bilgileri|makbuz test|personel portali|"
+    r"^admin |kullanici yonetimi|menu ayarlari|web sabit bilgileri|makbuz test|personel (portali|giris)|"
     r"paydas kurum sistemi|^tapu (dairesi )?giris|"
     # bilgi sayfaları
     r"guvenlik metni|sayfa yapisi|erisilebilirlik|odeme ?noktalari|diger odeme yerleri|"
-    r"odeme yapabileceginiz yerler|banka bilgileri|iban bilgileri|k[iı]?lavuzu|gerekli (belge|evrak)|stratejik plan|"
+    r"odeme yapabileceginiz yerler|banka bilgileri|iban bilgileri|^banka .*ptt ile tahsilat$|k[iı]?lavuzu|gerekli (belge|evrak)|stratejik plan|"
     r"yonetme[nl]ligi|"
     # birimler ve sayfa başlıkları
     r"(mudurlugu|amirligi|memurlugu|karakollari|birim hizmetleri)$|belediye baskanligi|\bbel tr$|"
@@ -179,7 +180,7 @@ def hizmet_mi(baslik: str, site_ici: bool = False) -> bool:
 
 
 # Kendi menü verisinden okunan yazılımlar: kelime listesine göre süzülmez ('Kitap Arama' gerçek bir hizmettir).
-_MENUDEN_OKUNAN = {"OLGU", "Kent Yazılım", "Belsoft", "Sampaş"}
+_MENUDEN_OKUNAN = {"OLGU", "Kent Yazılım", "Belsoft", "Sampaş", "Gebze Belediyesi"}
 _OTURUM = re.compile(r";jsessionid=[^?#]*", re.I)
 
 

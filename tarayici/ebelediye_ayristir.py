@@ -107,9 +107,12 @@ def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
         return False
     if _HABER_IZI.search(kucult(metin).translate(_ASCII_HARF)) or _HABER_IZI.search(s):
         return False
-    if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
+    gezinme = s.replace("sosyal yardim", "")  # 'Yardım' gezinme linkidir, 'Sosyal Yardım Başvurusu' hizmettir
+    if any(d in gezinme for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
         return False
     # 'yapi' kökü 'Aksesuar Yapımı', 'yapılacak' gibi kelimelerle eşleşmesin.
+    if s == "e proje" or s.startswith("e proje "):  # elektronik proje başvurusu; 'proje' kök olsa haberler de eşleşirdi
+        return True
     kelimeler = [k for k in s.split() if not k.startswith(("yapim", "yapil"))]
     return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
 
@@ -129,8 +132,16 @@ def _baslik_temizle(metin: str) -> str:
     return metin
 
 
+# Kartlardaki düğme: hangi hizmet olduğu metninde değil title / aria-label'dadır (Fatih: 'Başvur').
+_DUGME_METNI = {"basvur", "basvuru yap", "hizmete git", "git", "ac", "incele", "tikla", "tiklayiniz", "sorgula", "ode"}
+
+
 def _metin(dugum) -> str:
     tum = bosluk_temizle(dugum.text(separator=" "))
+    if sadelestir(tum) in _DUGME_METNI:
+        for nitelik in ("title", "aria-label"):
+            if ad := _baslik_temizle(bosluk_temizle(dugum.attributes.get(nitelik) or "")):
+                return ad
     if len(tum.split()) > 4 and (b := dugum.css_first(_BASLIK_OGESI)) is not None:
         if baslik := bosluk_temizle(b.text(separator=" ")):
             return _baslik_temizle(baslik)

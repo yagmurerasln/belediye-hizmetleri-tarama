@@ -48,7 +48,9 @@ düzeltme `main` dalına alındıktan sonraki ilk e-Belediye taramasında günce
   alıcılar gerçek değişiklikleri de okumamaya başlar.
 - **Yapılınca kazanç:** Özgün hizmet süzgeci 842'den 602'ye iniyor. Mevcut 427 olaydan 40 sahte olay da çıkıyor.
   Yalnız haber ya da ilan bulunan 9 belediye (Akşehir, Boyabat, Eğirdir, Fatih, Gebze, Karabiga, Kazancı, Tillo, Ulus)
-  listeden çıkıyor; bunların gerçek portal adresi bulunursa `ebelediye_adresleri.json`'a yazılabilir.
+  listeden çıkıyordu. **Güncelleme:** Gebze (36 hizmet), Fatih (10) ve Akşehir (3) artık doğru okunuyor. Karabiga ve
+  Kazancı'nın portal adresi eklendi, okunabildiği henüz doğrulanamadı. Boyabat, Tillo ve Ulus'un e-Belediye düğmesi
+  yalnız e-Devlet'e gidiyor; hizmetleri e-Devlet kaynağında görünür. Eğirdir'in portalı bilinmiyor.
 
 ## 3. Aynı hizmet farklı yazımlarla ayrı satırlarda
 

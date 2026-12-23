@@ -248,3 +248,24 @@ def test_tarayici_olgu_paketini_html_istemeden_indirir():
         return ic.handle_request(istek)
     p = _portali_oku("https://e-hizmet.korkuteli.bel.tr/", httpx.MockTransport(yanit))
     assert p.saglayici == "OLGU" and len(p.hizmetler) == len(KORKUTELI)
+
+
+def test_gebze_hizmetleri_sayfanin_json_dosyasindan_okunur():
+    kok = "https://www.gebze.bel.tr/"
+    sayfa = f"<html><body><script>$.ajax({{ url: '{kok}json/ebelediye.json' }})</script></body></html>"
+    veri = {"categories": [{"name": "Vergi", "services": [
+        {"name": "Vergi / Borç Ödeme", "url": "https://portal.gebze.bel.tr/ui/user/login"},
+        {"name": "e-Beyan", "modalSteps": [{"options": [{"text": "Gerçek Kişi", "nextStep": "2"}]},
+                                           {"options": [{"text": "Arsa", "url": "https://ulakbel.gebze.bel.tr/arsa"}]}]},
+        {"name": "e-Rayiç", "modalSteps": [{"options": [{"text": "x", "url": "https://www.turkiye.gov.tr/gebze"}]}]},
+        {"name": "Sosyal Yardım Başvurusu ", "url": "https://ulakbel.gebze.bel.tr/sosyal"}]}]}
+
+    def yanit(istek):
+        return httpx.Response(200, json=veri) if istek.url.path.endswith(".json") else httpx.Response(200, html=sayfa)
+    p = _portali_oku(kok + "ebelediye.html", httpx.MockTransport(yanit))
+    assert p.saglayici == "Gebze Belediyesi"
+    assert {h.baslik: h.url for h in p.hizmetler} == {
+        "Vergi / Borç Ödeme": "https://portal.gebze.bel.tr/ui/user/login", "e-Beyan": "https://ulakbel.gebze.bel.tr/arsa",
+        "Sosyal Yardım Başvurusu": "https://ulakbel.gebze.bel.tr/sosyal"}
+    with pytest.raises(ok.BicimHatasi):
+        ok.gebze_hizmetleri([])

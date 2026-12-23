@@ -14,7 +14,10 @@ hizmetleri (alt menüsü olmayan, etkin öğeleri) çıkarır:
   Belsoft      Next.js; menü POST /Service/api/RetrieveMenusByParentMenuCodeWithoutAuthorization
                {"parentMenuCode": "98"}. 4 haneli kodlar grup, 6 haneliler gruptaki hizmetlerdir.
 
-OLGU ve Kent sayfadaki izden tanınır ve önce denenir. Sampaş ve Belsoft'un sayfasında yazılımı gösteren iz yoktur;
+  Gebze        Belediyenin kendi sayfası; kartlar /json/ebelediye.json dosyasından çizilir (kategori > hizmet >
+               modal seçenekleri).
+
+OLGU, Kent ve Gebze sayfadaki izden tanınır ve önce denenir. Sampaş ve Belsoft'un sayfasında yazılımı gösteren iz yoktur;
 bunlar yalnız genel ayrıştırıcı hiçbir hizmet bulamadığında, API'leri denenerek tanınır ("yoklama").
 
 Yanlış okumaya karşı: API yanıtının biçimi beklenenle birebir uymazsa okuyucu hiçbir hizmet yazmaz (yoklamada
@@ -31,7 +34,7 @@ from datetime import datetime
 from urllib.parse import urljoin, urlsplit
 
 from .ayristir import Hizmet, hizmet_anahtari
-from .ebelediye_ayristir import js_ile_mi
+from .ebelediye_ayristir import _dis_site_mi, js_ile_mi, sunucu_adi
 from .metin import bosluk_temizle, kucult, sadelestir
 
 
@@ -60,7 +63,7 @@ def _kok(url: str) -> str:
 
 
 def _hizmet_mi(baslik: str) -> bool:
-    s = sadelestir(baslik)
+    s = sadelestir(baslik).replace("sosyal yardim", "sosyal")  # 'Yardım' gezinme, 'Sosyal Yardım' hizmettir
     return bool(s) and not any(d in s for d in MENU_DISI)
 
 
@@ -360,6 +363,28 @@ async def _belsoft_oku(g, url: str) -> Okuma | None:
     return None
 
 
+# --- Gebze ------------------------------------------------------------------------------------------------
+
+_GEBZE_JSON = re.compile(r"""url:\s*['"](https?://[^'"]+/json/ebelediye\.json)['"]""")
+
+
+def gebze_hizmetleri(veri) -> list[Hizmet]:
+    """Kategorilerdeki hizmetler. Seçenek penceresi açan hizmette ('e-Beyan' -> Gerçek/Tüzel Kişi) ad hizmetin,
+    adres ilk seçeneğindir. Yalnız e-Devlet'e ya da CİMER'e giden hizmetler alınmaz."""
+    if not isinstance(veri, dict) or not isinstance(veri.get("categories"), list):
+        raise BicimHatasi("hizmet dosyasında 'categories' yok")
+    yapraklar = []
+    for kategori in veri["categories"]:
+        for h in kategori.get("services") or []:
+            adresler = [h.get("url")] + [s.get("url") for adim in h.get("modalSteps") or []
+                                         for s in adim.get("options") or []]
+            uygun = [a for a in adresler if isinstance(a, str) and a.startswith("http")
+                     and not _dis_site_mi(sunucu_adi(a))]
+            if uygun and isinstance(h.get("name"), str):
+                yapraklar.append((None, h["name"], uygun[0]))
+    return _liste(yapraklar)
+
+
 # --- Giriş noktaları --------------------------------------------------------------------------------------
 
 def _okunamadi(saglayici: str, hata: Exception) -> Okuma:
@@ -384,6 +409,11 @@ async def isaretli_oku(g, url: str, html: str) -> Okuma | None:
             return _bos_ise(await _kent_oku(g, url, html))
         except Exception as e:  # noqa: BLE001
             return _okunamadi("Kent Yazılım", e)
+    if (m := _GEBZE_JSON.search(html)) and sunucu_adi(m[1]) == sunucu_adi(url):
+        try:
+            return _bos_ise(Okuma(gebze_hizmetleri(await g.json_getir(m[1])), "Gebze Belediyesi"))
+        except Exception as e:  # noqa: BLE001
+            return _okunamadi("Gebze Belediyesi", e)
     return None
 
 

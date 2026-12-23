@@ -833,3 +833,15 @@ def test_utf8_diye_bildirilen_windows_1254_sayfasi_okunur():
     assert ebelediye.sayfa_metni(yanit("Cenaze İşlemleri".encode("cp1254"))) == "Cenaze İşlemleri"
     # Tek bozuk harf düzgün UTF-8 sayfayı bozmaz.
     assert ebelediye.sayfa_metni(yanit("Ödeme İşlemleri ".encode() + b"\xff")).startswith("Ödeme İşlemleri")
+
+
+def test_sosyal_yardim_hizmettir_yardim_degildir():
+    assert ea.hizmet_metni_mi("Sosyal Yardım Ön Başvuru") and not ea.hizmet_metni_mi("Başvuru Yardım")
+
+
+def test_basvur_dugmesinde_hizmet_adi_title_alanindan_okunur():
+    html = """<body><div><h2>Rayiç Sorgulama</h2><a href="/Rayic" title="Rayiç Sorgulama">Başvur</a></div>
+    <div><h2>Emlak Beyan</h2><a href="/Beyan" title="Emlak Beyan Başvuru">Başvur</a></div>
+    <a href="/e-proje">E-Proje</a><a href="/projeler">Projeler</a></body>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://www.x.bel.tr/online-islemler")] == [
+        "E-Proje", "Emlak Beyan Başvuru", "Rayiç Sorgulama"]
