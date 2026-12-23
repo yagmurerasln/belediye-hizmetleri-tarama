@@ -46,7 +46,7 @@ düzeltme `main` dalına alındıktan sonraki ilk e-Belediye taramasında günce
   kelimeleri haber başlıklarında da geçiyor. Haberler sık değiştiği için her taramada yeni sahte kayıt oluşabilir.
 - **Müdahale edilmezse risk:** Her yeni haber "yeni hizmet eklendi" olarak listeye ve bildirim e-postalarına girebilir;
   alıcılar gerçek değişiklikleri de okumamaya başlar.
-- **Yapılınca kazanç:** Özgün hizmet süzgeci 842'den 602'ye iniyor. Mevcut 427 olaydan 39 sahte olay da çıkıyor.
+- **Yapılınca kazanç:** Özgün hizmet süzgeci 842'den 602'ye iniyor. Mevcut 427 olaydan 40 sahte olay da çıkıyor.
   Yalnız haber ya da ilan bulunan 9 belediye (Akşehir, Boyabat, Eğirdir, Fatih, Gebze, Karabiga, Kazancı, Tillo, Ulus)
   listeden çıkıyor; bunların gerçek portal adresi bulunursa `ebelediye_adresleri.json`'a yazılabilir.
 
