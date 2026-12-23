@@ -53,6 +53,10 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   sınırlanabilir, Excel'e aktarılabilir.
 
 ### Düzeltildi
+- e-Belediye: Hizmetler listesinde hizmet olmayan kayıtlar (menü sekmeleri, e-posta/telefon doğrulama, personel ve
+  kurum girişleri, haberler, ilanlar, müdürlük sayfaları) atılıyor; bozuk adlar düzeltiliyor ve aynı hizmetin farklı
+  yazımları tek satırda toplanıyor (`tarayici/ebelediye_temizle.py`). Kayıtlı veri ve olaylar da ilk taramada
+  düzeltilir. Ayrıntılar: `hizmet-inceleme-raporu-2026-12-23.md`.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
   iki "Borç İşlemleri" satırı oluşmuştu; Pursaklar, Atakum, Bursa BŞ ve Sakarya BŞ'nin "Tahsilat Bilgileri

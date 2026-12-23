@@ -35,6 +35,7 @@ import httpx
 
 from . import ebelediye_ayristir as ea
 from . import ebelediye_okuyucular as okuyucular
+from . import ebelediye_temizle as temizlik
 from . import fark, turler
 from . import js_tarayici as jst
 from .calistir import KULLANICI_AJANI, ozet_yazdir
@@ -55,6 +56,15 @@ class PortalSonucu:
     neden: str | None = None           # hizmet okunamadıysa nedeni
     kaldir: bool = False               # önceki kayıt da silinsin (elle devre dışı ya da iki belediyede bulundu)
     js: bool = False                   # hizmetler sayfa tarayıcıda (Chromium) çizilerek okundu
+
+
+def sayfa_metni(y: httpx.Response) -> str:
+    """Sayfanın metni. Bazı eski belediye siteleri windows-1254 ile yazılmış sayfayı UTF-8 diye bildirir; 'İşlemleri'
+    '\ufffd\ufffdlemleri' olur. Bozuk harf düzgün Türkçe harften çoksa sayfa windows-1254 olarak okunur."""
+    metin = y.text
+    if metin.count("\ufffd") > sum(metin.count(h) for h in "çğıöşüÇĞİÖŞÜ"):
+        return y.content.decode("cp1254", errors="replace")
+    return metin
 
 
 class Getirici:
@@ -85,7 +95,7 @@ class Getirici:
                         tur = y.headers.get("content-type", "text/html")
                         if "html" not in tur and "text" not in tur:
                             raise ValueError(f"HTML değil ({tur.split(';')[0]})")
-                        return str(y.url), y.text
+                        return str(y.url), sayfa_metni(y)
                     except httpx.HTTPStatusError as e:
                         son_hata = e
                         if e.response.status_code < 500:
@@ -331,6 +341,10 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             if ayni_adli and not ayni_alan and not ea.il_adi_geciyor_mu(html, s.portal, il):
                 reddedilen.append(f"{s.portal}: aynı adlı başka belediyenin portalı olabilir ({il} adı geçmiyor)")
                 return None
+        if s.hizmetler:
+            s.hizmetler = temizlik.temizle(s.hizmetler, s.portal, s.saglayici)
+            if not s.hizmetler:
+                s.neden = "sayfada hizmet yok; yalnız haber, ilan, birim ya da giriş bağlantıları var"
         s.kaynak = kaynak
         if s.hizmetler:
             return s
@@ -618,12 +632,16 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
     veri_dizini.mkdir(parents=True, exist_ok=True)
     durum = {} if bastan else _oku(veri_dizini / "durum.json", {})
     ilk = not durum.get("belediyeler")
+    # Bu taramada açılmayan portalların korunan kaydı ve eski olaylar da güncel kurallardan geçer.
+    eski_belediyeler = durum.get("belediyeler", {})
+    durum = temizlik.durumu_temizle(durum)
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc, ea.AYRISTIRICI_SURUMU)
     olaylar = _hizmet_surumunu_isle(durum, yeni_durum, olaylar, sonuc.zaman)
     # Portalı hiç bulunamayan belediye her taramada "okunamadı" sayılmasın: hata yalnız daha önce okunmuş
     # (durumu korunan) belediyeler içindir. Diğerleri okunamayanlar.json'da listelenir.
     hatalar = [h for h in hatalar if h["belediye"] in yeni_durum["belediyeler"]]
-    tum_olaylar = olaylar + ([] if bastan else _oku(veri_dizini / "olaylar.json", []))
+    tum_olaylar = olaylar + ([] if bastan else temizlik.olaylari_temizle(
+        _oku(veri_dizini / "olaylar.json", []), eski_belediyeler))
     ozet = {
         "baslangic": baslangic,
         "bitis": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),

@@ -27,7 +27,8 @@ AYRISTIRICI_SURUMU = 3
 # Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
-HIZMET_SURUMU = 2
+# 3: hizmet adları düzeltilir, eş anlamlı yazımlar birleştirilir, hizmet olmayanlar atılır (ebelediye_temizle.py).
+HIZMET_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -108,7 +109,8 @@ def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
         return False
     if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
         return False
-    kelimeler = s.split()
+    # 'yapi' kökü 'Aksesuar Yapımı', 'yapılacak' gibi kelimelerle eşleşmesin.
+    kelimeler = [k for k in s.split() if not k.startswith(("yapim", "yapil"))]
     return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
 
 
