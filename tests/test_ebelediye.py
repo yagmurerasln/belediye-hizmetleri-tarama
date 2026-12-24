@@ -6,6 +6,8 @@ import pytest
 
 from tarayici import ayristir, detsis, ebelediye, fark
 from tarayici import ebelediye_ayristir as ea
+from tarayici import ebelediye_temizle as et
+from tarayici.ayristir import Hizmet
 
 PORTAL = """<html><head><title>Yıldırım Belediyesi e-Belediye</title></head><body>
 <nav><a href="/">Ana Sayfa</a><a href="/giris">Giriş Yap</a><a href="/sifremi-unuttum">Şifremi Unuttum</a>
@@ -181,7 +183,7 @@ def test_uctan_uca(tmp_path, monkeypatch):
     assert y["kaynak"] == "web-sitesi" and y["saglayici"] == "Ulakbel"
     assert y["edevlet"] == "https://www.turkiye.gov.tr/yildirim-belediyesi"
     # Alt sayfadaki ("Online İşlemler") hizmetler de alınır.
-    assert "isyeri-ruhsati-basvurusu" in y["hizmetler"] and len(y["hizmetler"]) == 7
+    assert "isyeri-ruhsat-basvurusu" in y["hizmetler"] and len(y["hizmetler"]) == 7
     assert durum["nilufer-belediyesi"]["kaynak"] == "e-devlet"
 
     okunamayan = {o["belediye"]: o for o in json.loads((veri / "okunamayanlar.json").read_text("utf-8"))}
@@ -746,3 +748,100 @@ def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
     # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
     p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
     assert not p.hizmetler and not p.kaldir
+
+
+# --- Hizmet adlarının düzeltilmesi ve ayıklanması (ebelediye_temizle) ---------------------------------------------
+
+@pytest.mark.parametrize("ham, beklenen", [
+    ("credit_card Hızlı Ödeme chevron_right", "Hızlı Ödeme"),
+    ("login Ödeme (Üye Girişi) chevron_right", "Ödeme (Üye Girişi)"),
+    ("| Nikah İşlemleri", "Nikah İşlemleri"),
+    ("e-Ödeme (*)", "E-Ödeme"),
+    ("İmar Durumu Hizmete Git", "İmar Durumu"),
+    ("?deme Bilgileri", "Ödeme Bilgileri"),
+    ("Cenaze \ufffd\ufffdlemleri", "Cenaze İşlemleri"),
+    ("Borç Sorgula & Öde", "Borç Sorgulama ve Ödeme"),
+    ("Borç Sorgulama/Ödeme", "Borç Sorgulama ve Ödeme"),
+    ("Emlak Vergisi Beyan Başvuru Sorgula", "Emlak Vergisi Beyan Başvuru Sorgulama"),
+    ("İş Yeri Ruhsat Başvurusu", "İşyeri Ruhsat Başvurusu"),
+    ("İNŞAAT MALİYET BEDELLERİ", "İnşaat Maliyet Bedelleri"),
+    ("E-İMAR", "E-İmar"),
+    ("Borç Listesi", "Borç Listesi"),            # benzer ama farklı ekran: birleştirilmez
+    ("Hizmet Rehberi", "Hizmet Rehberi"),
+])
+def test_baslik_duzelt(ham, beklenen):
+    assert et.baslik_duzelt(ham) == beklenen
+    assert et.baslik_duzelt(beklenen) == beklenen
+
+
+def test_belirsiz_ad_ekranin_adresinden_taninir():
+    kok = "https://e-hizmet.x.bel.tr/#/modules/"
+    assert et.baslik_duzelt("Başvurular", kok + "sifreli/moloz-basvurusu") == "Moloz Başvurusu"
+    assert et.baslik_duzelt("Sorgulama", kok + "sifresiz/crm-oneri-sorgulama") == "Talep ve Öneri Sorgulama"
+    assert et.baslik_duzelt("Sorgula", "https://ebelediye.x.bel.tr/FastPayment#sorgula") == "Hızlı Ödeme"
+
+
+@pytest.mark.parametrize("ad", [
+    "Sorgulama İşlemleri", "E-Posta Doğrulama Linki", "Cep Telefonu Doğrulama", "Personel Portalı",
+    "Tapu Dairesi Girişi", "OdemeNoktalari", "Zabıta Amirliği", "Kapalı Halı Saha Yapım İşi", "webtapu.x.bel.tr",
+])
+def test_hizmet_olmayanlar_her_portalda_atilir(ad):
+    assert not et.hizmet_mi(ad)
+
+
+@pytest.mark.parametrize("ad, site_ici_hizmet", [
+    ("Karabiga\u2019da Zincir Marketlere Zabıta Denetimi", False), ("Ada Hayat Kendini Göstermeye Başladı", False),
+    ("AZİZİYE MAHALLESİ 381 ADA İMAR UYGULAMASI", False), ("Güncel İlanlar", False), ("Zabıta", False),
+    ("Vefat İlanları", True), ("Nikah İşlemleri", True), ("İmar Durumu", True), ("Tapu Beyan", True),
+])
+def test_haberler_yalniz_belediye_sitesinde_atilir(ad, site_ici_hizmet):
+    assert et.hizmet_mi(ad)
+    assert et.hizmet_mi(ad, site_ici=True) is site_ici_hizmet
+
+
+def test_temizle_yinelenenleri_birlestirir_ve_oturum_kimligini_atar():
+    portal = "https://ebelediye.x.bel.tr/"
+    h = [Hizmet("a", "Borç Sorgula", portal + "borc.xhtml;jsessionid=AB12?x=1"),
+         Hizmet("b", "Borç Sorgulama", portal + "borc2"), Hizmet("c", "Personel Portalı", portal + "personel")]
+    assert et.temizle(h, portal) == [Hizmet("borc-sorgulama", "Borç Sorgulama", portal + "borc.xhtml?x=1")]
+    # Menü verisinden okunan yazılımda kelime listesi aranmaz.
+    kitap = [Hizmet("kitap-arama", "Kitap Arama", portal + "k")]
+    assert et.temizle(kitap, portal, "OLGU") == kitap
+
+
+def test_kayitli_veri_ve_olaylar_temizlenir():
+    portal = "https://ebelediye.x.bel.tr/"
+    durum = {"son_tarama": "z", "belediyeler": {
+        "a": {"url": portal, "hizmetler": {
+            "borc-sorgula": {"baslik": "Borç Sorgula", "url": portal + "1", "ilk_goruldu": "2026-12-20"},
+            "borc-sorgulama": {"baslik": "Borç Sorgulama", "url": portal + "2", "ilk_goruldu": "2026-12-01"},
+            "makbuz-test": {"baslik": "Makbuz Test", "url": portal + "3", "ilk_goruldu": "2026-12-01"}}},
+        "b": {"url": portal, "hizmetler": {"sorgula": {"baslik": "Sorgula", "url": portal, "ilk_goruldu": "z"}}}}}
+    yeni = et.durumu_temizle(durum)
+    assert yeni["belediyeler"] == {"a": {"url": portal, "hizmetler": {
+        "borc-sorgulama": {"baslik": "Borç Sorgulama", "url": portal + "1", "ilk_goruldu": "2026-12-01"}}}}
+    assert et.durumu_temizle(yeni) == yeni
+    olay = {"tur": "HIZMET_EKLENDI", "belediye": "a", "anahtar": "borc-sorgula", "baslik": "Borç Sorgula", "url": portal}
+    eklendi = {"tur": "BELEDIYE_EKLENDI", "belediye": "b"}
+    assert et.olaylari_temizle([olay, {**olay, "baslik": "Makbuz Test"}, eklendi], durum["belediyeler"]) == [
+        {**olay, "anahtar": "borc-sorgulama", "baslik": "Borç Sorgulama"}, eklendi]
+
+
+def test_utf8_diye_bildirilen_windows_1254_sayfasi_okunur():
+    def yanit(icerik: bytes):
+        return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, content=icerik)
+    assert ebelediye.sayfa_metni(yanit("Cenaze İşlemleri".encode("cp1254"))) == "Cenaze İşlemleri"
+    # Tek bozuk harf düzgün UTF-8 sayfayı bozmaz.
+    assert ebelediye.sayfa_metni(yanit("Ödeme İşlemleri ".encode() + b"\xff")).startswith("Ödeme İşlemleri")
+
+
+def test_sosyal_yardim_hizmettir_yardim_degildir():
+    assert ea.hizmet_metni_mi("Sosyal Yardım Ön Başvuru") and not ea.hizmet_metni_mi("Başvuru Yardım")
+
+
+def test_basvur_dugmesinde_hizmet_adi_title_alanindan_okunur():
+    html = """<body><div><h2>Rayiç Sorgulama</h2><a href="/Rayic" title="Rayiç Sorgulama">Başvur</a></div>
+    <div><h2>Emlak Beyan</h2><a href="/Beyan" title="Emlak Beyan Başvuru">Başvur</a></div>
+    <a href="/e-proje">E-Proje</a><a href="/projeler">Projeler</a></body>"""
+    assert [h.baslik for h in ea.hizmetler(html, "https://www.x.bel.tr/online-islemler")] == [
+        "E-Proje", "Emlak Beyan Başvuru", "Rayiç Sorgulama"]

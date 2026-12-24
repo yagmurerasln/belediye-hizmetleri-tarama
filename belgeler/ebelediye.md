@@ -97,6 +97,10 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
    alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
+   Hangi okuyucuyla okunursa okunsun liste son olarak `tarayici/ebelediye_temizle.py`'den geçer: adlar düzeltilir
+   (simge adları, bozuk harfler, "Hizmete Git"), aynı hizmetin farklı yazımları birleştirilir (`ES_ADLAR`), giriş
+   ekranları, menü sekmeleri, haberler ve birim sayfaları atılır. Kayıtlı veri ve eski olaylar da her taramada aynı
+   kurallardan geçer. Kural değiştirilirse `ea.HIZMET_SURUMU` artırılmalıdır; yoksa sahte olay oluşur.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.
 

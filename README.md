@@ -102,6 +102,7 @@ make site                # http://localhost:8000
 │   ├── servis.py             # sunucu kurulumu için HTTP servisi
 │   ├── teshis.py             # sayfa yapısı teşhis aracı
 │   ├── js_tarayici.py        # JavaScript ile çizilen sayfaları Chromium'da açar (isteğe bağlı, --js)
+│   ├── ebelediye_temizle.py  # e-Belediye hizmet adlarını düzeltir, hizmet olmayanları ayıklar
 │   ├── robots.py             # robots.txt denetimi (RFC 9309) ve sunucu başına istek aralığı
 │   └── ilceler.json          # belde ayıklama için il/ilçe listesi
 ├── docs/                     # GitHub Pages sitesi (derleme adımı yok)
