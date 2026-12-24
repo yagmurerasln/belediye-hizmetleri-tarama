@@ -57,7 +57,7 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   Haber, ihale, proje ve müdürlük sayfaları, form düğmeleri ("Doğrulama Kodu Gönder"), menü başlıkları ("Sorgulama
   İşlemleri") ve yönetici ekranları atılıyor; ada karışan ikon adları, işaretler ve açıklamalar temizleniyor; aynı
   ekrana giden "Sorgula / Sorgulama" gibi tekrarlar birleşiyor. Kayıtlı veri de düzeltildi: 1003 farklı hizmet adı
-  820'ye indi. Listesi yalnız haber ve ilanlardan oluşan Akşehir, Eğirdir, Gebze, Kazancı ve Ulus "okunamayanlar"a geçti.
+  822'ye indi. Listesi yalnız haber ve ilanlardan oluşan Akşehir, Eğirdir, Gebze, Kazancı ve Ulus "okunamayanlar"a geçti.
 - e-Belediye: bilinen portal bir taramada açılmayınca yerine belediye sitesinin tanıtım sayfası geçiyordu; hizmetler
   "kaldırıldı", ilanlar "eklendi" sayılıyordu. Artık önceki kayıt korunuyor. Karabiga'nın 11 hizmeti ve Ilgaz'ın portal
   adresi geri kondu; bu geçişlerden ve hizmet olmayan başlıklardan doğan 134 olay geçmişten silindi.
