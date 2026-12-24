@@ -746,3 +746,60 @@ def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
     # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
     p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
     assert not p.hizmetler and not p.kaldir
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Gebze’de 241 Hektar Alanda İmar Uygulaması", False),
+    ("Araç Kiralama Hizmeti Alınacaktır", False),
+    ("KURUM İÇİ ZABITA MEMURU ALIMI BAŞVURU LİSTESİ", False),
+    ("BAŞVURU KLAVUZUNU BURADAN İNDİREBİLİRSİNİZ", False),
+    ("Vefat İlanları", False),
+    ("Vefat ve Defin", True),
+    ("İmar Durumu Sorgulama", True),
+    ("Emlak Vergisi Borç Ödeme", True),
+])
+def test_site_icinde_ilan_ve_haber_cumleleri_hizmet_sayilmaz(metin, beklenen):
+    assert ea.hizmet_metni_mi(metin, site_ici=True) is beklenen
+
+
+def test_ayri_portalda_ilan_cumle_kurallari_uygulanmaz():
+    # Kesme işareti ve ilan kalıpları yalnız site içinde haber izidir.
+    assert ea.hizmet_metni_mi("Kartal'ın İmar Durumu", site_ici=False)
+
+
+@pytest.mark.parametrize("url, beklenen", [
+    ("https://www.gebze.bel.tr/haber/gebze-de-241-hektar-alanda-imar-uygulamasi_7505.html", True),
+    ("https://alapli.bel.tr/duyuru/418-kurum-ici-zabita-memuru-alimi-basvuru-listesi", True),
+    ("https://mahmudiye.bel.tr/guncel/duyurular/imar-plan-degisikligi-hk", True),
+    ("https://www.boyabat.bel.tr/ilanlar", True),
+    ("https://www.kilis.bel.tr/index.php/2024/05/21/e-belediye-hizli-odeme-videolu-anlatim/", True),
+    ("https://www.x.bel.tr/dosya/otopark_yonetmeligi.pdf", True),
+    ("https://www.x.bel.tr/haber/e-belediye#e-imar", False),  # portal sayfasının kendisi
+    ("https://www.x.bel.tr/imar-durumu", False),
+    ("https://www.x.bel.tr/ilan-reklam-vergisi", False),
+])
+def test_site_ici_haber_linki_mi(url, beklenen):
+    assert ea.site_ici_haber_linki_mi(url, "https://www.x.bel.tr/haber/e-belediye") is beklenen
+
+
+def test_site_ici_portalda_haber_linkleri_atilir_ayri_portalda_ilan_ekrani_kalir():
+    sayfa = """<html><body><main>
+      <a href="/borc-sorgulama">Borç Sorgulama</a>
+      <a href="/haber/gebze-de-241-hektar-alanda-imar-uygulamasi_7505.html">Gebze’de 241 Hektar Alanda İmar Uygulaması</a>
+      <a href="/duyuru/12-imar-plani-degisikligi">İmar Planı Değişikliği Askı İlanı</a>
+      <a href="/dosya/imar-yonetmeligi.pdf">İmar Yönetmeliği</a>
+    </main></body></html>"""
+    h = ea.hizmetler(sayfa, "https://www.gebze.bel.tr/ebelediye.html")
+    assert [x.baslik for x in h] == ["Borç Sorgulama"]
+    portal = """<html><body><a href="/borc-sorgulama">Borç Sorgulama</a>
+      <a href="/modules/sifreli/ilan">Yeni İlan Reklam Beyanı</a>
+      <a href="/duyurular/borc-yapilandirma">Borç Yapılandırma</a></body></html>"""
+    h = ea.hizmetler(portal, "https://ebelediye.gebze.bel.tr/")
+    assert [x.baslik for x in h] == ["Borç Sorgulama", "Borç Yapılandırma", "Yeni İlan Reklam Beyanı"]
+
+
+def test_etiket_ve_kategori_sayfasi_portal_adresi_degildir():
+    assert not ea.portal_adresi_mi("https://kazanci.bel.tr/tag/e-belediye/")
+    assert not ea.portal_adresi_mi("https://menderes.bel.tr/kategori/e-belediye/")
+    assert ea.portal_adresi_mi("https://www.x.bel.tr/e-belediye")
+    assert ea.portal_adresi_mi("https://www.azatli.bel.tr/haber/e-belediye")

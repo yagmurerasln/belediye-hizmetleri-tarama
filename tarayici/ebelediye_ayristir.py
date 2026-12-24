@@ -27,7 +27,8 @@ AYRISTIRICI_SURUMU = 3
 # Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
-HIZMET_SURUMU = 2
+# 3: belediye sitesinin içindeki portallarda haber, duyuru, ilan, etiket/kategori ve belge (pdf) linkleri atılır.
+HIZMET_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -54,7 +55,26 @@ HIZMET_DEGIL = (
 SITE_ICI_DEGIL = (
     "meclis", "gundem", "festival", "baskan", "haber", "duyuru", "etkinlik", "toplanti", "kampanya", "ihale",
     "sonuc ilani", "gerekli belge", "nufus yapisi", "kurumsal", "idari yapi", "rehber", "encumen", "ilani",
+    # İlan ve duyuru cümleleri: 'Araç Kiralama Hizmeti Alınacaktır', 'Zabıta Memuru Alımı Başvuru Listesi',
+    # 'Başvuru Kılavuzunu Buradan İndirebilirsiniz', 'Güncel vefat ilanları için tıklayın'.
+    # 'Vefat ve Defin' (cenaze hizmeti) kalır; vefat ilanları ve listeleri atılır.
+    "alinacak", "alimi", "indirebilir", "tiklayin", "vefat ilan", "vefat eden",
 )
+# Belediye sitesinin içindeki portalda bu yol parçalarından birini taşıyan linkler haber, duyuru, ilan listesi, etiket
+# ya da kategori sayfasıdır, hizmet değildir ('/haber/gebze-de-241-hektar-alanda-imar-uygulamasi_7505.html',
+# '/duyuru/418-kurum-ici-zabita-memuru-alimi...'). Tekil 'ilan' yok: '#/modules/sifreli/ilan' İlan Reklam Beyanı
+# ekranıdır. Ayrı portallarda uygulanmaz ('Admin İşlemleri - Duyurular' gibi ekranlar orada portalın parçasıdır).
+SITE_ICI_HABER_YOLU = frozenset({
+    "haber", "haberler", "duyuru", "duyurular", "ilanlar", "manset", "mansetler", "guncel", "etkinlik",
+    "etkinlikler", "basin", "bulten", "blog", "galeri", "tag", "etiket", "kategori", "category",
+})
+# Yıl klasörü ('/2024/05/21/...' haber yazısı, '/abld_folder/2022/...' yüklenen dosya) ve belge dosyaları.
+_YIL_YOLU = re.compile(r"^(19|20)\d\d$")
+_BELGE = re.compile(r"\.(pdf|docx?|xlsx?|pptx?|zip|rar)$", re.I)
+# Kesme işaretiyle ek alan özel ad ('Gebze’de', 'Kartal'ın') site içinde haber başlığı izidir.
+_OZEL_AD_EKI = re.compile(r"\w['’]\w")
+# Etiket ve kategori listeleri portal adresi olamaz ('kazanci.bel.tr/tag/e-belediye/').
+_LISTE_YOLU = frozenset({"tag", "etiket", "kategori", "category"})
 # Tarih ya da yıl içeren, haber başlığına benzeyen metinler hizmet değildir ('01.06.2026 Tarihli ... İlanı').
 _HABER_IZI = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\b(19|20)\d\d\b|[:“”\"!?]|\b(ocak|subat|mart|nisan|mayis|"
                         r"haziran|temmuz|agustos|eylul|ekim|kasim|aralik) (19|20)\d\d")
@@ -107,6 +127,8 @@ def hizmet_metni_mi(metin: str, site_ici: bool = False) -> bool:
     if _HABER_IZI.search(kucult(metin).translate(_ASCII_HARF)) or _HABER_IZI.search(s):
         return False
     if any(d in s for d in HIZMET_DEGIL) or (site_ici and any(d in s for d in SITE_ICI_DEGIL)):
+        return False
+    if site_ici and _OZEL_AD_EKI.search(metin):
         return False
     kelimeler = s.split()
     return any(k in HIZMET_KELIMELERI or k.startswith(HIZMET_KOKLERI) for k in kelimeler)
@@ -259,6 +281,21 @@ def giris_sayfasi_koku(url: str) -> str | None:
     return f"{parca.scheme}://{parca.netloc}{m.group(1)}"
 
 
+def _yol_parcalari(url: str) -> list[str]:
+    return [re.sub(r"\.(php|aspx?|html?|jsp|xhtml)$", "", p) for p in urlsplit(url).path.lower().split("/") if p]
+
+
+def site_ici_haber_linki_mi(url: str, sayfa_url: str) -> bool:
+    """Site içi portalda link bir haber, duyuru, ilan listesi, etiket/kategori sayfası ya da belge mi? Portal
+    sayfasının kendisine giden linkler (düğmelerin '#' adresleri) sayılmaz: portal '/haber/e-belediye' olabilir."""
+    yol = urlsplit(url).path.rstrip("/").lower()
+    if yol == urlsplit(sayfa_url).path.rstrip("/").lower():
+        return False
+    if _BELGE.search(yol):
+        return True
+    return any(p in SITE_ICI_HABER_YOLU or _YIL_YOLU.match(p) for p in _yol_parcalari(url))
+
+
 def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
     """Portal sayfasındaki hizmetler. Linkler ve düğmeler okunur; metni hizmete benzemeyenler atılır.
 
@@ -290,6 +327,8 @@ def hizmetler(html: str, sayfa_url: str) -> list[Hizmet]:
                 continue
             host = (parca.hostname or "").lower()
             if _dis_site_mi(host) or (kayitli_alan(host) != alan and not host.endswith(".bel.tr")):
+                continue
+            if site_ici and site_ici_haber_linki_mi(url, sayfa_url):
                 continue
         else:
             url = sayfa_url.split("#")[0]
@@ -383,11 +422,10 @@ def portal_adresi_mi(url: str) -> bool:
     genel sayfaları ya da sitenin ana sayfası portal sayılmaz."""
     if ayri_portal_mi(url):
         return True
-    for parca in urlsplit(url).path.lower().split("/"):
-        parca = re.sub(r"\.(php|aspx?|html?|jsp|xhtml)$", "", parca)
-        if _PORTAL_YOL.match(parca):
-            return True
-    return False
+    parcalar = _yol_parcalari(url)
+    if _LISTE_YOLU.intersection(parcalar):
+        return False
+    return any(_PORTAL_YOL.match(p) for p in parcalar)
 
 
 def ad_cekirdegi(ad: str, il: str) -> str:

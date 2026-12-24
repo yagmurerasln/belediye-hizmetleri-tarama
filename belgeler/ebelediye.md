@@ -77,6 +77,7 @@ su idaresinin sitesi, aynı adlı başka ildeki belediyenin portalı). Elle giri
 | Alan adı belediyenin mi? Sitesiyle aynı alan adı ya da alan adında belediyenin adı | `e-belediye.bursa-yenisehir.bel.tr` | `belediye.gov.tr`, `onlineislem.aski.gov.tr` |
 | Aynı adda başka ilde belediye varsa portalda/sitede il adı geçiyor mu? | Antalya Kepez → `kepez.bel.tr` (sitede "Antalya") | Çanakkale Kepez → `kepez.bel.tr` |
 | Aynı portal başka bir belediyede de bulundu mu? | — | iki Hacılar aynı adrese çıkarsa ikisine de yazılmaz |
+| Etiket ya da kategori listesi mi? | — | `kazanci.bel.tr/tag/e-belediye/`, `x.bel.tr/kategori/e-belediye/` |
 
 | Adres sitenin ana sayfası mı? (ör. `ebelediye.x.bel.tr` ana sayfaya yönleniyorsa) | — | `www.tekirdag.bel.tr` |
 
@@ -96,6 +97,11 @@ Reddedilen adresler ve nedeni `okunamayanlar.json`'da görünür; doğru adres b
    su, fatura...) alınır; "Giriş", "İletişim", "KVKK", sosyal medya gibi gezinme linkleri ve e-Devlet'e giden
    linkler atılır. Tarih ya da yıl içeren, 8 kelimeden uzun haber/ilan başlıkları da alınmaz. Portal ayrı bir
    alan adında değil de sitenin bir sayfasındaysa sitenin üst menüsü, alt bilgisi ve yan sütunu okunmaz.
+   Böyle site içi sayfalarda ayrıca haber, duyuru, ilan listesi, etiket/kategori sayfalarına (`/haber/`,
+   `/duyurular/`, `/ilanlar`, `/tag/`, yıl klasörü `/2024/`) ve belgelere (`.pdf`, `.docx`...) giden linkler,
+   kesme işaretiyle ek almış özel adlar ("Gebze’de ...") ve ilan cümleleri ("... Alınacaktır", "Memuru Alımı",
+   "Buradan İndirebilirsiniz", vefat ilanları) alınmaz (`SITE_ICI_HABER_YOLU`, `SITE_ICI_DEGIL`). Ayrı portallarda
+   bu kurallar uygulanmaz: oradaki `/ilan` "İlan Reklam Beyanı" ekranıdır.
    Kelime listeleri `tarayici/ebelediye_ayristir.py` başındadır.
 4. Değişiklikler e-Devlet taramasıyla aynı şekilde (`fark.py`) bulunur: hizmet eklendi / kaldırıldı / adı değişti.
    "Belediye eklendi" olayı burada **portal eklendi** (ilk kez okundu) anlamındadır.

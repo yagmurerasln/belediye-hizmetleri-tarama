@@ -5,6 +5,13 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 
 ## [Yayınlanmamış]
 
+### Düzeltildi
+- e-Belediye: belediye sitesinin içindeki e-Belediye sayfalarından haber başlıkları, iş/vefat ilanları, duyurular,
+  etiket/kategori sayfaları ve belge (pdf) linkleri hizmet olarak okunuyordu (Gebze "Gebze’de 241 Hektar Alanda İmar
+  Uygulaması", Alaplı "Zabıta Memuru Alımı Başvuru Listesi"...). Bunlar artık alınmıyor; etiket ve kategori sayfaları
+  portal adresi sayılmıyor (Kazancı `/tag/e-belediye/`, Menderes `/kategori/e-belediye/`). Ayrı portallar
+  etkilenmiyor. Kayıtlı veride 16 belediyeden 39 öğe atılır; Kazancı ve Menderes kaydı olaysız silinir. `HIZMET_SURUMU` 3: ilk okumada olay üretilmez.
+
 ### Eklendi
 - Site: alt bilgiye hazırlayan bilgisi (ad, üniversite, bölüm).
 - Site: Hizmetler sayfasına hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
