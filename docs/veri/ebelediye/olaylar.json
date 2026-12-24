@@ -1,5 +1,118 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "alanya-belediyesi",
+  "belediye_adi": "Alanya Belediyesi",
+  "il": "Antalya",
+  "anahtar": "adres-numarataj-belgesi",
+  "baslik": "Adres (Numarataj) Belgesi",
+  "url": "https://ulakbel.alanya.bel.tr/WebForm/numarataj#/"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "alanya-belediyesi",
+  "belediye_adi": "Alanya Belediyesi",
+  "il": "Antalya",
+  "anahtar": "beyanlarim",
+  "baslik": "Beyanlarım",
+  "url": "https://webportal.alanya.bel.tr/engine/index.php?param=bildirimbilgi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "alanya-belediyesi",
+  "belediye_adi": "Alanya Belediyesi",
+  "il": "Antalya",
+  "anahtar": "borclarim",
+  "baslik": "Borçlarım",
+  "url": "https://webportal.alanya.bel.tr/engine/index.php?param=borcbilgi"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "alanya-belediyesi",
+  "belediye_adi": "Alanya Belediyesi",
+  "il": "Antalya",
+  "anahtar": "e-imar-yonetim-sistemi",
+  "baslik": "E-İmar Yönetim Sistemi",
+  "url": "https://imar.alanya.bel.tr"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "alanya-belediyesi",
+  "belediye_adi": "Alanya Belediyesi",
+  "il": "Antalya",
+  "anahtar": "isyeri-ruhsati-on-talep-formu",
+  "baslik": "İşyeri Ruhsatı Ön Talep Formu",
+  "url": "https://ulakbel.alanya.bel.tr/WebBasvuru/isyeriruhsationtalep#/"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "alanya-belediyesi",
+  "belediye_adi": "Alanya Belediyesi",
+  "il": "Antalya",
+  "anahtar": "reklam-alanlari-rezervasyonu",
+  "baslik": "Reklam Alanları Rezervasyonu",
+  "url": "https://isletmeler.alanya.bel.tr/tr/hizmetler/reklam-alanlari"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "alanya-belediyesi",
+  "belediye_adi": "Alanya Belediyesi",
+  "il": "Antalya",
+  "anahtar": "basvurular-belgeler",
+  "baslik": "Başvurular / Belgeler",
+  "url": "https://www.alanya.bel.tr/e-belediye#basvurular-belgeler",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "arnavutkoy-belediyesi",
+  "belediye_adi": "Arnavutköy Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "basvuru-talep-oneri",
+  "baslik": "Başvuru & Talep & Öneri",
+  "url": "https://e-hizmetler.arnavutkoy.bel.tr/basvurutakipislemleri#basvuru-talep-oneri",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "arnavutkoy-belediyesi",
+  "belediye_adi": "Arnavutköy Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "sorgulama",
+  "baslik": "Sorgulama",
+  "url": "https://e-hizmetler.arnavutkoy.bel.tr/basvurutakipislemleri#sorgulama",
+  "ilk_goruldu": "2026-12-15T20:53:24+00:00"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-24T07:52:06+00:00",
+  "onceki": "2026-12-23T07:50:23+00:00",
+  "belediye": "tekirdag-buyuksehir-belediyesi",
+  "belediye_adi": "Tekirdağ Büyükşehir Belediyesi",
+  "il": "Tekirdağ",
+  "anahtar": "cocuk-ilce-temsilciligi-basvuru-formu",
+  "baslik": "Çocuk İlçe Temsilciliği Başvuru Formu",
+  "url": "https://www.tekirdag.bel.tr/basvuru_formu/127"
+ },
+ {
   "tur": "HIZMET_KALDIRILDI",
   "tespit": "2026-12-23T07:50:23+00:00",
   "onceki": "2026-12-22T13:47:04+00:00",
