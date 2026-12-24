@@ -210,6 +210,19 @@ async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = 
                         ea.saglayici(html, son_url), neden), html
 
 
+# Menüsü yazılıma özel okuyucuyla okunan portallar: okuyucu portalın kendi menü verisini tanıdıysa sayfa portaldır.
+_OKUYUCU_YAZILIMLARI = frozenset({"OLGU", "Kent Yazılım", "Sampaş", "Belsoft"})
+
+
+def _icerikten_portal_mi(s: PortalSonucu, html: str) -> bool:
+    """Adresi portala benzemeyen sayfa içeriğinden portal mı? Aday sıralamasındaki ölçüt (adaylari_dene) ya da
+    yazılıma özel okuyucunun menüyü tanıması. Belediyenin haber/galeri sayfası bu ölçütten geçmez."""
+    if s.saglayici in _OKUYUCU_YAZILIMLARI and s.hizmetler:
+        return True
+    puan = ea.portal_puani(html, s.portal)
+    return puan >= ea.PORTAL_ESIGI or (puan >= 3 and ea.js_ile_mi(html))
+
+
 @lru_cache
 def _ilce_illeri() -> dict[str, frozenset[str]]:
     """İlçe adı -> bu adda ilçesi olan iller ('yenisehir' -> {'bursa', 'mersin', 'diyarbakir'})."""
@@ -304,19 +317,25 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
                 break
 
     async def dene(url: str | None, kaynak: str, dogrula: bool = True, sekil: bool = True,
-                   onceden: tuple[str, str] | None = None) -> PortalSonucu | None:
-        """sekil=False: adres biçimi denetlenmez (içerik puanıyla portal olduğu zaten anlaşılmış adaylar)."""
+                   onceden: tuple[str, str] | None = None, icerikle: bool = False) -> PortalSonucu | None:
+        """sekil=False: adres biçimi denetlenmez (içerik puanıyla portal olduğu zaten anlaşılmış adaylar).
+        icerikle=True: adres biçimi tutmazsa sayfa içeriğinden portal olduğu doğrulanır (önceki taramada içerik
+        puanıyla bulunmuş, adresi portala benzemeyen portallar: 'interaktif.atakum.bel.tr')."""
         nonlocal ilk_okunamayan
         if not url or url.rstrip("/") in denenen:
             return None
         denenen.add(url.rstrip("/"))
-        if dogrula and sekil and not ea.portal_adresi_mi(url):
+        bicim_tutmadi = dogrula and sekil and not ea.portal_adresi_mi(url)
+        if bicim_tutmadi and not icerikle:
             reddedilen.append(f"{url}: portal adresine benzemiyor")
             return None
         try:
             s, html = await _portali_oku(g, url, onceden)
         except Exception as e:  # noqa: BLE001
             hatalar.append(str(e))
+            return None
+        if bicim_tutmadi and not _icerikten_portal_mi(s, html):
+            reddedilen.append(f"{url}: portal adresine benzemiyor")
             return None
         if dogrula:
             # Yönlendirmeden sonraki adres de denetlenir (ör. başka kurumun sitesine gidiyorsa).
@@ -349,14 +368,33 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         yedek = yedek or s
         return None
 
-    # Önceki taramada bulunan adres yeniden araştırılmaz (ayrı portal tercihi bulunurken uygulandı).
-    red_sayisi = len(reddedilen)
-    if s := await dene(onceki, "onceki"):
-        return s
+    # Önceki taramada bulunan ayrı portal yeniden araştırılmaz. Önceki adres site içi bir sayfaysa (yalnız ayrı
+    # portal bulunamadığı için seçilmişti) yedekte tutulur ve ayrı portal yine aranır: portal o gün geçici olarak
+    # açılmadığı için site sayfasına düşen belediye, portal yeniden açılınca ona döner.
+    red_sayisi, hata_sayisi, okunamayan_onceden = len(reddedilen), len(hatalar), ilk_okunamayan
+    # Önceki adres biçimce portala benzemiyorsa içerikten doğrulanır: içerik puanıyla bulunmuş portal her taramada
+    # reddedilip baştan aranmasın (Atakum: adres her gün 'keos.' ile 'interaktif.' arasında gidip geliyordu).
+    # Biçimce portala benzemeyen ama içerikten doğrulanan önceki adres de ayrı portaldır: site içi sayfalar her zaman
+    # '/e-belediye' gibi bir yol taşır (ea.portal_adresi_mi), içerik puanıyla bulunanlar ayrı alt alan adlarıdır.
+    onceki_ayri = bool(onceki) and (ea.ayri_portal_mi(onceki) or not ea.portal_adresi_mi(onceki))
+    if s := await dene(onceki, "onceki", icerikle=True):
+        if ea.ayri_portal_mi(s.portal) or onceki_ayri:
+            return s
+        yedek = s
     # Önceki adres artık doğrulamadan geçmiyorsa (kurallar düzeldi; ör. belediyenin genel sitesi portal sanılmıştı)
     # ve yeni portal bulunamazsa eski kayıt korunmaz, silinir: içindeki "hizmetler" haber ve ilan başlıklarıdır.
     # Adres yalnız açılmadıysa (ağ hatası) kayıt korunur.
     onceki_reddedildi = len(reddedilen) > red_sayisi
+    # Önceki adres ayrı bir portalsa ve bu taramada okunamadıysa (ağ hatası, sunucu hatası, boş sayfa) site içi
+    # sayfaya geçilmez: geçici bir hata yüzünden iyi liste daha kötüsüyle değiştirilir, ertesi gün tersine döner ve
+    # her ikisinde de bütün hizmetler sahte "kaldırıldı/eklendi" olayı olur. Başka bir ayrı portal bulunursa ona geçilir.
+    onceki_portal_okunamadi = None
+    if onceki_ayri and not s and not onceki_reddedildi:
+        if ilk_okunamayan is not okunamayan_onceden:
+            onceki_portal_okunamadi = ilk_okunamayan
+        else:
+            neden = f"{onceki}: {hatalar[-1]}" if len(hatalar) > hata_sayisi else "okunamadı"
+            onceki_portal_okunamadi = PortalSonucu(onceki, "onceki", neden=f"önceki portal okunamadı: {neden}")
 
     # e-Devlet'teki "e-Belediye" hizmeti kurumun portalına yönlendirir. Çoğu kimlik doğrulama (e-Devlet girişi)
     # istediği için giriş sayfasına düşer; o zaman portal adresi buradan okunamaz, sonraki yollar denenir.
@@ -424,6 +462,8 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         if s := await adaylari_dene({f"https://{h}/": "sertifika" for h in await alt_alan_bul(site_alan)}):
             return s
 
+    if onceki_portal_okunamadi:
+        return onceki_portal_okunamadi
     if yedek:
         return yedek
     if ilk_okunamayan:
@@ -611,6 +651,28 @@ def _hizmet_surumunu_isle(durum: dict, yeni_durum: dict, olaylar: list[dict], za
     return [o for o in olaylar if not (o["tur"].startswith("HIZMET_") and o["belediye"] in eski_kurallarla)]
 
 
+def _adres_degisimini_isle(durum: dict, yeni_durum: dict, olaylar: list[dict]) -> tuple[list[dict], list[str]]:
+    """Portal adresi değişen ve iki listenin büyük ölçüde farklı olduğu belediyede (ör. site içi
+    sayfadan ayrı portala geçildi, elle adres girildi) iki liste farklı sayfalardan okunmuştur; aradaki fark
+    belediyenin hizmet değişikliği değil, okuma farkıdır: olay sayılmaz. Bu belediyeler tarama özetinde listelenir.
+
+    Adres değişip liste büyük ölçüde aynı kalıyorsa (ör. Atakum: aynı portal her gün başka alt alan adından açılıyor)
+    olaylar korunur; yoksa o belediyenin gerçek değişiklikleri hiç bildirilmezdi."""
+    eski = durum.get("belediyeler", {})
+
+    def baska_sayfa(e: dict, k: dict) -> bool:
+        if not (e.get("url") and k.get("url")) or _portal_anahtari(e["url"]) == _portal_anahtari(k["url"]):
+            return False
+        eski_h, yeni_h = set(e.get("hizmetler", {})), set(k.get("hizmetler", {}))
+        # Ortak hizmetler eski ya da yeni listenin yarısından azsa liste başka sayfadan okunmuştur (Bayraklı: site
+        # sayfasındaki 8 hizmetten asıl portaldaki 19 hizmete geçildi; eskilerin 5'i yeni listede de vardı).
+        ortak = len(eski_h & yeni_h)
+        return ortak * 2 < len(eski_h) or ortak * 2 < len(yeni_h)
+
+    degisen = sorted(s for s, k in yeni_durum["belediyeler"].items() if (e := eski.get(s)) and baska_sayfa(e, k))
+    return [o for o in olaylar if not (o["tur"].startswith("HIZMET_") and o["belediye"] in degisen)], degisen
+
+
 def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict], baslangic: str,
            bastan: bool = False) -> dict:
     """bastan: ayrıştırıcı sürümü değişti; önceki durum ve olaylar taşınmaz, veri ilk tarama gibi baştan kurulur.
@@ -620,6 +682,7 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
     ilk = not durum.get("belediyeler")
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc, ea.AYRISTIRICI_SURUMU)
     olaylar = _hizmet_surumunu_isle(durum, yeni_durum, olaylar, sonuc.zaman)
+    olaylar, adresi_degisen = _adres_degisimini_isle(durum, yeni_durum, olaylar)
     # Portalı hiç bulunamayan belediye her taramada "okunamadı" sayılmasın: hata yalnız daha önce okunmuş
     # (durumu korunan) belediyeler içindir. Diğerleri okunamayanlar.json'da listelenir.
     hatalar = [h for h in hatalar if h["belediye"] in yeni_durum["belediyeler"]]
@@ -640,6 +703,8 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
         # Bu taramada portalların nasıl bulunduğu (ör. sertifika kayıtları işe yarıyor mu?)
         "bulunma_yollari": dict(Counter(b.ek.get("kaynak") for b in sonuc.belediyeler if b.hizmetler)),
         "js_ile_okunan": sum(1 for b in sonuc.belediyeler if b.hizmetler and b.ek.get("okuma") == "js"),
+        # Portal adresi değişen belediyeler: bu taramadaki hizmet farkları olay sayılmadı.
+        "adresi_degisen": adresi_degisen,
     }
     _yaz(veri_dizini / "durum.json", yeni_durum)
     _yaz(veri_dizini / "olaylar.json", tum_olaylar)
@@ -735,6 +800,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.js:
         print(f"- Tarayıcıda (JavaScript) çizilerek okunan: {ozet['js_ile_okunan']}")
     print("- Bulunma yolları: " + ", ".join(f"{k}: {v}" for k, v in sorted(ozet["bulunma_yollari"].items())))
+    if ozet["adresi_degisen"]:
+        print("- Portal adresi değişen (hizmet farkı olay sayılmadı): " + ", ".join(ozet["adresi_degisen"]))
     if a.olay_dosyasi:
         _yaz(a.olay_dosyasi, ozet["olaylar"])
     return 0

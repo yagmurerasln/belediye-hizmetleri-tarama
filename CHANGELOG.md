@@ -5,7 +5,21 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
 
 ## [Yayınlanmamış]
 
+### Düzeltildi
+- e-Belediye: içerik puanıyla bulunan, adresi portala benzemeyen portallar (Atakum `interaktif.` / `keos.`) her
+  taramada "portal adresine benzemiyor" diye reddedilip baştan aranıyordu; adres her gün değişiyordu. Önceki adres
+  artık içerikten doğrulanıyor ve ayrı portal sayılıyor.
+- e-Belediye: portal adresi değiştiğinde bütün hizmetler sahte "kaldırıldı/eklendi" olayı oluyordu (16–21.12
+  arasındaki 145 hizmet olayının 131'i 7 toplu değişimdendi). Ayrı portal geçici olarak açılmadığında artık site içi
+  sayfaya geçilmiyor, önceki liste korunuyor. Adres değişip iki liste büyük ölçüde farklı olduğunda (ortak hizmetler eski ya da yeni listenin yarısından az) o taramadaki hizmet
+  farkları olay sayılmıyor (özet: `adresi_degisen`). Önceki adres site içi sayfaysa ayrı portal her taramada yine
+  aranıyor. Geçmiş taramalarda denendi: 157 hizmet olayından 104'ü sahte olarak elenirdi.
+- e-Belediye: Ilgaz'ın portalı elle girildi (`online.ilgaz.bel.tr/ebelediye/`); kayıt sitedeki "Nikah İşlemleri"
+  sayfasına takılı kalmıştı.
+
 ### Eklendi
+- e-Belediye deneme taraması (`.github/workflows/ebelediye-deneme.yml`): tarayıcı değiştirilen geliştirme dallarında
+  gerçek verinin kopyası üzerinde, commit yapmadan tarar; üretilecek olayları ve hataları iş kaydında gösterir.
 - Site: alt bilgiye hazırlayan bilgisi (ad, üniversite, bölüm).
 - Site: Hizmetler sayfasına hizmet türü süzgeci (Tüm hizmetler / Normal hizmetler / Kimlik Doğrulama / Kuruma Ait),
   seçeneklerde adetleriyle; Excel'e aktarma süzülmüş listeyi alıyor. e-Belediye'de (ayrı başlık yok) gösterilmiyor.

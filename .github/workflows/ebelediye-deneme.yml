@@ -1,0 +1,79 @@
+name: e-Belediye deneme taraması
+
+# e-Belediye tarayıcısında değişiklik yapılan geliştirme dallarında, gerçek verinin kopyası üzerinde deneme taraması
+# yapar: o daldaki kodla hangi olayların üretileceğini, hangi portalların okunamayacağını gösterir. Veri değiştirmez,
+# commit yapmaz. Sonuç iş kaydında (özet, "OLAY", "HATA" ve "ADRES" satırları) ve indirilebilir dosyada (artifact) bulunur.
+on:
+  # Yeni iş akışı varsayılan dalda olmadan elle başlatılamadığı için geliştirme dallarında push ile de çalışır.
+  push:
+    branches-ignore: ["main"]
+    paths:
+      - "tarayici/ebelediye.py"
+      - "tarayici/ebelediye_ayristir.py"
+      - "tarayici/ebelediye_okuyucular.py"
+      - "tarayici/ebelediye_adresleri.json"
+      - "tarayici/fark.py"
+      - ".github/workflows/ebelediye-deneme.yml"
+  workflow_dispatch:
+    inputs:
+      il:
+        description: "Sadece bu il(ler)i tara (boşluk ile ayırın, örn: bursa ankara). Boş = tümü"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # JavaScript portalları (--js) bu denemede okunmaz; önceki listeleri korunur ve "HATA" olarak görünürler.
+      - name: Deneme taraması (kaydedilmez)
+        env:
+          IL: ${{ github.event.inputs.il }}
+        run: |
+          D="$RUNNER_TEMP/deneme"
+          mkdir -p "$D/veri" "$D/onbellek"
+          cp -r docs/veri/ebelediye/. "$D/veri/"
+          cp -r onbellek/ebelediye/. "$D/onbellek/" 2>/dev/null || true
+          ARG=""
+          for i in $IL; do ARG="$ARG --il $i"; done
+          python -m tarayici.ebelediye $ARG --veri-dizini "$D/veri" --onbellek-dizini "$D/onbellek" \
+            --olay-dosyasi "$D/olaylar_yeni.json"
+          # Sonucu kayda da yaz (indirme engelli ortamlardan okunabilsin).
+          python - <<'PY'
+          import json, os
+          d = os.path.join(os.environ["RUNNER_TEMP"], "deneme")
+          for o in json.load(open(os.path.join(d, "olaylar_yeni.json"))):
+              print("OLAY\t" + "\t".join(str(o.get(k) or "") for k in ("tur", "belediye", "baslik", "url")))
+          ozet = json.load(open(os.path.join(d, "veri", "taramalar.json")))[0]
+          for h in ozet["hatalar"]:
+              print("HATA\t" + h["belediye"] + "\t" + h["hata"])
+          print("ADRESI_DEGISEN\t" + ", ".join(ozet.get("adresi_degisen", [])))
+          # Portal adresi değişen her belediye (eski -> yeni, yeni adresin nasıl bulunduğu); portal eklenen/kaldırılan da.
+          eski = json.load(open(os.path.join("docs", "veri", "ebelediye", "durum.json")))["belediyeler"]
+          yeni = json.load(open(os.path.join(d, "veri", "durum.json")))["belediyeler"]
+          for slug in sorted(set(eski) | set(yeni)):
+              e, y = eski.get(slug, {}), yeni.get(slug, {})
+              if e.get("url") != y.get("url"):
+                  print("ADRES\t" + "\t".join([slug, e.get("url") or "-", y.get("url") or "-", y.get("kaynak") or "-"]))
+          PY
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ebelediye-deneme
+          path: |
+            ${{ runner.temp }}/deneme/olaylar_yeni.json
+            ${{ runner.temp }}/deneme/veri/taramalar.json
+            ${{ runner.temp }}/deneme/veri/okunamayanlar.json
+          if-no-files-found: ignore

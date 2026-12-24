@@ -618,10 +618,36 @@ def test_site_ici_sayfa_yerine_ayri_portal_tercih_edilir():
     del sayfalar["https://ebelediye.adiyaman.bel.tr/"]
     p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar))
     assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "web-sitesi"
-    # Önceki taramada bulunan adres yeniden araştırılmadan kullanılır.
-    sayfalar["https://ebelediye.adiyaman.bel.tr/"] = PORTAL.replace("yildirim", "adiyaman")
+    # Önceki adres site içi sayfaysa ve ayrı portal yine yoksa önceki adres kullanılır.
     p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://www.adiyaman.bel.tr/EBELEDIYE"))
     assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.kaynak == "onceki"
+    # Önceki adres site içi sayfaysa ayrı portal yine aranır; bulunursa ona geçilir (portal o gün geçici olarak
+    # açılmadığı için site sayfasına düşülmüştü).
+    sayfalar["https://ebelediye.adiyaman.bel.tr/"] = PORTAL.replace("yildirim", "adiyaman").replace("Yıldırım", "Adıyaman")
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://www.adiyaman.bel.tr/EBELEDIYE"))
+    assert p.portal == "https://ebelediye.adiyaman.bel.tr/"
+    # Önceki adres ayrı portalsa yeniden araştırılmadan kullanılır.
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://ebelediye.adiyaman.bel.tr/"))
+    assert p.portal == "https://ebelediye.adiyaman.bel.tr/" and p.kaynak == "onceki"
+
+
+def test_ayri_portal_acilmazsa_site_ici_sayfaya_gecilmez():
+    # Ilgaz (20.12.2026): ayrı portal bir gün açılmadı, site içi sayfaya geçildi; 12 hizmet sahte "kaldırıldı",
+    # ertesi gün aynı 12 hizmet sahte "eklendi". Ayrı portal okunamazsa önceki liste korunmalı.
+    site_ici = """<html><body><h1>Adıyaman Belediyesi e-Belediye</h1>
+    <a href="https://www.adiyaman.bel.tr/nikah">Nikah İşlemleri</a>
+    <a href="https://www.adiyaman.bel.tr/su">Online Su Tahsilatı</a></body></html>"""
+    sayfalar = {"https://www.adiyaman.bel.tr/": SITE.replace("https://ebelediye.yildirim.bel.tr/", "/EBELEDIYE")
+                .replace("Yıldırım", "Adıyaman"),
+                "https://www.adiyaman.bel.tr/EBELEDIYE": site_ici}
+    kayit = {"ad": "Adıyaman Belediyesi", "il": "Adıyaman", "tur": "il", "hizmetler": {},
+             "web": "https://www.adiyaman.bel.tr/"}
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar, onceki="https://ebelediye.adiyaman.bel.tr/"))
+    assert not p.hizmetler and not p.kaldir
+    assert p.portal == "https://ebelediye.adiyaman.bel.tr/" and "önceki portal okunamadı" in p.neden
+    # Önceki kaydı olmayan belediyede site içi sayfa yine kullanılır.
+    p = asyncio.run(_bul("adiyaman-belediyesi", kayit, sayfalar))
+    assert p.portal == "https://www.adiyaman.bel.tr/EBELEDIYE" and p.hizmetler
 
 
 def test_sitenin_ana_sayfasi_portal_sayilmaz():
@@ -724,6 +750,33 @@ def test_hizmet_surumu_degisince_okuma_farki_bildirilmez():
     assert "hizmet_surumu" not in yeni["belediyeler"]["c"]
 
 
+def test_portal_adresi_degisince_hizmet_farki_bildirilmez():
+    # Kilis (16.12.2026): site içi sayfadan ayrı portala geçildi; 20 hizmet "eklendi", 20 hizmet "kaldırıldı".
+    h = {f"h{i}": {} for i in range(4)}
+    eski = {"belediyeler": {
+        "a": {"url": "https://www.a.bel.tr/e-belediye", "hizmetler": {"haber-1": {}, "haber-2": {}}},
+        "b": {"url": "https://ebelediye.b.bel.tr/", "hizmetler": h},
+        "c": {"url": "https://ebelediye.c.bel.tr/", "hizmetler": h},
+        "e": {"url": "https://keos.e.bel.tr/", "hizmetler": h},
+        "f": {"url": "https://www.f.bel.tr/e-belediye", "hizmetler": {**h, "eski": {}}},
+    }}
+    yeni = {"belediyeler": {"a": {"url": "https://ebelediye.a.bel.tr/", "hizmetler": h},
+                            "b": {"url": "https://ebelediye.b.bel.tr", "hizmetler": h},  # yalnız '/' farklı
+                            "c": {"url": "https://ebelediye.c.bel.tr/", "hizmetler": h},
+                            "d": {"url": "https://ebelediye.d.bel.tr/", "hizmetler": h},
+                            # Atakum: aynı portal başka alt alan adından açıldı, liste aynı; olaylar korunur.
+                            "e": {"url": "https://interaktif.e.bel.tr/", "hizmetler": {**h, "yeni": {}}},
+                            # Bayraklı: site sayfasından asıl portala geçildi; eskilerin çoğu kaldı ama yeni liste
+                            # çok daha büyük: fark okuma farkıdır.
+                            "f": {"url": "https://e-hizmet.f.bel.tr/",
+                                  "hizmetler": {**h, **{f"y{i}": {} for i in range(10)}}}}}
+    olaylar = [{"tur": "HIZMET_EKLENDI", "belediye": "a"}, {"tur": "HIZMET_KALDIRILDI", "belediye": "a"},
+               {"tur": "HIZMET_EKLENDI", "belediye": "b"}, {"tur": "BELEDIYE_EKLENDI", "belediye": "d"},
+               {"tur": "HIZMET_EKLENDI", "belediye": "e"}, {"tur": "HIZMET_EKLENDI", "belediye": "f"}]
+    kalan, degisen = ebelediye._adres_degisimini_isle(eski, yeni, olaylar)
+    assert kalan == olaylar[2:5] and degisen == ["a", "f"]
+
+
 def test_alan_adinin_icindeki_ebelediye_ayri_portal_sayilmaz():
     # 'yenicebelediyesi' = 'yenic' + 'ebelediye' + 'si': belediyenin genel sitesidir (Çanakkale Yenice).
     assert not ea.ayri_portal_mi("http://yenicebelediyesi.bel.tr/galeri")
@@ -746,3 +799,27 @@ def test_dogrulamadan_gecmeyen_onceki_adresin_kaydi_silinir(monkeypatch):
     # Önceki adres yalnız açılmadıysa kayıt korunur (fark.uygula önceki listeyi tutar).
     p = asyncio.run(_bul("canakkale-yenice-belediyesi", kayit, {}, onceki="https://ebelediye.yenice.bel.tr/"))
     assert not p.hizmetler and not p.kaldir
+
+
+def test_icerikle_bulunan_portal_sonraki_taramada_yeniden_aranmaz(monkeypatch):
+    # Atakum: portal içerik puanıyla 'interaktif.' / 'keos.' alt alan adında bulunmuştu; adres biçimce portala
+    # benzemediği için her taramada reddedilip baştan aranıyor, adres her gün değişiyordu.
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    onceki = "https://interaktif.yildirim.bel.tr/"
+    assert not ea.portal_adresi_mi(onceki)
+    sayfalar = {onceki: PORTAL, "https://keos.yildirim.bel.tr/": PORTAL}
+    kayit = _tek("yildirim-belediyesi", "Yıldırım Belediyesi", "Bursa")["yildirim-belediyesi"]
+    p = asyncio.run(_bul("yildirim-belediyesi", kayit, sayfalar, onceki=onceki))
+    assert p.portal == onceki and p.kaynak == "onceki" and p.hizmetler
+    # Ayrı portal sayılır: geçici olarak açılmazsa site içi sayfaya geçilmez, önceki liste korunur.
+    site_ici = """<html><body><h1>Yıldırım Belediyesi e-Belediye</h1>
+      <a href="/borc">Borç Sorgulama</a><a href="/odeme">Online Ödeme</a></body></html>"""
+    sayfalar = {"https://www.yildirim.bel.tr/": SITE.replace("https://ebelediye.yildirim.bel.tr/", "/e-belediye"),
+                "https://www.yildirim.bel.tr/e-belediye": site_ici}
+    kayit_site = {**kayit, "web": "https://www.yildirim.bel.tr/"}
+    p = asyncio.run(_bul("yildirim-belediyesi", kayit_site, sayfalar, onceki=onceki))
+    assert not p.hizmetler and not p.kaldir and "önceki portal okunamadı" in p.neden
+    # İçeriği portal olmayan (haber) sayfa önceki adres olsa da reddedilir.
+    haber = "<html><head><title>Yıldırım Belediyesi</title></head><body><a href='/imar'>İmar Durumu</a></body></html>"
+    p = asyncio.run(_bul("yildirim-belediyesi", kayit, {onceki: haber}, onceki=onceki))
+    assert not p.hizmetler and p.kaldir

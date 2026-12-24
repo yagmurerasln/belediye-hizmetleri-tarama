@@ -83,7 +83,11 @@ su idaresinin sitesi, aynı adlı başka ildeki belediyenin portalı). Elle giri
 **Ayrı portal önceliklidir.** Portallar çoğunlukla ayrı bir alt alan adındadır (`ebelediye.adiyaman.bel.tr`).
 Sitenin içindeki e-Belediye sayfası (`adiyaman.bel.tr/EBELEDIYE`) genellikle portala link veren bir tanıtım
 sayfasıdır; hizmet yerine haber ve müdürlük adları okunur. Bu yüzden site içi sayfa yalnız ayrı portal bulunamazsa
-kullanılır. Bir kez bulunan adres sonraki taramalarda yeniden araştırılmaz.
+kullanılır. Bir kez bulunan ayrı portal sonraki taramalarda yeniden araştırılmaz. Önceki adres site içi bir sayfaysa
+ayrı portal her taramada yine aranır; bulunursa ona geçilir, bulunamazsa site içi sayfa kullanılmaya devam eder.
+İçerik puanıyla bulunan ve adresi biçimce portala benzemeyen portallar (`interaktif.atakum.bel.tr`) sonraki
+taramalarda adres biçimine değil yine içeriğe göre doğrulanır (portal puanı ya da yazılıma özel okuyucunun menüyü
+tanıması) ve ayrı portal sayılır; her gün reddedilip baştan aranmaz.
 
 Ayrı alan adı, etiketin başındaki ya da tireden sonraki `ebelediye` / `e-belediye` ile tanınır
 (`ebelediye.x.bel.tr`, `x-ebelediye.gov.tr`). Etiketin içinde geçmesi yetmez: `yenicebelediyesi.bel.tr`
@@ -197,7 +201,7 @@ ile yazılır (açılmazsa tarayıcı `http`'yi dener); `www@mut.bel.tr` gibi ya
 |---|---|
 | `durum.json` | Portalı okunan belediyeler: portal adresi (`url`), bulunma yolu (`kaynak`), yazılım (`saglayici`), e-Devlet sayfası (`edevlet`), hizmetler |
 | `olaylar.json` | Değişiklikler (e-Devlet'tekiyle aynı biçim) |
-| `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi` |
+| `taramalar.json` | Tarama geçmişi; ek olarak `portalsiz_sayisi`, `okunamayan_portal_sayisi`, `adresi_degisen` |
 | `okunamayanlar.json` | Portalı bulunamayan ya da hizmet listesi okunamayan belediyeler ve nedeni |
 
 crt.sh önbelleği (`alt_alanlar.json`) bu klasörde değil, sitede yayınlanmayan `onbellek/ebelediye/` altındadır
@@ -252,6 +256,13 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
   okunduğu taramada sahte olay üretmez. Kısmi tarama serbesttir.
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
+  Önceki adres ayrı bir portalsa o gün site içi sayfaya geçilmez ("önceki portal okunamadı"): geçici bir hatada iyi
+  liste daha kötüsüyle değiştirilir, ertesi gün tersine döner ve her ikisinde de bütün hizmetler sahte
+  "kaldırıldı/eklendi" olayı olurdu (Ilgaz, 20–21.12.2026). Başka bir ayrı portal bulunursa ona geçilir.
+- Portal adresi değişen ve ortak hizmetleri eski ya da yeni listenin yarısından az olan belediyede iki liste farklı
+  sayfalardan okunmuştur; o taramadaki hizmet farkları olay sayılmaz. Bu belediyeler tarama özetinde
+  (`taramalar.json` → `adresi_degisen`) listelenir. Adres değişip liste büyük ölçüde aynı kalıyorsa (aynı portal başka
+  alt alan adından açılıyor) olaylar korunur.
 - Önceki adres açılıyor ama artık doğrulamadan geçmiyorsa (kurallar düzeltildi) ve yeni portal bulunamazsa
   kayıt olay üretmeden silinir; yanlış adresten okunan liste korunmaz.
 - Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez. Bu
@@ -265,3 +276,8 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 Chromium kurar (`--js`); elle de başlatılabilir
 (**Actions → e-Belediye taraması → Run workflow**). e-Devlet taramasıyla aynı eşzamanlılık grubundadır, aynı anda
 çalışmazlar. Sitedeki **Şimdi tara** düğmesi yalnız e-Devlet taramasını başlatır.
+
+**Deneme taraması:** `.github/workflows/ebelediye-deneme.yml`, e-Belediye tarayıcısı değiştirilen geliştirme
+dallarında (push ile) ya da elle başlatılınca o daldaki kodla, gerçek verinin kopyası üzerinde tarama yapar. Veri
+değiştirmez, commit yapmaz; üretilecek olaylar, hatalar ve adresi değişen belediyeler iş kaydında (`OLAY`, `HATA`,
+`ADRESI_DEGISEN` satırları) ve indirilebilir dosyada görünür. JavaScript portalları (`--js`) bu denemede okunmaz.
