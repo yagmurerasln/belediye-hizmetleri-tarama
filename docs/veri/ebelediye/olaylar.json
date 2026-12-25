@@ -1,6 +1,77 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-25T08:05:33+00:00",
+  "onceki": "2026-12-24T07:52:06+00:00",
+  "belediye": "arnavutkoy-belediyesi",
+  "belediye_adi": "Arnavutköy Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "basvuru-talep-oneri",
+  "baslik": "Başvuru & Talep & Öneri",
+  "url": "https://e-hizmetler.arnavutkoy.bel.tr/basvurutakipislemleri#basvuru-talep-oneri"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-25T08:05:33+00:00",
+  "onceki": "2026-12-24T07:52:06+00:00",
+  "belediye": "arnavutkoy-belediyesi",
+  "belediye_adi": "Arnavutköy Belediyesi",
+  "il": "İstanbul",
+  "anahtar": "sorgulama",
+  "baslik": "Sorgulama",
+  "url": "https://e-hizmetler.arnavutkoy.bel.tr/basvurutakipislemleri#sorgulama"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-25T08:05:33+00:00",
+  "onceki": "2026-12-24T07:52:06+00:00",
+  "belediye": "cubuk-belediyesi",
+  "belediye_adi": "Çubuk Belediyesi",
+  "il": "Ankara",
+  "anahtar": "is-yeri-ruhsat-basvuru",
+  "baslik": "İş Yeri Ruhsat Başvuru",
+  "url": "https://ebelediyem.cubuk.bel.tr/online-basvurular/isyeri-ruhsat-basvurusu"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-25T08:05:33+00:00",
+  "onceki": null,
+  "belediye": "tarsus-belediyesi",
+  "belediye_adi": "Tarsus Belediyesi",
+  "il": "Mersin",
+  "hizmet_sayisi": 4
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-25T08:05:33+00:00",
+  "onceki": "2026-12-24T07:52:06+00:00",
+  "belediye": "tekirdag-buyuksehir-belediyesi",
+  "belediye_adi": "Tekirdağ Büyükşehir Belediyesi",
+  "il": "Tekirdağ",
+  "anahtar": "sehrin-icin-gonullu-ol-basvuru-formu",
+  "baslik": "Şehrin İçin Gönüllü Ol Başvuru Formu",
+  "url": "https://www.tekirdag.bel.tr/basvuru_formu/128"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-25T08:05:33+00:00",
+  "onceki": null,
+  "belediye": "marmara-belediyesi",
+  "belediye_adi": "Marmara Belediyesi",
+  "il": "Balıkesir",
+  "hizmet_sayisi": 12
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-25T08:05:33+00:00",
+  "onceki": null,
+  "belediye": "nigde-bahceli-belediyesi",
+  "belediye_adi": "Bahçeli Belediyesi",
+  "il": "Niğde",
+  "hizmet_sayisi": 6
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-24T07:52:06+00:00",
   "onceki": "2026-12-23T07:50:23+00:00",
   "belediye": "alanya-belediyesi",
