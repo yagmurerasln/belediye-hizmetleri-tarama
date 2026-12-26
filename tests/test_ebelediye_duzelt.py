@@ -41,6 +41,7 @@ def test_ad_duzelt(ad, url, beklenen):
     ("Kullanıcı Yönetimi", PORTAL + "admin-islemleri/kullanici", PORTAL, True),
     ("Temizlik İşleri Müdürlüğü", "https://www.x.bel.tr/temizlik", SITE, True),
     ("Yeni Park", "https://www.x.bel.tr/haber/yeni-park", SITE, True),
+    ("Zabıta Ekiplerimiz Denetimlerini Sürdürüyor", "https://www.x.bel.tr/zabita-denetim", SITE, True),
     ("Borç Sorgulama", "https://www.x.bel.tr/borc", SITE, False),
     ("Kentsel Dönüşüm Müdürlüğü Randevu Sistemi", "https://www.x.bel.tr/randevu", SITE, False),
     ("Nikah Başvurusu", PORTAL + "nikah", PORTAL, False),

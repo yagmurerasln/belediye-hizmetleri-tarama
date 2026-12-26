@@ -1,5 +1,53 @@
 [
  {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-25T15:51:28+00:00",
+  "onceki": "2026-12-25T09:35:30+00:00",
+  "belediye": "denizli-buyuksehir-belediyesi",
+  "belediye_adi": "Denizli Büyükşehir Belediyesi",
+  "il": "Denizli",
+  "anahtar": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi",
+  "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/denizli-buyuksehir-belediyesi-tuzel-emlak-vergisi-bildirim-sureti-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-25T15:51:28+00:00",
+  "onceki": "2026-12-25T09:35:30+00:00",
+  "belediye": "diyarbakir-buyuksehir-belediyesi",
+  "belediye_adi": "Diyarbakır Büyükşehir Belediyesi",
+  "il": "Diyarbakır",
+  "anahtar": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi",
+  "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/diyarbakir-buyuksehir-belediyesi-tuzel-emlak-vergisi-bildirim-sureti-sorgulama-v3",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-25T15:51:28+00:00",
+  "onceki": "2026-12-25T09:35:30+00:00",
+  "belediye": "erzurum-buyuksehir-belediyesi",
+  "belediye_adi": "Erzurum Büyükşehir Belediyesi",
+  "il": "Erzurum",
+  "anahtar": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi",
+  "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/erzurum-buyuksehir-belediyesi-tuzel-emlak-vergisi-bildirim-sureti-sorgulama-v3",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
+  "tur": "HIZMET_KALDIRILDI",
+  "tespit": "2026-12-25T15:51:28+00:00",
+  "onceki": "2026-12-25T09:35:30+00:00",
+  "belediye": "mardin-buyuksehir-belediyesi",
+  "belediye_adi": "Mardin Büyükşehir Belediyesi",
+  "il": "Mardin",
+  "anahtar": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama-tuzel-kisi",
+  "baslik": "Emlak Vergisi Bildirim Sureti (Rayiç Bedel) Belgesi Sorgulama (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/mardin-buyuksehir-belediyesi-tuzel-emlak-vergisi-bildirim-sureti-sorgulama",
+  "ilk_goruldu": "2026-10-12T10:30:31+00:00"
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-23T15:53:09+00:00",
   "onceki": "2026-12-23T09:13:53+00:00",

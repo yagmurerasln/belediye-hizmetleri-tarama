@@ -1,11 +1,152 @@
 [
  {
+  "baslangic": "2026-12-26T07:48:43+00:00",
+  "bitis": "2026-12-26T08:41:23+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 547,
+  "hizmet_sayisi": 5638,
+  "olay_sayisi": 12,
+  "hata_sayisi": 30,
+  "hatalar": [
+   {
+    "belediye": "ardahan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "aziziye-belediyesi",
+    "hata": "https://webportal.aziziye.bel.tr/web/guest/2: ConnectTimeout: "
+   },
+   {
+    "belediye": "bahcelievler-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "duzici-belediyesi",
+    "hata": "OLGU menüsü okunamadı: "
+   },
+   {
+    "belediye": "esenkoy-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "eyyubiye-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eyyubiye.bel.tr/kategori/15/1/park-bahce-hizmetleri: portal adresine benzemiyor; https://www.eyyubiye.bel.tr/icerik/3385/40/eyyubiye-belediye-baskani-mehmet-kustan-uc-aylar-ve-regaib-kandili-mesaji: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "gorele-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.gorele.bel.tr/duyurular/gorele-belediye-baskanligindan-ihale-ilani-22: portal adresine benzemiyor; https://www.gorele.bel.tr/ihale-ilanlari/gorele-belediye-baskanligindan-ihale-ilani-12: portal adresine benzemiyor; https://www.gorele.bel.tr/duyurular/gorele-koylere-hizmet-goturme-birligi-ihale-ilani: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kumlu-belediyesi",
+    "hata": "https://e-hizmet.kumlu.bel.tr/#/home: ConnectTimeout: "
+   },
+   {
+    "belediye": "menderes-belediyesi",
+    "hata": "https://e-belediye.menderes.bel.tr/ebelediye/: ConnectTimeout: "
+   },
+   {
+    "belediye": "mengen-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://mengen.bel.tr/hizmetlerimiz/evlendirme-hizmetleri: portal adresine benzemiyor; https://mengen.bel.tr/hizmetlerimiz/itfaiye-hizmetleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "silifke-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.silifke.bel.tr/haber/silifke-belediyesi-aralik-ayi-meclis-toplantisi-gerceklestirildi-2026-12-10-1: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "soke-belediyesi",
+    "hata": "https://ebelediye.soke.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "tasova-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bigadic-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "atkaracalar-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.atkaracalar.bel.tr/cenaze-hizmetleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "acipayam-belediyesi",
+    "hata": "https://ebelediye.acipayam.bel.tr/#/home: HTTPStatusError: Server error '504 Gateway Timeout' for url 'http://ebelediye.acipayam.bel.tr/#/home'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504"
+   },
+   {
+    "belediye": "buldan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mihaliccik-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "semdinli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bayindir-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "ermenek-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ermenek.bel.tr/icerik/e-belediye-hizmetleri: portal adresine benzemiyor; https://www.ermenek.bel.tr/icerik/icerik/e-belediye-hizmetleri: portal adresine benzemiyor; https://www.dosya.tc/server28/307ytv/e-belediyekullanim_kurumsal.pdf.html: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "ahmetli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "midyat-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.midyat.bel.tr/belediye-hizmet-kampusu: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "dalaman-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "carsibasi-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.carsibasi.bel.tr/Sayfa/60/evlendirme-islemleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "gumusgoze-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kazanci-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "sircali-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 716,
+  "okunamayan_portal_sayisi": 174,
+  "bulunma_yollari": {
+   "onceki": 416,
+   "elle": 104,
+   "web-sitesi": 2
+  },
+  "js_ile_okunan": 4
+ },
+ {
   "baslangic": "2026-12-25T08:05:33+00:00",
   "bitis": "2026-12-25T09:05:39+00:00",
   "ilk_tarama": false,
   "il_sayisi": 81,
-  "belediye_sayisi": 547,
-  "hizmet_sayisi": 5626,
+  "belediye_sayisi": 552,
+  "hizmet_sayisi": 6092,
   "olay_sayisi": 7,
   "hata_sayisi": 23,
   "hatalar": [
@@ -104,7 +245,7 @@
   ],
   "taranan_belediye_sayisi": 1408,
   "portalsiz_sayisi": 710,
-  "okunamayan_portal_sayisi": 173,
+  "okunamayan_portal_sayisi": 169,
   "bulunma_yollari": {
    "onceki": 421,
    "elle": 104,

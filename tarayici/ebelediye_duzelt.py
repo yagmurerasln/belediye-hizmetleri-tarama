@@ -103,7 +103,7 @@ _SITE_ADRES = re.compile(r"/(haber|haberler|duyuru|duyurular|proje|projeler|vide
                          r"/[^/]+(/\d+)?/?$|/duyuru\.php$|/guncel-|itirazlarin-degerlendirilmesi")
 _SITE_AD = re.compile(
     r"\b(mudurlugu|amirligi|memurlugu)$|"  # birim tanıtım sayfaları
-    r"\b(yapildi|tamamlandi|basladi|baslandi|yapilacaktir|yapilabilecek|kutladik|kavusuyor|devam ediyor)$|"
+    r"\b(yapildi|tamamlandi|basladi|baslandi|yapilacaktir|yapilabilecek|kutladik|kavusuyor|suruyor|surduruyor|devam ediyor)$|"
     r"\b(temizlik|hijyen) calismasi$|\bdokunus$|\bdenetimi$|\bson gunu\b|\bbelgeseli$|\bcozumu$|"
     r"\b(yapim|alim) isi$|\bisci alimi\b|\bsalonu proje\b|\bcamii$|\bsanat merkezi$|"
     r"\bmahallesi \d+ .*\bada\b|\bmahallesi .*\bada imar\b|\bimar .*\bhk$|\bimar .*\braporu$|\bolcekli .*\bimar\b|"

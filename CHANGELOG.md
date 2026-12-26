@@ -60,7 +60,7 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   827'ye indi. Listesi yalnız haber ve ilanlardan oluşan Akşehir, Eğirdir, Gebze, Kazancı ve Ulus "okunamayanlar"a geçti.
 - e-Belediye: bilinen portal bir taramada açılmayınca yerine belediye sitesinin tanıtım sayfası geçiyordu; hizmetler
   "kaldırıldı", ilanlar "eklendi" sayılıyordu. Artık önceki kayıt korunuyor. Karabiga'nın 11 hizmeti ve Ilgaz'ın portal
-  adresi geri kondu; bu geçişlerden ve hizmet olmayan başlıklardan doğan 148 olay geçmişten silindi.
+  adresi geri kondu; bu geçişlerden ve hizmet olmayan başlıklardan doğan 149 olay geçmişten silindi.
 - e-Belediye: kodlaması bildirilmemiş windows-1254 sayfalarda Türkçe harfler bozulmuyor.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında
