@@ -27,7 +27,8 @@ AYRISTIRICI_SURUMU = 3
 # Yalnız hizmet okuma/süzme kuralları değiştiğinde artırılır. Portal adresleri korunur (veri baştan kurulmaz);
 # her belediyenin yeni kurallarla ilk okunduğu taramadaki hizmet farkları olay sayılmaz.
 # 2: menü grup başlıkları, 'Ödeme Noktaları' gibi bilgi sayfaları ve aynı ekrana giden tekrarlar atılır.
-HIZMET_SURUMU = 2
+# 3: haber/ilan başlıkları, form düğmeleri, yönetici ve hesap ekranları atılır; adlar temizlenir (ebelediye_duzelt).
+HIZMET_SURUMU = 3
 
 # Bir link metninin hizmet sayılması için içermesi gereken kelimeler (sadeleştirilmiş, kelime başı eşleşir).
 HIZMET_KOKLERI = (
@@ -170,17 +171,29 @@ def _adres_ozu(url: str) -> str:
     return f"{p.scheme}://{p.netloc.lower()}{yol}?{p.query}#{spa_yolu}"
 
 
+# Aynı işi anlatan ekler: 'Talep Şikayet Oluştur' ile 'Talep Şikayet Oluşturma' aynı ekrana gidiyorsa tek hizmettir.
+_ES_KELIME = {"sorgula": "sorgulama", "ode": "odeme", "olustur": "olusturma", "basvur": "basvuru",
+              "dogrula": "dogrulama", "plan": "plani"}
+
+
+def _kelime_kumesi(anahtar: str) -> frozenset[str]:
+    return frozenset(_ES_KELIME.get(k, k) for k in anahtar.split("-"))
+
+
 def tekrarlari_birlestir(liste: list[Hizmet]) -> list[Hizmet]:
     """Aynı ekrana giden ve adı diğerinin adını tümüyle içeren hizmetten biri atılır: 'Borç Sorgulama' ile
-    'Borç Sorgulama ve Ödeme' aynı adrese gidiyorsa ikincisi kalır. Adları farklı olanlar ('Hızlı Ödeme') kalır."""
+    'Borç Sorgulama ve Ödeme' aynı adrese gidiyorsa ikincisi kalır. Yalnız eki farklı adlardan ('Borç Sorgula' /
+    'Borç Sorgulama') uzun olanı kalır. Adları farklı olanlar ('Hızlı Ödeme') kalır."""
     gruplar: dict[str, list[Hizmet]] = {}
     for h in liste:
         gruplar.setdefault(_adres_ozu(h.url), []).append(h)
     atilan: set[str] = set()
     for grup in gruplar.values():
         for h in grup:
-            kelimeler = set(h.anahtar.split("-"))
-            if any(d.anahtar != h.anahtar and d.anahtar not in atilan and kelimeler < set(d.anahtar.split("-"))
+            kelimeler = _kelime_kumesi(h.anahtar)
+            if any(d.anahtar != h.anahtar and d.anahtar not in atilan
+                   and (kelimeler < (diger := _kelime_kumesi(d.anahtar))
+                        or kelimeler == diger and (len(h.anahtar), h.anahtar) < (len(d.anahtar), d.anahtar))
                    for d in grup):
                 atilan.add(h.anahtar)
     return [h for h in liste if h.anahtar not in atilan]

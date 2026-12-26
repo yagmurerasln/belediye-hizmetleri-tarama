@@ -1233,6 +1233,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "ulus-belediyesi",
+  "ad": "Ulus Belediyesi",
+  "il": "Bartın",
+  "tur": "ilce",
+  "portal": "https://www.ulus.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
+ },
+ {
   "belediye": "balpinar-belediyesi",
   "ad": "Balpınar Belediyesi",
   "il": "Batman",
@@ -3474,6 +3483,15 @@
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://cicekpinar.bel.tr/tr/duyurular/21-haziran-2026-pazar-gunu-saat-1100de-belediye-onu-6002: portal adresine benzemiyor"
  },
  {
+  "belediye": "egirdir-belediyesi",
+  "ad": "Eğirdir Belediyesi",
+  "il": "Isparta",
+  "tur": "ilce",
+  "portal": "http://egirdir.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
+ },
+ {
   "belediye": "gelendost-belediyesi",
   "ad": "Gelendost Belediyesi",
   "il": "Isparta",
@@ -4482,6 +4500,15 @@
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
+  "belediye": "gebze-belediyesi",
+  "ad": "Gebze Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": "https://www.gebze.bel.tr/ebelediye.html",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
+ },
+ {
   "belediye": "golcuk-belediyesi",
   "ad": "Gölcük Belediyesi",
   "il": "Kocaeli",
@@ -4543,6 +4570,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "aksehir-belediyesi",
+  "ad": "Akşehir Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": "https://www.aksehir.bel.tr/e-belediye/e-proje",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
  },
  {
   "belediye": "altinekin-belediyesi",

@@ -34,6 +34,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from . import ebelediye_ayristir as ea
+from . import ebelediye_duzelt as ed
 from . import ebelediye_okuyucular as okuyucular
 from . import fark, turler
 from . import js_tarayici as jst
@@ -55,6 +56,15 @@ class PortalSonucu:
     neden: str | None = None           # hizmet okunamadıysa nedeni
     kaldir: bool = False               # önceki kayıt da silinsin (elle devre dışı ya da iki belediyede bulundu)
     js: bool = False                   # hizmetler sayfa tarayıcıda (Chromium) çizilerek okundu
+
+
+def _html_metni(y: httpx.Response) -> str:
+    """Yanıtın metni. Kodlaması bildirilmemiş eski Türkçe sayfalar (windows-1254) UTF-8 sanılınca harfler bozulur
+    ('İşlemleri' -> '\ufffd\ufffdlemleri'); bozuk harf düzgün Türkçe harften çoksa windows-1254 olarak okunur."""
+    metin = y.text
+    if (bozuk := metin.count("\ufffd")) and bozuk > sum(metin.count(h) for h in "çğıöşüÇĞİÖŞÜ"):
+        return y.content.decode("cp1254", errors="replace")
+    return metin
 
 
 class Getirici:
@@ -85,7 +95,7 @@ class Getirici:
                         tur = y.headers.get("content-type", "text/html")
                         if "html" not in tur and "text" not in tur:
                             raise ValueError(f"HTML değil ({tur.split(';')[0]})")
-                        return str(y.url), y.text
+                        return str(y.url), _html_metni(y)
                     except httpx.HTTPStatusError as e:
                         son_hata = e
                         if e.response.status_code < 500:
@@ -172,6 +182,17 @@ class AltAlanBulucu:
 
 
 async def _portali_oku(g: Getirici, url: str, onceden: tuple[str, str] | None = None) -> tuple[PortalSonucu, str]:
+    """Portalı okur ve listeyi düzeltir (ed.duzelt: hizmet olmayanlar ve ada karışan metinler atılır)."""
+    s, html = await _portali_ham_oku(g, url, onceden)
+    if s.hizmetler:
+        s.hizmetler = ed.duzelt(s.hizmetler, s.portal)
+        if not s.hizmetler:
+            s.neden = "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
+    return s, html
+
+
+async def _portali_ham_oku(g: Getirici, url: str,
+                           onceden: tuple[str, str] | None = None) -> tuple[PortalSonucu, str]:
     """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner. onceden: zaten indirilmiş ana sayfa."""
     son_url, html = onceden or await g.getir(url)
     # Yazılımı tanınan portallar (menüsü JavaScript ile çizilenler) kendi menü verisinden okunur.
@@ -425,6 +446,10 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
             return s
 
     if yedek:
+        if onceki and ea.ayri_portal_mi(onceki) and not onceki_reddedildi:
+            # Bilinen ayrı portal bu taramada okunamadı: yerine sitedeki tanıtım sayfası geçmez (hizmetler "kaldırıldı",
+            # sayfadaki ilanlar "eklendi" sayılırdı). Önceki kayıt korunur.
+            return PortalSonucu(onceki, neden="önceki portal okunamadı; yerine site içi sayfa kullanılmadı")
         return yedek
     if ilk_okunamayan:
         ilk_okunamayan.kaldir = onceki_reddedildi
@@ -616,7 +641,8 @@ def kaydet(veri_dizini: Path, sonuc: fark.TaramaSonucu, okunamayanlar: list[dict
     """bastan: ayrıştırıcı sürümü değişti; önceki durum ve olaylar taşınmaz, veri ilk tarama gibi baştan kurulur.
     Eski dosyalar ancak burada, tarama başarıyla bitip güvenlik denetiminden geçtikten sonra değiştirilir."""
     veri_dizini.mkdir(parents=True, exist_ok=True)
-    durum = {} if bastan else _oku(veri_dizini / "durum.json", {})
+    # Bu taramada okunamayan belediyelerin korunan listesi de güncel kurallarla düzeltilir.
+    durum = {} if bastan else ed.kayitlari_duzelt(_oku(veri_dizini / "durum.json", {}))
     ilk = not durum.get("belediyeler")
     yeni_durum, olaylar, hatalar = fark.uygula(durum, sonuc, ea.AYRISTIRICI_SURUMU)
     olaylar = _hizmet_surumunu_isle(durum, yeni_durum, olaylar, sonuc.zaman)
@@ -685,7 +711,7 @@ def main(argv: list[str] | None = None) -> int:
         liste = {s: k for s, k in liste.items() if sadelestir(k["il"]).replace(" ", "-") in istenen}
     if a.belediye:
         liste = {s: k for s, k in liste.items() if s in set(a.belediye)}
-    durum = _oku(a.veri_dizini / "durum.json", {})
+    durum = ed.kayitlari_duzelt(_oku(a.veri_dizini / "durum.json", {}))
     # Toplu erişim denetimi için önceki okunan sayısı, sürüm değişse de eski durumdan alınır.
     onceki_okunan = len(durum.get("belediyeler", {}))
     bastan = bool(durum.get("belediyeler")) and durum.get("ayristirici_surumu") != ea.AYRISTIRICI_SURUMU

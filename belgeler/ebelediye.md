@@ -136,6 +136,18 @@ aynı olan sabit ekranlar uygulamanın içindedir ve okunmaz.
 Yeni bir yazılım eklemek için: portalın menüyü aldığı isteği tarayıcının geliştirici araçlarında (Ağ sekmesi) bulun,
 yanıtı `tests/ornekler_ebelediye/` altına örnek olarak koyun, okuyucuyu ve beklenen listeyi içeren testi yazın.
 
+## Hizmet listesinin düzeltilmesi
+
+Hangi yolla okunursa okunsun her liste son adımda `tarayici/ebelediye_duzelt.py` kurallarından geçer:
+
+- **Ad temizliği:** ikon adları (`credit_card Hızlı Ödeme`), işaretler (`Borçlarınız *`), karttan karışan açıklamalar ve
+  bozuk harfler atılır.
+- **Hizmet olmayanlar:** form düğmeleri, menü başlıkları, yönetici ve hesap ekranları, belge dosyaları atılır. Portal,
+  belediye sitesinin bir sayfasıysa haber, proje, ihale ve müdürlük sayfaları da atılır.
+
+Aynı kurallar her taramada kayıtlı listeye de uygulanır; o gün okunamayan portalın korunan listesi de düzelir. Yanlış
+bir ad görülürse kural buraya, örneği `tests/test_ebelediye_duzelt.py` dosyasına eklenir ve `HIZMET_SURUMU` artırılır.
+
 ## Tarayıcıyla çizme (`--js`)
 
 Yazılıma özel okuyucusu olmayan JavaScript portalları (BELSAŞ, DigiSmart, OMİS, CityPlus...) için son çare: sayfa
@@ -252,6 +264,7 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
   okunduğu taramada sahte olay üretmez. Kısmi tarama serbesttir.
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
+- Bilinen ayrı portal okunamadığında yerine belediye sitesinin tanıtım sayfası geçmez; önceki kayıt korunur.
 - Önceki adres açılıyor ama artık doğrulamadan geçmiyorsa (kurallar düzeltildi) ve yeni portal bulunamazsa
   kayıt olay üretmeden silinir; yanlış adresten okunan liste korunmaz.
 - Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez. Bu
