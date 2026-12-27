@@ -30,7 +30,7 @@ _ISARET = re.compile(r"^[|\s]+|\s*(?:\(\*\)|[*|])\s*$")
 _ACIKLAMA = re.compile(
     r"\s+(?:Online kredi kartı ile ödeme yapabilrisiniz\.?|Güncel vefat ilanları için tıklayın\.?|Hizmete Git|"
     r"Borçlarınızı yapılandırmak için online başvuru yapın\.?|Takip kodu ile durum sorgulama|"
-    r"Öneri, şikâyet ve hizmet talebi|Evlilik için Bilgiler|Online & Güvenli|Sizi Dinliyoruz|e-İmzalı belge)$")
+    r"Öneri, şikâyet ve hizmet talebi|Evlilik için Bilgiler|Online & Güvenli|Sizi Dinliyoruz|Birimlerimizden randevu alın\.?|e-İmzalı belge)$")
 # Menü grubunun adı, tek başına da anlaşılan hizmet adına eklenmişse ('Tarifeler - Emlak Tarifeleri') atılır.
 _GRUP_ONEKI = re.compile(r"^(?:Kayıtlı Bilgilerim|Online Başvurular|Online Ödeme|Tarifeler|Bilgilendirmeler) - "
                          r"(?=\S*[ /])")

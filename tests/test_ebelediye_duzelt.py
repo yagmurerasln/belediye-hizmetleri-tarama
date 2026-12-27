@@ -23,6 +23,7 @@ def _h(ad, url=PORTAL + "a"):
     ("| Yapı Ruhsatı", "", "Yapı Ruhsatı"),
     ("Mevcut Borçlar (*)", "", "Mevcut Borçlar"),
     ("?deme Bilgileri", "", "Ödeme Bilgileri"),
+    ("Randevu Birimlerimizden randevu alın.", "", "Randevu"),
     ("Odeme Ekranı", "", "Ödeme Ekranı"),
     ("Nikah Müraacat Rez.", "", "Nikah Müracaat Rez."),
     ("Arsa m² Fiyatları", "", "Arsa m2 Fiyatları"),
