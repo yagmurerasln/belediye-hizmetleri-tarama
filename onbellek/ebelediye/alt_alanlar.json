@@ -33,6 +33,18 @@
    "panel.altunhisar.bel.tr"
   ]
  },
+ "araban.bel.tr": {
+  "tarih": "2026-12-27T07:46:02+00:00",
+  "alt_alanlar": [
+   "basin.araban.bel.tr",
+   "cpcalendars.araban.bel.tr",
+   "cpcontacts.araban.bel.tr",
+   "deneme.araban.bel.tr",
+   "haber.araban.bel.tr",
+   "spor.araban.bel.tr",
+   "zabita.araban.bel.tr"
+  ]
+ },
  "arac.bel.tr": {
   "tarih": "2026-12-15T08:52:28+00:00",
   "alt_alanlar": [
@@ -229,6 +241,12 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "ekinozu.bel.tr": {
+  "tarih": "2026-12-27T07:46:02+00:00",
+  "alt_alanlar": [
+   "tapu.ekinozu.bel.tr"
+  ]
+ },
  "eregli.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -258,6 +276,14 @@
  "eskipazar.bel.tr": {
   "tarih": "2026-12-15T07:41:23+00:00",
   "alt_alanlar": []
+ },
+ "eynesil.bel.tr": {
+  "tarih": "2026-12-27T07:46:02+00:00",
+  "alt_alanlar": [
+   "e-hizmet.eynesil.bel.tr",
+   "cpcalendars.eynesil.bel.tr",
+   "cpcontacts.eynesil.bel.tr"
+  ]
  },
  "gemerek.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
@@ -313,6 +339,10 @@
    "e-hizmet.hisarcik.bel.tr"
   ]
  },
+ "horasan.bel.tr": {
+  "tarih": "2026-12-27T07:46:02+00:00",
+  "alt_alanlar": []
+ },
  "ibradi.bel.tr": {
   "tarih": "2026-12-15T07:41:23+00:00",
   "alt_alanlar": [
@@ -363,6 +393,12 @@
    "randevu.karakopru.bel.tr",
    "teknik.karakopru.bel.tr",
    "yapi.karakopru.bel.tr"
+  ]
+ },
+ "karkamis.bel.tr": {
+  "tarih": "2026-12-27T07:46:02+00:00",
+  "alt_alanlar": [
+   "sms.karkamis.bel.tr"
   ]
  },
  "karliova.bel.tr": {
