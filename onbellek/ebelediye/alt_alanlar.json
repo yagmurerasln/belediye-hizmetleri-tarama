@@ -295,6 +295,10 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "guney.bel.tr": {
+  "tarih": "2026-12-28T08:51:39+00:00",
+  "alt_alanlar": []
+ },
  "hakkari.bel.tr": {
   "tarih": "2026-12-20T07:05:03+00:00",
   "alt_alanlar": [
@@ -455,6 +459,10 @@
   "alt_alanlar": [
    "tahsilat.kibriscik.bel.tr"
   ]
+ },
+ "kizilirmak.bel.tr": {
+  "tarih": "2026-12-28T08:51:39+00:00",
+  "alt_alanlar": []
  },
  "kizilkaya.bel.tr": {
   "tarih": "2026-12-15T08:52:28+00:00",
@@ -722,6 +730,13 @@
  "yalihuyuk.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
+ },
+ "yavuzeli.bel.tr": {
+  "tarih": "2026-12-28T08:51:39+00:00",
+  "alt_alanlar": [
+   "cpcalendars.yavuzeli.bel.tr",
+   "cpcontacts.yavuzeli.bel.tr"
+  ]
  },
  "yazihan.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
