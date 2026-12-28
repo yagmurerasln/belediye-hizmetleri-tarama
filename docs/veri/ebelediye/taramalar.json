@@ -1,11 +1,120 @@
 [
  {
+  "baslangic": "2026-12-28T08:51:39+00:00",
+  "bitis": "2026-12-28T09:43:24+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 548,
+  "hizmet_sayisi": 5663,
+  "olay_sayisi": 6,
+  "hata_sayisi": 22,
+  "hatalar": [
+   {
+    "belediye": "ardahan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "aziziye-belediyesi",
+    "hata": "https://webportal.aziziye.bel.tr/web/guest/2: ConnectTimeout: "
+   },
+   {
+    "belediye": "bahcelievler-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cide-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.cide.bel.tr/haber/e-belediye-hizmetimiz-devam-ediyor.html: portal adresine benzemiyor; https://www.cide.bel.tr/haber/haber/e-belediye-hizmetimiz-devam-ediyor.html: portal adresine benzemiyor; https://www.cide.bel.tr/haber/haber/cide-belediyesi-makine-parki-gucleniyor.html: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "dosemealti-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "esenkoy-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "eyyubiye-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.eyyubiye.bel.tr/kategori/15/1/park-bahce-hizmetleri: portal adresine benzemiyor; https://www.eyyubiye.bel.tr/icerik/3385/40/eyyubiye-belediye-baskani-mehmet-kustan-uc-aylar-ve-regaib-kandili-mesaji: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kumlu-belediyesi",
+    "hata": "https://e-hizmet.kumlu.bel.tr/#/home: ConnectTimeout: "
+   },
+   {
+    "belediye": "kutahya-tavsanli-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "menderes-belediyesi",
+    "hata": "https://e-belediye.menderes.bel.tr/ebelediye/: ConnectTimeout: "
+   },
+   {
+    "belediye": "mengen-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://mengen.bel.tr/hizmetlerimiz/evlendirme-hizmetleri: portal adresine benzemiyor; https://mengen.bel.tr/hizmetlerimiz/itfaiye-hizmetleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "ordu-buyuksehir-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ordu.bel.tr/sayfalar/e-belediye-islemleri: portal adresine benzemiyor; https://www.ordu.bel.tr/sayfalar/genel-islemler: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "silifke-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.silifke.bel.tr/haber/silifke-belediyesi-aralik-ayi-meclis-toplantisi-gerceklestirildi-2026-12-10-1: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "soke-belediyesi",
+    "hata": "https://ebelediye.soke.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "tasova-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bigadic-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "buldan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "mihaliccik-belediyesi",
+    "hata": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+   },
+   {
+    "belediye": "islahiye-belediyesi",
+    "hata": "https://ebelediye.islahiye.bel.tr/: ConnectTimeout: "
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "ermenek-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ermenek.bel.tr/icerik/e-belediye-hizmetleri: portal adresine benzemiyor; https://www.ermenek.bel.tr/icerik/icerik/e-belediye-hizmetleri: portal adresine benzemiyor; https://www.dosya.tc/server28/307ytv/e-belediyekullanim_kurumsal.pdf.html: portal adresine benzemiyor"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 708,
+  "okunamayan_portal_sayisi": 174,
+  "bulunma_yollari": {
+   "onceki": 426,
+   "elle": 104,
+   "web-sitesi": 1
+  },
+  "js_ile_okunan": 3
+ },
+ {
   "baslangic": "2026-12-27T07:46:02+00:00",
   "bitis": "2026-12-27T08:35:55+00:00",
   "ilk_tarama": false,
   "il_sayisi": 81,
-  "belediye_sayisi": 548,
-  "hizmet_sayisi": 5650,
+  "belediye_sayisi": 553,
+  "hizmet_sayisi": 6118,
   "olay_sayisi": 9,
   "hata_sayisi": 28,
   "hatalar": [
@@ -124,7 +233,7 @@
   ],
   "taranan_belediye_sayisi": 1408,
   "portalsiz_sayisi": 714,
-  "okunamayan_portal_sayisi": 173,
+  "okunamayan_portal_sayisi": 169,
   "bulunma_yollari": {
    "onceki": 418,
    "elle": 104,
