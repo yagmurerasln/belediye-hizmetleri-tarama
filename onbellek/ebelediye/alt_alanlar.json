@@ -111,6 +111,10 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "bayramoren.bel.tr": {
+  "tarih": "2026-12-29T08:49:51+00:00",
+  "alt_alanlar": []
+ },
  "besiri.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
@@ -177,6 +181,12 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
    "m.cayiralan.bel.tr"
+  ]
+ },
+ "celikhan.bel.tr": {
+  "tarih": "2026-12-29T08:49:51+00:00",
+  "alt_alanlar": [
+   "ebelediye.celikhan.bel.tr"
   ]
  },
  "ceyhan.bel.tr": {
