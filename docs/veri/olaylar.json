@@ -1,5 +1,93 @@
 [
  {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "sariveliler-belediyesi",
+  "belediye_adi": "Sarıveliler Belediyesi",
+  "il": "Karaman",
+  "anahtar": "arsa-metrekare-birim-degeri-sorgulama",
+  "baslik": "Arsa Metrekare Birim Değeri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/sariveliler-belediyesi-arsa-rayic-degeri-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "sariveliler-belediyesi",
+  "belediye_adi": "Sarıveliler Belediyesi",
+  "il": "Karaman",
+  "anahtar": "beyan-bilgileri-sorgulama",
+  "baslik": "Beyan Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/sariveliler-belediyesi-beyan-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "sariveliler-belediyesi",
+  "belediye_adi": "Sarıveliler Belediyesi",
+  "il": "Karaman",
+  "anahtar": "borc-islemleri",
+  "baslik": "Borç İşlemleri",
+  "url": "https://www.turkiye.gov.tr/sariveliler-belediyesi-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "sariveliler-belediyesi",
+  "belediye_adi": "Sarıveliler Belediyesi",
+  "il": "Karaman",
+  "anahtar": "borc-islemleri-tuzel-kisi",
+  "baslik": "Borç İşlemleri (Tüzel Kişi)",
+  "url": "https://www.turkiye.gov.tr/sariveliler-belediyesi-tuzel-borc-islemleri-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "sariveliler-belediyesi",
+  "belediye_adi": "Sarıveliler Belediyesi",
+  "il": "Karaman",
+  "anahtar": "sicil-bilgileri-sorgulama",
+  "baslik": "Sicil Bilgileri Sorgulama",
+  "url": "https://www.turkiye.gov.tr/sariveliler-belediyesi-sicil-sorgulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "adapazari-belediyesi",
+  "belediye_adi": "Adapazarı Belediyesi",
+  "il": "Sakarya",
+  "anahtar": "emlak-vergisi-bildirim-sureti-rayic-bedel-belgesi-sorgulama",
+  "baslik": "Emlak Vergisi Bildirim Sureti(Rayiç Bedel) Belgesi Sorgulama",
+  "url": "https://www.turkiye.gov.tr/adapazari-belediyesi-emlak-vergisi-bildirim-sureti-sorgu"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "van-buyuksehir-belediyesi",
+  "belediye_adi": "Van Büyükşehir Belediyesi",
+  "il": "Van",
+  "anahtar": "barkodlu-belge-dogrulama",
+  "baslik": "Barkodlu Belge Doğrulama",
+  "url": "https://www.turkiye.gov.tr/van-buyuksehir-belediyesi-barkodlu-belge-dogrulama-v3"
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T10:06:43+00:00",
+  "onceki": "2026-12-29T05:00:30+00:00",
+  "belediye": "van-buyuksehir-belediyesi",
+  "belediye_adi": "Van Büyükşehir Belediyesi",
+  "il": "Van",
+  "anahtar": "e-bordro-sorgulama",
+  "baslik": "e-Bordro Sorgulama",
+  "url": "https://www.turkiye.gov.tr/van-buyuksehir-belediyesi-e-bordro-sorgulama-v3"
+ },
+ {
   "tur": "HIZMET_KALDIRILDI",
   "tespit": "2026-12-25T15:51:28+00:00",
   "onceki": "2026-12-25T09:35:30+00:00",
