@@ -1,6 +1,27 @@
 [
  {
   "tur": "HIZMET_EKLENDI",
+  "tespit": "2026-12-29T16:39:23+00:00",
+  "onceki": "2026-12-29T10:06:43+00:00",
+  "belediye": "ceyhan-belediyesi",
+  "belediye_adi": "Ceyhan Belediyesi",
+  "il": "Adana",
+  "anahtar": "e-belediye",
+  "baslik": "e-Belediye",
+  "url": "https://www.turkiye.gov.tr/ceyhan-belediyesi-ebelediye-9114",
+  "grup": "kimlik"
+ },
+ {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-29T16:39:23+00:00",
+  "onceki": null,
+  "belediye": "kadinhani-belediyesi",
+  "belediye_adi": "Kadınhanı Belediyesi",
+  "il": "Konya",
+  "hizmet_sayisi": 8
+ },
+ {
+  "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-29T10:06:43+00:00",
   "onceki": "2026-12-29T05:00:30+00:00",
   "belediye": "sariveliler-belediyesi",
