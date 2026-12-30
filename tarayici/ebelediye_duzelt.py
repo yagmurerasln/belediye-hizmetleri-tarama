@@ -93,7 +93,7 @@ _DEGIL_TAM = {
 _DEGIL_AD = re.compile(
     r"\bdogrulama kodu(nu)? gonder$|^(ad soyad|kisi kodu|tc no|unvan|vergi no) ile sorgula$|"
     r"\bgerekli (belge|evrak)|\bbasvuru (kilavuz|klavuz|rehber|kaynak)|\bkullanim kilavuzu$|\bkaynak dosyalar$|"
-    r"belediye baskanligi e belediye uygulamasi$|\bodemelerinizi yapabilirsiniz$|\bbel tr$")
+    r"belediye baskanligi e belediye uygulamasi$|\bodemelerinizi yapabilirsiniz$|\bilanlarini goruntule$|\bbel tr$")
 # Yönetici ve hesap ekranları, menü başlıkları (Sampaş '/anasayfa/tarifeler'), ödeme noktaları, belge dosyaları.
 _DEGIL_ADRES = re.compile(r"/admin-islemleri/|/menu-control$|/administrator/user/|/anasayfa/[^/]+$|/odemenoktalari/?$|"
                           r"\.(pdf|docx?|xlsx?)$")
