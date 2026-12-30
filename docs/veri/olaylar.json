@@ -1,5 +1,14 @@
 [
  {
+  "tur": "BELEDIYE_EKLENDI",
+  "tespit": "2026-12-30T03:49:41+00:00",
+  "onceki": null,
+  "belediye": "golpazari-belediyesi",
+  "belediye_adi": "Gölpazarı Belediyesi",
+  "il": "Bilecik",
+  "hizmet_sayisi": 4
+ },
+ {
   "tur": "HIZMET_EKLENDI",
   "tespit": "2026-12-29T16:39:23+00:00",
   "onceki": "2026-12-29T10:06:43+00:00",
