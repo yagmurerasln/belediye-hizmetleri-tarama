@@ -243,6 +243,13 @@
    "cpcontacts.dikmen.bel.tr"
   ]
  },
+ "dogankent.bel.tr": {
+  "tarih": "2026-12-31T08:35:36+00:00",
+  "alt_alanlar": [
+   "cpcalendars.dogankent.bel.tr",
+   "cpcontacts.dogankent.bel.tr"
+  ]
+ },
  "dogansar.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
@@ -345,6 +352,10 @@
  },
  "hasankeyf.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
+  "alt_alanlar": []
+ },
+ "hazro.bel.tr": {
+  "tarih": "2026-12-31T08:35:36+00:00",
   "alt_alanlar": []
  },
  "hisarcik.bel.tr": {
@@ -543,6 +554,14 @@
    "e-hizmet.orhanli.bel.tr"
   ]
  },
+ "orta.bel.tr": {
+  "tarih": "2026-12-31T08:35:36+00:00",
+  "alt_alanlar": [
+   "ebelediye.orta.bel.tr",
+   "cpcalendars.orta.bel.tr",
+   "cpcontacts.orta.bel.tr"
+  ]
+ },
  "pazarlar.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
@@ -639,6 +658,13 @@
    "file.siirt.bel.tr",
    "hediyegb.siirt.bel.tr",
    "uygulama.siirt.bel.tr"
+  ]
+ },
+ "silvan.bel.tr": {
+  "tarih": "2026-12-31T08:35:36+00:00",
+  "alt_alanlar": [
+   "backend.silvan.bel.tr",
+   "sempozyum.silvan.bel.tr"
   ]
  },
  "sinanpasa.bel.tr": {
