@@ -1,11 +1,180 @@
 [
  {
+  "baslangic": "2026-12-31T08:35:36+00:00",
+  "bitis": "2026-12-31T09:27:39+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 553,
+  "hizmet_sayisi": 5676,
+  "olay_sayisi": 12,
+  "hata_sayisi": 37,
+  "hatalar": [
+   {
+    "belediye": "adiyaman-belediyesi",
+    "hata": "https://ebelediye.adiyaman.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "alpu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "ardahan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "aziziye-belediyesi",
+    "hata": "https://webportal.aziziye.bel.tr/web/guest/2: ConnectTimeout: "
+   },
+   {
+    "belediye": "bahcelievler-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "cardak-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "guluc-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.guluc.bel.tr/portal/evlenme-islemleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "igdir-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor; https://www.igdir.bel.tr/ruhsat-asamasinda-is-ve-islemler: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kadinhani-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kahta-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kilimli-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://kilimli.bel.tr/haber/valiler-kararnamesi-ile-canakkale-valiligi-gorevine-atanan-zonguldak-valimiz-sayin-osman-hacibektasoglu-nu-ve-ilce-kaymakamimiz-sayin-kubra-demirer-i-veda-ziyaretleri-kapsaminda-meclis-uyelerimizle-birlikte-belediyemizde-agirladik: portal adresine benzemiyor; https://kilimli.bel.tr/haber/haber/valiler-kararnamesi-ile-canakkale-valiligi-gorevine-atanan-zonguldak-valimiz-sayin-osman-hacibektasoglu-nu-ve-ilce-kaymakamimiz-sayin-kubra-demirer-i-veda-ziyaretleri-kapsaminda-meclis-uyelerimizle-birlikte-belediyemizde-agirladik: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "menderes-belediyesi",
+    "hata": "https://e-belediye.menderes.bel.tr/ebelediye/: ConnectTimeout: "
+   },
+   {
+    "belediye": "ordu-buyuksehir-belediyesi",
+    "hata": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+   },
+   {
+    "belediye": "sarayonu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "silifke-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.silifke.bel.tr/haber/silifke-belediyesi-aralik-ayi-meclis-toplantisi-gerceklestirildi-2026-12-10-1: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "soke-belediyesi",
+    "hata": "https://ebelediye.soke.bel.tr/anasayfa: ConnectTimeout: "
+   },
+   {
+    "belediye": "tavsanli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "yomra-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.yomra.bel.tr/Haber/3965/baskanimiz-turkiye-belediyeler-birligi-yonetimini-makaminda-ziyaret-etti: portal adresine benzemiyor; https://www.yomra.bel.tr/Sayfa/60/evlendirme-islemleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "tasova-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "savsat-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://savsat.bel.tr/online-odeme: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "bigadic-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "buldan-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kaynasli-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kaynasli.bel.tr/belediye-hizmet-binasi: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "refahiye-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://refahiye.bel.tr/haberler/tesekkurler-refahiyem-19-bal-festivalimize-katilan-tum-vatandaslarimiza-tesekkur-ederim-fatih-kok-refahiye-belediye-baskani: portal adresine benzemiyor; https://refahiye.bel.tr/haberler/belediye-baskanimiz-sayin-fatih-kok-ramazan-bayrami-vesilesiyle-belediyemiz-hizmet-binasinda-belediye-personelleriyle-bayramlasti: portal adresine benzemiyor; https://refahiye.bel.tr/upload/haberler/tesekkurler-refahiyem-19-bal-festivalimize-katilan-tum-vatandaslarimiza-tesekkur-ederim-fatih-kok-refahiye-belediye-baskani.jpeg: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "tirebolu-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "bayindir-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "ermenek-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ermenek.bel.tr/icerik/e-belediye-hizmetleri: portal adresine benzemiyor; https://www.ermenek.bel.tr/icerik/icerik/e-belediye-hizmetleri: portal adresine benzemiyor; https://www.dosya.tc/server28/307ytv/e-belediyekullanim_kurumsal.pdf.html: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "ahmetli-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "dalaman-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "korgan-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.korgan.bel.tr/hizmetlerimiz/cenaze-islemleri/3/: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "kalkandere-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kalkandere.bel.tr/duyuru/kalkandere-koylere-hizmet-goturme-birligi-meclisinin-2026-nisan-ayi-olagan-toplantisi.html: portal adresine benzemiyor; https://www.kalkandere.bel.tr/duyuru/kalkandere-koylere-hizmet-goturme-birligi-meclisinin-2025-kasim-ayi-olagan-toplantisi.html: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "birecik-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "oren-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "yavuzkemal-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.yavuzkemal.bel.tr/hizmetler/itfaiye-hizmetleri: portal adresine benzemiyor; https://www.yavuzkemal.bel.tr/hizmetler/cenaze-islemleri: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "gumusgoze-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   },
+   {
+    "belediye": "kendirli-belediyesi",
+    "hata": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://kendirli.bel.tr/haber/yeni-belediye-hizmet-binasinin-temel-atma-toreni-gerceklesti: portal adresine benzemiyor; https://kendirli.bel.tr/haber/yeni-belediye-hizmet-binamiz-hizmete-aciliyor: portal adresine benzemiyor"
+   },
+   {
+    "belediye": "catalagzi-belediyesi",
+    "hata": "e-Belediye portalı bulunamadı"
+   }
+  ],
+  "taranan_belediye_sayisi": 1408,
+  "portalsiz_sayisi": 723,
+  "okunamayan_portal_sayisi": 169,
+  "bulunma_yollari": {
+   "onceki": 411,
+   "elle": 108,
+   "web-sitesi": 3
+  },
+  "js_ile_okunan": 4
+ },
+ {
   "baslangic": "2026-12-30T08:38:49+00:00",
   "bitis": "2026-12-30T09:38:26+00:00",
   "ilk_tarama": false,
   "il_sayisi": 81,
-  "belediye_sayisi": 550,
-  "hizmet_sayisi": 5670,
+  "belediye_sayisi": 556,
+  "hizmet_sayisi": 6138,
   "olay_sayisi": 28,
   "hata_sayisi": 32,
   "hatalar": [
@@ -139,8 +308,8 @@
    }
   ],
   "taranan_belediye_sayisi": 1408,
-  "portalsiz_sayisi": 717,
-  "okunamayan_portal_sayisi": 172,
+  "portalsiz_sayisi": 716,
+  "okunamayan_portal_sayisi": 168,
   "bulunma_yollari": {
    "onceki": 413,
    "elle": 106,

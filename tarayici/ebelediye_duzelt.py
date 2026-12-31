@@ -88,14 +88,14 @@ _DEGIL_TAM = {
     "dogrula ve borclarimi goster", "sayfa yapisi", "sayfa yapisini kapat",
     "sorgulama islemleri", "sorgulamalar", "basvuru islemleri", "bilgilendirmeler", "kayitli bilgilerim",
     "e posta dogrulama linki", "cep telefonu dogrulama", "g venlik metni",
-    "odemenoktalari", "odeme yapabileceginiz yerler", "diger odeme yerleri",
+    "e devlet hizmetleri", "odemenoktalari", "odeme yapabileceginiz yerler", "diger odeme yerleri",
 }
 _DEGIL_AD = re.compile(
     r"\bdogrulama kodu(nu)? gonder$|^(ad soyad|kisi kodu|tc no|unvan|vergi no) ile sorgula$|"
     r"\bgerekli (belge|evrak)|\bbasvuru (kilavuz|klavuz|rehber|kaynak)|\bkullanim kilavuzu$|\bkaynak dosyalar$|"
     r"belediye baskanligi e belediye uygulamasi$|\bodemelerinizi yapabilirsiniz$|\bilanlarini goruntule$|\bbel tr$")
 # Yönetici ve hesap ekranları, menü başlıkları (Sampaş '/anasayfa/tarifeler'), ödeme noktaları, belge dosyaları.
-_DEGIL_ADRES = re.compile(r"/admin-islemleri/|/menu-control$|/administrator/user/|/anasayfa/[^/]+$|/odemenoktalari/?$|"
+_DEGIL_ADRES = re.compile(r"/admin-islemleri/|/menu-control$|/administrator/user/|/anasayfa/[^/]+$|/odemenoktalari/?$|/tag/[^/]+/?$|"
                           r"\.(pdf|docx?|xlsx?)$")
 
 # Yalnız portal belediye sitesinin bir sayfasıysa: haber, proje, ihale ve duyuru sayfaları.

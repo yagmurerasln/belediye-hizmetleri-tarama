@@ -38,6 +38,8 @@ def test_ad_duzelt(ad, url, beklenen):
 
 @pytest.mark.parametrize("ad, url, portal, degil", [
     ("Doğrulama Kodu Gönder", PORTAL, PORTAL, True),
+    ("E-Devlet Hizmetleri", "https://www.turkiye.gov.tr/arama?aranan=x", SITE, True),
+    ("E-Belediye Rayiç ve Vergi", "https://x.bel.tr/tag/e-belediye/", SITE, True),
     ("Bugünün ilanlarını görüntüle", PORTAL, PORTAL, True),
     ("Sorgulama İşlemleri", PORTAL, PORTAL, True),
     ("Kullanıcı Yönetimi", PORTAL + "admin-islemleri/kullanici", PORTAL, True),

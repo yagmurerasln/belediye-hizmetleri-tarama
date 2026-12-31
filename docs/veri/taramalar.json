@@ -1,5 +1,56 @@
 [
  {
+  "baslangic": "2026-12-31T09:54:41+00:00",
+  "bitis": "2026-12-31T09:56:48+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 566,
+  "hizmet_sayisi": 4833,
+  "olay_sayisi": 0,
+  "hata_sayisi": 1,
+  "hatalar": [
+   {
+    "belediye": "gonen-belediyesi",
+    "hata": "hiç hizmet bulunamadı (önceki durum korundu)"
+   }
+  ],
+  "haric_tutulan_belde_sayisi": 0
+ },
+ {
+  "baslangic": "2026-12-31T03:56:20+00:00",
+  "bitis": "2026-12-31T03:58:26+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 566,
+  "hizmet_sayisi": 4833,
+  "olay_sayisi": 0,
+  "hata_sayisi": 1,
+  "hatalar": [
+   {
+    "belediye": "gonen-belediyesi",
+    "hata": "hiç hizmet bulunamadı (önceki durum korundu)"
+   }
+  ],
+  "haric_tutulan_belde_sayisi": 0
+ },
+ {
+  "baslangic": "2026-12-30T16:19:29+00:00",
+  "bitis": "2026-12-30T16:21:31+00:00",
+  "ilk_tarama": false,
+  "il_sayisi": 81,
+  "belediye_sayisi": 566,
+  "hizmet_sayisi": 4833,
+  "olay_sayisi": 0,
+  "hata_sayisi": 1,
+  "hatalar": [
+   {
+    "belediye": "gonen-belediyesi",
+    "hata": "hiç hizmet bulunamadı (önceki durum korundu)"
+   }
+  ],
+  "haric_tutulan_belde_sayisi": 0
+ },
+ {
   "baslangic": "2026-12-30T09:58:49+00:00",
   "bitis": "2026-12-30T10:00:56+00:00",
   "ilk_tarama": false,
