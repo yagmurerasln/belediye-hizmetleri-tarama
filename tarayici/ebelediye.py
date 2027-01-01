@@ -195,6 +195,8 @@ async def _portali_ham_oku(g: Getirici, url: str,
                            onceden: tuple[str, str] | None = None) -> tuple[PortalSonucu, str]:
     """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner. onceden: zaten indirilmiş ana sayfa."""
     son_url, html = onceden or await g.getir(url)
+    if ea.bakim_sayfasi_mi(son_url):
+        return PortalSonucu(url, neden="portal bakımda"), html  # menüsü eksiktir; önceki liste korunur
     # Yazılımı tanınan portallar (menüsü JavaScript ile çizilenler) kendi menü verisinden okunur.
     if (ozel := await okuyucular.isaretli_oku(g, son_url, html)) is not None:
         return PortalSonucu(son_url, None, ozel.hizmetler, ozel.saglayici, ozel.neden), html
@@ -204,6 +206,8 @@ async def _portali_ham_oku(g: Getirici, url: str,
         try:
             alt_url, alt_html = await g.getir(alt)
         except Exception:  # noqa: BLE001 - alt sayfa okunamazsa ana sayfadakilerle yetinilir
+            continue
+        if ea.bakim_sayfasi_mi(alt_url):
             continue
         for h in ea.hizmetler(alt_html, alt_url):
             bulunan.setdefault(h.anahtar, h)

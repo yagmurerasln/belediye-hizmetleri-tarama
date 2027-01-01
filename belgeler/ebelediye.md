@@ -265,6 +265,7 @@ Anahtar, belediyenin kısa adıdır (sitede belediye sayfasının adresinde gör
 
 - Daha önce okunan bir portal açılmazsa ya da birden boş gelirse önceki hizmet listesi korunur ve hata yazılır.
 - Bilinen ayrı portal okunamadığında yerine belediye sitesinin tanıtım sayfası geçmez; önceki kayıt korunur.
+- Portal "Bakımdayız" sayfasına yönleniyorsa okunmamış sayılır; önceki kayıt korunur.
 - Önceki adres açılıyor ama artık doğrulamadan geçmiyorsa (kurallar düzeltildi) ve yeni portal bulunamazsa
   kayıt olay üretmeden silinir; yanlış adresten okunan liste korunmaz.
 - Daha önce okunan portalların yarısından azı okunabilirse (toplu erişim sorunu) hiçbir veri değiştirilmez. Bu

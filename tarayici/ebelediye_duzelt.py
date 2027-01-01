@@ -37,6 +37,7 @@ _GRUP_ONEKI = re.compile(r"^(?:Kayıtlı Bilgilerim|Online Başvurular|Online Ö
 # Kaynağında bozuk ya da tek başına anlaşılmayan adlar (sadeleştirilmiş ad -> doğrusu).
 _DOGRU_AD = {
     "sikayetoneri": "Şikayet Öneri",
+    "resmi nobet sorgulamasina ulas": "Nöbetçi Eczaneler",
     "defin islemlerini": "Defin İşlemleri",
     "06 basvurular belediye sayfasi": "Yardım Başvurusu",
     "vefat edenler": "Vefat İlanları",
@@ -102,7 +103,7 @@ _DEGIL_ADRES = re.compile(r"/admin-islemleri/|/menu-control$|/administrator/user
 _SITE_ADRES = re.compile(r"/(haber|haberler|duyuru|duyurular|proje|projeler|video|etkinlik|etkinlikler|ihaleler)"
                          r"/[^/]+(/\d+)?/?$|/duyuru\.php$|/guncel-|itirazlarin-degerlendirilmesi")
 _SITE_AD = re.compile(
-    r"\b(mudurlugu|amirligi|memurlugu)$|"  # birim tanıtım sayfaları
+    r"\b(mudurlugu|muduru|amirligi|memurlugu)$|"  # birim tanıtım sayfaları
     r"\b(yapildi|tamamlandi|basladi|baslandi|yapilacaktir|yapilabilecek|kutladik|kavusuyor|suruyor|surduruyor|devam ediyor)$|"
     r"\b(temizlik|hijyen) calismasi$|\bdokunus$|\bdenetimi$|\bson gunu\b|\bbelgeseli$|\bcozumu$|"
     r"\b(yapim|alim) isi$|\bisci alimi\b|\bsalonu proje\b|\bcamii$|\bsanat merkezi$|"

@@ -46,6 +46,7 @@ def test_ad_duzelt(ad, url, beklenen):
     ("Temizlik İşleri Müdürlüğü", "https://www.x.bel.tr/temizlik", SITE, True),
     ("Yeni Park", "https://www.x.bel.tr/haber/yeni-park", SITE, True),
     ("Zabıta Ekiplerimiz Denetimlerini Sürdürüyor", "https://www.x.bel.tr/zabita-denetim", SITE, True),
+    ("İmar ve Şehircilik Müdürü", "https://www.x.bel.tr/mudurlukler/imar", SITE, True),
     ("Borç Sorgulama", "https://www.x.bel.tr/borc", SITE, False),
     ("Kentsel Dönüşüm Müdürlüğü Randevu Sistemi", "https://www.x.bel.tr/randevu", SITE, False),
     ("Nikah Başvurusu", PORTAL + "nikah", PORTAL, False),
@@ -119,3 +120,26 @@ def test_okunamayan_portalin_yerine_site_sayfasi_gecmez(monkeypatch):
     assert asyncio.run(bul(None)).hizmetler  # önceki portal yoksa site sayfası kullanılır
     s = asyncio.run(bul("https://e-belediye.karabiga.bel.tr"))
     assert not s.hizmetler and not s.kaldir and s.portal == "https://e-belediye.karabiga.bel.tr"
+
+
+def test_bakimdaki_portalin_eksik_menusu_okunmaz(monkeypatch):
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    portal = "https://ebelediye.bakirkoy.bel.tr/"
+
+    def cevap(istek):
+        if istek.url.host != "ebelediye.bakirkoy.bel.tr":
+            return httpx.Response(404)
+        if istek.url.path == "/":
+            return httpx.Response(302, headers={"location": "/Home/Bakimdayiz"})
+        return httpx.Response(200, html="""<title>Bakırköy Belediyesi e-Belediye</title>
+          <a href="/Rayic/Index/">Rayiç Sorgulama</a><a href="/Tahsilat/Index/">Tahsilat Bilgileri</a>""")
+    kayit = {"ad": "Bakırköy Belediyesi", "il": "İstanbul", "tur": "ilce", "hizmetler": {}}
+
+    async def bul():
+        g = ebelediye.Getirici(4, httpx.MockTransport(cevap))
+        try:
+            return await ebelediye.portal_bul(g, "bakirkoy-belediyesi", kayit, {}, portal)
+        finally:
+            await g.kapat()
+    s = asyncio.run(bul())
+    assert not s.hizmetler and not s.kaldir and s.neden == "portal bakımda"

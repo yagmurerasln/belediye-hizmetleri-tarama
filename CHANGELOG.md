@@ -57,11 +57,13 @@ Tarama verisi güncellemeleri (`Tarama: ...` commit'leri) bu günlüğe yazılma
   Haber, ihale, proje ve müdürlük sayfaları, form düğmeleri ("Doğrulama Kodu Gönder"), menü başlıkları ("Sorgulama
   İşlemleri") ve yönetici ekranları atılıyor; ada karışan ikon adları, işaretler ve açıklamalar temizleniyor; aynı
   ekrana giden "Sorgula / Sorgulama" gibi tekrarlar birleşiyor. Kayıtlı veri de düzeltildi: 1003 farklı hizmet adı
-  819'a indi. Listesi yalnız haber ve ilanlardan oluşan Akşehir, Eğirdir, Gebze, Kazancı ve Ulus "okunamayanlar"a geçti.
+  824'e indi. Listesi yalnız haber ve ilanlardan oluşan Akşehir, Eğirdir, Gebze, Kazancı ve Ulus "okunamayanlar"a geçti.
 - e-Belediye: bilinen portal bir taramada açılmayınca yerine belediye sitesinin tanıtım sayfası geçiyordu; hizmetler
   "kaldırıldı", ilanlar "eklendi" sayılıyordu. Artık önceki kayıt korunuyor. Karabiga'nın 11 hizmeti ve Ilgaz'ın portal
-  adresi geri kondu; bu geçişlerden ve hizmet olmayan başlıklardan doğan 188 olay geçmişten silindi.
+  adresi geri kondu; bu geçişlerden ve hizmet olmayan başlıklardan doğan 255 olay geçmişten silindi.
 - e-Belediye: Niğde Bahçeli'nin portalı Gümüşhane Bahçeli'ye de yazılıyordu; Gümüşhane için elle devre dışı bırakıldı.
+- e-Belediye: geçici olarak bakıma alınan portalın ("Bakımdayız" sayfası) eksik menüsü gerçek liste sanılıyordu; artık
+  önceki kayıt korunuyor. 01.01.2027 taramasında Bakırköy, Esenyurt, Ümraniye gibi belediyeler bundan etkilenmişti.
 - e-Belediye: kodlaması bildirilmemiş windows-1254 sayfalarda Türkçe harfler bozulmuyor.
 - Excel: bir hizmetin adı yalnız bir belediyede değişince ortak satırın adı herkes için değiştiriliyordu. 09.11.2026'da
   Konak'ta "Tahsilat Bilgileri Sorgulama" "Borç İşlemleri" olunca satır yeniden adlandırılmış, üç e-Devlet sayfasında

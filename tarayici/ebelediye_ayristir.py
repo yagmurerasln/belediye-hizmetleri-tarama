@@ -162,6 +162,11 @@ def _menu_basligi_mi(dugum) -> bool:
     return False
 
 
+def bakim_sayfasi_mi(url: str) -> bool:
+    """Portal geçici olarak kapalı: istekler 'Bakımdayız' sayfasına ('/Home/Bakimdayiz') yönleniyor."""
+    return "/bakimdayiz" in urlsplit(url).path.lower()
+
+
 def _adres_ozu(url: str) -> str:
     """Aynı ekranı gösteren adresleri eşlemek için: '/Borc/Index/' == '/Borc/Index'. '#/yol' gibi tek sayfa
     uygulaması yolları ekranı belirlediği için korunur."""
