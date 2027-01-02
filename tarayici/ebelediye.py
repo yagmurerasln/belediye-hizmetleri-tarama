@@ -47,6 +47,9 @@ SAKLANACAK_TARAMA = 365
 EBELEDIYE_HIZMETLERI = ("e-belediye", "e-belediye-hizmetleri", "e-belediye-islemleri")
 
 
+BAKIMDA = "portal bakımda"
+
+
 @dataclass
 class PortalSonucu:
     portal: str | None = None          # hizmetleri okunan (ya da okunamayan) portal adresi
@@ -196,7 +199,7 @@ async def _portali_ham_oku(g: Getirici, url: str,
     """Portalı ve alt sayfalarını okur. (sonuç, ana sayfanın html'i) döner. onceden: zaten indirilmiş ana sayfa."""
     son_url, html = onceden or await g.getir(url)
     if ea.bakim_sayfasi_mi(son_url):
-        return PortalSonucu(url, neden="portal bakımda"), html  # menüsü eksiktir; önceki liste korunur
+        return PortalSonucu(url, neden=BAKIMDA), html  # menüsü eksiktir; önceki liste korunur
     # Yazılımı tanınan portallar (menüsü JavaScript ile çizilenler) kendi menü verisinden okunur.
     if (ozel := await okuyucular.isaretli_oku(g, son_url, html)) is not None:
         return PortalSonucu(son_url, None, ozel.hizmetler, ozel.saglayici, ozel.neden), html
@@ -299,6 +302,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     yedek: PortalSonucu | None = None
     hatalar: list[str] = []
     reddedilen: list[str] = []
+    bakimda = False
 
     if "portal" in ek and not ek["portal"]:
         return PortalSonucu(neden="elle devre dışı bırakıldı (ebelediye_adresleri.json)", kaldir=True)
@@ -331,8 +335,11 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
     async def dene(url: str | None, kaynak: str, dogrula: bool = True, sekil: bool = True,
                    onceden: tuple[str, str] | None = None) -> PortalSonucu | None:
         """sekil=False: adres biçimi denetlenmez (içerik puanıyla portal olduğu zaten anlaşılmış adaylar)."""
-        nonlocal ilk_okunamayan
+        nonlocal ilk_okunamayan, bakimda
         if not url or url.rstrip("/") in denenen:
+            return None
+        if ea.bakim_sayfasi_mi(url):
+            bakimda = True
             return None
         denenen.add(url.rstrip("/"))
         if dogrula and sekil and not ea.portal_adresi_mi(url):
@@ -343,6 +350,7 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         except Exception as e:  # noqa: BLE001
             hatalar.append(str(e))
             return None
+        bakimda = bakimda or s.neden == BAKIMDA
         if dogrula:
             # Yönlendirmeden sonraki adres de denetlenir (ör. başka kurumun sitesine gidiyorsa).
             if not ea.alan_adi_belediyenin_mi(s.portal, ad, il, site if site_guvenilir else None):
@@ -449,6 +457,8 @@ async def portal_bul(g: Getirici, slug: str, kayit: dict, elle: dict, onceki: st
         if s := await adaylari_dene({f"https://{h}/": "sertifika" for h in await alt_alan_bul(site_alan)}):
             return s
 
+    if bakimda and onceki:
+        return PortalSonucu(onceki, neden=BAKIMDA)  # portal geçici olarak kapalı: önceki kayıt korunur
     if yedek:
         if onceki and ea.ayri_portal_mi(onceki) and not onceki_reddedildi:
             # Bilinen ayrı portal bu taramada okunamadı: yerine sitedeki tanıtım sayfası geçmez (hizmetler "kaldırıldı",

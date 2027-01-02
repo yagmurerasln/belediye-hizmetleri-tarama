@@ -143,3 +143,22 @@ def test_bakimdaki_portalin_eksik_menusu_okunmaz(monkeypatch):
             await g.kapat()
     s = asyncio.run(bul())
     assert not s.hizmetler and not s.kaldir and s.neden == "portal bakımda"
+
+
+def test_site_bakim_sayfasina_yonlendirirse_onceki_kayit_silinmez(monkeypatch):
+    # Atakum: portal adresi biçimce portala benzemiyor, sitedeki e-Belediye linki de /bakimdayiz sayfasına gidiyor.
+    monkeypatch.setattr(asyncio, "sleep", _hemen)
+    site = "<title>Atakum Belediyesi</title><h1>Atakum Belediyesi</h1><p>Samsun</p><a href='{}'>e-Belediye</a>"
+    kayit = {"ad": "Atakum Belediyesi", "il": "Samsun", "tur": "ilce", "hizmetler": {}, "web": "https://www.atakum.bel.tr"}
+
+    async def bul(link):
+        g = ebelediye.Getirici(4, httpx.MockTransport(
+            lambda i: httpx.Response(200, html=site.format(link)) if i.url.host == "www.atakum.bel.tr"
+            else httpx.Response(404)))
+        try:
+            return await ebelediye.portal_bul(g, "atakum-belediyesi", kayit, {}, "https://keos.atakum.bel.tr/")
+        finally:
+            await g.kapat()
+    s = asyncio.run(bul("/bakimdayiz?hizmet=e-belediye"))
+    assert not s.hizmetler and not s.kaldir and s.portal == "https://keos.atakum.bel.tr/"
+    assert asyncio.run(bul("/haberler")).kaldir  # bakım sayfası yoksa reddedilen adresin kaydı silinir
