@@ -101,6 +101,7 @@ make site                # http://localhost:8000
 │   ├── excel.py              # .xlsm çalışma dosyası güncelleyici
 │   ├── servis.py             # sunucu kurulumu için HTTP servisi
 │   ├── teshis.py             # sayfa yapısı teşhis aracı
+│   ├── ebelediye_duzelt.py   # e-Belediye hizmet adlarını temizler, hizmet olmayanları atar
 │   ├── js_tarayici.py        # JavaScript ile çizilen sayfaları Chromium'da açar (isteğe bağlı, --js)
 │   ├── robots.py             # robots.txt denetimi (RFC 9309) ve sunucu başına istek aralığı
 │   └── ilceler.json          # belde ayıklama için il/ilçe listesi

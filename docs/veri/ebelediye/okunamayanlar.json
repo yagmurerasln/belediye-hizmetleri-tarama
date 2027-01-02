@@ -1368,6 +1368,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "ulus-belediyesi",
+  "ad": "Ulus Belediyesi",
+  "il": "Bartın",
+  "tur": "ilce",
+  "portal": "https://www.ulus.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
+ },
+ {
   "belediye": "balpinar-belediyesi",
   "ad": "Balpınar Belediyesi",
   "il": "Batman",
@@ -3384,6 +3393,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "gumushane-bahceli-belediyesi",
+  "ad": "Bahçeli Belediyesi",
+  "il": "Gümüşhane",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "elle devre dışı bırakıldı (ebelediye_adresleri.json)"
+ },
+ {
   "belediye": "deredolu-belediyesi",
   "ad": "Deredolu Belediyesi",
   "il": "Gümüşhane",
@@ -3679,6 +3697,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://cicekpinar.bel.tr/tr/duyurular/21-haziran-2026-pazar-gunu-saat-1100de-belediye-onu-6002: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "egirdir-belediyesi",
+  "ad": "Eğirdir Belediyesi",
+  "il": "Isparta",
+  "tur": "ilce",
+  "portal": "http://egirdir.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
  },
  {
   "belediye": "gelendost-belediyesi",
@@ -4192,6 +4219,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.guneyyurt.bel.tr/kurumsal/e-belediye-hizmetleri/15/: portal adresine benzemiyor; https://www.guneyyurt.bel.tr/hizmetler/muhtarlik-ve-mahalle-hizmetleri/14/: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "kazanci-belediyesi",
+  "ad": "Kazancı Belediyesi",
+  "il": "Karaman",
+  "tur": "belde",
+  "portal": "https://kazanci.bel.tr/tag/e-belediye/",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
  },
  {
   "belediye": "kazimkarabekir-belediyesi",
@@ -4734,6 +4770,15 @@
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
+  "belediye": "gebze-belediyesi",
+  "ad": "Gebze Belediyesi",
+  "il": "Kocaeli",
+  "tur": "ilce",
+  "portal": "https://www.gebze.bel.tr/ebelediye.html",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
+ },
+ {
   "belediye": "golcuk-belediyesi",
   "ad": "Gölcük Belediyesi",
   "il": "Kocaeli",
@@ -4786,6 +4831,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "aksehir-belediyesi",
+  "ad": "Akşehir Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": "https://www.aksehir.bel.tr/e-belediye/e-proje",
+  "saglayici": null,
+  "neden": "portalda hizmet bulunamadı (yalnız haber, duyuru ya da form düğmeleri var)"
  },
  {
   "belediye": "altinekin-belediyesi",
@@ -6505,15 +6559,6 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
- },
- {
-  "belediye": "atakum-belediyesi",
-  "ad": "Atakum Belediyesi",
-  "il": "Samsun",
-  "tur": "ilce",
-  "portal": null,
-  "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://keos.atakum.bel.tr/: portal adresine benzemiyor; https://www.atakum.bel.tr/bakimdayiz?hizmet=e-belediye: portal adresine benzemiyor"
  },
  {
   "belediye": "canik-belediyesi",

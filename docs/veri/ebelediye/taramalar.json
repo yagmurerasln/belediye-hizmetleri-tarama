@@ -4,9 +4,9 @@
   "bitis": "2027-01-02T09:20:09+00:00",
   "ilk_tarama": false,
   "il_sayisi": 81,
-  "belediye_sayisi": 560,
-  "hizmet_sayisi": 6054,
-  "olay_sayisi": 28,
+  "belediye_sayisi": 555,
+  "hizmet_sayisi": 5672,
+  "olay_sayisi": 12,
   "hata_sayisi": 93,
   "hatalar": [
    {
@@ -384,7 +384,7 @@
   ],
   "taranan_belediye_sayisi": 1408,
   "portalsiz_sayisi": 762,
-  "okunamayan_portal_sayisi": 179,
+  "okunamayan_portal_sayisi": 184,
   "bulunma_yollari": {
    "onceki": 378,
    "elle": 88,
@@ -399,7 +399,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 560,
   "hizmet_sayisi": 6088,
-  "olay_sayisi": 80,
+  "olay_sayisi": 13,
   "hata_sayisi": 48,
   "hatalar": [
    {
@@ -612,7 +612,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 559,
   "hizmet_sayisi": 6141,
-  "olay_sayisi": 20,
+  "olay_sayisi": 12,
   "hata_sayisi": 37,
   "hatalar": [
    {
@@ -781,7 +781,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 556,
   "hizmet_sayisi": 6138,
-  "olay_sayisi": 35,
+  "olay_sayisi": 28,
   "hata_sayisi": 32,
   "hatalar": [
    {
@@ -931,7 +931,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 555,
   "hizmet_sayisi": 6127,
-  "olay_sayisi": 55,
+  "olay_sayisi": 49,
   "hata_sayisi": 28,
   "hatalar": [
    {
@@ -1064,7 +1064,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 553,
   "hizmet_sayisi": 6132,
-  "olay_sayisi": 23,
+  "olay_sayisi": 6,
   "hata_sayisi": 22,
   "hatalar": [
    {
@@ -1173,7 +1173,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 553,
   "hizmet_sayisi": 6118,
-  "olay_sayisi": 10,
+  "olay_sayisi": 9,
   "hata_sayisi": 28,
   "hatalar": [
    {
@@ -1306,7 +1306,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 552,
   "hizmet_sayisi": 6105,
-  "olay_sayisi": 13,
+  "olay_sayisi": 12,
   "hata_sayisi": 30,
   "hatalar": [
    {
@@ -1447,7 +1447,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 552,
   "hizmet_sayisi": 6092,
-  "olay_sayisi": 21,
+  "olay_sayisi": 7,
   "hata_sayisi": 23,
   "hatalar": [
    {
@@ -1649,7 +1649,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 550,
   "hizmet_sayisi": 6056,
-  "olay_sayisi": 4,
+  "olay_sayisi": 2,
   "hata_sayisi": 20,
   "hatalar": [
    {
@@ -1750,7 +1750,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 549,
   "hizmet_sayisi": 6055,
-  "olay_sayisi": 73,
+  "olay_sayisi": 56,
   "hata_sayisi": 19,
   "hatalar": [
    {
@@ -1847,7 +1847,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 519,
   "hizmet_sayisi": 5831,
-  "olay_sayisi": 27,
+  "olay_sayisi": 2,
   "hata_sayisi": 15,
   "hatalar": [
    {
@@ -1928,7 +1928,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 518,
   "hizmet_sayisi": 5825,
-  "olay_sayisi": 18,
+  "olay_sayisi": 4,
   "hata_sayisi": 28,
   "hatalar": [
    {
@@ -2061,7 +2061,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 517,
   "hizmet_sayisi": 5799,
-  "olay_sayisi": 15,
+  "olay_sayisi": 2,
   "hata_sayisi": 22,
   "hatalar": [
    {
@@ -2244,7 +2244,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 509,
   "hizmet_sayisi": 5740,
-  "olay_sayisi": 39,
+  "olay_sayisi": 38,
   "hata_sayisi": 8,
   "hatalar": [
    {
@@ -2297,7 +2297,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 508,
   "hizmet_sayisi": 5752,
-  "olay_sayisi": 16,
+  "olay_sayisi": 10,
   "hata_sayisi": 18,
   "hatalar": [
    {
@@ -2518,7 +2518,7 @@
   "il_sayisi": 81,
   "belediye_sayisi": 503,
   "hizmet_sayisi": 5828,
-  "olay_sayisi": 220,
+  "olay_sayisi": 164,
   "hata_sayisi": 8,
   "hatalar": [
    {
