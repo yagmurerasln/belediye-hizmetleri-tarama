@@ -9,6 +9,15 @@
   "neden": "https://ebelediye.cukurova.bel.tr/anasayfa: ConnectTimeout: "
  },
  {
+  "belediye": "feke-belediyesi",
+  "ad": "Feke Belediyesi",
+  "il": "Adana",
+  "tur": "ilce",
+  "portal": "https://www.feke.bel.tr/hizmetler",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "imamoglu-belediyesi",
   "ad": "İmamoğlu Belediyesi",
   "il": "Adana",
@@ -69,7 +78,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://adiyamanakincilar.bel.tr/haber/beldemize-belediye-hizmet-araclari-icin-yeni-otopark-alani-yapiliyor.html: portal adresine benzemiyor; https://adiyamanakincilar.bel.tr/haber/haber/beldemize-belediye-hizmet-araclari-icin-yeni-otopark-alani-yapiliyor.html: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "balkar-belediyesi",
@@ -88,6 +97,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.beloren.bel.tr/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor; https://www.beloren.bel.tr/haber/e-belediye-ile-online-borc-sorgulama-online-odeme-online-arsa-arazi-rayic-bedellerinizi-sorgulayabilir-ve: portal adresine benzemiyor; https://www.beloren.bel.tr/haber/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "besni-belediyesi",
+  "ad": "Besni Belediyesi",
+  "il": "Adıyaman",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.besni.bel.tr/haber/su-tahsilatlarinda-online-odeme-donemi-basladi/49/: portal adresine benzemiyor"
  },
  {
   "belediye": "bolukyayla-belediyesi",
@@ -205,6 +223,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "tut-belediyesi",
+  "ad": "Tut Belediyesi",
+  "il": "Adıyaman",
+  "tur": "ilce",
+  "portal": "https://www.tut.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "yaylakonak-belediyesi",
@@ -526,9 +553,9 @@
   "ad": "Nuribey Belediyesi",
   "il": "Afyonkarahisar",
   "tur": "belde",
-  "portal": "https://www.nuribey.bel.tr/e-belediye",
+  "portal": null,
   "saglayici": null,
-  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "ozburun-belediyesi",
@@ -556,6 +583,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sandikli-belediyesi",
+  "ad": "Sandıklı Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "ilce",
+  "portal": "https://www.sandikli.bel.tr/",
+  "saglayici": null,
+  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
  },
  {
   "belediye": "serban-belediyesi",
@@ -612,6 +648,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "tasoluk-belediyesi",
+  "ad": "Taşoluk Belediyesi",
+  "il": "Afyonkarahisar",
+  "tur": "belde",
+  "portal": "https://tasoluk.bel.tr/hizmetler",
+  "saglayici": null,
+  "neden": "https://tasoluk.bel.tr/hizmetler: ConnectTimeout: "
+ },
+ {
   "belediye": "tatarli-belediyesi",
   "ad": "Tatarlı Belediyesi",
   "il": "Afyonkarahisar",
@@ -663,7 +708,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.dogubayazit.bel.tr/birim/kadin-ve-aile-mudurlugu: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "eleskirt-belediyesi",
@@ -735,7 +780,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.yucekapi.bel.tr/duyuru/kamu-ve-belediyelere-yonelik-yenilenebilir-enerji-projesi-kabyep: portal adresine benzemiyor; https://www.yucekapi.bel.tr/duyuru/duyuru/kamu-ve-belediyelere-yonelik-yenilenebilir-enerji-projesi-kabyep: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "agacoren-belediyesi",
@@ -828,6 +873,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "sariyahsi-belediyesi",
+  "ad": "Sarıyahşi Belediyesi",
+  "il": "Aksaray",
+  "tur": "ilce",
+  "portal": "https://www.sariyahsi.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "selime-belediyesi",
   "ad": "Selime Belediyesi",
   "il": "Aksaray",
@@ -861,7 +915,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.yenikent.bel.tr/Proje/yeni-belediye-hizmet-binasi.html: portal adresine benzemiyor; https://www.yenikent.bel.tr/Detay/osym-tarafindan-kpss-2025-01-yerlestirme-islemi-sonuclarina-gore-yenikent-belediyesi-kadrolarina-yerlestirilenlere-iliskin-duyuru.html: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "aksaray-yesilova-belediyesi",
@@ -886,7 +940,7 @@
   "ad": "Amasya Belediyesi",
   "il": "Amasya",
   "tur": "il",
-  "portal": "http://webportal.amasya.bel.tr/engine/index.php",
+  "portal": "https://webportal.amasya.bel.tr/engine/index.php",
   "saglayici": null,
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
@@ -1026,6 +1080,15 @@
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.demre.bel.tr/icerikler/147-demre-belediyesi-dolmus-saatleri.html: portal adresine benzemiyor"
  },
  {
+  "belediye": "elmali-belediyesi",
+  "ad": "Elmalı Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.elmali.bel.tr/etkinlik/online-hizmetlerimiz-2024-12-31: portal adresine benzemiyor"
+ },
+ {
   "belediye": "finike-belediyesi",
   "ad": "Finike Belediyesi",
   "il": "Antalya",
@@ -1033,6 +1096,24 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.finike.bel.tr/FinikeBelediyeTv: portal adresine benzemiyor; https://www.finike.bel.tr/Proje/finike-belediyesi-cittaslow-cocuk-senligi-ve-macera-parki-projesi: portal adresine benzemiyor; https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=a8d9649b-05d3-43a0-99c0-afa34067df60: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "ibradi-belediyesi",
+  "ad": "İbradı Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": "https://www.ibradi.bel.tr/hizmetler",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "kas-belediyesi",
+  "ad": "Kaş Belediyesi",
+  "il": "Antalya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "manavgat-belediyesi",
@@ -1161,6 +1242,15 @@
   "neden": "https://ebelediye.kocarli.bel.tr/ebelediye/genel/ebelediye.xhtml: ConnectTimeout: "
  },
  {
+  "belediye": "nazilli-belediyesi",
+  "ad": "Nazilli Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": "https://www.nazilli.bel.tr/ebelediyedetay/129-ebelediye-hizmetleri.html",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "soke-belediyesi",
   "ad": "Söke Belediyesi",
   "il": "Aydın",
@@ -1168,6 +1258,15 @@
   "portal": "https://ebelediye.soke.bel.tr/anasayfa",
   "saglayici": null,
   "neden": "https://ebelediye.soke.bel.tr/anasayfa: ConnectTimeout: "
+ },
+ {
+  "belediye": "aydin-yenipazar-belediyesi",
+  "ad": "Yenipazar Belediyesi",
+  "il": "Aydın",
+  "tur": "ilce",
+  "portal": "https://e-hizmet.yenipazar.bel.tr/#/home",
+  "saglayici": null,
+  "neden": "https://e-hizmet.yenipazar.bel.tr/#/home: ConnectTimeout: "
  },
  {
   "belediye": "balya-belediyesi",
@@ -1215,6 +1314,15 @@
   "neden": "https://ebelediye.gomec.bel.tr/: ConnectTimeout: "
  },
  {
+  "belediye": "havran-belediyesi",
+  "ad": "Havran Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.havran.bel.tr/hizmetlerimiz/belediye-hizmetleri/imar-durumu-islemleri/: portal adresine benzemiyor"
+ },
+ {
   "belediye": "karesi-belediyesi",
   "ad": "Karesi Belediyesi",
   "il": "Balıkesir",
@@ -1226,6 +1334,15 @@
  {
   "belediye": "savastepe-belediyesi",
   "ad": "Savaştepe Belediyesi",
+  "il": "Balıkesir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "sindirgi-belediyesi",
+  "ad": "Sındırgı Belediyesi",
   "il": "Balıkesir",
   "tur": "ilce",
   "portal": null,
@@ -1422,15 +1539,6 @@
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
-  "belediye": "vezirhan-belediyesi",
-  "ad": "Vezirhan Belediyesi",
-  "il": "Bilecik",
-  "tur": "belde",
-  "portal": null,
-  "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.vezirhan.bel.tr/HOME/INDEX/HIZMETLERIMIZ/SUABONEISLEMLERI: portal adresine benzemiyor"
- },
- {
   "belediye": "bilecik-yenipazar-belediyesi",
   "ad": "Yenipazar Belediyesi",
   "il": "Bilecik",
@@ -1464,7 +1572,7 @@
   "tur": "il",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.bingol.bel.tr/tr/cenaze-islemleri-2: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "genc-belediyesi",
@@ -1761,7 +1869,16 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=b983a622-c0c0-4d37-b7a4-deadc392917c: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "burdur-kemer-belediyesi",
+  "ad": "Kemer Belediyesi",
+  "il": "Burdur",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "kizilkaya-belediyesi",
@@ -1800,6 +1917,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "bursa-yenisehir-belediyesi",
+  "ad": "Bursa Yenişehir Belediyesi",
+  "il": "Bursa",
+  "tur": "ilce",
+  "portal": "https://e-belediye.bursa-yenisehir.bel.tr/",
+  "saglayici": null,
+  "neden": "https://e-belediye.bursa-yenisehir.bel.tr/: ReadTimeout: "
+ },
+ {
   "belediye": "harmancik-belediyesi",
   "ad": "Harmancık Belediyesi",
   "il": "Bursa",
@@ -1809,13 +1935,13 @@
   "neden": "elle devre dışı bırakıldı (ebelediye_adresleri.json)"
  },
  {
-  "belediye": "inegol-belediyesi",
-  "ad": "İnegöl Belediyesi",
+  "belediye": "iznik-belediyesi",
+  "ad": "İznik Belediyesi",
   "il": "Bursa",
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.inegol.bel.tr/hizmetrehberi/strateji-gelistirme-hizmetleri: portal adresine benzemiyor; https://www.inegol.bel.tr/hizmetrehberi/bilgi-islem-hizmetleri/e-belediye-interaktif-islemler: portal adresine benzemiyor; https://www.inegol.bel.tr/hizmetrehberi/bilgi-islem-hizmetleri/e-belediye-online-hizmetler: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "karacabey-belediyesi",
@@ -1825,6 +1951,15 @@
   "portal": "https://webportal.karacabey.bel.tr/",
   "saglayici": null,
   "neden": "https://webportal.karacabey.bel.tr/: HTTPStatusError: Server error '504 Gateway Timeout' for url 'http://webportal.karacabey.bel.tr/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504"
+ },
+ {
+  "belediye": "keles-belediyesi",
+  "ad": "Keles Belediyesi",
+  "il": "Bursa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.keles.bel.tr/foto-galeri/yeni-yuzuyle-belediye-hizmet-binamiz: portal adresine benzemiyor"
  },
  {
   "belediye": "kestel-belediyesi",
@@ -1849,9 +1984,9 @@
   "ad": "Çan Belediyesi",
   "il": "Çanakkale",
   "tur": "ilce",
-  "portal": "https://e-belediye.can.bel.tr/page/AnaSayfa",
+  "portal": "https://e-belediye.can.bel.tr/",
   "saglayici": null,
-  "neden": "portal JavaScript ile çalışıyor; tarayıcıyla taranmadı: https://e-belediye.can.bel.tr/page/AnaSayfa: robots.txt erişimi reddedildi (HTTP 401); sunucu taranmadı"
+  "neden": "portal JavaScript ile çalışıyor; tarayıcıyla taranmadı: https://e-belediye.can.bel.tr/: robots.txt erişimi reddedildi (HTTP 401); sunucu taranmadı"
  },
  {
   "belediye": "canakkale-ayvacik-belediyesi",
@@ -1903,9 +2038,9 @@
   "ad": "Küçükkuyu Belediyesi",
   "il": "Çanakkale",
   "tur": "belde",
-  "portal": "https://e-belediye.kucukkuyu.bel.tr",
+  "portal": "https://e-belediye.kucukkuyu.bel.tr/",
   "saglayici": null,
-  "neden": "portal JavaScript ile çalışıyor; tarayıcıyla taranmadı: https://e-belediye.kucukkuyu.bel.tr: robots.txt erişimi reddedildi (HTTP 401); sunucu taranmadı"
+  "neden": "portal JavaScript ile çalışıyor; tarayıcıyla taranmadı: https://e-belediye.kucukkuyu.bel.tr/: robots.txt erişimi reddedildi (HTTP 401); sunucu taranmadı"
  },
  {
   "belediye": "terzialan-belediyesi",
@@ -1917,13 +2052,22 @@
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.terzialan.bel.tr/index.php?modul=10_3&id=21: portal adresine benzemiyor; http://www.terzialan.bel.tr/index.php?modul=10_3&id=3: portal adresine benzemiyor"
  },
  {
+  "belediye": "umurbey-belediyesi",
+  "ad": "Umurbey Belediyesi",
+  "il": "Çanakkale",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
   "belediye": "canakkale-yenice-belediyesi",
   "ad": "Yenice Belediyesi",
   "il": "Çanakkale",
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://yenicebelediyesi.bel.tr/galeri: portal adresine benzemiyor; http://yenicebelediyesi.bel.tr/videolar.html: portal adresine benzemiyor; http://yenicebelediyesi.bel.tr/Ilc/galeri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "bayramoren-belediyesi",
@@ -1995,7 +2139,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.korgun.bel.tr/haber/belediye-hizmet-binamizin-yeni-tabelasi-ilcemize-hayirli-olsun: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "orta-belediyesi",
@@ -2013,7 +2157,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://sabanozu.bel.tr/wp-content/uploads/2022/06/E-BELEDIYE-KAYDI-VE-ODEME-YAPMA-1.pdf: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "sacak-belediyesi",
@@ -2076,7 +2220,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.iskilip.bel.tr/cenaze-hizmetleri/: portal adresine benzemiyor; https://www.iskilip.bel.tr/itfaiye-hizmetleri/: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "lacin-belediyesi",
@@ -2220,7 +2364,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.cermik.bel.tr/haber/ilçe-merkezinde-belediye-zabıta-müdürlüğümüzce-denetimler-yapıldı.html: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "cinar-belediyesi",
@@ -2319,7 +2463,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.lice.bel.tr/birim/kadin-ve-aile-hizmetleri-mudurlugu: portal adresine benzemiyor; https://www.lice.bel.tr/haber/lice-belediyesi-kadin-meclisi-ve-ses-ten-kadinlara-yonelik-meme-kanseri-farkindalik-egitimi: portal adresine benzemiyor; https://www.lice.bel.tr/duyuru/lice-belediyesi-logo-tasarim-yarismasi: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "silvan-belediyesi",
@@ -2337,7 +2481,7 @@
   "tur": "ilce",
   "portal": "https://webportal.diyarbakiryenisehir.bel.tr/web/guest/46",
   "saglayici": null,
-  "neden": "https://webportal.diyarbakiryenisehir.bel.tr/web/guest/46: ConnectTimeout: "
+  "neden": "https://webportal.diyarbakiryenisehir.bel.tr/web/guest/46: ConnectError: All connection attempts failed"
  },
  {
   "belediye": "akcakoca-belediyesi",
@@ -2373,7 +2517,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.cumayeri.bel.tr/detay/20/e-belediye-sistemi: portal adresine benzemiyor; https://www.cumayeri.bel.tr/detay/30/itfaiye-hizmetleri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "duzce-belediyesi",
@@ -2400,7 +2544,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.yigilca.bel.tr/detay/20/itfaiye-hizmetleri: portal adresine benzemiyor; https://www.yigilca.bel.tr/detay/26/online-odeme: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "edirne-begendik-belediyesi",
@@ -2502,6 +2646,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "aricak-belediyesi",
+  "ad": "Arıcak Belediyesi",
+  "il": "Elazığ",
+  "tur": "ilce",
+  "portal": "https://aricak.bel.tr/e-belediye",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "baskil-belediyesi",
   "ad": "Baskil Belediyesi",
   "il": "Elazığ",
@@ -2556,6 +2709,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "keban-belediyesi",
+  "ad": "Keban Belediyesi",
+  "il": "Elazığ",
+  "tur": "ilce",
+  "portal": "https://keban.bel.tr/index.php/hizmetler/e-belediye/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "kovancilar-belediyesi",
   "ad": "Kovancılar Belediyesi",
   "il": "Elazığ",
@@ -2581,6 +2743,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "palu-belediyesi",
+  "ad": "Palu Belediyesi",
+  "il": "Elazığ",
+  "tur": "ilce",
+  "portal": "https://www.palu.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "sarican-belediyesi",
@@ -2769,7 +2940,7 @@
   "tur": "ilce",
   "portal": "https://webportal.aziziye.bel.tr/web/guest/2",
   "saglayici": null,
-  "neden": "https://webportal.aziziye.bel.tr/web/guest/2: ConnectTimeout: "
+  "neden": "https://webportal.aziziye.bel.tr/web/guest/2: ConnectError: All connection attempts failed"
  },
  {
   "belediye": "cat-belediyesi",
@@ -2814,7 +2985,7 @@
   "tur": "ilce",
   "portal": "https://ebelediye.ispir.bel.tr/page/AnaSayfa",
   "saglayici": null,
-  "neden": "portal JavaScript ile çalışıyor; tarayıcıyla taranmadı: https://ebelediye.ispir.bel.tr/page/AnaSayfa: robots.txt erişimi reddedildi (HTTP 401); sunucu taranmadı"
+  "neden": "https://ebelediye.ispir.bel.tr/page/AnaSayfa: ConnectTimeout: "
  },
  {
   "belediye": "karacoban-belediyesi",
@@ -2823,7 +2994,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.karacoban.bel.tr/haber/kopal-mahallesi-nde-hizmet-atagi: portal adresine benzemiyor; https://www.karacoban.bel.tr/haber/kusluca-mahallesi-nde-hizmet-devam-ediyor: portal adresine benzemiyor; https://www.karacoban.bel.tr/haber/karacoban-ilce-belediyesi-yollari-tazyikli-suyla-temizliyor: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "karayazi-belediyesi",
@@ -3001,9 +3172,9 @@
   "ad": "Mihalıççık Belediyesi",
   "il": "Eskişehir",
   "tur": "ilce",
-  "portal": "https://mihaliccik.bel.tr/e-belediye/nikah-islemleri/",
+  "portal": null,
   "saglayici": null,
-  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "odunpazari-belediyesi",
@@ -3051,6 +3222,15 @@
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor"
  },
  {
+  "belediye": "bulancak-belediyesi",
+  "ad": "Bulancak Belediyesi",
+  "il": "Giresun",
+  "tur": "ilce",
+  "portal": "https://www.bulancak.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "camoluk-belediyesi",
   "ad": "Çamoluk Belediyesi",
   "il": "Giresun",
@@ -3075,7 +3255,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.dereli.bel.tr/hizmetler/itfaiye-hizmetleri: portal adresine benzemiyor; https://www.dereli.bel.tr/hizmetler/cenaze-islemleri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "dogankent-belediyesi",
@@ -3093,7 +3273,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.duroglu.bel.tr/hizmetler/cenaze-islemleri/: portal adresine benzemiyor; https://www.duroglu.bel.tr/online: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "espiye-belediyesi",
@@ -3120,7 +3300,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.guce.bel.tr/haber/guce-belediyesi-sosyal-tesisleri-kafe-restoranimiz-hizmete-acilmistir.html: portal adresine benzemiyor; https://www.guce.bel.tr/haber/guce-belediyesi-kar-ile-mucadele.html: portal adresine benzemiyor; https://www.belediye.gov.tr/belediyeler: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "karabulduk-belediyesi",
@@ -3192,7 +3372,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.yavuzkemal.bel.tr/hizmetler/itfaiye-hizmetleri: portal adresine benzemiyor; https://www.yavuzkemal.bel.tr/hizmetler/cenaze-islemleri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "arzularkabakoy-belediyesi",
@@ -3478,9 +3658,9 @@
   "ad": "Büyükkabaca Belediyesi",
   "il": "Isparta",
   "tur": "belde",
-  "portal": "https://ebelediye.buyukkabaca.bel.tr/",
+  "portal": null,
   "saglayici": null,
-  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "cariksaraylar-belediyesi",
@@ -3516,7 +3696,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "isparta-belediyesi",
@@ -3597,7 +3777,16 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://yenisarbademli.bel.tr: portal adresine benzemiyor; https://www.belediye.gov.tr/: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "arnavutkoy-belediyesi",
+  "ad": "Arnavutköy Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "bagcilar-belediyesi",
@@ -3645,6 +3834,15 @@
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
+  "belediye": "beyoglu-belediyesi",
+  "ad": "Beyoğlu Belediyesi",
+  "il": "İstanbul",
+  "tur": "ilce",
+  "portal": "https://beyoglu.bel.tr/e-belediye/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "catalca-belediyesi",
   "ad": "Çatalca Belediyesi",
   "il": "İstanbul",
@@ -3678,7 +3876,7 @@
   "tur": "ilce",
   "portal": "https://ebelediye.gaziosmanpasa.bel.tr/",
   "saglayici": null,
-  "neden": "https://ebelediye.gaziosmanpasa.bel.tr/: ConnectTimeout: "
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "istanbul-buyuksehir-belediyesi",
@@ -3816,6 +4014,15 @@
   "neden": "https://ebelediye.izmir-dikili.bel.tr/: ConnectTimeout: "
  },
  {
+  "belediye": "foca-belediyesi",
+  "ad": "Foça Belediyesi",
+  "il": "İzmir",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.foca.bel.tr/hizmetler/evlendirme-hizmetleri: portal adresine benzemiyor; https://www.foca.bel.tr/guncel/duyurular/belediye-hizmet-binamiz-hakkinda-kamuoyuna-duyuru: portal adresine benzemiyor"
+ },
+ {
   "belediye": "karabaglar-belediyesi",
   "ad": "Karabağlar Belediyesi",
   "il": "İzmir",
@@ -3867,7 +4074,7 @@
   "tur": "ilce",
   "portal": "https://ebelediye.selcuk.bel.tr/anasayfa",
   "saglayici": null,
-  "neden": "https://ebelediye.selcuk.bel.tr/anasayfa: ConnectTimeout: "
+  "neden": "https://ebelediye.selcuk.bel.tr/anasayfa: ConnectError: All connection attempts failed"
  },
  {
   "belediye": "torbali-belediyesi",
@@ -3951,6 +4158,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "ayranci-belediyesi",
+  "ad": "Ayrancı Belediyesi",
+  "il": "Karaman",
+  "tur": "ilce",
+  "portal": "https://www.ayranci.bel.tr/hizmetler",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "basyayla-belediyesi",
   "ad": "Başyayla Belediyesi",
   "il": "Karaman",
@@ -4002,7 +4218,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://85.104.118.118:443/: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "arpacay-belediyesi",
@@ -4065,7 +4281,7 @@
   "tur": "ilce",
   "portal": "https://www.agli.bel.tr/e-belediye.php",
   "saglayici": null,
-  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+  "neden": "https://www.agli.bel.tr/e-belediye.php: ConnectTimeout: "
  },
  {
   "belediye": "daday-belediyesi",
@@ -4167,8 +4383,26 @@
   "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
+  "belediye": "felahiye-belediyesi",
+  "ad": "Felahiye Belediyesi",
+  "il": "Kayseri",
+  "tur": "ilce",
+  "portal": "https://online.felahiye.bel.tr/SerasExternal/pages/ebelediye/HizliOde.xhtml?_gl=1*16jcb7g*_ga*MTM2ODc0NDgzMS4xNzU4NjExMTky*_ga_S325KRTZYZ*czE3NjIzMTU1OTUkbzEwJGcxJHQxNzYyMzIwODgzJGo1OCRsMCRoMA..",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "kayseri-hacilar-belediyesi",
   "ad": "Kayseri Hacılar Belediyesi",
+  "il": "Kayseri",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "melikgazi-belediyesi",
+  "ad": "Melikgazi Belediyesi",
   "il": "Kayseri",
   "tur": "ilce",
   "portal": null,
@@ -4425,7 +4659,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://uskup.bel.tr/hizmetler/cenaze-islemleri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "akcakent-belediyesi",
@@ -4488,7 +4722,7 @@
   "tur": "ilce",
   "portal": "https://ebys.darica.bel.tr/ebelediye",
   "saglayici": null,
-  "neden": "https://ebys.darica.bel.tr/ebelediye: HTTPStatusError: Server error '504 Gateway Timeout' for url 'http://ebys.darica.bel.tr/ebelediye'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504"
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "dilovasi-belediyesi",
@@ -4497,7 +4731,7 @@
   "tur": "ilce",
   "portal": "https://ebelediye.dilovasi.bel.tr/",
   "saglayici": null,
-  "neden": "https://ebelediye.dilovasi.bel.tr/: ConnectError: "
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "golcuk-belediyesi",
@@ -4524,7 +4758,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kandira.bel.tr/proje/cenaze-hizmetleri-binamiz-hizmete-girdi: portal adresine benzemiyor; https://www.kandira.bel.tr/duyuru/tabela-proje-calismasi-turkiye-belediyeler-birligi: portal adresine benzemiyor; https://www.kandira.bel.tr/duyuru/proje/cenaze-hizmetleri-binamiz-hizmete-girdi: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "kartepe-belediyesi",
@@ -4543,15 +4777,6 @@
   "portal": "https://ebelediye.kocaeli.bel.tr/",
   "saglayici": null,
   "neden": "https://ebelediye.kocaeli.bel.tr/: ConnectTimeout: "
- },
- {
-  "belediye": "korfez-belediyesi",
-  "ad": "Körfez Belediyesi",
-  "il": "Kocaeli",
-  "tur": "ilce",
-  "portal": "https://www.korfez.bel.tr/e-belediye",
-  "saglayici": null,
-  "neden": "https://www.korfez.bel.tr/e-belediye: ConnectTimeout: "
  },
  {
   "belediye": "ahirli-belediyesi",
@@ -4581,6 +4806,15 @@
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.celtik.bel.tr/hizmetler/e-belediye-hizmetleri: portal adresine benzemiyor; https://www.celtik.bel.tr/guncel/haber/66/belediye-hizmet-binamizin-dualarla-acilisini-gerceklestirdik: portal adresine benzemiyor"
  },
  {
+  "belediye": "cihanbeyli-belediyesi",
+  "ad": "Cihanbeyli Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: http://www.cihanbeyli.bel.tr/: sitenin ana sayfası"
+ },
+ {
   "belediye": "cumra-belediyesi",
   "ad": "Çumra Belediyesi",
   "il": "Konya",
@@ -4606,6 +4840,15 @@
   "portal": "https://ebelediye.emirgazi.bel.tr/",
   "saglayici": null,
   "neden": "https://ebelediye.emirgazi.bel.tr/: ConnectTimeout: "
+ },
+ {
+  "belediye": "eregli-belediyesi",
+  "ad": "Ereğli Belediyesi",
+  "il": "Konya",
+  "tur": "ilce",
+  "portal": "https://www.eregli.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "guneysinir-belediyesi",
@@ -4866,7 +5109,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://seyitomer.bel.tr: portal adresine benzemiyor; https://seyitomer.bel.tr/hizmetler/cenaze-islemleri/: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "tepecik-belediyesi",
@@ -4995,6 +5238,15 @@
   "neden": "https://ebelediye.manisa.bel.tr/: HTTPStatusError: Server error '504 Gateway Timeout' for url 'http://ebelediye.manisa.bel.tr/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504"
  },
  {
+  "belediye": "manisa-demirci-belediyesi",
+  "ad": "Manisa Demirci Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
   "belediye": "sarigol-belediyesi",
   "ad": "Sarıgöl Belediyesi",
   "il": "Manisa",
@@ -5004,6 +5256,15 @@
   "neden": "https://ebelediye.sarigol.bel.tr/ebelediye/genel/ebelediye.xhtml: HTTPStatusError: Server error '504 Gateway Timeout' for url 'http://ebelediye.sarigol.bel.tr/ebelediye/genel/ebelediye.xhtml'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504"
  },
  {
+  "belediye": "selendi-belediyesi",
+  "ad": "Selendi Belediyesi",
+  "il": "Manisa",
+  "tur": "ilce",
+  "portal": "https://e-belediye.selendi.bel.tr/tr-tr/hata",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "soma-belediyesi",
   "ad": "Soma Belediyesi",
   "il": "Manisa",
@@ -5011,6 +5272,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://canli.belediye.gov.tr/vpos/debt-inquiry/natural-type-person-form?token=2b37abfc-5d5b-46e2-9d17-5916488d41cf: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "dargecit-belediyesi",
+  "ad": "Dargeçit Belediyesi",
+  "il": "Mardin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "derik-belediyesi",
@@ -5065,6 +5335,24 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belediye.gov.tr/: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "akdeniz-belediyesi",
+  "ad": "Akdeniz Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.akdeniz.bel.tr/: sitenin ana sayfası"
+ },
+ {
+  "belediye": "anamur-belediyesi",
+  "ad": "Anamur Belediyesi",
+  "il": "Mersin",
+  "tur": "ilce",
+  "portal": "https://anamur.bel.tr/e-belediye/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "camliyayla-belediyesi",
@@ -5154,7 +5442,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://mentese.bel.tr/mentese-belediyesinden-geri-donusume-yeni-bir-adim-kagit-atolyesi/: portal adresine benzemiyor; https://mentese.bel.tr/: sitenin ana sayfası"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "milas-belediyesi",
@@ -5226,7 +5514,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://giris.belediye.gov.tr/Login.aspx: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "karaagacli-belediyesi",
@@ -5280,7 +5568,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://giris.belediye.gov.tr/Login.aspx: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "malazgirt-belediyesi",
@@ -5289,7 +5577,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.malazgirt.bel.tr/haber/turkiye-belediyeler-birliginden-malazgirt-belediyesine-hibe-olarak-jcb-alindi.html: portal adresine benzemiyor; http://212.156.91.74:443/: portal adresine benzemiyor; https://www.malazgirt.bel.tr/duyuru/online-odeme-sayfamiz-acilmistir.html: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "rustemgedik-belediyesi",
@@ -5335,6 +5623,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.uzgorur.bel.tr/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor; https://www.uzgorur.bel.tr/haber/e-belediye-ile-online-borc-sorgulama-online-odeme-online-arsa-arazi-rayic-bedellerinizi-sorgulayabilir-ve: portal adresine benzemiyor; https://www.uzgorur.bel.tr/haber/haber/belediyemiz-kent-bilgi-sistemi-ile-hizmetinizde: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "yaygin-belediyesi",
+  "ad": "Yaygın Belediyesi",
+  "il": "Muş",
+  "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "mus-yesilova-belediyesi",
@@ -5557,6 +5854,15 @@
   "ad": "Altunhisar Belediyesi",
   "il": "Niğde",
   "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "azatli-belediyesi",
+  "ad": "Azatlı Belediyesi",
+  "il": "Niğde",
+  "tur": "belde",
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
@@ -5796,6 +6102,15 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "fatsa-belediyesi",
+  "ad": "Fatsa Belediyesi",
+  "il": "Ordu",
+  "tur": "ilce",
+  "portal": "https://www.fatsa.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "ikizce-belediyesi",
   "ad": "İkizce Belediyesi",
   "il": "Ordu",
@@ -5836,9 +6151,9 @@
   "ad": "Ordu Büyükşehir Belediyesi",
   "il": "Ordu",
   "tur": "buyuksehir",
-  "portal": "https://ebelediye.ordu.bel.tr/",
+  "portal": null,
   "saglayici": null,
-  "neden": "portal JavaScript ile çalışıyor; hizmet listesi sayfada yok"
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ordu.bel.tr/sayfalar/e-belediye-islemleri: portal adresine benzemiyor; https://www.ordu.bel.tr/sayfalar/genel-islemler: portal adresine benzemiyor"
  },
  {
   "belediye": "ordu-ulubey-belediyesi",
@@ -6000,7 +6315,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.kalkandere.bel.tr/duyuru/kalkandere-koylere-hizmet-goturme-birligi-meclisinin-2026-nisan-ayi-olagan-toplantisi.html: portal adresine benzemiyor; https://www.kalkandere.bel.tr/duyuru/kalkandere-koylere-hizmet-goturme-birligi-meclisinin-2025-kasim-ayi-olagan-toplantisi.html: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "kendirli-belediyesi",
@@ -6043,6 +6358,24 @@
   "ad": "Tunca Belediyesi",
   "il": "Rize",
   "tur": "belde",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "adapazari-belediyesi",
+  "ad": "Adapazarı Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": "https://www.adapazari.bel.tr/hizmetler",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
+  "belediye": "arifiye-belediyesi",
+  "ad": "Arifiye Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
@@ -6108,7 +6441,16 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.sakaryakaynarca.bel.tr/etkinlikler: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "kocaali-belediyesi",
+  "ad": "Kocaali Belediyesi",
+  "il": "Sakarya",
+  "tur": "ilce",
+  "portal": "https://www.kocaali.bel.tr/index.php#ebelediye",
+  "saglayici": null,
+  "neden": "https://www.kocaali.bel.tr/index.php#ebelediye: ConnectTimeout: "
  },
  {
   "belediye": "pamukova-belediyesi",
@@ -6153,7 +6495,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://alacam.bel.tr/hizmet/cenaze-islemleri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "asarcik-belediyesi",
@@ -6163,6 +6505,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "atakum-belediyesi",
+  "ad": "Atakum Belediyesi",
+  "il": "Samsun",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://keos.atakum.bel.tr/: portal adresine benzemiyor; https://www.atakum.bel.tr/bakimdayiz?hizmet=e-belediye: portal adresine benzemiyor"
  },
  {
   "belediye": "canik-belediyesi",
@@ -6207,7 +6558,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.19mayis.bel.tr/haber/samsun-universitesi-rektorluk-ve-idari-birimler-yerleskesi-torenle-hizmete-acildi: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "samsun-buyuksehir-belediyesi",
@@ -6217,6 +6568,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://ebysweb.belediye.gov.tr/: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "vezirkopru-belediyesi",
+  "ad": "Vezirköprü Belediyesi",
+  "il": "Samsun",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "yakakent-belediyesi",
@@ -6307,6 +6667,15 @@
   "portal": "https://ebelediyem.sanliurfa.bel.tr/anasayfa",
   "saglayici": null,
   "neden": "https://ebelediyem.sanliurfa.bel.tr/anasayfa: HTTPStatusError: Server error '504 Gateway Timeout' for url 'http://ebelediyem.sanliurfa.bel.tr/anasayfa'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504"
+ },
+ {
+  "belediye": "siverek-belediyesi",
+  "ad": "Siverek Belediyesi",
+  "il": "Şanlıurfa",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "suruc-belediyesi",
@@ -6417,6 +6786,15 @@
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.ayancik.bel.tr/detay/sayfa/itfaiye-hizmetleri/: portal adresine benzemiyor; https://www.ayancik.bel.tr/detay/haber/780/ilce-kaymakamimiz-ahmed-celik-ve-belediye-baskanimiz-hayrettin-kaya-12-mart-istiklal-marsi-nin-kabulu-nun-105-yili-ve-mehmet-akif-ersoy-u-anma-gunu-munasebetiyle-duzenlenen-programa-katildi/: portal adresine benzemiyor"
  },
  {
+  "belediye": "boyabat-belediyesi",
+  "ad": "Boyabat Belediyesi",
+  "il": "Sinop",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
   "belediye": "dikmen-belediyesi",
   "ad": "Dikmen Belediyesi",
   "il": "Sinop",
@@ -6459,7 +6837,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.sarayduzu.bel.tr/haber/ilcemize-ve-belediyemize-hayirli-olsun: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "sinop-belediyesi",
@@ -6502,9 +6880,9 @@
   "ad": "Beytüşşebap Belediyesi",
   "il": "Şırnak",
   "tur": "ilce",
-  "portal": null,
+  "portal": "https://ebelediye.beytussebap.bel.tr/",
   "saglayici": null,
-  "neden": "e-Belediye portalı bulunamadı"
+  "neden": "portal JavaScript ile çalışıyor; tarayıcıyla taranmadı: https://ebelediye.beytussebap.bel.tr/: robots.txt erişimi reddedildi (HTTP 401); sunucu taranmadı"
  },
  {
   "belediye": "caliskan-belediyesi",
@@ -6810,7 +7188,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.susehri.bel.tr/hizmetler/cenaze-defin-ve-mezarlik-hizmetleri: portal adresine benzemiyor"
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.susehri.bel.tr/haberler/yeni-giyim-magazasi-susehri-nde-hizmete-acildi-e9ed29: portal adresine benzemiyor; https://www.susehri.bel.tr/hizmetler/cenaze-defin-ve-mezarlik-hizmetleri: portal adresine benzemiyor"
  },
  {
   "belediye": "ulas-belediyesi",
@@ -6937,6 +7315,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://suleymanpasa.bel.tr/tahsilat: portal adresine benzemiyor"
+ },
+ {
+  "belediye": "tekirdag-buyuksehir-belediyesi",
+  "ad": "Tekirdağ Büyükşehir Belediyesi",
+  "il": "Tekirdağ",
+  "tur": "buyuksehir",
+  "portal": "https://www.tekirdag.bel.tr",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
  },
  {
   "belediye": "akarcay-gorumlu-belediyesi",
@@ -7170,7 +7557,7 @@
   "tur": "ilce",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://resadiye.bel.tr/resadiyede-15-temmuz-parki-yenilenen-yuzuyle-hizmete-acildi/: portal adresine benzemiyor; https://resadiye.bel.tr/resadiye-belediyesinden-online-odeme-kolayligi/: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "senyurt-belediyesi",
@@ -7396,6 +7783,15 @@
   "portal": null,
   "saglayici": null,
   "neden": "e-Belediye portalı bulunamadı"
+ },
+ {
+  "belediye": "pertek-belediyesi",
+  "ad": "Pertek Belediyesi",
+  "il": "Tunceli",
+  "tur": "ilce",
+  "portal": null,
+  "saglayici": null,
+  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.pertek.bel.tr/ihale-ilani-koylere-hizmet-goturme-birligi/117/: portal adresine benzemiyor"
  },
  {
   "belediye": "pulumur-belediyesi",
@@ -7665,7 +8061,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.bahadin.bel.tr/icerik/cenaze-hizmetleri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "baydigin-belediyesi",
@@ -7935,7 +8331,7 @@
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://www.belsis.com.tr/: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "beycuma-belediyesi",
@@ -7956,13 +8352,22 @@
   "neden": "e-Belediye portalı bulunamadı"
  },
  {
+  "belediye": "caydegirmeni-belediyesi",
+  "ad": "Çaydeğirmeni Belediyesi",
+  "il": "Zonguldak",
+  "tur": "belde",
+  "portal": "https://caydegirmeni.bel.tr/",
+  "saglayici": null,
+  "neden": "portalda hizmet listesi bulunamadı (giriş gerekiyor olabilir)"
+ },
+ {
   "belediye": "filyos-belediyesi",
   "ad": "Filyos Belediyesi",
   "il": "Zonguldak",
   "tur": "belde",
   "portal": null,
   "saglayici": null,
-  "neden": "bulunan adres(ler) bu belediyeye ait görünmüyor: https://filyos.bel.tr/hizmetler/cenaze-hizmetleri: portal adresine benzemiyor"
+  "neden": "e-Belediye portalı bulunamadı"
  },
  {
   "belediye": "gelik-belediyesi",

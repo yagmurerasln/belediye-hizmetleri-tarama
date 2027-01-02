@@ -155,6 +155,23 @@
    "cpcontacts.buyukorhan.bel.tr"
   ]
  },
+ "carsamba.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": [
+   "ebelediye.carsamba.bel.tr",
+   "arsiv.carsamba.bel.tr",
+   "bi.carsamba.bel.tr",
+   "cas.carsamba.bel.tr",
+   "cbsproxy.carsamba.bel.tr",
+   "cpcalendars.carsamba.bel.tr",
+   "cpcontacts.carsamba.bel.tr",
+   "flexdoc.carsamba.bel.tr",
+   "gecis.carsamba.bel.tr",
+   "keos.carsamba.bel.tr",
+   "mailserver.carsamba.bel.tr",
+   "ybs.carsamba.bel.tr"
+  ]
+ },
  "cat.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
@@ -188,6 +205,10 @@
   "alt_alanlar": [
    "ebelediye.celikhan.bel.tr"
   ]
+ },
+ "cermik.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": []
  },
  "ceyhan.bel.tr": {
   "tarih": "2026-12-15T07:41:23+00:00",
@@ -312,6 +333,24 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "guce.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": [
+   "com.guce.bel.tr",
+   "com.tr.guce.bel.tr",
+   "giresunevdeneve.com.guce.bel.tr",
+   "giresungencyapi.com.guce.bel.tr",
+   "giresunnakliye.com.guce.bel.tr",
+   "giresunotonutani.com.guce.bel.tr",
+   "mavikaradeniztente.com.guce.bel.tr",
+   "n1medya.com.guce.bel.tr",
+   "yakamoznakliyat.com.guce.bel.tr",
+   "giresunadahirdavat.com.tr.guce.bel.tr",
+   "n1medya.com.tr.guce.bel.tr",
+   "sistemkutuharf.com.tr.guce.bel.tr",
+   "temurinsaat.com.tr.guce.bel.tr"
+  ]
+ },
  "guney.bel.tr": {
   "tarih": "2026-12-28T08:51:39+00:00",
   "alt_alanlar": []
@@ -353,6 +392,13 @@
  "hasankeyf.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
+ },
+ "haydarli.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": [
+   "cpcalendars.haydarli.bel.tr",
+   "cpcontacts.haydarli.bel.tr"
+  ]
  },
  "hazro.bel.tr": {
   "tarih": "2026-12-31T08:35:36+00:00",
@@ -405,6 +451,18 @@
  "kadisehri.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
+ },
+ "karacoban.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": []
+ },
+ "karakocan.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": [
+   "ebld.karakocan.bel.tr",
+   "cpcalendars.karakocan.bel.tr",
+   "cpcontacts.karakocan.bel.tr"
+  ]
  },
  "karakopru.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
@@ -521,6 +579,10 @@
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": []
  },
+ "lice.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": []
+ },
  "mazgirt.bel.tr": {
   "tarih": "2026-12-14T10:56:34+00:00",
   "alt_alanlar": [
@@ -560,6 +622,12 @@
    "ebelediye.orta.bel.tr",
    "cpcalendars.orta.bel.tr",
    "cpcontacts.orta.bel.tr"
+  ]
+ },
+ "osmancik.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": [
+   "ebelediye.osmancik.bel.tr"
   ]
  },
  "pazarlar.bel.tr": {
@@ -676,6 +744,12 @@
  "sincik.bel.tr": {
   "tarih": "2026-12-15T08:52:28+00:00",
   "alt_alanlar": []
+ },
+ "sivasli.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": [
+   "e-belediye.sivasli.bel.tr"
+  ]
  },
  "soma.bel.tr": {
   "tarih": "2026-12-15T07:41:23+00:00",
@@ -796,6 +870,12 @@
   "alt_alanlar": [
    "ebys.yesilova.bel.tr",
    "bulut.yesilova.bel.tr"
+  ]
+ },
+ "yesilovabelediyesi.bel.tr": {
+  "tarih": "2027-01-02T08:29:52+00:00",
+  "alt_alanlar": [
+   "ebelediye.yesilovabelediyesi.bel.tr"
   ]
  },
  "yozgataydincik.bel.tr": {
